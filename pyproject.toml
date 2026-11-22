@@ -3,6 +3,8 @@ name = "optibar"
 version = "0.1.0"
 description = "Automated, optimized rebar detailing for concrete foundations"
 readme = "README.md"
+license = "AGPL-3.0-only"
+license-files = ["LICENSE"]
 requires-python = ">=3.13"
 dependencies = [
     "ezdxf>=1.4.5",

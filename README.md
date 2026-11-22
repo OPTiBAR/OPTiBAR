@@ -1,6 +1,7 @@
 # OPTiBAR
 
-[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](./LICENSE)
+[![License: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)](./LICENSE)
+[![Commercial license available](https://img.shields.io/badge/Commercial_license-available-green.svg)](#-license)
 
 
 <p align="center">
@@ -117,6 +118,8 @@ We welcome contributions! To get started:
 3. Create a new branch, make your changes, and **commit** them.
 4. **Push** your branch and open a **pull request**.
 
+Because OPTiBAR is also offered under a commercial license, we can only accept contributions whose authors agree that their changes may be distributed under both the AGPL-3.0 and the commercial license. We'll ask you to confirm this in your pull request.
+
 Run the tests as the CI does:
 
 ```bash
@@ -128,4 +131,9 @@ The parser tests are skipped when the Microsoft Access ODBC driver is not instal
 
 ## 📄 License
 
-This project is licensed under the **GNU General Public License v3.0** – see the [LICENSE](LICENSE) file for details.
+OPTiBAR is dual-licensed. You can use it under either of these:
+
+- **GNU Affero General Public License v3.0 (AGPL-3.0)**: free to use, study, modify and share. If you distribute OPTiBAR, a modified version, or software that includes it, or if you let people use a modified version over a network (for example as a web service), you must make the complete source code available to them under the AGPL. See the [LICENSE](LICENSE) file for the full terms.
+- **Commercial license**: for companies that want to build OPTiBAR into a closed-source product or service, or offer it as a hosted service without releasing their source code. Contact [sina.hkazemi@gmail.com](mailto:sina.hkazemi@gmail.com) for terms.
+
+Using the unmodified desktop app to produce detailing drawings for your own projects is allowed under the AGPL; you don't need a commercial license for that.

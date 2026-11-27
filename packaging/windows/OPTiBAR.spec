@@ -2,7 +2,7 @@
 # Build it with build.ps1 of this folder, which then makes the installer from it.
 from pathlib import Path
 
-from PyInstaller.utils.hooks import collect_data_files, collect_dynamic_libs, collect_submodules
+from PyInstaller.utils.hooks import collect_data_files, collect_dynamic_libs, collect_submodules, copy_metadata
 
 ROOT = Path(SPECPATH).parents[1]
 
@@ -20,6 +20,9 @@ datas = [
     # the JSON schemas and the GUI images, but not the test data
     *collect_data_files('optibar', excludes=['**/tests/**', '**/__pycache__/**']),
     *collect_data_files('sv_ttk'),
+    # the dist-info of optibar, so importlib.metadata gives the frozen app its version (not 'dev'),
+    # which the About window shows and the update check compares
+    *copy_metadata('optibar'),
 ]
 binaries = collect_dynamic_libs('highspy')
 

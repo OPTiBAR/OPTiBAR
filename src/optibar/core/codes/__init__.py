@@ -1,0 +1,19 @@
+"""The design codes whose detailing rules OPTiBAR can apply."""
+from typing import Dict
+
+from .base import DesignCode
+from .aci318 import ACI318
+from .is456 import IS456
+
+CODES: Dict[str, DesignCode] = {code.name: code for code in (ACI318(), IS456())}
+DEFAULT_CODE = "ACI318"
+
+
+def get_code(name: str = DEFAULT_CODE) -> DesignCode:
+    try:
+        return CODES[name]
+    except KeyError:
+        raise ValueError(f"unknown design code {name!r}, should be one of {', '.join(CODES)}") from None
+
+
+__all__ = ["DesignCode", "ACI318", "IS456", "CODES", "DEFAULT_CODE", "get_code"]

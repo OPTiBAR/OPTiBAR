@@ -105,6 +105,11 @@
             "description": "cover of the rebars at the ends of the strips in m.",
             "type": "number",
             "minimum": 0
+        },
+        "code": {
+            "description": "the design code whose detailing rules (Ld, laps, minimum steel, spacing) are applied. ACI318 when missing.",
+            "type": "string",
+            "enum": ["ACI318", "IS456"]
         }
     },
     "required": ["diameter", "type_number", "elimination", "typical_arrangement", "side_cover"]

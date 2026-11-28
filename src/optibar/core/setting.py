@@ -1,14 +1,12 @@
-# constant setting from ACI318
+# constants of detailing practice, shared by all design codes;
+# the rules that differ between codes are in optibar.core.codes
 
 MIN_COLUMN_DIM = .1
 
-MIN_RATIO = 0.0018
-THERMAL_MIN_RATIO = 0.0009
 ROUND_UNIT = .1
 SIDE_COVER = .08
 STANDARD_LENGTH = 12
 MIN_REBAR_GAP = .025
-MAX_REBAR_GAP = .35
 
 
 MIN_SHEAR_INTERVAL = .15

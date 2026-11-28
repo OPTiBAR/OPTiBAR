@@ -9,7 +9,8 @@ from .period import Period
 from .utilities import round_down, round_up
 import math
 from typing import Union, Iterator
-from optibar.core.setting import MAX_REBAR_GAP, MIN_RATIO, THERMAL_MIN_RATIO, ROUND_UNIT, STANDARD_LENGTH, MIN_REBAR_GAP
+from optibar.core.setting import ROUND_UNIT, STANDARD_LENGTH, MIN_REBAR_GAP
+from optibar.core.codes import DesignCode, get_code
 import warnings
 import numpy as np
 
@@ -26,9 +27,13 @@ class Mesh():
         self.section = section
         self.typical_rebar_num = None
         self.side_cover = None
+        self.code: DesignCode = get_code()
 
     def set_side_cover(self, side_cover: float) -> None:
         self.side_cover = side_cover
+
+    def set_code(self, code: DesignCode) -> None:
+        self.code = code
 
     def set_typical_rebar(
             self,
@@ -49,7 +54,7 @@ class Mesh():
         if self.diagram.is_positive():
             self.typical_type = 'typical'
             self.typical_rebar = typical_rebar
-            min_ratio_area = self.section.width * self.section.thickness * MIN_RATIO
+            min_ratio_area = self.section.width * self.section.thickness * self.code.min_ratio(self.typical_rebar.fy)
             min_ratio_num = math.ceil(min_ratio_area/self.typical_rebar.get_area())
 
             if arrangement["method"] == "MIN_RATIO":
@@ -78,11 +83,11 @@ class Mesh():
         else: # self.diagram.is_positive() == False
             self.typical_type = 'thermal'
             self.typical_rebar = thermal_rebar
-            min_ratio_area = self.section.width * self.section.thickness * THERMAL_MIN_RATIO
+            min_ratio_area = self.section.width * self.section.thickness * self.code.thermal_min_ratio(self.typical_rebar.fy)
             rebar_num = math.ceil(min_ratio_area/self.typical_rebar.get_area())
             while True:
                 gap = (self.section.width - 2 * self.side_cover - rebar_num * (thermal_rebar.get_diameter_mm()/1000)) / (rebar_num - 1)
-                if gap < MAX_REBAR_GAP:
+                if gap < self.code.max_gap(self.section.effective_thickness):
                     break
                 else:
                     rebar_num += 1
@@ -619,10 +624,11 @@ class Mesh():
 
     def get_max_gap_warning(self):
         max_gap = round(self._get_max_gap(), 3)
-        if max_gap > MAX_REBAR_GAP:
+        limit = self.code.max_gap(self.section.effective_thickness)
+        if max_gap > limit:
             return {
                 'gap': max_gap,
-                'max_gap': MAX_REBAR_GAP,
+                'max_gap': limit,
             }
         else:
             return None
@@ -642,7 +648,7 @@ class Mesh():
 
     def get_min_ratio_warning(self):
         if self.typical_type == 'typical':
-            min_ratio_area = self.section.width * self.section.thickness * MIN_RATIO
+            min_ratio_area = self.section.width * self.section.thickness * self.code.min_ratio(self.typical_rebar.fy)
             min_ratio_num = math.ceil(min_ratio_area/self.typical_rebar.get_area())
             if self.typical_rebar_num < min_ratio_num:
                 return {

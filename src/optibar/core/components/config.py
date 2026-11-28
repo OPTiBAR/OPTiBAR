@@ -1,5 +1,6 @@
 # configuration for each run of the algorithm
 from .rebar import RebarType
+from optibar.core.codes import DEFAULT_CODE, get_code
 class Config():
     """[summary]
     """
@@ -33,6 +34,8 @@ class Config():
             "exceptions": exceptions
         }
         self.side_cover = data_dict["side_cover"]
+        # the detailing rules: "ACI318" (the default) or "IS456"
+        self.code = get_code(data_dict.get("code", DEFAULT_CODE))
         if 'special_lengths' in data_dict:
             self.special_lengths = data_dict['special_lengths']
         else:

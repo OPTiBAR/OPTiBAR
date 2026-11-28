@@ -46,7 +46,7 @@ Below it are the **Cutting Plans**, with the number of 12 m stock bars of each d
 Scroll down: the report ends with two warnings.
 
 * **Min Gap Warning**: in strip CSN4, the bottom bars are closer than 2.5 cm.
-* **Ratio Warning**: in strips CSA1, CSB1 and CSN4, the typical rebars at a 20 cm interval are less than the minimum steel ratio of 0.0018.
+* **Ratio Warning**: in strips CSA1, CSB1 and CSN4, the typical rebars at a 20 cm interval are less than the minimum steel ratio of ACI 318, 0.0018.
 
 Warnings don't stop the detailing; they point to strips the designer should check.
 In a real project, you would fix them, for example by setting more typical bars for those strips.

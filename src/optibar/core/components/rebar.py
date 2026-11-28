@@ -71,3 +71,5 @@ class RebarType(Enum):
     T25 = 25
     T28 = 28
     T32 = 32
+    T36 = 36
+    T40 = 40

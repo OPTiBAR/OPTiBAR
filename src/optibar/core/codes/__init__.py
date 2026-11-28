@@ -16,4 +16,9 @@ def get_code(name: str = DEFAULT_CODE) -> DesignCode:
         raise ValueError(f"unknown design code {name!r}, should be one of {', '.join(CODES)}") from None
 
 
-__all__ = ["DesignCode", "ACI318", "IS456", "CODES", "DEFAULT_CODE", "get_code"]
+def code_of_output(technical_spec: Dict) -> DesignCode:
+    """the design code of an output; outputs saved before the codes existed are ACI 318"""
+    return get_code(technical_spec.get("code", {}).get("name", DEFAULT_CODE))
+
+
+__all__ = ["DesignCode", "ACI318", "IS456", "CODES", "DEFAULT_CODE", "get_code", "code_of_output"]

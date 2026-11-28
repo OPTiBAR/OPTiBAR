@@ -25,6 +25,7 @@ import ezdxf
 from ezdxf.enums import TextEntityAlignment, MTextEntityAlignment
 
 from optibar.core.optimization.cut import optimality_text
+from optibar.core.codes import code_of_output
 
 Point = Tuple[float, float]
 
@@ -780,9 +781,11 @@ class DxfDrawing():
             self.line((x, y - i * cell_h), (x + width, y - i * cell_h), layer='Table')
         for i in range(2):
             self.line((x + i * width, y), (x + i * width, y - 4 * cell_h), layer='Table')
+        code = code_of_output(spec)
         self.mtext("Length Of Overlap for Foundation in cm", (x + width / 2, y + 0.5), 0.45, width=20, layer='Table Text')
         material = spec['material']
-        self.text(f"F'c={num(material['fc'] / 10, 1)}kg/cm², Fy={num(material['fy'] / 10, 1)}kg/cm²", (x + width / 2, y - 0.5 * cell_h), 0.25, layer='Table Text')
+        strength = "F'c" if code.concrete_strength_symbol == "f'c" else code.concrete_strength_symbol
+        self.text(f"{code.title}: {strength}={num(material['fc'] / 10, 1)}kg/cm², Fy={num(material['fy'] / 10, 1)}kg/cm²", (x + width / 2, y - 0.5 * cell_h), 0.25, layer='Table Text')
         for label, row in (("Rebar Size", 1.5), ("Top", 2.5), ("Bottom", 3.5)):
             self.text(label, (x + 1.5 * cell_w, y - row * cell_h), 0.25, layer='Table Text')
         for i, rebar in enumerate(rebars):

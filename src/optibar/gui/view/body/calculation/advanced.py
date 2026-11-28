@@ -5,6 +5,7 @@ from tkinter import ttk
 from optibar.gui.view.utils.common import IntEntry
 from typing import List, Dict
 from optibar.gui.setting import REBAR_LIST
+from optibar.core.codes import DEFAULT_CODE, get_code
 
 class Setting():
     """the advanced settings, as two pages of the settings notebook: Special Lengths and Strips"""
@@ -122,8 +123,10 @@ class SpecialLength(ttk.Frame):
             ttk.Label(self, text=column, style='Muted.TLabel').grid(row=3, column=i+1, sticky='w',
                 padx=(10, 2) if i % 2 == 0 else (2, 10), pady=(0, 4))
 
+        self.row_labels = {}
         for i, rebar in enumerate(REBAR_LIST):
-            ttk.Label(self, text=str(rebar)).grid(row=i+4, column=0, padx=(0, 6), sticky='e')
+            self.row_labels[rebar] = ttk.Label(self, text=str(rebar))
+            self.row_labels[rebar].grid(row=i+4, column=0, padx=(0, 6), sticky='e')
         
         for i,rebar in enumerate(REBAR_LIST):
             j = 0
@@ -142,19 +145,33 @@ class SpecialLength(ttk.Frame):
         self.columnconfigure(0, weight=0)
         for j in range(1, len(column_names)+1):
             self.columnconfigure(j,weight=1)
+        self.bar_sizes = REBAR_LIST
+        self.set_bar_sizes(get_code().bar_sizes)
+
+    def set_bar_sizes(self, bar_sizes) -> None:
+        """shows the rows of the given bar sizes only"""
+        self.bar_sizes = tuple(bar_sizes)
+        for rebar in REBAR_LIST:
+            widgets = [self.row_labels[rebar]] + [self.entries[item][subitem][rebar]
+                for item in self.entries for subitem in self.entries[item]]
+            for widget in widgets:
+                if rebar in self.bar_sizes:
+                    widget.grid()
+                else:
+                    widget.grid_remove()
 
     def get_checked(self):
         return self.check_var.get()
 
     def get_values(self) -> Dict[str, Dict[int, int]]:
         output = {
-            'diameters': REBAR_LIST
+            'diameters': self.bar_sizes
         }
         for item in self.entries:
             output[item] = {}
             for subitem in self.entries[item]:
                 output[item][subitem] = []
-                for rebar in self.entries[item][subitem]:
+                for rebar in self.bar_sizes:
                     output[item][subitem].append(self.entries[item][subitem][rebar].get_value()/100)
         return output
 
@@ -166,8 +183,9 @@ class SpecialLength(ttk.Frame):
 
     def set_columns_state(self, state: str):
         for item,subitem in (('ld', 'top'), ('overlap', 'bottom'), ('overlap', 'top')):
-            for rebar in REBAR_LIST:
+            for rebar in self.bar_sizes:
                 self.entries[item][subitem][rebar]['state'] = state
 
-    def set_material(self, fy:float, fc:float) -> None:
-        self.material_var.set(f"Concrete f'c {round(fc)} tonf/m²  ·  Steel fy {round(fy)} tonf/m²")
+    def set_material(self, fy:float, fc:float, code: str = DEFAULT_CODE) -> None:
+        design_code = get_code(code)
+        self.material_var.set(f"{design_code.title}  ·  Concrete {design_code.concrete_strength_symbol} {round(fc)} tonf/m²  ·  Steel fy {round(fy)} tonf/m²")

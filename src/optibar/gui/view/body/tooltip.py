@@ -75,4 +75,5 @@ tooltips_dict = {
     "computation": "Foundation drawing",
     "analysis": "Foundation analysis for different reinforcing rebar arrangement scenarios.\n The final result of using this option will be a chart showing the weight of reinforcing rebars based on length variety in a batch and in the entire foundation.",
     "side-cover": "Minimum distance of longitudinal rebars to the side surface of the foundation",
+    "code": "The design code whose detailing rules are applied: development and lap lengths, minimum steel, maximum spacing of bars and stirrups, and the bar sizes",
 }

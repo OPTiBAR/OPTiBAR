@@ -8,7 +8,7 @@ Units follow the engine: fc and fy in tonf/m^2, bar diameters in mm, lengths in 
 """
 from __future__ import annotations
 from abc import ABC, abstractmethod
-from typing import Dict
+from typing import Dict, Tuple
 
 from optibar.core.components.utilities import round_up
 from optibar.core.setting import (
@@ -31,6 +31,8 @@ class DesignCode(ABC):
     name: str # the key used in the configuration, e.g. "ACI318"
     title: str # for people, e.g. "ACI 318"
     top_bar_factor: float = 1.0 # multiplies Ld of the top bars
+    bar_sizes: Tuple[int, ...] # the bar diameters in mm that can be chosen
+    concrete_strength_symbol: str # how the code names fc, e.g. "f'c" or "fck"
 
     # Ld
 

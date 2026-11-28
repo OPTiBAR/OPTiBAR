@@ -8,6 +8,8 @@ class ACI318(DesignCode):
     name = "ACI318"
     title = "ACI 318"
     top_bar_factor = 1.3 # psi_t, more than 300 mm of fresh concrete below the bar (25.4.2.5)
+    bar_sizes = (8, 10, 12, 14, 16, 18, 20, 22, 25, 28, 32)
+    concrete_strength_symbol = "f'c"
 
     def basic_ld(self, fc: float, fy: float, diameter: int) -> float:
         # 25.4.2.3, clear spacing >= db and cover >= db: db*fy/(2.1*sqrt(fc')) up to 19 mm, /(1.7*sqrt(fc')) above

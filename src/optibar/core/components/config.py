@@ -40,5 +40,21 @@ class Config():
             self.special_lengths = data_dict['special_lengths']
         else:
             self.special_lengths = None
+        self._check_bar_sizes()
 
-        
+    def _check_bar_sizes(self) -> None:
+        """every chosen diameter must be a bar size of the design code"""
+        chosen = {
+            'typical': self.typical_rebar_type,
+            'additional': self.additional_rebar_type,
+            'shear': self.shear_rebar_type,
+            'thermal': self.thermal_rebar_type,
+        }
+        for strip_name, levels in self.typical_arrangement['exceptions'].items():
+            for level, exception in levels.items():
+                chosen[f'typical of {strip_name} {level}'] = exception['diameter']
+        for name, rebar_type in chosen.items():
+            if rebar_type.value not in self.code.bar_sizes:
+                raise ValueError(
+                    f"the {name} diameter {rebar_type.value} mm is not a bar size of {self.code.title} "
+                    f"({', '.join(map(str, self.code.bar_sizes))} mm)")

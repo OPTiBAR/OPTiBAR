@@ -1,0 +1,95 @@
+import pytest
+from optibar.core.codes import get_code
+from optibar.core.parser.parse import has_access_driver
+
+requires_driver = pytest.mark.skipif(not has_access_driver(), reason='Microsoft Access ODBC driver is not installed')
+
+ACI_SIZES = get_code('ACI318').bar_sizes
+IS_SIZES = get_code('IS456').bar_sizes
+
+
+def choose_code(app, title: str) -> None:
+    code = app.settings.setting.basic.code
+    code.var.set(title)
+    code.event_generate('<<code-changed>>')
+    app.update()
+
+
+def combo_values(combo):
+    return tuple(int(v) for v in combo['values'])
+
+
+def test_default_is_aci(app):
+    basic = app.settings.setting.basic
+    assert basic.code.var.get() == 'ACI 318'
+    assert basic.get_values()['code'] == 'ACI318'
+    assert combo_values(basic.diameter.typical_combo) == ACI_SIZES
+    assert app.settings.setting.advanced.special_length.bar_sizes == ACI_SIZES
+    assert combo_values(app.settings.setting.advanced.typical.table.diameter_combo) == ACI_SIZES
+
+
+def test_choose_code_without_file(app):
+    choose_code(app, 'IS 456:2000')
+    basic = app.settings.setting.basic
+    assert basic.get_values()['code'] == 'IS456'
+    diameter = basic.diameter
+    for combo in (diameter.typical_combo, diameter.additional_combo, diameter.thermal_combo, diameter.shear_combo):
+        assert combo_values(combo) == IS_SIZES
+        assert combo.get_value() in IS_SIZES
+    # 18 and 14 aren't IS sizes: the nearest, the larger one on a tie
+    assert diameter.typical_combo.get_value() == 20
+    assert diameter.shear_combo.get_value() == 16
+    assert diameter.additional_combo.get_value() == 25 # kept
+    special_length = app.settings.setting.advanced.special_length
+    assert special_length.bar_sizes == IS_SIZES
+    assert not special_length.row_labels[18].winfo_ismapped()
+    assert combo_values(app.settings.setting.advanced.typical.table.diameter_combo) == IS_SIZES
+    assert app.errors() == []
+
+
+@requires_driver
+def test_special_lengths_follow_code(loaded_app):
+    app = loaded_app
+    special_length = app.settings.setting.advanced.special_length
+    aci = special_length.get_values()
+    assert 'ACI 318' in special_length.material_var.get()
+
+    choose_code(app, 'IS 456:2000')
+    indian = special_length.get_values()
+    assert indian['diameters'] == IS_SIZES
+    assert 'IS 456:2000' in special_length.material_var.get()
+    assert 'fck' in special_length.material_var.get()
+    # IS 456 has no top bar factor
+    assert indian['ld']['top'] == indian['ld']['bottom']
+    assert indian['ld']['top'] != aci['ld']['top'][:len(IS_SIZES)]
+
+    choose_code(app, 'ACI 318')
+    assert special_length.get_values() == aci
+    assert app.errors() == []
+
+
+@requires_driver
+def test_code_the_model_can_not_use(loaded_app, monkeypatch):
+    def too_weak(fck):
+        raise ValueError('IS 456 needs at least M20 for reinforced concrete (fck = 15.0 MPa)')
+    monkeypatch.setattr('optibar.core.codes.is456.design_bond_stress', too_weak)
+    app = loaded_app
+    before = app.settings.setting.advanced.special_length.get_values()
+    choose_code(app, 'IS 456:2000')
+    assert app.dialogs[-1][0] == 'showerror'
+    assert 'M20' in app.dialogs[-1][2]
+    # back to ACI 318, with its sizes and lengths
+    basic = app.settings.setting.basic
+    assert basic.get_values()['code'] == 'ACI318'
+    assert combo_values(basic.diameter.typical_combo) == ACI_SIZES
+    assert app.settings.setting.advanced.special_length.get_values() == before
+
+
+@requires_driver
+def test_calculation_with_is456(loaded_app):
+    app = loaded_app
+    choose_code(app, 'IS 456:2000')
+    app.calculate()
+    assert app.request.status_var.get() == 'Finished'
+    assert app.errors() == []
+    assert 'Mass Summary' in app.log_text()

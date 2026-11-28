@@ -29,6 +29,8 @@ class IS456(DesignCode):
     name = "IS456"
     title = "IS 456:2000"
     top_bar_factor = 1.0 # IS 456 has no casting position factor
+    bar_sizes = (8, 10, 12, 16, 20, 25, 28, 32, 36, 40) # IS 1786 deformed bars
+    concrete_strength_symbol = "fck"
 
     def basic_ld(self, fc: float, fy: float, diameter: int) -> float:
         # 26.2.1: Ld = phi * sigma_s / (4 * tau_bd), sigma_s = 0.87 fy

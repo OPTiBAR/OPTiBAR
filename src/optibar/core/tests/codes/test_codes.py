@@ -12,8 +12,8 @@ from optibar.core.run import run_calculation
 MPA = 1000 / 9.81 # tonf/m^2 per MPa, the engine's unit of stress
 
 DATA_PATH = pathlib.Path(__file__).parent.parent.joinpath('data_files', 'parsed_data.json')
-CONFIG = {
-    "diameter": {"additional": 25, "shear": 14, "thermal": 12, "typical": 18},
+CONFIG = { # diameters that are bar sizes of both codes
+    "diameter": {"additional": 25, "shear": 12, "thermal": 12, "typical": 16},
     "elimination": {"additional": 0.2, "shear": 2.0},
     "type_number": {"shear": 4, "stack": 2, "total": 20},
     "side_cover": 0.05,
@@ -35,6 +35,26 @@ def test_config_code():
     assert Config({**CONFIG, "code": "IS456"}).code.name == "IS456"
     with pytest.raises(ValueError):
         Config({**CONFIG, "code": "XYZ"})
+
+
+def test_bar_sizes():
+    assert get_code("ACI318").bar_sizes == (8, 10, 12, 14, 16, 18, 20, 22, 25, 28, 32)
+    assert get_code("IS456").bar_sizes == (8, 10, 12, 16, 20, 25, 28, 32, 36, 40)
+    for code in CODES.values():
+        for diameter in code.bar_sizes:
+            RebarType(diameter) # every bar size is a rebar type
+
+
+def test_config_checks_bar_sizes():
+    with pytest.raises(ValueError, match="typical diameter 18 mm is not a bar size of IS 456"):
+        Config({**CONFIG, "code": "IS456", "diameter": {**CONFIG["diameter"], "typical": 18}})
+    with pytest.raises(ValueError, match="additional diameter 40 mm is not a bar size of ACI 318"):
+        Config({**CONFIG, "diameter": {**CONFIG["diameter"], "additional": 40}})
+    exception = {"strip_name": "CSA1", "level": "top", "method": "COUNT", "value": 5, "diameter": 22}
+    arrangement = {**CONFIG["typical_arrangement"], "exceptions": [exception]}
+    Config({**CONFIG, "typical_arrangement": arrangement}) # 22 mm is an ACI size
+    with pytest.raises(ValueError, match="typical of CSA1 top diameter 22 mm"):
+        Config({**CONFIG, "code": "IS456", "typical_arrangement": arrangement})
 
 
 class TestACI318:
@@ -131,6 +151,12 @@ class TestEngine:
     def rebar_25(output):
         return next(r for r in output['data']['technical_spec']['rebars'] if r['diameter'] == 25)
 
+    def test_technical_spec(self, code_runs):
+        aci, indian, _ = code_runs
+        assert aci['data']['technical_spec']['code'] == {'name': 'ACI318', 'title': 'ACI 318'}
+        assert indian['data']['technical_spec']['code'] == {'name': 'IS456', 'title': 'IS 456:2000'}
+        assert [r['diameter'] for r in indian['data']['technical_spec']['rebars']] == list(get_code("IS456").bar_sizes)
+
     def test_lengths(self, code_runs):
         # the fixture is fc 30 MPa, fy 400 MPa
         aci, indian, _ = code_runs
@@ -146,3 +172,43 @@ class TestEngine:
         def mass(output):
             return sum(sum(v.values()) if isinstance(v, dict) else v for v in output['data']['summary']['rebar'].values())
         assert mass(indian) < mass(aci)
+
+
+class TestDrawings:
+    """the PDF, the DXF and the exported tables name the code of the run"""
+
+    def test_tables(self, code_runs):
+        from optibar.core.export.tables import prepare
+        _, indian, _ = code_runs
+        tables = prepare({'calc_type': 'calculation', 'config': {**CONFIG, 'code': 'IS456'}, 'result': indian})
+        spec = tables['Specifications']
+        assert ['Design code', 'IS 456:2000', None] in spec.rows
+        assert any(row[0] == 'Concrete strength fck' for row in spec.rows)
+
+    def test_tables_of_old_output(self, code_runs):
+        # outputs saved before the codes existed have no code: they are ACI 318
+        from optibar.core.export.tables import prepare
+        aci, _, _ = code_runs
+        old = copy.deepcopy(aci)
+        del old['data']['technical_spec']['code']
+        tables = prepare({'calc_type': 'calculation', 'config': CONFIG, 'result': old})
+        spec = tables['Specifications']
+        assert ['Design code', 'ACI 318', None] in spec.rows
+
+    def test_dxf(self, code_runs, tmp_path):
+        import ezdxf
+        from optibar.core.sketch.dxf import DxfDrawing
+        _, indian, _ = code_runs
+        path = tmp_path / 'drawing.dxf'
+        DxfDrawing(indian['data']).save(path)
+        texts = [e.dxf.text for e in ezdxf.readfile(path).modelspace().query('TEXT')]
+        assert any(text.startswith('IS 456:2000: fck=') for text in texts)
+
+    def test_pdf(self, code_runs, tmp_path):
+        from pypdf import PdfReader
+        from optibar.core.sketch.sketch import Sketch
+        _, indian, _ = code_runs
+        path = tmp_path / 'sketch.pdf'
+        Sketch(indian['data']).save(path)
+        text = ''.join(page.extract_text() for page in PdfReader(path).pages)
+        assert 'IS 456:2000' in text

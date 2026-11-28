@@ -15,7 +15,7 @@
                     "diameter": {
                         "description": "diameter in mm.",
                         "type": "integer",
-                        "enum": [ 8, 10, 12, 14, 16, 18, 20, 22, 25, 28, 32 ]
+                        "enum": [ 8, 10, 12, 14, 16, 18, 20, 22, 25, 28, 32, 36, 40 ]
                     },
                     "length": {
                         "description": "length of the piece in meter. ",
@@ -95,7 +95,7 @@
                     "diameter": {
                         "description": "diameter in mm",
                         "type": "integer",
-                        "enum": [ 8, 10, 12, 14, 16, 18, 20, 22, 25, 28, 32 ]
+                        "enum": [ 8, 10, 12, 14, 16, 18, 20, 22, 25, 28, 32, 36, 40 ]
                     }
                 },
                 "required": [ "number", "stations", "bends", "diameter" ]
@@ -304,7 +304,7 @@
                                     "diameter" : {
                                         "description": "diameter in mm",
                                         "type": "integer",
-                                        "enum": [ 8, 10, 12, 14, 16, 18, 20, 22, 25, 28, 32 ]
+                                        "enum": [ 8, 10, 12, 14, 16, 18, 20, 22, 25, 28, 32, 36, 40 ]
                                     },
                                     "bend": {
                                         "type": "object",
@@ -367,9 +367,23 @@
                                     "minimum": 1
                                 }
                             }
+                        },
+                        "code": {
+                            "description": "the design code whose detailing rules were applied.",
+                            "type": "object",
+                            "properties": {
+                                "name": {
+                                    "type": "string",
+                                    "enum": ["ACI318", "IS456"]
+                                },
+                                "title": {
+                                    "type": "string"
+                                }
+                            },
+                            "required": ["name", "title"]
                         }
                     },
-                    "required": [ "material", "covers", "rebars" , "length_type"]
+                    "required": [ "material", "covers", "rebars" , "length_type", "code"]
                 },
                 "pieces": {
                     "description": "this property is for list of pieces.",
@@ -383,7 +397,7 @@
                                     "diameter": {
                                         "description": "diameter in mm.",
                                         "type": "integer",
-                                        "enum": [ 8, 10, 12, 14, 16, 18, 20, 22, 25, 28, 32 ]
+                                        "enum": [ 8, 10, 12, 14, 16, 18, 20, 22, 25, 28, 32, 36, 40 ]
                                     },
                                     "length": {
                                         "description": "length of the piece in meter. ",
@@ -420,7 +434,7 @@
                             "diameter": {
                                 "description": "diameter in mm.",
                                 "type": "integer",
-                                "enum": [ 8, 10, 12, 14, 16, 18, 20, 22, 25, 28, 32 ]
+                                "enum": [ 8, 10, 12, 14, 16, 18, 20, 22, 25, 28, 32, 36, 40 ]
                             },
                             "stock_length": {
                                 "description": "length of the stock bars in meter.",
@@ -581,7 +595,7 @@
                             "diameter": {
                                 "description": "the diameter of the rebar in mm.",
                                 "type": "integer",
-                                "enum": [ 8, 10, 12, 14, 16, 18, 20, 22, 25, 28, 32 ]
+                                "enum": [ 8, 10, 12, 14, 16, 18, 20, 22, 25, 28, 32, 36, 40 ]
                             }
                         },
                         "required": ["id", "interval", "number", "diameter"]

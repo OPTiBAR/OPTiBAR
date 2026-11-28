@@ -3,6 +3,7 @@ from tkinter.messagebox import showerror
 from optibar.gui.view.body.calculation.notebook import SettingsPane
 from optibar.gui.control.utils.job import EngineJob
 from .special_lengths import Rebar
+from optibar.core.codes import DEFAULT_CODE, get_code
 
 STALE_CHECK_INTERVAL = 600 # ms
 
@@ -13,6 +14,8 @@ class Calc():
         self.setting = calc_note.setting
         self.request_frame = calc_note.request
         self.special_lengths = calc_note.setting.advanced.special_length
+        self.code_frame = calc_note.setting.basic.code
+        self.code = self.code_frame.get_value() # the code the special lengths are of
         self.job = None
 
         # bind to events
@@ -20,6 +23,7 @@ class Calc():
         self.calc_type.bind('<<calc-type-changed>>', self.calc_type_changed)
         self.special_lengths.bind('<<check-changed>>', self.check_changed)
         self.special_lengths.bind('<<reset-pressed>>', self.reset_pressed)
+        self.code_frame.bind('<<code-changed>>', self.code_changed)
 
         # variables
         self.result_data = result_data
@@ -60,7 +64,7 @@ class Calc():
         if self.special_lengths.get_checked():
             self.special_lengths.set_columns_state('disabled')
             if self.project_data['is_available'].get():
-                values = Rebar.calc_automatic(self.special_lengths.get_values()['ld']['bottom'])
+                values = Rebar.calc_automatic(self.special_lengths.get_values()['ld']['bottom'], self.code)
                 self.special_lengths.set_values(values)
         else:
             self.special_lengths.set_columns_state('!disabled')
@@ -68,9 +72,32 @@ class Calc():
     def reset_pressed(self, *args):
         if self.project_data['is_available'].get():
             materials = self.project_data['data']['materials']
-            self.special_lengths.set_material(fc=materials['fc'], fy=materials['fy'])
-            values = Rebar.get_values(fc=materials['fc'], fy=materials['fy'])
+            try:
+                values = Rebar.get_values(fc=materials['fc'], fy=materials['fy'], code=self.code)
+            except ValueError as e: # e.g. a concrete grade the code doesn't allow
+                showerror('Design Code', f'{get_code(self.code).title} can not be used for this model:\n\n{e}')
+                return False
+            self.special_lengths.set_material(fc=materials['fc'], fy=materials['fy'], code=self.code)
             self.special_lengths.set_values(values)
+        return True
+
+    def _apply_code(self, code: str) -> None:
+        self.code = code
+        self.code_frame.set_value(code)
+        bar_sizes = get_code(code).bar_sizes
+        self.setting.basic.diameter.set_bar_sizes(bar_sizes)
+        self.special_lengths.set_bar_sizes(bar_sizes)
+        self.setting.advanced.typical.table.set_bar_sizes(bar_sizes)
+
+    def code_changed(self, *args):
+        """another design code: its bar sizes and its special lengths"""
+        previous, code = self.code, self.code_frame.get_value()
+        if code == previous:
+            return
+        self._apply_code(code)
+        if not self.reset_pressed():
+            self._apply_code(previous)
+            self.reset_pressed()
 
     def project_data_changed(self,*args):
         self._stop_job()
@@ -89,7 +116,10 @@ class Calc():
             self.request_frame.set_status("Ready")
             self.request_frame.set_button_state('!disabled')
             self.setting.advanced.typical.set_strip_names(self.project_data['data']['strip_names'])
-            self.reset_pressed()
+            if not self.reset_pressed() and self.code != DEFAULT_CODE:
+                # the model doesn't suit the chosen code, its lengths would be stale
+                self._apply_code(DEFAULT_CODE)
+                self.reset_pressed()
 
     def calc_type_changed(self, *args):
         calc_type_value = self.calc_type.get_value()

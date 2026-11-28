@@ -15,6 +15,7 @@ from typing import Any, Dict, Iterable, List, Optional
 
 from optibar.core.optimization.cut import LABEL_PREFIX, WASTE_LABEL, pattern_text
 from optibar.core.setting import STEEL_DENSITY
+from optibar.core.codes import code_of_output
 
 SHAPES = {'no_side': 'straight', 'one_side': 'bent at one end', 'two_side': 'bent at both ends'}
 REBAR_TYPES = (('typical', 'Typical Rebars'), ('thermal', 'Thermal Rebars'), ('additional', 'Additional Rebars'))
@@ -254,8 +255,10 @@ def _specifications(spec: Dict, summary: Dict) -> Table:
     """materials, covers, numbers of length types and the concrete volume"""
     table = Table('Specifications', columns('Item', 'Value', 'Unit'))
     material, covers = spec['material'], spec['covers']
+    code = code_of_output(spec)
     table.rows += [
-        ["Concrete strength f'c", round(material['fc'] / 10, 1), 'kg/cm²'],
+        ['Design code', code.title, None],
+        [f"Concrete strength {code.concrete_strength_symbol}", round(material['fc'] / 10, 1), 'kg/cm²'],
         ['Steel yield strength fy', round(material['fy'] / 10, 1), 'kg/cm²'],
         ['Side cover', covers['side'], 'm'],
         ['Top cover', covers['top'], 'm'],

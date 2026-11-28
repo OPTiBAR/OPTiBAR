@@ -2,7 +2,7 @@ from optibar.gui.view.body.tooltip import CreateToolTip
 import tkinter as tk
 from tkinter import ttk
 from optibar.gui.view.utils.common import IntCombo, IntEntry
-from optibar.gui.setting import REBAR_LIST
+from optibar.core.codes import CODES, DEFAULT_CODE, get_code
 from typing import Dict, List, Tuple
 
 class Typical(ttk.LabelFrame):
@@ -30,6 +30,32 @@ class Typical(ttk.LabelFrame):
             "value": self.entry.get_value()/100,
         }
 
+class DesignCode(ttk.LabelFrame):
+    """the design code; generates <<code-changed>> when another one is chosen"""
+    def __init__(self, parent):
+        ttk.LabelFrame.__init__(self, parent, text='Design code')
+        self._names = {code.title: name for name, code in CODES.items()}
+        self.var = tk.StringVar(self, get_code(DEFAULT_CODE).title)
+        label = ttk.Label(self, text='Code', cursor='question_arrow')
+        CreateToolTip(label, 'code')
+        self.combo = ttk.Combobox(self, textvariable=self.var, values=list(self._names), width=14)
+        self.combo.state(['readonly'])
+        self.combo.bind('<<ComboboxSelected>>', lambda e: self.event_generate('<<code-changed>>'))
+        label.grid(row=0, column=0, sticky='w')
+        self.combo.grid(row=0, column=1, sticky='w')
+        self.columnconfigure(0, weight=1)
+        self.columnconfigure(1, weight=1)
+        self.rowconfigure(0, weight=1)
+        for child in self.winfo_children():
+            child.grid_configure(padx=(0, 12), pady=4)
+
+    def get_value(self) -> str:
+        """the name of the code, e.g. ACI318"""
+        return self._names[self.var.get()]
+
+    def set_value(self, name: str) -> None:
+        self.var.set(get_code(name).title)
+
 class Setting(ttk.Frame):
     def __init__(self, parent):
         ttk.Frame.__init__(self, parent, padding=(2, 12, 2, 4))
@@ -39,12 +65,14 @@ class Setting(ttk.Frame):
         self.elimination = Elimination(self)
         self.typical = Typical(self)
         self.cover = Cover(self)
+        self.code = DesignCode(self)
 
         # geometry: two columns, to fit the settings pane
         self.diameter.grid(row=0, column=0, sticky='nwes', padx=(0, 16), pady=(0, 14))
         self.elimination.grid(row=1, column=0, sticky='nwes', padx=(0, 16), pady=(0, 14))
         self.typical.grid(row=1, column=1, sticky='ewns', padx=(16, 0), pady=(0, 14))
         self.cover.grid(row=2, column=1, sticky='ewns', padx=(16, 0), pady=(0, 14))
+        self.code.grid(row=2, column=0, sticky='ewns', padx=(0, 16), pady=(0, 14))
         self.set_calc_layout()
         self.columnconfigure(0, weight=1)
         self.columnconfigure(1, weight=1)
@@ -65,6 +93,7 @@ class Setting(ttk.Frame):
             'elimination': self.elimination.get_values(),
             'side_cover': self.cover.get_value(),
             'typical_arrangement': self.typical.get_values(),
+            'code': self.code.get_value(),
         }
         # non empty dict boolean value is True
         if self.type_num_calc.grid_info():
@@ -139,7 +168,7 @@ class Cover(ttk.LabelFrame):
 class Diameter(ttk.LabelFrame):
     def __init__(self, parent):
         super().__init__(parent, text='Diameter (mm)')
-        values = REBAR_LIST
+        values = get_code(DEFAULT_CODE).bar_sizes
 
         self.typical_combo = IntCombo(self, values)
         self.typical_combo.set_value(18)
@@ -180,6 +209,14 @@ class Diameter(ttk.LabelFrame):
         self.columnconfigure(0, weight=1)
         self.columnconfigure(1, weight=1)
     
+    def set_bar_sizes(self, bar_sizes) -> None:
+        """offers the given sizes only; a chosen size that isn't one of them becomes the nearest one"""
+        for combo in (self.typical_combo, self.additional_combo, self.thermal_combo, self.shear_combo):
+            combo.set_values(bar_sizes)
+            value = combo.get_value()
+            if value not in bar_sizes:
+                combo.set_value(min(bar_sizes, key=lambda size: (abs(size - value), -size)))
+
     def get_values(self) -> Dict[str, int]:
         return {
             'typical': self.typical_combo.get_value(),

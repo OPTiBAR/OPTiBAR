@@ -113,16 +113,16 @@ Design codes
 SAFE designs the required steel areas with its own design code setting; OPTiBAR reads those areas and applies the detailing rules of the code chosen in the **Design code** setting.
 Choose the same code as in SAFE.
 
-| Rule | ACI 318 | IS 456:2000 |
-|------|---------|-------------|
-| Concrete strength read from SAFE | $f'_c$, cylinder strength | $f_{ck}$, cube strength; at least M20 |
-| Development length $L_d$ | see [ACI 318](#aci-318) | see [IS 456](#is-456) |
-| Top bars | $L_d$ times $\psi_t = 1.3$ | same $L_d$ as bottom bars |
-| Overlap length | $1.3\,L_d$ | $\max(L_d,\ 30\,d_b)$ (26.2.5.1) |
-| Minimum steel ratio $\rho_{min}$ | 0.0018 | 0.0012, or 0.0015 for mild steel (26.5.2.1) |
-| Maximum clear spacing of the bars | 35 cm | $\min(3d,\ 30\ \text{cm})$ (26.3.3) |
-| Maximum spacing of the shear rebars | $h/2$ | $\min(0.75\,d,\ 30\ \text{cm})$ (26.5.1.5) |
-| Bar sizes (mm) | 8, 10, 12, 14, 16, 18, 20, 22, 25, 28, 32 | 8, 10, 12, 16, 20, 25, 28, 32, 36, 40 |
+| Rule | ACI 318 | IS 456:2000 | Eurocode 2 |
+|------|---------|-------------|------------|
+| Concrete strength read from SAFE | $f'_c$, cylinder strength | $f_{ck}$, cube strength; at least M20 | $f_{ck}$, cylinder strength; C12/15 to C90/105 |
+| Development length $L_d$ | see [ACI 318](#aci-318) | see [IS 456](#is-456) | see [Eurocode 2](#eurocode-2) |
+| Top bars | $L_d$ times $\psi_t = 1.3$ | same $L_d$ as bottom bars | $L_d$ divided by $\eta_1 = 0.7$ |
+| Overlap length | $1.3\,L_d$ | $\max(L_d,\ 30\,d_b)$ (26.2.5.1) | $\max(1.5\,L_d,\ 15\,d_b,\ 20\ \text{cm})$ (8.7.3) |
+| Minimum steel ratio $\rho_{min}$ | 0.0018 | 0.0012, or 0.0015 for mild steel (26.5.2.1) | $\max(0.26\,f_{ctm}/f_{yk},\ 0.0013)$ of $b\,d$ (9.2.1.1) |
+| Maximum clear spacing of the bars | 35 cm | $\min(3d,\ 30\ \text{cm})$ (26.3.3) | $\min(3h,\ 40\ \text{cm})$ (9.3.1.1) |
+| Maximum spacing of the shear rebars | $h/2$ | $\min(0.75\,d,\ 30\ \text{cm})$ (26.5.1.5) | $0.75\,d$ (9.3.2) |
+| Bar sizes (mm) | 8, 10, 12, 14, 16, 18, 20, 22, 25, 28, 32 | 8, 10, 12, 16, 20, 25, 28, 32, 36, 40 | 8, 10, 12, 14, 16, 20, 25, 28, 32, 40 |
 
 Here $h$ is the thinnest foundation thickness and $d$ the effective depth: of the level for the bar spacing, the smallest of the foundation for the shear rebars.
 
@@ -165,7 +165,37 @@ A grade between two columns takes the lower one.
 For Fe 415 and M25, $L_d = 40.3\,d_b$.
 
 ```{note}
-IS 456 gives the length of standard bends as anchorage values, not as the length of the bent leg, so OPTiBAR uses the same bend lengths for both codes.
+IS 456 gives the length of standard bends as anchorage values, not as the length of the bent leg, so OPTiBAR uses the same bend lengths for every code.
 The thermal rebars get half of the minimum steel in each level, as for ACI 318.
 Change the lengths on the **Special Lengths** page if your project needs other values.
+```
+
+(eurocode-2)=
+### Eurocode 2
+
+EN 1992-1-1:2004 with the recommended values, without a National Annex: $\gamma_c = 1.5$, $\gamma_s = 1.15$, $\alpha_{ct} = 1.0$.
+The design anchorage length of a straight bar in tension, with $\alpha_1 \ldots \alpha_5 = 1$ (8.4.3, 8.4.4):
+
+$$
+  L_d = \max\left\{\, \frac{d_b}{4}\,\frac{f_{yd}}{f_{bd}},\ 10\,d_b,\ 100\ \text{mm} \,\right\},
+  \qquad f_{yd} = \frac{f_{yk}}{\gamma_s}
+$$
+
+with the bond strength of ribbed bars (8.4.2)
+
+$$
+  f_{bd} = 2.25\,\eta_1\,\eta_2\,\frac{\alpha_{ct}\,0.7\,f_{ctm}}{\gamma_c},
+  \qquad f_{ctm} = 0.30\,f_{ck}^{2/3} \ \ (f_{ck} \leq 50\ \text{MPa})
+$$
+
+where $f_{ctm}$ follows table 3.1, limited to that of C60/75, and $\eta_2 = 1$ for bars up to 32 mm, $(132 - d_b)/100$ above.
+$\eta_1 = 1$ for the bottom bars and $0.7$ for the top bars: the top bars of a foundation thicker than 250 mm are in poor bond conditions (figure 8.2).
+For C30/37 and $f_{yk} = 500$ MPa, $L_d = 35.7\,d_b$ for bottom bars and $51.1\,d_b$ for top bars.
+
+The overlap length takes $\alpha_6 = 1.5$, all bars lapped in one section (table 8.3).
+The spacing limits are those of slabs: $\min(3h,\ 40\ \text{cm})$ for the bars, and $0.75\,d$ between successive series of shear rebars.
+
+```{warning}
+OPTiBAR uses $\alpha_1 \ldots \alpha_5 = 1$, $\eta_1 = 0.7$ for all top bars and $\alpha_6 = 1.5$, which is on the safe side.
+For a thin foundation, staggered laps or a National Annex with other values, change the lengths on the **Special Lengths** page.
 ```

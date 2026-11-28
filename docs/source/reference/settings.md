@@ -16,8 +16,8 @@ Hover the ⓘ next to a setting in the app for a short description.
 
 | Setting | Meaning | Unit | Default | Values |
 | --- | --- | --- | --- | --- |
-| Design code | The code whose detailing rules are applied: development and overlap lengths, minimum steel, spacing limits and bar sizes; see [Design codes](detailing-rules.md#design-codes). Changing it recalculates the **Special Lengths**. | | ACI 318 | ACI 318, IS 456:2000 |
-| Diameter, Typical | Diameter of the typical rebars. | mm | 18 | the bar sizes of the design code: 8, 10, 12, 14, 16, 18, 20, 22, 25, 28, 32 for ACI 318; 8, 10, 12, 16, 20, 25, 28, 32, 36, 40 for IS 456. A diameter the newly chosen code doesn't have becomes the nearest one. |
+| Design code | The code whose detailing rules are applied: development and overlap lengths, minimum steel, spacing limits and bar sizes; see [Design codes](detailing-rules.md#design-codes). Changing it recalculates the **Special Lengths**. | | ACI 318 | ACI 318, IS 456:2000, Eurocode 2 |
+| Diameter, Typical | Diameter of the typical rebars. | mm | 18 | the bar sizes of the design code: 8, 10, 12, 14, 16, 18, 20, 22, 25, 28, 32 for ACI 318; 8, 10, 12, 16, 20, 25, 28, 32, 36, 40 for IS 456; 8, 10, 12, 14, 16, 20, 25, 28, 32, 40 for Eurocode 2. A diameter the newly chosen code doesn't have becomes the nearest one. |
 | Diameter, Additional | Diameter of the additional rebars. | mm | 25 | as above |
 | Diameter, Thermal | Diameter of the thermal rebars. | mm | 12 | as above |
 | Diameter, Shear | Diameter of the shear rebars. | mm | 14 | as above |

@@ -10,6 +10,7 @@ class Rebar():
 
     def __init__(self, rebar_type: RebarType, fc: float = None, fy: float = None, level: str = None) -> None:
         self.rebar_type = rebar_type
+        self.fc = fc
         self.fy = fy
         if not any((fc is None, fy is None, level is None)):
             self._ld_length = Rebar.calc_ld(fc, fy, rebar_type, level)

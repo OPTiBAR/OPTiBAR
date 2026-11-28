@@ -93,3 +93,33 @@ def test_calculation_with_is456(loaded_app):
     assert app.request.status_var.get() == 'Finished'
     assert app.errors() == []
     assert 'Mass Summary' in app.log_text()
+
+
+def test_codes_offered(app):
+    assert list(app.settings.setting.basic.code.combo['values']) == ['ACI 318', 'IS 456:2000', 'Eurocode 2']
+
+
+def test_choose_eurocode(app):
+    choose_code(app, 'Eurocode 2')
+    basic = app.settings.setting.basic
+    assert basic.get_values()['code'] == 'EC2'
+    sizes = get_code('EC2').bar_sizes
+    assert combo_values(basic.diameter.typical_combo) == sizes
+    assert basic.diameter.typical_combo.get_value() == 20 # 18 isn't a size: the nearest, the larger on a tie
+    assert basic.diameter.shear_combo.get_value() == 14 # kept
+    assert app.settings.setting.advanced.special_length.bar_sizes == sizes
+    assert app.errors() == []
+
+
+@requires_driver
+def test_calculation_with_eurocode(loaded_app):
+    app = loaded_app
+    choose_code(app, 'Eurocode 2')
+    special_length = app.settings.setting.advanced.special_length
+    values = special_length.get_values()
+    assert 'Eurocode 2' in special_length.material_var.get()
+    # top bars in poor bond conditions
+    assert all(top > bottom for top, bottom in zip(values['ld']['top'], values['ld']['bottom']))
+    app.calculate()
+    assert app.request.status_var.get() == 'Finished'
+    assert app.errors() == []

@@ -84,17 +84,22 @@ class DesignCode(ABC):
     # minimum steel
 
     @abstractmethod
-    def min_ratio(self, fy: float) -> float:
+    def min_ratio(self, fc: float, fy: float, thickness: float, effective_depth: float) -> float:
         """minimum steel of a layer with typical rebars, as a ratio of the gross section b*h"""
 
+    def thermal_min_ratio(self, fc: float, fy: float, thickness: float, effective_depth: float) -> float:
+        """minimum steel of a layer that needs no flexural steel (thermal rebars), ratio of b*h:
+        half of the minimum steel, per face"""
+        return self.min_ratio(fc, fy, thickness, effective_depth) / 2
+
     @abstractmethod
-    def thermal_min_ratio(self, fy: float) -> float:
-        """minimum steel of a layer that needs no flexural steel (thermal rebars), ratio of b*h"""
+    def min_ratio_label(self, fc: float, fy: float) -> str:
+        """the minimum steel for people, e.g. "0.0018" """
 
     # spacing
 
     @abstractmethod
-    def max_gap(self, effective_depth: float) -> float:
+    def max_gap(self, thickness: float, effective_depth: float) -> float:
         """maximum distance in m between the bars of a layer"""
 
     @abstractmethod

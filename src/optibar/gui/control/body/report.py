@@ -89,8 +89,8 @@ def calc_report(output: Dict) -> Report:
         rows = [[i + 1, w['strip_name'], w['level'], w['detail']['num'], w['detail']['min_num']]
                 for i, w in enumerate(warning_data['min_ratio'])]
         spec = output['data']['technical_spec']
-        min_ratio = code_of_output(spec).min_ratio(spec['material']['fy'])
-        report += _warning_table(f"Ratio Warning ({min_ratio:g})", ['#', 'Strip', 'Level', 'Bars', 'Min bars'], rows)
+        min_ratio = code_of_output(spec).min_ratio_label(spec['material']['fc'], spec['material']['fy'])
+        report += _warning_table(f"Ratio Warning ({min_ratio})", ['#', 'Strip', 'Level', 'Bars', 'Min bars'], rows)
     if 'max_gap' in warning_data:
         rows = [[i + 1, w['strip_name'], w['level'], w['detail']['gap'] * 100, w['detail']['max_gap'] * 100]
                 for i, w in enumerate(warning_data['max_gap'])]

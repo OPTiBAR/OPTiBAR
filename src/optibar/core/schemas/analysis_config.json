@@ -96,7 +96,7 @@
         "code": {
             "description": "the design code whose detailing rules are applied. ACI318 when missing.",
             "type": "string",
-            "enum": ["ACI318", "IS456"]
+            "enum": ["ACI318", "IS456", "EC2"]
         }
     },
     "required": ["diameter", "type_number", "elimination", "general_arrangement"]

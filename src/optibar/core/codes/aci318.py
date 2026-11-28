@@ -19,13 +19,16 @@ class ACI318(DesignCode):
     def basic_overlap(self, ld: float, diameter: int) -> float:
         return 1.3 * ld # class B splice (25.5.2)
 
-    def min_ratio(self, fy: float) -> float:
+    def min_ratio(self, fc: float, fy: float, thickness: float, effective_depth: float) -> float:
         return 0.0018 # 7.6.1.1 / 24.4.3.2
 
-    def thermal_min_ratio(self, fy: float) -> float:
+    def thermal_min_ratio(self, fc: float, fy: float, thickness: float, effective_depth: float) -> float:
         return 0.0009 # half of the minimum steel, per face
 
-    def max_gap(self, effective_depth: float) -> float:
+    def min_ratio_label(self, fc: float, fy: float) -> str:
+        return "0.0018"
+
+    def max_gap(self, thickness: float, effective_depth: float) -> float:
         return 0.35
 
     def max_shear_interval(self, thickness: float, effective_depth: float) -> float:

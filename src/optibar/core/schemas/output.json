@@ -374,7 +374,7 @@
                             "properties": {
                                 "name": {
                                     "type": "string",
-                                    "enum": ["ACI318", "IS456"]
+                                    "enum": ["ACI318", "IS456", "EC2"]
                                 },
                                 "title": {
                                     "type": "string"

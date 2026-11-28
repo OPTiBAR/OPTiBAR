@@ -42,14 +42,14 @@ class IS456(DesignCode):
     def basic_overlap(self, ld: float, diameter: int) -> float:
         return max(ld, MIN_LAP_DIAMETERS * diameter/1000)
 
-    def min_ratio(self, fy: float) -> float:
+    def min_ratio(self, fc: float, fy: float, thickness: float, effective_depth: float) -> float:
         # 26.5.2.1, also for footings (34.5.1)
         return 0.0012 if is_deformed(fy) else 0.0015
 
-    def thermal_min_ratio(self, fy: float) -> float:
-        return self.min_ratio(fy) / 2 # half of the minimum steel, per face
+    def min_ratio_label(self, fc: float, fy: float) -> str:
+        return "0.0012" if is_deformed(fy) else "0.0015"
 
-    def max_gap(self, effective_depth: float) -> float:
+    def max_gap(self, thickness: float, effective_depth: float) -> float:
         return min(3 * effective_depth, 0.30) # 26.3.3 (b)(1), main bars of slabs
 
     def max_shear_interval(self, thickness: float, effective_depth: float) -> float:

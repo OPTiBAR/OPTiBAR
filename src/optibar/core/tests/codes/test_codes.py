@@ -3,7 +3,8 @@ import json
 import pathlib
 import pytest
 
-from optibar.core.codes import CODES, DEFAULT_CODE, get_code, ACI318, IS456
+from optibar.core.codes import CODES, DEFAULT_CODE, get_code, ACI318, IS456, EC2
+from optibar.core.codes.ec2 import fctm, bond_strength
 from optibar.core.codes.is456 import design_bond_stress
 from optibar.core.components.config import Config
 from optibar.core.components.rebar import Rebar, RebarType
@@ -23,11 +24,11 @@ CONFIG = { # diameters that are bar sizes of both codes
 
 def test_registry():
     assert DEFAULT_CODE == "ACI318"
-    assert set(CODES) == {"ACI318", "IS456"}
+    assert set(CODES) == {"ACI318", "IS456", "EC2"}
     assert isinstance(get_code(), ACI318)
     assert isinstance(get_code("IS456"), IS456)
     with pytest.raises(ValueError):
-        get_code("EC2")
+        get_code("BS8110")
 
 
 def test_config_code():
@@ -73,9 +74,9 @@ class TestACI318:
         assert self.code.overlap(0.56, 16) == 0.75 # 1.3 * 0.56 = 0.728
 
     def test_rules(self):
-        assert self.code.min_ratio(400 * MPA) == 0.0018
-        assert self.code.thermal_min_ratio(400 * MPA) == 0.0009
-        assert self.code.max_gap(0.9) == 0.35
+        assert self.code.min_ratio(30 * MPA, 400 * MPA, 1.0, 0.9) == 0.0018
+        assert self.code.thermal_min_ratio(30 * MPA, 400 * MPA, 1.0, 0.9) == 0.0009
+        assert self.code.max_gap(1.0, 0.9) == 0.35
         assert self.code.max_shear_interval(thickness=1.0, effective_depth=0.9) == 0.5
 
     def test_rebar_uses_code(self):
@@ -116,13 +117,14 @@ class TestIS456:
         assert self.code.derived_lengths(16, 0.65) == {"ld_top": 0.65, "overlap_bottom": 0.65, "overlap_top": 0.65}
 
     def test_min_ratio(self):
-        assert self.code.min_ratio(415 * MPA) == 0.0012
-        assert self.code.min_ratio(250 * MPA) == 0.0015
-        assert self.code.thermal_min_ratio(415 * MPA) == 0.0006
+        assert self.code.min_ratio(25 * MPA, 415 * MPA, 1.0, 0.9) == 0.0012
+        assert self.code.min_ratio(25 * MPA, 250 * MPA, 1.0, 0.9) == 0.0015
+        assert self.code.thermal_min_ratio(25 * MPA, 415 * MPA, 1.0, 0.9) == 0.0006
+        assert self.code.min_ratio_label(25 * MPA, 415 * MPA) == "0.0012"
 
     def test_spacing(self):
-        assert self.code.max_gap(0.9) == 0.30
-        assert self.code.max_gap(0.08) == pytest.approx(0.24)
+        assert self.code.max_gap(1.0, 0.9) == 0.30
+        assert self.code.max_gap(0.15, 0.08) == pytest.approx(0.24)
         assert self.code.max_shear_interval(thickness=1.0, effective_depth=0.9) == 0.30
         assert self.code.max_shear_interval(thickness=0.4, effective_depth=0.32) == pytest.approx(0.24)
 
@@ -136,6 +138,60 @@ def code_runs():
     # the code of a run must not leak into the next one
     aci_again = run_calculation(data, CONFIG, cutting=False)
     return aci, indian, aci_again
+
+
+class TestEC2:
+    code = get_code("EC2")
+
+    @pytest.mark.parametrize("fck, value", [(20, 2.2104), (30, 2.8965), (50, 4.0716), (60, 4.3547), (90, 5.0446)])
+    def test_fctm(self, fck, value):
+        # table 3.1: 0.30 fck^(2/3) up to C50/60, 2.12 ln(1 + fcm/10) above
+        assert fctm(fck) == pytest.approx(value, abs=1e-4)
+
+    def test_bond_strength(self):
+        # 8.4.2: fbd = 2.25 eta_1 eta_2 fctd, fctd = 0.7 fctm / 1.5
+        assert bond_strength(30, 16) == pytest.approx(3.0413, abs=1e-4)
+        assert bond_strength(30, 40) == pytest.approx(0.92 * 3.0413, abs=1e-4) # eta_2 = (132 - 40)/100
+        assert bond_strength(80, 16) == bond_strength(60, 16) # limited to C60/75
+
+    @pytest.mark.parametrize("fck", [10, 95])
+    def test_fck_range(self, fck):
+        with pytest.raises(ValueError, match="C12/15 to C90/105"):
+            self.code.ld(fck * MPA, 500 * MPA, 16, "bottom")
+
+    @pytest.mark.parametrize("diameter, bottom, top", [
+        (16, 0.58, 0.82), # lb,rqd = 16/4 * 434.78/3.0413 = 571.8 mm; top: /0.7 = 816.9 mm
+        (40, 1.56, 2.22), # fbd x 0.92: 1553.9 mm; top 2219.9 mm
+        (8, 0.29, 0.41), # 285.9 mm > lb,min = max(85.8, 80, 100) mm
+    ])
+    def test_ld(self, diameter, bottom, top):
+        # C30/37, fyk 500
+        assert self.code.ld(30 * MPA, 500 * MPA, diameter, "bottom") == bottom
+        assert self.code.ld(30 * MPA, 500 * MPA, diameter, "top") == top
+
+    def test_ld_minimum(self):
+        # a short lb,rqd: lb,min = max(0.3 lb,rqd, 10 phi, 100 mm) governs
+        assert self.code.ld(90 * MPA, 200 * MPA, 8, "bottom") == 0.10
+
+    def test_overlap(self):
+        assert self.code.overlap(0.58, 16) == 0.90 # alpha_6 = 1.5: 0.87
+        assert self.code.overlap(0.82, 16) == 1.25 # 1.23
+        assert self.code.overlap(0.10, 8) == 0.20 # l0,min = max(15 phi, 200 mm)
+
+    def test_min_ratio(self):
+        # 9.2.1.1: 0.26 fctm/fyk b d >= 0.0013 b d, as a ratio of b h
+        assert self.code.min_ratio(30 * MPA, 500 * MPA, 1.0, 0.9) == pytest.approx(0.26 * 2.8965 / 500 * 0.9, rel=1e-4)
+        assert self.code.min_ratio(20 * MPA, 500 * MPA, 1.0, 0.9) == pytest.approx(0.0013 * 0.9)
+        assert self.code.thermal_min_ratio(20 * MPA, 500 * MPA, 1.0, 0.9) == pytest.approx(0.0013 * 0.9 / 2)
+        assert self.code.min_ratio_label(30 * MPA, 500 * MPA) == "0.00151 of b·d"
+
+    def test_spacing(self):
+        assert self.code.max_gap(1.0, 0.9) == 0.40 # 3h <= 400 mm
+        assert self.code.max_gap(0.1, 0.06) == pytest.approx(0.30)
+        assert self.code.max_shear_interval(thickness=1.0, effective_depth=0.9) == pytest.approx(0.675) # 0.75 d
+
+    def test_derived_lengths(self):
+        assert self.code.derived_lengths(16, 0.58) == {"ld_top": 0.83, "overlap_bottom": 0.90, "overlap_top": 1.25}
 
 
 class TestEngine:
@@ -212,3 +268,43 @@ class TestDrawings:
         Sketch(indian['data']).save(path)
         text = ''.join(page.extract_text() for page in PdfReader(path).pages)
         assert 'IS 456:2000' in text
+
+
+@pytest.fixture(scope="module")
+def ec2_run():
+    with open(DATA_PATH) as f:
+        data = json.load(f)
+    return run_calculation(data, {**CONFIG, "code": "EC2"})
+
+
+class TestEC2Engine:
+    def test_runs(self, ec2_run):
+        assert 'data' in ec2_run
+        spec = ec2_run['data']['technical_spec']
+        assert spec['code'] == {'name': 'EC2', 'title': 'Eurocode 2'}
+        assert [r['diameter'] for r in spec['rebars']] == list(get_code("EC2").bar_sizes)
+
+    def test_lengths(self, ec2_run):
+        # the fixture is fck 30 MPa, fyk 400 MPa: lb,rqd of 25 mm = 25/4 * (400/1.15)/3.0420 = 714.9 mm
+        rebar = next(r for r in ec2_run['data']['technical_spec']['rebars'] if r['diameter'] == 25)
+        assert rebar['Ld'] == {'top': 1.03, 'bottom': 0.72} # top: /0.7 = 1021.3 mm
+        assert rebar['overlap'] == {'top': 1.55, 'bottom': 1.1} # 1.5 Ld
+
+    def test_shear_spacing(self, ec2_run):
+        # at most 0.75 d, d the smallest effective depth of the strips
+        from optibar.core.io.input import InputInterpreter
+        with open(DATA_PATH) as f:
+            strips = InputInterpreter(json.load(f)).get_strips()
+        d = min(s['prop']['thickness'] - max(s['geometry']['covers'].values()) for s in strips)
+        intervals = [t['interval'] for t in ec2_run['data']['shear_types']]
+        assert intervals and all(i <= 0.75 * d + 1e-9 for i in intervals)
+
+    def test_tables(self, ec2_run):
+        from optibar.core.export.tables import prepare
+        tables = prepare({'calc_type': 'calculation', 'config': {**CONFIG, 'code': 'EC2'}, 'result': ec2_run})
+        assert ['Design code', 'Eurocode 2', None] in tables['Specifications'].rows
+
+    def test_no_state_left_behind(self, ec2_run):
+        # Rebar keeps the code of a run as class state; run_calculation resets it
+        assert Rebar.code.name == DEFAULT_CODE
+        assert Rebar.special_lengths is None

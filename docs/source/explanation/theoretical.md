@@ -35,7 +35,7 @@ Typical rebars
 
 There are four methods for placing the typical rebars, which are as follows:
 
-- **Minimum ratio (`MIN_RATIO`):** the minimum steel is placed in each strip, $A_s = \rho_{min}\,b\,h$ (0.0018 for ACI 318, 0.0012 for IS 456), rounded up to whole bars.
+- **Minimum ratio (`MIN_RATIO`):** the minimum steel is placed in each strip, $A_s = \rho_{min}\,b\,h$ (0.0018 for ACI 318, 0.0012 for IS 456, see [Design codes](../reference/detailing-rules.md#design-codes)), rounded up to whole bars.
 - **Count (`COUNT`):** the given number of bars is placed. If it is less than the minimum steel, a warning is reported, see [Detailing Rules](../reference/detailing-rules.md#typical-rebars).
 - **Interval (`INTERVAL`):** the strip width divided by the interval, rounded up.
 - **Smart (`SMART`):** The minimum steel is placed. If the distance from the first station with zero steel demand to any of the edges is more than the foundation thickness, or if the distance between two consecutive zero-demand intermediate stations is more than twice the foundation thickness, the placement is completed. Otherwise, another bar is placed.

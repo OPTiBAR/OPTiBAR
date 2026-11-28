@@ -4,8 +4,9 @@ from typing import Dict
 from .base import DesignCode
 from .aci318 import ACI318
 from .is456 import IS456
+from .ec2 import EC2
 
-CODES: Dict[str, DesignCode] = {code.name: code for code in (ACI318(), IS456())}
+CODES: Dict[str, DesignCode] = {code.name: code for code in (ACI318(), IS456(), EC2())}
 DEFAULT_CODE = "ACI318"
 
 
@@ -21,4 +22,4 @@ def code_of_output(technical_spec: Dict) -> DesignCode:
     return get_code(technical_spec.get("code", {}).get("name", DEFAULT_CODE))
 
 
-__all__ = ["DesignCode", "ACI318", "IS456", "CODES", "DEFAULT_CODE", "get_code", "code_of_output"]
+__all__ = ["DesignCode", "ACI318", "IS456", "EC2", "CODES", "DEFAULT_CODE", "get_code", "code_of_output"]

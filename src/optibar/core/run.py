@@ -6,6 +6,8 @@ from optibar.core.io.input import InputInterpreter
 from optibar.core.io.output import Output
 from optibar.core.components.foundation import Foundation
 from optibar.core.components.config import Config
+from optibar.core.components.rebar import Rebar
+from optibar.core.codes import DEFAULT_CODE, get_code
 from optibar.core.optimization.cut import cutting_plans
 
 
@@ -20,8 +22,13 @@ def run_calculation(parsed_data: Dict, config_data: Dict, cutting: bool = True) 
             or an "errors" key when the configuration is infeasible.
     """
     foundation = Foundation(InputInterpreter(copy.deepcopy(parsed_data)))
-    foundation.run(Config(config_data))
-    output = Output(foundation).get_output()
+    try:
+        foundation.run(Config(config_data))
+        output = Output(foundation).get_output()
+    finally:
+        # the code and the special lengths of the run are class state of Rebar; don't leave them behind
+        Rebar.code = get_code(DEFAULT_CODE)
+        Rebar.special_lengths = None
     if cutting and 'data' in output:
         output['data']['cut'] = cutting_plans(output['data'])
     return output

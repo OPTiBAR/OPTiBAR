@@ -22,13 +22,15 @@ A cross strip with a large moment gets typical rebars instead.
 To use thermal rebars in a strip that carries a large moment, leave the strip out of the SAFE model and add its rebars to the drawing by hand.
 ```
 
+(thermal-rebars)=
 ### Thermal rebars
 
 The thermal rebars have the minimum steel ratio $\rho_{min}$ of the gross section, half in the top and half in the bottom: each level gets at least $\rho_{min}\,b\,h/2$, rounded up to whole bars.
 Bars are added until the clear spacing is less than the maximum spacing of the design code.
 
 ```{warning}
-The 35 cm spacing limit of ACI 318 is a fixed value in OPTiBAR, not derived from the code; its source is not documented.
+The 35 cm spacing limit of ACI 318 is a fixed value in OPTiBAR, not derived from the code.
+ACI 318-19 limits the spacing of shrinkage and temperature reinforcement to $\min(5h,\ 45\ \text{cm})$ (24.4.3.3), which is larger for any mat.
 ```
 
 (typical-rebars)=
@@ -47,9 +49,8 @@ In that case, and when the spacing is out of range, OPTiBAR places the bars and 
 * the clear spacing of the bars, typical and additional together, is more than the maximum spacing where the required steel is smallest;
 * the clear spacing is less than 2.5 cm, or less than the bar diameter, where the required steel is largest.
 
-```{warning}
-The code clauses for the minimum ratio and the spacing limits are not documented yet.
-```
+The values and clauses of the minimum ratio and the spacing limits of each code are given in [Design codes](#design-codes).
+The 35 cm maximum spacing of ACI 318 has no clause, see [Thermal rebars](#thermal-rebars).
 
 (additional-rebars)=
 Additional rebars
@@ -72,7 +73,7 @@ Extending a bar can let the next bar of the stack be shorter, so OPTiBAR chooses
 
 ```{warning}
 OPTiBAR extends bars past the end of their theoretical length by $d$ only.
-ACI 318 and IS 456 (26.2.3.1) ask for at least the larger of $d$ and $12 d_b$, which is longer for bars thicker than $d/12$.
+ACI 318 (7.7.3.3 for one-way slabs, 8.7.4.1 for two-way slabs) and IS 456 (26.2.3.1) ask for at least the larger of $d$ and $12 d_b$, which is longer for bars thicker than $d/12$.
 Check this for thin foundations with large bars.
 ```
 
@@ -118,9 +119,9 @@ Choose the same code as in SAFE.
 | Concrete strength read from SAFE | $f'_c$, cylinder strength | $f_{ck}$, cube strength; at least M20 | $f_{ck}$, cylinder strength; C12/15 to C90/105 |
 | Development length $L_d$ | see [ACI 318](#aci-318) | see [IS 456](#is-456) | see [Eurocode 2](#eurocode-2) |
 | Top bars | $L_d$ times $\psi_t = 1.3$ | same $L_d$ as bottom bars | $L_d$ divided by $\eta_1 = 0.7$ |
-| Overlap length | $1.3\,L_d$ | $\max(L_d,\ 30\,d_b)$ (26.2.5.1) | $\max(1.5\,L_d,\ 15\,d_b,\ 20\ \text{cm})$ (8.7.3) |
-| Minimum steel ratio $\rho_{min}$ | 0.0018 | 0.0012, or 0.0015 for mild steel (26.5.2.1) | $\max(0.26\,f_{ctm}/f_{yk},\ 0.0013)$ of $b\,d$ (9.2.1.1) |
-| Maximum clear spacing of the bars | 35 cm | $\min(3d,\ 30\ \text{cm})$ (26.3.3) | $\min(3h,\ 40\ \text{cm})$ (9.3.1.1) |
+| Overlap length | $1.3\,L_d$, Class B splice (25.5.2.1) | $\max(L_d,\ 30\,d_b)$ (26.2.5.1) | $\max(1.5\,L_d,\ 15\,d_b,\ 20\ \text{cm})$ (8.7.3) |
+| Minimum steel ratio $\rho_{min}$ | 0.0018 of $b\,h$ (24.4.3.2) | 0.0012, or 0.0015 for mild steel (26.5.2.1) | $\max(0.26\,f_{ctm}/f_{yk},\ 0.0013)$ of $b\,d$ (9.2.1.1) |
+| Maximum clear spacing of the bars | 35 cm, no clause, see [Thermal rebars](#thermal-rebars) | $\min(3d,\ 30\ \text{cm})$ (26.3.3) | $\min(3h,\ 40\ \text{cm})$ (9.3.1.1) |
 | Maximum spacing of the shear rebars | $h/2$ | $\min(0.75\,d,\ 30\ \text{cm})$ (26.5.1.5) | $0.75\,d$ (9.3.2) |
 | Bar sizes (mm) | 8, 10, 12, 14, 16, 18, 20, 22, 25, 28, 32 | 8, 10, 12, 16, 20, 25, 28, 32, 36, 40 | 8, 10, 12, 14, 16, 20, 25, 28, 32, 40 |
 
@@ -129,6 +130,7 @@ Here $h$ is the thinnest foundation thickness and $d$ the effective depth: of th
 (aci-318)=
 ### ACI 318
 
+The clause numbers are those of ACI 318-19.
 The simplified expressions for deformed bars in tension (25.4.2.3), with $\psi_e = \lambda = 1$:
 
 $$

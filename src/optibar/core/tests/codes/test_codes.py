@@ -93,6 +93,23 @@ class TestACI318:
         assert self.code.overlap(0.20, 8) == 0.30 # table 25.5.2.1: at least 300 mm
         assert self.code.overlap(0.30, 8) == 0.40 # 0.39
 
+    def test_ld_spacing_factor(self):
+        # table 25.4.2.3: clear spacing >= 2db and clear cover >= db, otherwise 2.1/1.4 up to No. 19, 1.7/1.1 above
+        assert self.code.ld_spacing_factor(16, 0.032, 0.016) == 1.0
+        assert self.code.ld_spacing_factor(16, 0.031, 0.05) == pytest.approx(1.5)
+        assert self.code.ld_spacing_factor(16, 0.05, 0.015) == pytest.approx(1.5)
+        assert self.code.ld_spacing_factor(25, 0.04, 0.05) == pytest.approx(1.7 / 1.1)
+        # 16*400*1.5/(2.1*sqrt(30)) = 834.6 mm
+        assert self.code.ld(30 * MPA, 400 * MPA, 16, "bottom", spacing_factor=1.5) == 0.84
+
+    def test_rebar_spacing(self):
+        rebar = Rebar(RebarType.T16, 30 * MPA, 400 * MPA, "bottom")
+        rebar.set_spacing(0.05, 0.05)
+        assert rebar.get_ld() == 0.56 and rebar.spacing_factor == 1.0
+        rebar.set_spacing(0.02, 0.05)
+        assert rebar.get_ld() == 0.84
+        assert rebar.get_overlap_length() == 1.10 # 1.3 * 0.84 = 1.092
+
     def test_derived_lengths_minimum(self):
         # an Ld typed on the Special Lengths page: the top Ld derived from it is at least 300 mm too
         lengths = self.code.derived_lengths(8, 0.20)
@@ -102,7 +119,7 @@ class TestACI318:
         assert self.code.min_ratio(30 * MPA, 400 * MPA, 1.0, 0.9) == 0.0018
         assert self.code.thermal_min_ratio(30 * MPA, 400 * MPA, 1.0, 0.9) == 0.0009
         assert self.code.max_gap(1.0, 0.9) == 0.35
-        assert self.code.max_shear_interval(thickness=1.0, effective_depth=0.9) == 0.5
+        assert self.code.max_shear_interval(thickness=1.0, effective_depth=0.9) == 0.45 # d/2, table 8.7.6.3
 
     def test_rebar_uses_code(self):
         # the default code of Rebar gives the lengths it gave before the codes existed
@@ -227,6 +244,29 @@ class TestEngine:
     def test_code_does_not_leak(self, code_runs):
         aci, _, aci_again = code_runs
         assert aci == aci_again
+
+    def test_ld_spacing(self, code_runs):
+        # the bottom levels of the test model are crowded where the steel peaks: their Ld is longer
+        aci, indian, _ = code_runs
+        warnings = aci['warnings']['ld_spacing']
+        assert warnings
+        for w in warnings:
+            detail = w['detail']
+            assert detail['gap'] < detail['min_gap'] or detail['cover'] < max(detail['diameters']) / 1000
+            standard = next(r for r in aci['data']['technical_spec']['rebars'] if r['diameter'] == detail['diameters'][-1])
+            assert detail['ld'][-1] > standard['Ld'][w['level']]
+        # IS 456 has no such rule
+        assert 'ld_spacing' not in indian.get('warnings', {})
+
+    def test_ld_spacing_keeps_special_lengths(self):
+        with open(DATA_PATH) as f:
+            data = json.load(f)
+        D = list(get_code("ACI318").bar_sizes)
+        special = {'diameters': D, 'ld': {'top': [0.06 * d for d in D], 'bottom': [0.045 * d for d in D]},
+                   'overlap': {'top': [0.09 * d for d in D], 'bottom': [0.07 * d for d in D]},
+                   'bend': {'B90': [0.0137 * d for d in D], 'B135': [0.011 * d for d in D]}}
+        output = run_calculation(data, {**CONFIG, 'special_lengths': special}, cutting=False)
+        assert 'ld_spacing' not in output.get('warnings', {})
 
     @staticmethod
     def rebar_25(output):

@@ -40,14 +40,20 @@ class DesignCode(ABC):
     def basic_ld(self, fc: float, fy: float, diameter: int) -> float:
         """the unrounded development length of a bottom bar in tension, in m"""
 
-    def ld(self, fc: float, fy: float, diameter: int, level: str) -> float:
-        """development length in m, rounded up; level is "top" or "bottom" """
+    def ld(self, fc: float, fy: float, diameter: int, level: str, spacing_factor: float = 1.0) -> float:
+        """development length in m, rounded up; level is "top" or "bottom";
+        spacing_factor from ld_spacing_factor"""
         if level not in LEVELS:
             raise ValueError("level should be top or bottom")
-        ld = self.basic_ld(fc, fy, diameter)
+        ld = self.basic_ld(fc, fy, diameter) * spacing_factor
         if level == "top":
             ld *= self.top_bar_factor
         return round_up(ld, REBAR_LD_ROUND_UNIT)
+
+    def ld_spacing_factor(self, diameter: int, clear_spacing: float, clear_cover: float) -> float:
+        """multiplies Ld of bars with the given clear spacing and clear cover in m; 1 unless the code
+        asks for a longer Ld for closely spaced bars or small covers"""
+        return 1.0
 
     # overlap
 

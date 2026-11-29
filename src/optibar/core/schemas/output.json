@@ -1008,6 +1008,34 @@
                         },
                         "required": ["strip_name", "level", "detail"]
                     }
+                },
+                "ld_spacing": {
+                    "description": "levels whose Ld is longer because the clear spacing of the bars or their clear cover is small (ACI 318 table 25.4.2.3)",
+                    "type": "array",
+                    "items": {
+                        "type": "object",
+                        "properties": {
+                            "strip_name": {
+                                "type": "string"
+                            },
+                            "level": {
+                                "type": "string",
+                                "enum": ["top", "bottom"]
+                            },
+                            "detail": {
+                                "type": "object",
+                                "properties": {
+                                    "gap": {"type": "number", "minimum": 0},
+                                    "min_gap": {"type": "number", "minimum": 0},
+                                    "cover": {"type": "number"},
+                                    "diameters": {"type": "array", "items": {"type": "integer"}},
+                                    "ld": {"type": "array", "items": {"type": "number", "minimum": 0}}
+                                },
+                                "required": ["gap", "min_gap", "cover", "diameters", "ld"]
+                            }
+                        },
+                        "required": ["strip_name", "level", "detail"]
+                    }
                 }
             },
             "required": []

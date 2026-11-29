@@ -110,7 +110,38 @@ class Mesh():
         """
         self.additional_rebar = additional_rebar
         self._insert_additional(additional_elimination)
+        self._set_spacing()
         self._theoretical_to_practical()
+
+    def _set_spacing(self) -> None:
+        """gives the clear spacing and cover of the bars to their rebars, which may lengthen Ld.
+        The spacing is taken where the required steel is largest, with the typical rebars and one
+        additional rebar of every row there; it doesn't change when the bars get their lengths."""
+        max_station = self.diagram.get_max_point(self._get_bounds()).station
+        additional_num = sum(1 for piece in self.container.get_pieces()
+                             if piece.theoretical.start <= max_station <= piece.theoretical.end)
+        bars = [self.typical_rebar] * self.typical_rebar_num + [self.additional_rebar] * additional_num
+        width = self.section.width - 2 * self.side_cover
+        gap_num = len(bars) - 1
+        self.clear_spacing = (width - sum(bar.get_diameter_mm()/1000 for bar in bars)) / gap_num if gap_num > 0 else float('inf')
+        cover = self.section.thickness - self.section.effective_thickness # to the centre of the bars
+        self.clear_cover = cover - max(bar.get_diameter_mm() for bar in bars)/2000 if bars else cover
+        self._spaced_rebars = [self.typical_rebar] + ([self.additional_rebar] if additional_num else [])
+        for rebar in self._spaced_rebars:
+            rebar.set_spacing(max(self.clear_spacing, 0), cover - rebar.get_diameter_mm()/2000)
+
+    def get_ld_spacing_warning(self):
+        """the rebars of this level whose Ld is longer because of their clear spacing or cover"""
+        lengthened = [rebar for rebar in self._spaced_rebars if rebar.spacing_factor > 1]
+        if not lengthened:
+            return None
+        return {
+            'gap': round(max(self.clear_spacing, 0), 3),
+            'min_gap': 2 * max(rebar.get_diameter_mm() for rebar in lengthened) / 1000, # 2 db
+            'cover': round(self.clear_cover, 3),
+            'diameters': [rebar.get_diameter_mm() for rebar in lengthened],
+            'ld': [rebar.get_ld() for rebar in lengthened],
+        }
 
     def get_typical_piece(self) -> Piece:
         period = self._get_bounds()

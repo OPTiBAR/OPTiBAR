@@ -214,6 +214,16 @@ class Foundation():
         self._set_max_gap_warning()
         self._set_min_gap_warning()
         self._set_min_ratio_warning()
+        self._set_ld_spacing_warning()
+
+    def _set_ld_spacing_warning(self) -> None:
+        output = []
+        for strip in self._strips:
+            for level, detail in strip.get_ld_spacing_warning().items():
+                if detail is not None:
+                    output.append({'strip_name': strip.name, 'level': level, 'detail': detail})
+        if output:
+            self.warnings['ld_spacing'] = output
 
     def get_shear_piece_list(self):
         piece_list = []

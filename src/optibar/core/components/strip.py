@@ -201,6 +201,12 @@ class Strip():
             "bottom": self._bottom_mesh.get_min_gap_warning()
         }
 
+    def get_ld_spacing_warning(self):
+        return {
+            'top': self._top_mesh.get_ld_spacing_warning(),
+            'bottom': self._bottom_mesh.get_ld_spacing_warning(),
+        }
+
     def get_min_ratio_warning(self):
         return {
             'top': self._top_mesh.get_min_ratio_warning(),

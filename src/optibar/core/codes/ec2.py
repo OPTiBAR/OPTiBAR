@@ -50,11 +50,11 @@ class EC2(DesignCode):
         fyd = to_mpa(fy) / GAMMA_S
         return (diameter/1000) / 4 * fyd / bond_strength(fck, diameter)
 
-    def ld(self, fc: float, fy: float, diameter: int, level: str) -> float:
+    def ld(self, fc: float, fy: float, diameter: int, level: str, spacing_factor: float = 1.0) -> float:
         """the design anchorage length lbd of a straight bar in tension, alpha_1..5 = 1 (8.4.4)"""
         if level not in LEVELS:
             raise ValueError("level should be top or bottom")
-        lb_rqd = self.basic_ld(fc, fy, diameter)
+        lb_rqd = self.basic_ld(fc, fy, diameter) * spacing_factor
         if level == "top":
             lb_rqd *= self.top_bar_factor
         lb_min = max(0.3 * lb_rqd, 10 * diameter/1000, 0.100)

@@ -287,6 +287,7 @@ WARNINGS = {
     'min_gap': ('Min gap', 'gap', 'min_gap', 'm'),
     'max_gap': ('Max gap', 'gap', 'max_gap', 'm'),
     'min_ratio': ('Ratio (0.0018)', 'num', 'min_num', 'bars'),
+    'ld_spacing': ('Longer Ld, close spacing or small cover', 'gap', 'min_gap', 'm'),
 }
 
 

@@ -95,6 +95,13 @@ def calc_report(output: Dict) -> Report:
         rows = [[i + 1, w['strip_name'], w['level'], w['detail']['gap'] * 100, w['detail']['max_gap'] * 100]
                 for i, w in enumerate(warning_data['max_gap'])]
         report += _warning_table("Max Gap Warning", ['#', 'Strip', 'Level', 'Gap (cm)', 'Max gap (cm)'], rows)
+    if 'ld_spacing' in warning_data:
+        rows = [[i + 1, w['strip_name'], w['level'], w['detail']['gap'] * 100, w['detail']['min_gap'] * 100,
+                 w['detail']['cover'] * 100,
+                 ', '.join(f"Ø{d}: {ld * 100:.0f}" for d, ld in zip(w['detail']['diameters'], w['detail']['ld']))]
+                for i, w in enumerate(warning_data['ld_spacing'])]
+        report += _warning_table("Longer Ld (clear spacing < 2 db or cover < db)",
+                                 ['#', 'Strip', 'Level', 'Gap (cm)', '2 db (cm)', 'Cover (cm)', 'Ld (cm)'], rows)
     if 'excess_stack' in warning_data:
         rows = [[i + 1, w['strip_name'], w['level'], ', '.join(map(str, w['excess_list']))]
                 for i, w in enumerate(warning_data['excess_stack'])]

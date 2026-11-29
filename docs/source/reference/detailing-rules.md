@@ -48,7 +48,8 @@ In that case, and when the spacing is out of range, OPTiBAR places the bars and 
 
 * the typical rebars are less than the minimum steel ratio, $A_s < \rho_{min}\,b\,h$;
 * the clear spacing of the bars, typical and additional together, is more than the maximum spacing where the required steel is smallest;
-* the clear spacing is less than 2.5 cm, or less than the bar diameter, where the required steel is largest.
+* the clear spacing is less than 2.5 cm, or less than the bar diameter, where the required steel is largest;
+* for ACI 318, the clear spacing is less than $2\,d_b$ or the clear cover less than $d_b$, so the level uses a longer $L_d$, see [ACI 318](#aci-318).
 
 The values and clauses of the minimum ratio and the spacing limits of each code are given in [Design codes](#design-codes).
 The 35 cm maximum spacing of ACI 318 has no clause, see [Thermal rebars](#thermal-rebars).
@@ -124,7 +125,7 @@ Choose the same code as in SAFE.
 | Overlap length | $\max(1.3\,L_d,\ 30\ \text{cm})$, Class B splice (25.5.2.1) | $\max(L_d,\ 30\,d_b)$ (26.2.5.1) | $\max(1.5\,L_d,\ 15\,d_b,\ 20\ \text{cm})$ (8.7.3) |
 | Minimum steel ratio $\rho_{min}$ | 0.0018 of $b\,h$ (13.3.4.4, 8.6.1.1) | 0.0012, or 0.0015 for mild steel (26.5.2.1) | $\max(0.26\,f_{ctm}/f_{yk},\ 0.0013)$ of $b\,d$ (9.2.1.1) |
 | Maximum clear spacing of the bars | 35 cm, no clause, see [Thermal rebars](#thermal-rebars) | $\min(3d,\ 30\ \text{cm})$ (26.3.3) | $\min(3h,\ 40\ \text{cm})$ (9.3.1.1) |
-| Maximum spacing of the shear rebars | $h/2$, see the warning in [ACI 318](#aci-318) | $\min(0.75\,d,\ 30\ \text{cm})$ (26.5.1.5) | $0.75\,d$ (9.3.2) |
+| Maximum spacing of the shear rebars | $d/2$ (table 8.7.6.3) | $\min(0.75\,d,\ 30\ \text{cm})$ (26.5.1.5) | $0.75\,d$ (9.3.2) |
 | Bar sizes (mm) | 8, 10, 12, 14, 16, 18, 20, 22, 25, 28, 32 | 8, 10, 12, 16, 20, 25, 28, 32, 36, 40 | 8, 10, 12, 14, 16, 20, 25, 28, 32, 40 |
 
 Here $h$ is the thinnest foundation thickness and $d$ the effective depth: of the level for the bar spacing, the smallest of the foundation for the shear rebars.
@@ -135,17 +136,21 @@ Here $h$ is the thinnest foundation thickness and $d$ the effective depth: of th
 The clause numbers are those of ACI 318-19; they are the same in ACI 318-25.
 A mat foundation is designed and detailed as a two-way slab (13.3.4.1), with the development and splices of chapter 25 (13.2.8.1).
 
-The development length of deformed bars in tension (25.4.2.1, 25.4.2.3), for bars with a clear spacing and a clear cover of at least $d_b$, with $\psi_e = \lambda = 1$:
+The development length of deformed bars in tension (25.4.2.1, 25.4.2.3), with $\psi_e = \lambda = 1$:
 
 $$
-  L_d = \max\left\{\, \frac{f_y\,\psi_t\,\psi_g}{C\,\sqrt{f'_c}}\, d_b,\ 300\ \text{mm} \,\right\},
-  \qquad C = \left\{
-  \begin{array}{lr}
-  2.1, & d_b < 20\ \text{mm} \\
-  1.7, & d_b \geq 20\ \text{mm}
-  \end{array}
-  \right.
+  L_d = \max\left\{\, \frac{f_y\,\psi_t\,\psi_g}{C\,\sqrt{f'_c}}\, d_b,\ 300\ \text{mm} \,\right\}
 $$
+
+| $C$ | $d_b < 20$ mm | $d_b \geq 20$ mm |
+|-----|---------------|------------------|
+| Clear spacing at least $2\,d_b$ and clear cover at least $d_b$ | 2.1 | 1.7 |
+| Other cases | 1.4 | 1.1 |
+
+OPTiBAR takes the clear spacing of each strip and level where the required steel is largest, with the typical rebars and the additional rebars there, and the clear cover from the cover of SAFE, which is to the centre of the bars.
+A mat has no stirrups throughout $L_d$, so the shorter case of table 25.4.2.3 for a clear spacing of $d_b$ with minimum stirrups is not used.
+The longer $L_d$ applies to all the rebars of that level, and their overlaps, and the report lists those levels under **Longer Ld**.
+The drawing table of special lengths gives the $L_d$ of the first case.
 
 with $f_y$ and $f'_c$ in MPa and the factors of table 25.4.2.5:
 
@@ -155,12 +160,9 @@ with $f_y$ and $f'_c$ in MPa and the factors of table 25.4.2.5:
 The overlap length is $\max(1.3\,L_d,\ 300\ \text{mm})$, a Class B splice (table 25.5.2.1).
 ACI 318 computes it from $L_d$ without its 300 mm minimum; OPTiBAR uses $L_d$ with the minimum, which makes the overlap a few centimetres longer for small bars in strong concrete.
 
-```{warning}
-OPTiBAR does not apply these parts of the ACI 318 rules:
+With special lengths set on the **Special Lengths** page, OPTiBAR uses them as they are, whatever the spacing.
 
-* the longer $L_d$ for bars with a clear spacing or a clear cover less than $d_b$ (table 25.4.2.3);
-* the shear rebar spacing of $d/2$ (table 8.7.6.3): OPTiBAR uses $h/2$, which is slightly larger.
-```
+The shear rebars are spaced at most $d/2$ (table 8.7.6.3).
 
 (is-456)=
 ### IS 456

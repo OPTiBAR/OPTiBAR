@@ -35,14 +35,23 @@ class ACI318(DesignCode):
         fy_mpa = to_mpa(fy)
         return (diameter/1000) * (fy_mpa * grade_factor(fy_mpa) / (math.sqrt(to_mpa(fc)) * coefficient))
 
-    def ld(self, fc: float, fy: float, diameter: int, level: str) -> float:
+    def ld(self, fc: float, fy: float, diameter: int, level: str, spacing_factor: float = 1.0) -> float:
         # 25.4.2.1: the greater of the table length, with psi_t for top bars, and 300 mm
         if level not in LEVELS:
             raise ValueError("level should be top or bottom")
-        ld = self.basic_ld(fc, fy, diameter)
+        ld = self.basic_ld(fc, fy, diameter) * spacing_factor
         if level == "top":
             ld *= self.top_bar_factor
         return round_up(max(ld, MIN_LD), REBAR_LD_ROUND_UNIT)
+
+    def ld_spacing_factor(self, diameter: int, clear_spacing: float, clear_cover: float) -> float:
+        # table 25.4.2.3: the short expressions need a clear cover of at least db and a clear spacing of at
+        # least 2db (or db with the Code minimum stirrups throughout Ld, which a mat doesn't have);
+        # other cases divide by 1.4 instead of 2.1 up to No. 19, by 1.1 instead of 1.7 above
+        db = diameter / 1000
+        if clear_spacing >= 2 * db and clear_cover >= db:
+            return 1.0
+        return 2.1 / 1.4 if diameter < 20 else 1.7 / 1.1
 
     def derived_lengths(self, diameter: int, ld_bottom: float) -> Dict[str, float]:
         lengths = super().derived_lengths(diameter, ld_bottom)
@@ -67,4 +76,4 @@ class ACI318(DesignCode):
         return 0.35 # practice value; 8.7.2.2 allows min(2h, 450 mm) at critical sections
 
     def max_shear_interval(self, thickness: float, effective_depth: float) -> float:
-        return thickness / 2 # table 8.7.6.3 asks for d/2
+        return effective_depth / 2 # table 8.7.6.3

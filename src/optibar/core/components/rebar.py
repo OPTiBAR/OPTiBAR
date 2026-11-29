@@ -12,6 +12,8 @@ class Rebar():
         self.rebar_type = rebar_type
         self.fc = fc
         self.fy = fy
+        self.level = level
+        self.spacing_factor = 1.0 # from the clear spacing and cover of the bars, see set_spacing
         if not any((fc is None, fy is None, level is None)):
             self._ld_length = Rebar.calc_ld(fc, fy, rebar_type, level)
         else:
@@ -36,6 +38,14 @@ class Rebar():
         if cls.special_lengths is not None:
             return cls.special_lengths['overlap'][level][cls.special_lengths['diameters'].index(rebar_type.value)]
         return cls.code.overlap(Rebar.calc_ld(fc, fy, rebar_type, level), rebar_type.value)
+
+    def set_spacing(self, clear_spacing: float, clear_cover: float) -> None:
+        """lengthens Ld, and with it the overlap, if the code asks for it at this clear spacing and cover
+        in m. Special lengths set by the user are kept as they are."""
+        if Rebar.special_lengths is not None or self._ld_length is None:
+            return
+        self.spacing_factor = Rebar.code.ld_spacing_factor(self.rebar_type.value, clear_spacing, clear_cover)
+        self._ld_length = Rebar.code.ld(self.fc, self.fy, self.rebar_type.value, self.level, self.spacing_factor)
 
     def get_area(self) -> float:
         diameter: int = self.rebar_type.value

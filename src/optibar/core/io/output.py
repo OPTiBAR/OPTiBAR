@@ -124,7 +124,7 @@ class Output():
                     "bottom": Rebar.calc_overlap_length(material["fc"], material["fy"], rebar_type, "bottom")
                 }
             }
-        return [ get_dict(rebar_type) for rebar_type in RebarType]
+        return [ get_dict(RebarType(diameter)) for diameter in self._config.code.bar_sizes]
 
     # technical_spec
     def _get_length_type(self) -> Dict:
@@ -139,7 +139,11 @@ class Output():
             "material": self._get_material(),
             "covers": self._get_covers(),
             "rebars": self._get_rebars(),
-            "length_type": self._get_length_type()
+            "length_type": self._get_length_type(),
+            "code": {
+                "name": self._config.code.name,
+                "title": self._config.code.title,
+            },
         }
 
     # pieces

@@ -36,5 +36,5 @@ optibar
 
 ## Check the installation
 
-The OPTiBAR window opens, with the input file along the top, the settings on the left and the **Report** box on the right.
-If the status next to **Input file** says **✗ Access ODBC driver missing**, install the driver from the link in the report and restart OPTiBAR.
+The OPTiBAR window opens, with the input file along the top, the settings on the left and the results on the right.
+If the status bar at the bottom left says **✗ Access ODBC driver missing**, install the driver from the link in the report and restart OPTiBAR.

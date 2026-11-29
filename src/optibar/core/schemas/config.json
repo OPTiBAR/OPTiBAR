@@ -10,19 +10,19 @@
             "properties": {
                 "typical": {
                     "type": "integer",
-                    "enum": [ 8, 10, 12, 14, 16, 18, 20, 22, 25, 28, 32 ]
+                    "enum": [ 8, 10, 12, 14, 16, 18, 20, 22, 25, 28, 32, 36, 40 ]
                 },
                 "additional": {
                     "type": "integer",
-                    "enum": [ 8, 10, 12, 14, 16, 18, 20, 22, 25, 28, 32 ]
+                    "enum": [ 8, 10, 12, 14, 16, 18, 20, 22, 25, 28, 32, 36, 40 ]
                 },
                 "shear": {
                     "type": "integer",
-                    "enum": [ 8, 10, 12, 14, 16, 18, 20, 22, 25, 28, 32 ]
+                    "enum": [ 8, 10, 12, 14, 16, 18, 20, 22, 25, 28, 32, 36, 40 ]
                 },
                 "thermal": {
                     "type": "integer",
-                    "enum": [ 8, 10, 12, 14, 16, 18, 20, 22, 25, 28, 32 ]
+                    "enum": [ 8, 10, 12, 14, 16, 18, 20, 22, 25, 28, 32, 36, 40 ]
                 }
             },
             "required": ["typical", "additional", "shear", "thermal"]
@@ -92,7 +92,7 @@
                             },
                             "diameter": {
                                 "type": "integer",
-                                "enum": [ 8, 10, 12, 14, 16, 18, 20, 22, 25, 28, 32 ]
+                                "enum": [ 8, 10, 12, 14, 16, 18, 20, 22, 25, 28, 32, 36, 40 ]
                             }
                         },
                         "required": ["strip_name", "level", "method", "value", "diameter"]
@@ -105,6 +105,11 @@
             "description": "cover of the rebars at the ends of the strips in m.",
             "type": "number",
             "minimum": 0
+        },
+        "code": {
+            "description": "the design code whose detailing rules (Ld, laps, minimum steel, spacing) are applied. ACI318 when missing.",
+            "type": "string",
+            "enum": ["ACI318", "IS456", "EC2"]
         }
     },
     "required": ["diameter", "type_number", "elimination", "typical_arrangement", "side_cover"]

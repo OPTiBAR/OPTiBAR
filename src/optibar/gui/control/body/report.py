@@ -1,6 +1,7 @@
 """builds the text report of a result, shown in the results log and saved as the summary file."""
 from typing import Dict, List, Optional, Sequence, Tuple
 from optibar.core.optimization.cut import optimality_text, pattern_text
+from optibar.core.codes import DEFAULT_CODE, code_of_output, get_code
 
 # each line is (tag, text), one line of text per item; the tags are styled by LogWindow:
 #   INFO, SUCCESS, WARNING, ERROR   plain messages
@@ -87,11 +88,20 @@ def calc_report(output: Dict) -> Report:
     if 'min_ratio' in warning_data:
         rows = [[i + 1, w['strip_name'], w['level'], w['detail']['num'], w['detail']['min_num']]
                 for i, w in enumerate(warning_data['min_ratio'])]
-        report += _warning_table("Ratio Warning (0.0018)", ['#', 'Strip', 'Level', 'Bars', 'Min bars'], rows)
+        spec = output['data']['technical_spec']
+        min_ratio = code_of_output(spec).min_ratio_label(spec['material']['fc'], spec['material']['fy'])
+        report += _warning_table(f"Ratio Warning ({min_ratio})", ['#', 'Strip', 'Level', 'Bars', 'Min bars'], rows)
     if 'max_gap' in warning_data:
         rows = [[i + 1, w['strip_name'], w['level'], w['detail']['gap'] * 100, w['detail']['max_gap'] * 100]
                 for i, w in enumerate(warning_data['max_gap'])]
         report += _warning_table("Max Gap Warning", ['#', 'Strip', 'Level', 'Gap (cm)', 'Max gap (cm)'], rows)
+    if 'ld_spacing' in warning_data:
+        rows = [[i + 1, w['strip_name'], w['level'], w['detail']['gap'] * 100, w['detail']['min_gap'] * 100,
+                 w['detail']['cover'] * 100,
+                 ', '.join(f"Ø{d}: {ld * 100:.0f}" for d, ld in zip(w['detail']['diameters'], w['detail']['ld']))]
+                for i, w in enumerate(warning_data['ld_spacing'])]
+        report += _warning_table("Longer Ld (clear spacing < 2 db or cover < db)",
+                                 ['#', 'Strip', 'Level', 'Gap (cm)', '2 db (cm)', 'Cover (cm)', 'Ld (cm)'], rows)
     if 'excess_stack' in warning_data:
         rows = [[i + 1, w['strip_name'], w['level'], ', '.join(map(str, w['excess_list']))]
                 for i, w in enumerate(warning_data['excess_stack'])]
@@ -173,6 +183,7 @@ def settings_report(config: Dict) -> Report:
     def type_value(value):
         return f"{value['from']} to {value['to']}" if isinstance(value, dict) else str(value)
     rows = [
+        ['Design code', get_code(config.get('code', DEFAULT_CODE)).title],
         ['Diameter typical / additional / thermal / shear (mm)', ' / '.join(str(config['diameter'][k]) for k in ('typical', 'additional', 'thermal', 'shear'))],
         ['Typical interval (m)', str(config['typical_arrangement']['value'])],
         ['Side cover (m)', str(config['side_cover'])],

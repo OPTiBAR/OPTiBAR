@@ -7,6 +7,7 @@ from .diagram import Diagram
 from .rebar import Rebar, RebarType
 from .piece import Piece
 from .shear import ShearZone
+from optibar.core.codes import DesignCode
 import statistics
 
 class Strip():
@@ -78,6 +79,13 @@ class Strip():
     def set_side_cover(self, side_cover:float) -> None:
         self._bottom_mesh.set_side_cover(side_cover)
         self._top_mesh.set_side_cover(side_cover)
+
+    def set_code(self, code: DesignCode) -> None:
+        self._bottom_mesh.set_code(code)
+        self._top_mesh.set_code(code)
+
+    def get_min_effective_depth(self) -> float:
+        return min(self._top_mesh.section.effective_thickness, self._bottom_mesh.section.effective_thickness)
 
     def set_typical_rebar(
             self,
@@ -191,6 +199,12 @@ class Strip():
         return {
             "top": self._top_mesh.get_min_gap_warning(),
             "bottom": self._bottom_mesh.get_min_gap_warning()
+        }
+
+    def get_ld_spacing_warning(self):
+        return {
+            'top': self._top_mesh.get_ld_spacing_warning(),
+            'bottom': self._bottom_mesh.get_ld_spacing_warning(),
         }
 
     def get_min_ratio_warning(self):

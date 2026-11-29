@@ -15,6 +15,7 @@ from typing import Any, Dict, Iterable, List, Optional
 
 from optibar.core.optimization.cut import LABEL_PREFIX, WASTE_LABEL, pattern_text
 from optibar.core.setting import STEEL_DENSITY
+from optibar.core.codes import code_of_output
 
 SHAPES = {'no_side': 'straight', 'one_side': 'bent at one end', 'two_side': 'bent at both ends'}
 REBAR_TYPES = (('typical', 'Typical Rebars'), ('thermal', 'Thermal Rebars'), ('additional', 'Additional Rebars'))
@@ -146,7 +147,7 @@ def _calculation(data: Dict, warnings: Dict) -> List[Table]:
         _shear_zones(data['strips']),
         _specifications(data['technical_spec'], data['summary']),
         _rebar_specifications(data['technical_spec']['rebars']),
-        _warnings(warnings),
+        _warnings(warnings, data['technical_spec']),
     ]
 
 
@@ -254,8 +255,10 @@ def _specifications(spec: Dict, summary: Dict) -> Table:
     """materials, covers, numbers of length types and the concrete volume"""
     table = Table('Specifications', columns('Item', 'Value', 'Unit'))
     material, covers = spec['material'], spec['covers']
+    code = code_of_output(spec)
     table.rows += [
-        ["Concrete strength f'c", round(material['fc'] / 10, 1), 'kg/cm²'],
+        ['Design code', code.title, None],
+        [f"Concrete strength {code.concrete_strength_symbol}", round(material['fc'] / 10, 1), 'kg/cm²'],
         ['Steel yield strength fy', round(material['fy'] / 10, 1), 'kg/cm²'],
         ['Side cover', covers['side'], 'm'],
         ['Top cover', covers['top'], 'm'],
@@ -283,14 +286,17 @@ def _rebar_specifications(rebars: List[Dict]) -> Table:
 WARNINGS = {
     'min_gap': ('Min gap', 'gap', 'min_gap', 'm'),
     'max_gap': ('Max gap', 'gap', 'max_gap', 'm'),
-    'min_ratio': ('Ratio (0.0018)', 'num', 'min_num', 'bars'),
+    'min_ratio': ('Ratio ({})', 'num', 'min_num', 'bars'), # {}: the minimum steel of the design code
+    'ld_spacing': ('Longer Ld, close spacing or small cover', 'gap', 'min_gap', 'm'),
 }
 
 
-def _warnings(warnings: Dict) -> Table:
+def _warnings(warnings: Dict, spec: Dict) -> Table:
     """the warnings of the report: value against the limit; for an excess stack, the length types used"""
     table = Table('Warnings', columns('Warning', 'Strip', 'Level', 'Value', 'Limit', 'Unit'))
+    min_ratio = code_of_output(spec).min_ratio_label(spec['material']['fc'], spec['material']['fy'])
     for key, (name, value, limit, unit) in WARNINGS.items():
+        name = name.format(min_ratio)
         for w in warnings.get(key, []):
             table.rows.append([name, w['strip_name'], w['level'], w['detail'][value], w['detail'][limit], unit])
     for w in warnings.get('excess_stack', []):

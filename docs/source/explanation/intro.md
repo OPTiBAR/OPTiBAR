@@ -24,7 +24,7 @@ Items marked with (!) may not be available in the output of some *CSI SAFE* soft
 
 By using the steel quantity at each station, the length of each rebar can be calculated. These lengths are referred to as the **theoretical** lengths of the components.
 
-Bars that only cover the required steel of the input are too short: according to ACI 318, they must be extended to satisfy the code requirements.
+Bars that only cover the required steel of the input are too short: according to the design code, ACI 318, IS 456 or Eurocode 2, they must be extended to satisfy its requirements.
 The extended lengths are the **required** lengths of the rebars, see [Detailing Rules](../reference/detailing-rules.md#additional-rebars).
 A map drawn based on required lengths is hard to build for three reasons:
 

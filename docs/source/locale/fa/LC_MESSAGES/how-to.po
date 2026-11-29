@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-15 22:28+0100\n"
+"POT-Creation-Date: 2026-11-29 19:34+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: fa\n"
@@ -56,42 +56,46 @@ msgid "Press **Calculate** again."
 msgstr "دوباره **Calculate** را بزنید."
 
 #: ../../source/how-to/adjust-detailing.md:19
-msgid "To go back to the calculated values, press **Reset**."
-msgstr "برای بازگشت به مقادیر محاسبه‌شده، **Reset** را بزنید."
+msgid "To go back to the calculated values, press **Reset to code values**."
+msgstr "برای بازگشت به مقادیر محاسبه‌شده، **Reset to code values** را بزنید."
 
 #: ../../source/how-to/adjust-detailing.md:21
+msgid "As long as the table holds the calculated values, OPTiBAR applies the design code itself, including the longer $L_d$ of ACI 318 for closely spaced bars. Once you change a value, the whole table is used as it is, see [Special lengths](../reference/detailing-rules.md#special-lengths)."
+msgstr "تا وقتی جدول مقادیر محاسبه‌شده را در خود دارد، OPTiBAR خودِ آیین‌نامهٔ طراحی را اعمال می‌کند، از جمله $L_d$ بلندترِ ACI 318 برای میلگردهای با فاصلهٔ کم. به محض اینکه مقداری را تغییر دهید، کل جدول همان‌طور که هست به کار می‌رود؛ [طول‌های ویژه](../reference/detailing-rules.md#special-lengths) را ببینید."
+
+#: ../../source/how-to/adjust-detailing.md:24
 msgid "Set the typical rebars of a strip"
 msgstr "تعیین میلگردهای سراسری یک نوار"
 
-#: ../../source/how-to/adjust-detailing.md:23
+#: ../../source/how-to/adjust-detailing.md:26
 msgid "By default, every strip gets typical rebars at the interval of the **Basic** page. To give one strip a different number of bars or a different diameter:"
 msgstr "به‌طور پیش‌فرض، هر نوار میلگردهای سراسری با فاصلهٔ تعیین‌شده در صفحهٔ **Basic** می‌گیرد. برای اینکه یک نوار تعداد یا قطر متفاوتی از میلگردها داشته باشد:"
 
-#: ../../source/how-to/adjust-detailing.md:26
+#: ../../source/how-to/adjust-detailing.md:29
 msgid "![The Strips page](../_static/images/gui_strips.png)"
 msgstr "![صفحهٔ Strips](../_static/images/gui_strips.png)"
 
-#: ../../source/how-to/adjust-detailing.md:26
+#: ../../source/how-to/adjust-detailing.md:29
 msgid "The Strips page"
 msgstr "صفحهٔ Strips"
 
-#: ../../source/how-to/adjust-detailing.md:28
+#: ../../source/how-to/adjust-detailing.md:31
 msgid "On the **Strips** page, select the strip and the level (top or bottom)."
 msgstr "در صفحهٔ **Strips**، نوار و تراز آن (بالا یا پایین) را انتخاب کنید."
 
-#: ../../source/how-to/adjust-detailing.md:29
-msgid "Enter the **Number** of bars and the **Diameter**."
-msgstr "**Number** (تعداد) میلگردها و **Diameter** (قطر) را وارد کنید."
+#: ../../source/how-to/adjust-detailing.md:32
+msgid "Enter the **Number** of bars and the diameter, **Ø**."
+msgstr "**Number** (تعداد) میلگردها و قطر، **Ø**، را وارد کنید."
 
-#: ../../source/how-to/adjust-detailing.md:30
+#: ../../source/how-to/adjust-detailing.md:33
 msgid "Press **Set**."
 msgstr "**Set** را بزنید."
 
-#: ../../source/how-to/adjust-detailing.md:32
-msgid "For example, a strip 1.2 m wide gets 6 typical bars with an interval of 20 cm; set its top level to 8 to place 8 bars instead. To remove the override, select the strip and level and press **Erase**."
-msgstr "برای نمونه، نواری به عرض 1.2 متر با فاصلهٔ 20 سانتی‌متر، 6 میلگرد سراسری می‌گیرد؛ برای قرار دادن 8 میلگرد، تراز بالای آن را روی 8 بگذارید. برای حذف این تغییر، نوار و تراز را انتخاب کنید و **Erase** را بزنید."
-
 #: ../../source/how-to/adjust-detailing.md:35
+msgid "For example, a strip 1.2 m wide gets 6 typical bars with an interval of 20 cm; set its top level to 8 to place 8 bars instead. To remove the override, select the strip and level and press **Clear**."
+msgstr "برای نمونه، نواری به عرض 1.2 متر با فاصلهٔ 20 سانتی‌متر، 6 میلگرد سراسری می‌گیرد؛ برای قرار دادن 8 میلگرد، تراز بالای آن را روی 8 بگذارید. برای حذف این تغییر، نوار و تراز را انتخاب کنید و **Clear** را بزنید."
+
+#: ../../source/how-to/adjust-detailing.md:38
 msgid "OPTiBAR places the bars you set even when they are less than the minimum steel, and reports a warning, see [Typical rebars](../reference/detailing-rules.md#typical-rebars)."
 msgstr "OPTiBAR میلگردهایی را که تعیین می‌کنید قرار می‌دهد، حتی اگر کمتر از حداقل فولاد باشند، و هشداری گزارش می‌کند؛ [میلگردهای سراسری](../reference/detailing-rules.md#typical-rebars) را ببینید."
 
@@ -100,8 +104,8 @@ msgid "Choose the number of length types"
 msgstr "انتخاب تعداد انواع طول"
 
 #: ../../source/how-to/choose-length-types.md:4
-msgid "The **Number of Types** settings, **Total** and **Stack**, set how many different lengths of additional rebars the drawing may use. Fewer lengths make the foundation easier to build but use more steel; see [Why the number of length types matters](../explanation/intro.md#length-types)."
-msgstr "تنظیمات **Number of Types**، یعنی **Total** و **Stack** (دسته)، تعیین می‌کنند که نقشه از چند طول مختلف میلگرد تقویتی می‌تواند استفاده کند. طول‌های کمتر اجرای فونداسیون را ساده‌تر می‌کنند اما فولاد بیشتری مصرف می‌کنند؛ [چرا تعداد انواع طول مهم است](../explanation/intro.md#length-types) را ببینید."
+msgid "The **Number of length types** settings, **Total** and **Stack**, set how many different lengths of additional rebars the drawing may use. Fewer lengths make the foundation easier to build but use more steel; see [Why the number of length types matters](../explanation/intro.md#length-types)."
+msgstr "تنظیمات **Number of length types**، یعنی **Total** و **Stack** (دسته)، تعیین می‌کنند که نقشه از چند طول مختلف میلگرد تقویتی می‌تواند استفاده کند. طول‌های کمتر اجرای فونداسیون را ساده‌تر می‌کنند اما فولاد بیشتری مصرف می‌کنند؛ [چرا تعداد انواع طول مهم است](../explanation/intro.md#length-types) را ببینید."
 
 #: ../../source/how-to/choose-length-types.md:7
 msgid "Start from typical values"
@@ -124,20 +128,20 @@ msgid "Open the foundation with **Open…**."
 msgstr "فونداسیون را با **Open…** باز کنید."
 
 #: ../../source/how-to/choose-length-types.md:17
-msgid "In the settings on the left, set **Type of Request** to **Analysis**."
-msgstr "در تنظیمات سمت چپ، **Type of Request** را روی **Analysis** بگذارید."
+msgid "In the settings on the left, set **Type of request** to **Analysis**."
+msgstr "در تنظیمات سمت چپ، **Type of request** را روی **Analysis** بگذارید."
 
 #: ../../source/how-to/choose-length-types.md:18
-msgid "Under **Number of Types**, set the range of **Total**, for example 10 to 20, and of **Stack**, for example 2 to 4. A range can span at most 10 for Total and 2 for Stack."
-msgstr "زیر **Number of Types**، بازهٔ **Total** را، مثلاً 10 تا 20، و بازهٔ **Stack** (دسته) را، مثلاً 2 تا 4، تعیین کنید. هر بازه برای Total حداکثر 10 و برای Stack حداکثر 2 واحد می‌تواند باشد."
+msgid "Under **Number of length types**, set the range of **Total**, for example 10 to 20, and of **Stack**, for example 2 to 4. A range can span at most 10 for Total and 2 for Stack."
+msgstr "زیر **Number of length types**، بازهٔ **Total** را، مثلاً 10 تا 20، و بازهٔ **Stack** (دسته) را، مثلاً 2 تا 4، تعیین کنید. هر بازه برای Total حداکثر 10 و برای Stack حداکثر 2 واحد می‌تواند باشد."
 
 #: ../../source/how-to/choose-length-types.md:20
-msgid "Set the other settings as for the final computation, and press **Calculate**. The status line shows the progress; an analysis takes longer than a single computation."
-msgstr "بقیهٔ تنظیمات را مانند محاسبهٔ نهایی تعیین کنید و **Calculate** را بزنید. خط وضعیت پیشرفت را نشان می‌دهد؛ یک تحلیل از یک محاسبهٔ تکی بیشتر طول می‌کشد."
+msgid "Set the other settings as for the final computation, and press **Calculate**. The status bar at the bottom shows the progress; an analysis takes longer than a single computation."
+msgstr "بقیهٔ تنظیمات را مانند محاسبهٔ نهایی تعیین کنید و **Calculate** را بزنید. خط وضعیت در پایین پنجره پیشرفت را نشان می‌دهد؛ یک تحلیل از یک محاسبهٔ تکی بیشتر طول می‌کشد."
 
 #: ../../source/how-to/choose-length-types.md:22
-msgid "Above the report, press **Diagram**, and choose **Total** to plot the mass of all the rebars, or **Additional** for the additional rebars only."
-msgstr "در بالای گزارش، **Diagram** را بزنید و **Total** را برای رسم وزن همهٔ میلگردها، یا **Additional** را فقط برای میلگردهای تقویتی انتخاب کنید."
+msgid "Above the report, press **Mass diagram**. In the window that opens, choose **Total** to plot the mass of all the rebars, or **Additional** for the additional rebars only."
+msgstr "در بالای گزارش، **Mass diagram** را بزنید. در پنجره‌ای که باز می‌شود، **Total** را برای رسم وزن همهٔ میلگردها، یا **Additional** را فقط برای میلگردهای تقویتی انتخاب کنید."
 
 #: ../../source/how-to/choose-length-types.md:24
 msgid "![Mass of the additional rebars of the sample foundation, for stack 3 and 4 and total 3 to 25](../_static/images/analysis_plot.svg)"
@@ -152,8 +156,8 @@ msgid "The plot has one curve per Stack number. Look for the point where the cur
 msgstr "نمودار برای هر عدد Stack (دسته) یک منحنی دارد. نقطه‌ای را پیدا کنید که منحنی تند می‌شود: پایین‌تر از آن، حذف هر نوع طول فولاد زیادی هزینه دارد."
 
 #: ../../source/how-to/choose-length-types.md:29
-msgid "Set **Type of Request** back to **Computation**, enter the chosen numbers, and press **Calculate**."
-msgstr "**Type of Request** را دوباره روی **Computation** بگذارید، عددهای انتخاب‌شده را وارد کنید و **Calculate** را بزنید."
+msgid "Set **Type of request** back to **Computation**, enter the chosen numbers, and press **Calculate**."
+msgstr "**Type of request** را دوباره روی **Computation** بگذارید، عددهای انتخاب‌شده را وارد کنید و **Calculate** را بزنید."
 
 #: ../../source/how-to/choose-length-types.md:31
 msgid "If the numbers are not feasible"
@@ -196,8 +200,8 @@ msgid "The units of the export don't matter; OPTiBAR converts them."
 msgstr "واحدهای خروجی اهمیتی ندارند؛ OPTiBAR آن‌ها را تبدیل می‌کند."
 
 #: ../../source/how-to/export-from-safe.md:16
-msgid "To check the file, load it in OPTiBAR: press **Open…** next to **Input file**, or **File > Open** (Ctrl+O), and choose the file. The status next to the buttons says **✓ Loaded**, or **✗ Not loaded** with the reason. If a table is missing, the **Report** box names it; export again with that table selected, and press **Reload** (F5). The report also warns when the model uses more than one concrete or steel material."
-msgstr "برای بررسی فایل، آن را در OPTiBAR بارگذاری کنید: **Open…** را در کنار **Input file** بزنید، یا **File > Open** (Ctrl+O)، و فایل را انتخاب کنید. وضعیت کنار دکمه‌ها **✓ Loaded** را نشان می‌دهد، یا **✗ Not loaded** را همراه با علت. اگر جدولی موجود نباشد، کادر **Report** نام آن را می‌گوید؛ دوباره با انتخاب آن جدول خروجی بگیرید و **Reload** (F5) را بزنید. گزارش همچنین وقتی مدل بیش از یک مصالح بتن یا فولاد به کار می‌برد هشدار می‌دهد."
+msgid "To check the file, load it in OPTiBAR: press **Open…** at the top right, or **File > Open** (Ctrl+O), and choose the file. The status bar at the bottom left says **✓ Loaded**, or **✗ Not loaded** with the reason. If a table is missing, the report on the right names it; export again with that table selected, and press **Reload** (F5). The report also warns when the model uses more than one concrete or steel material."
+msgstr "برای بررسی فایل، آن را در OPTiBAR بارگذاری کنید: **Open…** را در بالا سمت راست بزنید، یا **File > Open** (Ctrl+O) را، و فایل را انتخاب کنید. خط وضعیت در پایین سمت چپ **✓ Loaded** را نشان می‌دهد، یا **✗ Not loaded** را همراه با علت. اگر جدولی موجود نباشد، گزارش سمت راست نام آن را می‌گوید؛ دوباره با انتخاب آن جدول خروجی بگیرید و **Reload** (F5) را بزنید. گزارش همچنین وقتی مدل بیش از یک مصالح بتن یا فولاد به کار می‌برد هشدار می‌دهد."
 
 #: ../../source/how-to/export-from-safe.md:22
 msgid "OPTiBAR is tested with files from SAFE 2016 (v16). SAFE v20 and later export different tables, see [SAFE input](../reference/safe-input.md#safe-versions)."
@@ -256,8 +260,8 @@ msgid "Check the installation"
 msgstr "بررسی نصب"
 
 #: ../../source/how-to/install.md:39
-msgid "The OPTiBAR window opens, with the input file along the top, the settings on the left and the **Report** box on the right. If the status next to **Input file** says **✗ Access ODBC driver missing**, install the driver from the link in the report and restart OPTiBAR."
-msgstr "پنجرهٔ OPTiBAR باز می‌شود، با فایل ورودی در بالا، تنظیمات در سمت چپ و کادر **Report** در سمت راست. اگر وضعیت کنار **Input file** پیام **✗ Access ODBC driver missing** را نشان دهد، درایور را از پیوند داخل گزارش نصب کنید و OPTiBAR را دوباره اجرا کنید."
+msgid "The OPTiBAR window opens, with the input file along the top, the settings on the left and the results on the right. If the status bar at the bottom left says **✗ Access ODBC driver missing**, install the driver from the link in the report and restart OPTiBAR."
+msgstr "پنجرهٔ OPTiBAR باز می‌شود، با فایل ورودی در بالا، تنظیمات در سمت چپ و نتایج در سمت راست. اگر خط وضعیت در پایین سمت چپ پیام **✗ Access ODBC driver missing** را نشان دهد، درایور را از پیوند داخل گزارش نصب کنید و OPTiBAR را دوباره اجرا کنید."
 
 #: ../../source/how-to/python.md:1
 msgid "Use OPTiBAR from Python"
@@ -275,32 +279,44 @@ msgstr "اجرای یک محاسبه"
 msgid "Parse the SAFE file, run the calculation, and write the drawings:"
 msgstr "فایل SAFE را بخوانید، محاسبه را اجرا کنید و نقشه‌ها را بنویسید:"
 
-#: ../../source/how-to/python.md:36
-msgid "The settings are those of the app, in meters; see [Settings](../reference/settings.md). The output has the structure of the `result` key of the results file, see [Outputs](../reference/outputs.md#results-file)."
-msgstr "تنظیمات همان تنظیمات برنامه هستند، بر حسب متر؛ [تنظیمات](../reference/settings.md) را ببینید. خروجی ساختار کلید `result` فایل نتایج را دارد؛ [خروجی‌ها](../reference/outputs.md#results-file) را ببینید."
+#: ../../source/how-to/python.md:37
+msgid "The settings are those of the app, in meters; see [Settings](../reference/settings.md). The diameters must be bar sizes of the design code, otherwise `run_calculation` raises `ValueError`. The output has the structure of the `result` key of the results file, see [Outputs](../reference/outputs.md#results-file)."
+msgstr "تنظیمات همان تنظیمات برنامه هستند، بر حسب متر؛ [تنظیمات](../reference/settings.md) را ببینید. قطرها باید از اندازه‌های میلگرد آیین‌نامهٔ طراحی باشند، وگرنه `run_calculation` خطای `ValueError` می‌دهد. خروجی ساختار کلید `result` فایل نتایج را دارد؛ [خروجی‌ها](../reference/outputs.md#results-file) را ببینید."
 
-#: ../../source/how-to/python.md:39
+#: ../../source/how-to/python.md:41
+msgid "Read the tables from somewhere else"
+msgstr "خواندن جدول‌ها از منبعی دیگر"
+
+#: ../../source/how-to/python.md:43
+msgid "`V16Parser` takes the path of an Access file, or a table source that returns SAFE's tables. `MemorySource` holds tables already in memory, for example tables read from another export: a dict from the table name, as SAFE writes it, to a list of rows, each a dict from the column name to the value. The tables and columns are those of [SAFE input](../reference/safe-input.md), with values in the units of `Program Control`:"
+msgstr "`V16Parser` مسیر یک فایل Access، یا یک منبع جدول را که جدول‌های SAFE را برمی‌گرداند، می‌گیرد. `MemorySource` جدول‌هایی را نگه می‌دارد که از قبل در حافظه‌اند، مثلاً جدول‌هایی که از خروجی دیگری خوانده شده‌اند: یک dict از نام جدول، همان‌طور که SAFE آن را می‌نویسد، به فهرستی از سطرها، که هر کدام یک dict از نام ستون به مقدار است. جدول‌ها و ستون‌ها همان‌های [ورودی SAFE](../reference/safe-input.md) هستند، با مقادیر بر حسب واحدهای `Program Control`:"
+
+#: ../../source/how-to/python.md:58
+msgid "A missing table or column raises `TableMissingError`, as it does for an Access file."
+msgstr "نبودِ یک جدول یا ستون خطای `TableMissingError` می‌دهد، همان‌طور که برای فایل Access."
+
+#: ../../source/how-to/python.md:60
 msgid "Export the results as tables"
 msgstr "خروجی گرفتن از نتایج به صورت جدول"
 
-#: ../../source/how-to/python.md:41
+#: ../../source/how-to/python.md:62
 msgid "`optibar.core.export.export` writes the tables of [Exported tables](../reference/outputs.md#exported-tables) in the format of the file extension: `.xlsx`, `.zip` (CSV files) or `.json`. It takes the result as the results file holds it:"
 msgstr "`optibar.core.export.export` جدول‌های [جدول‌های خروجی](../reference/outputs.md#exported-tables) را با قالبی که پسوند فایل تعیین می‌کند می‌نویسد: `.xlsx`، `.zip` (فایل‌های CSV) یا `.json`. ورودی آن نتیجه است، به همان شکلی که فایل نتایج آن را نگه می‌دارد:"
 
-#: ../../source/how-to/python.md:51
+#: ../../source/how-to/python.md:72
 msgid "`optibar.core.export.prepare` returns the tables themselves, to use them in Python. A results file saved by the app can be exported the same way, after reading it with `json.load`."
 msgstr "`optibar.core.export.prepare` خود جدول‌ها را برمی‌گرداند تا در Python از آن‌ها استفاده شود. از فایل نتایجی که برنامه ذخیره کرده هم می‌توان به همین روش خروجی گرفت، پس از خواندن آن با `json.load`."
 
-#: ../../source/how-to/python.md:53
+#: ../../source/how-to/python.md:74
 msgid "Run an analysis"
 msgstr "اجرای یک تحلیل"
 
-#: ../../source/how-to/python.md:55
+#: ../../source/how-to/python.md:76
 #, python-brace-format
 msgid "Give `type_number[\"total\"]` and `type_number[\"stack\"]` as ranges, for example `{\"from\": 10, \"to\": 20}`, and call `optibar.core.run.run_analysis` with the same arguments. It returns one result per combination, or `{}` where a combination isn't feasible."
 msgstr "`type_number[\"total\"]` و `type_number[\"stack\"]` را به‌صورت بازه بدهید، مثلاً `{\"from\": 10, \"to\": 20}`، و `optibar.core.run.run_analysis` را با همان آرگومان‌ها فراخوانی کنید. این تابع برای هر ترکیب یک نتیجه برمی‌گرداند، یا `{}` برای ترکیب‌هایی که شدنی نیستند."
 
-#: ../../source/how-to/python.md:58
+#: ../../source/how-to/python.md:79
 msgid "There is no command line interface yet."
 msgstr "هنوز رابط خط فرمان وجود ندارد."
 
@@ -313,20 +329,20 @@ msgid "After a calculation, the buttons above the report save its outputs. Each 
 msgstr "پس از یک محاسبه، دکمه‌های بالای گزارش خروجی‌های آن را ذخیره می‌کنند. هر کدام نام فایل را می‌پرسد."
 
 #: ../../source/how-to/save-results.md:7
-msgid "**DXF Drawing** saves the detailing map. Open it in any CAD program; to get a DWG file, save it as DWG from AutoCAD, AutoCAD LT or BricsCAD."
-msgstr "**DXF Drawing** نقشهٔ آرماتوربندی را ذخیره می‌کند. آن را در هر برنامهٔ CAD باز کنید؛ برای داشتن فایل DWG، آن را از AutoCAD، AutoCAD LT یا BricsCAD به‌صورت DWG ذخیره کنید."
+msgid "**DXF drawing** saves the detailing map. Open it in any CAD program; to get a DWG file, save it as DWG from AutoCAD, AutoCAD LT or BricsCAD."
+msgstr "**DXF drawing** نقشهٔ آرماتوربندی را ذخیره می‌کند. آن را در هر برنامهٔ CAD باز کنید؛ برای داشتن فایل DWG، آن را از AutoCAD، AutoCAD LT یا BricsCAD به‌صورت DWG ذخیره کنید."
 
 #: ../../source/how-to/save-results.md:8
-msgid "**PDF Drawing** saves a compact A4 sketch, for a quick check."
-msgstr "**PDF Drawing** یک کروکی فشردهٔ A4 برای بررسی سریع ذخیره می‌کند."
+msgid "**PDF drawing** saves a compact A4 sketch, for a quick check."
+msgstr "**PDF drawing** یک کروکی فشردهٔ A4 برای بررسی سریع ذخیره می‌کند."
 
 #: ../../source/how-to/save-results.md:9
-msgid "**Save Results** saves the full result as a JSON file, and a readable summary next to it, for example `foundation_calculation.json` and `foundation_calculation_summary.txt`. Attach the summary to a report; use the JSON file to post-process the result."
-msgstr "**Save Results** نتیجهٔ کامل را به‌صورت فایل JSON ذخیره می‌کند و یک خلاصهٔ خوانا را کنار آن، مثلاً `foundation_calculation.json` و `foundation_calculation_summary.txt`. خلاصه را به گزارش پیوست کنید؛ از فایل JSON برای پردازش بعدی نتیجه استفاده کنید."
+msgid "**Save** saves the full result as a JSON file, and a readable summary next to it, for example `foundation_calculation.json` and `foundation_calculation_summary.txt`. Attach the summary to a report; use the JSON file to post-process the result."
+msgstr "**Save** نتیجهٔ کامل را به‌صورت فایل JSON ذخیره می‌کند و یک خلاصهٔ خوانا را کنار آن، مثلاً `foundation_calculation.json` و `foundation_calculation_summary.txt`. خلاصه را به گزارش پیوست کنید؛ از فایل JSON برای پردازش بعدی نتیجه استفاده کنید."
 
 #: ../../source/how-to/save-results.md:10
-msgid "**Export…** saves the results as tables, for a spreadsheet or another program: the mass summary, the piece lists, the cutting plans, every bar and more. Choose the format with the file type: an **Excel workbook** (`.xlsx`) with a sheet per table, **CSV files** in a zip (`.zip`) with a file per table, or **JSON tables** (`.json`). The Excel workbook also opens in Google Sheets and LibreOffice."
-msgstr "**Export…** نتایج را به صورت جدول ذخیره می‌کند، برای یک صفحه‌گسترده یا برنامه‌ای دیگر: خلاصهٔ وزن، فهرست‌های قطعات، نقشه‌های برش، تک‌تک میلگردها و موارد دیگر. قالب را با نوع فایل انتخاب کنید: یک **Excel workbook** (`.xlsx`) با یک برگه برای هر جدول، **CSV files** در یک فایل zip (`.zip`) با یک فایل برای هر جدول، یا **JSON tables** (`.json`). فایل Excel در Google Sheets و LibreOffice هم باز می‌شود."
+msgid "**Export tables…** saves the results as tables, for a spreadsheet or another program: the mass summary, the piece lists, the cutting plans, every bar and more. Choose the format with the file type: an **Excel workbook** (`.xlsx`) with a sheet per table, **CSV files** in a zip (`.zip`) with a file per table, or **JSON tables** (`.json`). The Excel workbook also opens in Google Sheets and LibreOffice."
+msgstr "**Export tables…** نتایج را به صورت جدول ذخیره می‌کند، برای یک صفحه‌گسترده یا برنامه‌ای دیگر: خلاصهٔ وزن، فهرست‌های قطعات، نقشه‌های برش، تک‌تک میلگردها و موارد دیگر. قالب را با نوع فایل انتخاب کنید: یک **Excel workbook** (`.xlsx`) با یک برگه برای هر جدول، **CSV files** در یک فایل zip (`.zip`) با یک فایل برای هر جدول، یا **JSON tables** (`.json`). فایل Excel در Google Sheets و LibreOffice هم باز می‌شود."
 
 #: ../../source/how-to/save-results.md:12
 msgid "[Outputs](../reference/outputs.md) describes the content of each file."

@@ -6,9 +6,7 @@ Note that this algorithm is only applicable when all the pieces obtained in one 
 
 In regions where a concrete column is present, it is sufficient to satisfy the required steel on each of the two faces of the column: the required steel diagram is replaced by a straight line between the faces, see [Columns](../reference/detailing-rules.md#columns).
 
-```{warning}
-The code clause for this rule is not documented yet.
-```
+ACI 318-19 permits this for shallow foundations (13.2.7.1).
 
 The required steel diagram is corrected at the columns with the following algorithm (`Diagram.linearize_period`). The column sides come from the column sizes, see [Columns](../reference/detailing-rules.md#columns).
 
@@ -35,7 +33,7 @@ Typical rebars
 
 There are four methods for placing the typical rebars, which are as follows:
 
-- **Minimum ratio (`MIN_RATIO`):** the minimum steel is placed in each strip, $A_s = 0.0018\,b\,h$, rounded up to whole bars.
+- **Minimum ratio (`MIN_RATIO`):** the minimum steel is placed in each strip, $A_s = \rho_{min}\,b\,h$ (0.0018 for ACI 318, 0.0012 for IS 456, $\max(0.26\,f_{ctm}/f_{yk},\ 0.0013)\,d/h$ for Eurocode 2, see [Design codes](../reference/detailing-rules.md#design-codes)), rounded up to whole bars.
 - **Count (`COUNT`):** the given number of bars is placed. If it is less than the minimum steel, a warning is reported, see [Detailing Rules](../reference/detailing-rules.md#typical-rebars).
 - **Interval (`INTERVAL`):** the strip width divided by the interval, rounded up.
 - **Smart (`SMART`):** The minimum steel is placed. If the distance from the first station with zero steel demand to any of the edges is more than the foundation thickness, or if the distance between two consecutive zero-demand intermediate stations is more than twice the foundation thickness, the placement is completed. Otherwise, another bar is placed.

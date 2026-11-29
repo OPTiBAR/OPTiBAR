@@ -37,7 +37,10 @@ class TestOutput():
         assert output._get_length_type() == {'total': 20, 'stack': 2}
 
     def test_technical_spec(self, output):
-        assert set(output._get_technical_spec()) == {'material', 'covers', 'rebars', 'length_type'}
+        assert set(output._get_technical_spec()) == {'material', 'covers', 'rebars', 'length_type', 'code'}
+        assert output._get_technical_spec()['code'] == {'name': 'ACI318', 'title': 'ACI 318'}
+        # the rebars of the code's bar sizes
+        assert [r['diameter'] for r in output._get_rebars()] == [8, 10, 12, 14, 16, 18, 20, 22, 25, 28, 32]
 
     def test_typical_thermal_piece_list(self, output):
         piece_dict = output._get_typical_thermal_piece_list()

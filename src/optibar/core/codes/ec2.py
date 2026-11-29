@@ -1,0 +1,80 @@
+"""Eurocode 2, EN 1992-1-1:2004 + AC:2010, with the recommended values (no National Annex).
+
+fc is taken as fck, the characteristic cylinder strength, as SAFE stores it for Eurocode models.
+"""
+import math
+
+from optibar.core.components.utilities import round_up
+from optibar.core.setting import REBAR_LD_ROUND_UNIT
+from .base import DesignCode, LEVELS, to_mpa
+
+GAMMA_C = 1.5 # partial factor of concrete (2.4.2.4)
+GAMMA_S = 1.15 # partial factor of reinforcing steel (2.4.2.4)
+ALPHA_CT = 1.0 # long term effects on the tensile strength (3.1.6 (2))
+MIN_FCK, MAX_FCK = 12, 90 # C12/15 to C90/105 (3.1.2 (2))
+FBD_MAX_FCK = 60 # fctd in fbd is limited to that of C60/75 (8.4.2 (2))
+POOR_BOND = 0.7 # eta_1 of the top bars of slabs thicker than 250 mm (8.4.2 (2), figure 8.2)
+LAP_FACTOR = 1.5 # alpha_6: all bars lapped in one section (8.7.3, table 8.3)
+
+
+def fctm(fck: float) -> float:
+    """mean tensile strength in MPa (table 3.1)"""
+    if fck <= 50:
+        return 0.30 * fck ** (2/3)
+    return 2.12 * math.log(1 + (fck + 8) / 10)
+
+
+def bond_strength(fck: float, diameter: int) -> float:
+    """fbd in MPa of ribbed bars in good bond conditions (8.4.2)"""
+    fctd = ALPHA_CT * 0.7 * fctm(min(fck, FBD_MAX_FCK)) / GAMMA_C
+    eta_2 = 1.0 if diameter <= 32 else (132 - diameter) / 100
+    return 2.25 * eta_2 * fctd
+
+
+def check_fck(fck: float) -> None:
+    if not MIN_FCK - 1e-6 <= fck <= MAX_FCK + 1e-6:
+        raise ValueError(f"EN 1992-1-1 covers C12/15 to C90/105 (fck = {fck:.1f} MPa)")
+
+
+class EC2(DesignCode):
+    name = "EC2"
+    title = "Eurocode 2"
+    top_bar_factor = 1 / POOR_BOND # mats are thicker than 250 mm, their top bars are in poor bond conditions
+    bar_sizes = (8, 10, 12, 14, 16, 20, 25, 28, 32, 40) # 8 mm and more in footings (9.8.2.1)
+    concrete_strength_symbol = "fck"
+
+    def basic_ld(self, fc: float, fy: float, diameter: int) -> float:
+        """the basic required anchorage length lb,rqd of a bar stressed to fyd (8.4.3)"""
+        fck = to_mpa(fc)
+        check_fck(fck)
+        fyd = to_mpa(fy) / GAMMA_S
+        return (diameter/1000) / 4 * fyd / bond_strength(fck, diameter)
+
+    def ld(self, fc: float, fy: float, diameter: int, level: str, spacing_factor: float = 1.0) -> float:
+        """the design anchorage length lbd of a straight bar in tension, alpha_1..5 = 1 (8.4.4)"""
+        if level not in LEVELS:
+            raise ValueError("level should be top or bottom")
+        lb_rqd = self.basic_ld(fc, fy, diameter) * spacing_factor
+        if level == "top":
+            lb_rqd *= self.top_bar_factor
+        lb_min = max(0.3 * lb_rqd, 10 * diameter/1000, 0.100)
+        return round_up(max(lb_rqd, lb_min), REBAR_LD_ROUND_UNIT)
+
+    def basic_overlap(self, ld: float, diameter: int) -> float:
+        # 8.7.3: l0 = alpha_6 * lbd >= l0,min
+        return max(LAP_FACTOR * ld, 15 * diameter/1000, 0.200)
+
+    def min_ratio(self, fc: float, fy: float, thickness: float, effective_depth: float) -> float:
+        # 9.3.1.1 (1) and 9.2.1.1 (1): As,min = 0.26 fctm/fyk bt d >= 0.0013 bt d
+        ratio_of_bd = max(0.26 * fctm(to_mpa(fc)) / to_mpa(fy), 0.0013)
+        return ratio_of_bd * effective_depth / thickness
+
+    def min_ratio_label(self, fc: float, fy: float) -> str:
+        ratio_of_bd = max(0.26 * fctm(to_mpa(fc)) / to_mpa(fy), 0.0013)
+        return f"{ratio_of_bd:.5f} of b·d"
+
+    def max_gap(self, thickness: float, effective_depth: float) -> float:
+        return min(3 * thickness, 0.40) # 9.3.1.1 (3), principal reinforcement of slabs
+
+    def max_shear_interval(self, thickness: float, effective_depth: float) -> float:
+        return 0.75 * effective_depth # 9.3.2 (4), vertical links of slabs

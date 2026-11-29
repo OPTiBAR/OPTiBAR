@@ -23,6 +23,7 @@ config = {
     "side_cover": 0.05,                                                          # m
     "elimination": {"additional": 0.2, "shear": 2.0},                           # m
     "type_number": {"total": 20, "stack": 2, "shear": 4},
+    "code": "ACI318",  # or "IS456", "EC2"; ACI318 when left out
 }
 output = run_calculation(foundation, config)
 
@@ -34,6 +35,7 @@ else:
 ```
 
 The settings are those of the app, in meters; see [Settings](../reference/settings.md).
+The diameters must be bar sizes of the design code, otherwise `run_calculation` raises `ValueError`.
 The output has the structure of the `result` key of the results file, see [Outputs](../reference/outputs.md#results-file).
 
 ## Read the tables from somewhere else

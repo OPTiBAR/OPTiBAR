@@ -9,7 +9,8 @@ from .period import Period
 from .utilities import round_down, round_up
 import math
 from typing import Union, Iterator
-from optibar.core.setting import MAX_REBAR_GAP, MIN_RATIO, THERMAL_MIN_RATIO, ROUND_UNIT, STANDARD_LENGTH, MIN_REBAR_GAP
+from optibar.core.setting import ROUND_UNIT, STANDARD_LENGTH, MIN_REBAR_GAP
+from optibar.core.codes import DesignCode, get_code
 import warnings
 import numpy as np
 
@@ -26,9 +27,18 @@ class Mesh():
         self.section = section
         self.typical_rebar_num = None
         self.side_cover = None
+        self.code: DesignCode = get_code()
 
     def set_side_cover(self, side_cover: float) -> None:
         self.side_cover = side_cover
+
+    def set_code(self, code: DesignCode) -> None:
+        self.code = code
+
+    def _min_ratio(self) -> float:
+        """the minimum steel ratio of b*h of the typical rebars"""
+        rebar = self.typical_rebar
+        return self.code.min_ratio(rebar.fc, rebar.fy, self.section.thickness, self.section.effective_thickness)
 
     def set_typical_rebar(
             self,
@@ -49,7 +59,7 @@ class Mesh():
         if self.diagram.is_positive():
             self.typical_type = 'typical'
             self.typical_rebar = typical_rebar
-            min_ratio_area = self.section.width * self.section.thickness * MIN_RATIO
+            min_ratio_area = self.section.width * self.section.thickness * self._min_ratio()
             min_ratio_num = math.ceil(min_ratio_area/self.typical_rebar.get_area())
 
             if arrangement["method"] == "MIN_RATIO":
@@ -78,11 +88,11 @@ class Mesh():
         else: # self.diagram.is_positive() == False
             self.typical_type = 'thermal'
             self.typical_rebar = thermal_rebar
-            min_ratio_area = self.section.width * self.section.thickness * THERMAL_MIN_RATIO
+            min_ratio_area = self.section.width * self.section.thickness * self.code.thermal_min_ratio(self.typical_rebar.fc, self.typical_rebar.fy, self.section.thickness, self.section.effective_thickness)
             rebar_num = math.ceil(min_ratio_area/self.typical_rebar.get_area())
             while True:
                 gap = (self.section.width - 2 * self.side_cover - rebar_num * (thermal_rebar.get_diameter_mm()/1000)) / (rebar_num - 1)
-                if gap < MAX_REBAR_GAP:
+                if gap < self.code.max_gap(self.section.thickness, self.section.effective_thickness):
                     break
                 else:
                     rebar_num += 1
@@ -100,7 +110,38 @@ class Mesh():
         """
         self.additional_rebar = additional_rebar
         self._insert_additional(additional_elimination)
+        self._set_spacing()
         self._theoretical_to_practical()
+
+    def _set_spacing(self) -> None:
+        """gives the clear spacing and cover of the bars to their rebars, which may lengthen Ld.
+        The spacing is taken where the required steel is largest, with the typical rebars and one
+        additional rebar of every row there; it doesn't change when the bars get their lengths."""
+        max_station = self.diagram.get_max_point(self._get_bounds()).station
+        additional_num = sum(1 for piece in self.container.get_pieces()
+                             if piece.theoretical.start <= max_station <= piece.theoretical.end)
+        bars = [self.typical_rebar] * self.typical_rebar_num + [self.additional_rebar] * additional_num
+        width = self.section.width - 2 * self.side_cover
+        gap_num = len(bars) - 1
+        self.clear_spacing = (width - sum(bar.get_diameter_mm()/1000 for bar in bars)) / gap_num if gap_num > 0 else float('inf')
+        cover = self.section.thickness - self.section.effective_thickness # to the centre of the bars
+        self.clear_cover = cover - max(bar.get_diameter_mm() for bar in bars)/2000 if bars else cover
+        self._spaced_rebars = [self.typical_rebar] + ([self.additional_rebar] if additional_num else [])
+        for rebar in self._spaced_rebars:
+            rebar.set_spacing(max(self.clear_spacing, 0), cover - rebar.get_diameter_mm()/2000)
+
+    def get_ld_spacing_warning(self):
+        """the rebars of this level whose Ld is longer because of their clear spacing or cover"""
+        lengthened = [rebar for rebar in self._spaced_rebars if rebar.spacing_factor > 1]
+        if not lengthened:
+            return None
+        return {
+            'gap': round(max(self.clear_spacing, 0), 3),
+            'min_gap': 2 * max(rebar.get_diameter_mm() for rebar in lengthened) / 1000, # 2 db
+            'cover': round(self.clear_cover, 3),
+            'diameters': [rebar.get_diameter_mm() for rebar in lengthened],
+            'ld': [rebar.get_ld() for rebar in lengthened],
+        }
 
     def get_typical_piece(self) -> Piece:
         period = self._get_bounds()
@@ -619,10 +660,11 @@ class Mesh():
 
     def get_max_gap_warning(self):
         max_gap = round(self._get_max_gap(), 3)
-        if max_gap > MAX_REBAR_GAP:
+        limit = self.code.max_gap(self.section.thickness, self.section.effective_thickness)
+        if max_gap > limit:
             return {
                 'gap': max_gap,
-                'max_gap': MAX_REBAR_GAP,
+                'max_gap': limit,
             }
         else:
             return None
@@ -642,7 +684,7 @@ class Mesh():
 
     def get_min_ratio_warning(self):
         if self.typical_type == 'typical':
-            min_ratio_area = self.section.width * self.section.thickness * MIN_RATIO
+            min_ratio_area = self.section.width * self.section.thickness * self._min_ratio()
             min_ratio_num = math.ceil(min_ratio_area/self.typical_rebar.get_area())
             if self.typical_rebar_num < min_ratio_num:
                 return {

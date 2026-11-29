@@ -67,7 +67,10 @@ class Foundation():
             strip.set_additional_rebar(rebar_type, elimination)
 
     def _set_shear_rebar(self, rebar_type: RebarType, shear_elimination: float, number_of_types: int):
-        max_interval = self.input.get_min_thickness()/2
+        max_interval = self.config.code.max_shear_interval(
+            thickness=self.input.get_min_thickness(),
+            effective_depth=min(strip.get_min_effective_depth() for strip in self._strips),
+        )
         shear_rebar = Rebar(rebar_type)
         shear_zones = []
         for strip in self._strips:
@@ -211,6 +214,16 @@ class Foundation():
         self._set_max_gap_warning()
         self._set_min_gap_warning()
         self._set_min_ratio_warning()
+        self._set_ld_spacing_warning()
+
+    def _set_ld_spacing_warning(self) -> None:
+        output = []
+        for strip in self._strips:
+            for level, detail in strip.get_ld_spacing_warning().items():
+                if detail is not None:
+                    output.append({'strip_name': strip.name, 'level': level, 'detail': detail})
+        if output:
+            self.warnings['ld_spacing'] = output
 
     def get_shear_piece_list(self):
         piece_list = []
@@ -243,6 +256,9 @@ class Foundation():
     def run(self, config: Config) -> None:
         self.config = config
         Rebar.special_lengths = config.special_lengths
+        Rebar.code = config.code
+        for strip in self._strips:
+            strip.set_code(config.code)
         self._set_side_cover(config.side_cover)
         self._set_typical_rebar(config.typical_rebar_type, config.thermal_rebar_type, config.typical_arrangement)
         self._set_additional_rebar(config.additional_rebar_type, config.reinfordement_elimination)

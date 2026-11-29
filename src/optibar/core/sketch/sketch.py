@@ -7,6 +7,7 @@ import cairo
 
 from . import setting
 from optibar.core.optimization.cut import optimality_text, pattern_text
+from optibar.core.codes import code_of_output
 
 WIDTH = setting.WIDTH # mm
 HEIGHT = setting.HEIGHT # mm
@@ -90,9 +91,11 @@ class Sketch():
         spec = self.__output["technical_spec"]
         table = []
         table.append(['item', 'value', 'unit'])
+        code = code_of_output(spec)
+        table.append(['design code', code.title, "-"])
         # material
         table.extend([
-            ['f\'c', round(spec["material"]["fc"]), "ton/m^2"],
+            [code.concrete_strength_symbol, round(spec["material"]["fc"]), "ton/m^2"],
             ['fy', round(spec["material"]["fy"]),  "ton/m^2"],
         ])
         # covers

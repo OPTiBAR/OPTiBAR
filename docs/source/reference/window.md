@@ -1,7 +1,7 @@
 The window
 ==========
 
-OPTiBAR has one window: the input file along the top, the settings on the left and the results on the right.
+OPTiBAR has one window: the input file along the top, the settings on the left, the results on the right and a status bar at the bottom.
 The border between the settings and the results can be dragged.
 
 ![The OPTiBAR window with the results of the sample foundation](../_static/images/gui_results.png)
@@ -10,10 +10,11 @@ The border between the settings and the results can be dragged.
 
 | Part | Meaning |
 | --- | --- |
-| Path | The Access file that is loaded. |
-| **Open…** | Chooses an Access file (`.accdb` or `.mdb`) and loads it. |
+| File name and folder | The Access file that is loaded; hover over the name for the full path. |
 | **Reload** | Loads the same file again, for example after exporting it from SAFE again. |
-| Status | The state of the input file, see below. Click it to scroll the report to the input file. |
+| **Open…** | Chooses an Access file (`.accdb` or `.mdb`) and loads it. |
+
+The state of the input file is on the left of the status bar. Click it to scroll the report to the input file.
 
 | Status | Meaning |
 | --- | --- |
@@ -29,16 +30,18 @@ Loading a file, or failing to load one, clears the results. **Calculate** is ava
 
 ## Settings
 
-The left side holds the **Type of Request**, the settings in three pages, **Basic**, **Special Lengths** and **Strips**, see [Settings](settings.md), and **Calculate**.
-While a calculation runs, **Calculate** turns into **Stop**, and the status line and progress bar next to it show its progress.
+The left side holds the **Type of request**, the settings in three pages, **Basic**, **Special Lengths** and **Strips**, see [Settings](settings.md), and **Calculate**.
+Hover over the name of a setting for a short description.
+While a calculation runs, **Calculate** turns into **Stop**, and the right of the status bar shows its progress: **Running**, then **Finished**, **Stopped** or **Failed**.
 
 ## Results
 
-The buttons above the report save the results, see [Outputs](outputs.md): **Save Results** and **Export…** after any calculation, **PDF Drawing** and **DXF Drawing** after a computation, and **Diagram** with **Total** or **Additional** after an analysis.
+The buttons next to the title save the results, see [Outputs](outputs.md): **Save** and **Export tables…** after any calculation, **PDF drawing** and **DXF drawing** after a computation, and **Mass diagram** after an analysis. The mass diagram opens in its own window, with a choice of **Total** or **Additional** mass.
 
-The **Report** box shows the input file at the top, and the results of the last calculation below it: the mass summary, the cutting plans and the warnings.
+After a computation, a row of cards gives the main numbers: the total steel with the shear rebars in it, the typical and the additional rebars, and the waste of the cutting plans.
+The report below them shows the input file at the top, and the results of the last calculation below it: the mass summary, the cutting plans and the warnings.
 
-When a setting changes after a calculation, a warning above the report says the results are out of date.
+When a setting changes after a calculation, a warning under the title says the results are out of date.
 The results stay readable; press **Calculate** to update them. The warning goes away when the settings are the same as those of the results again.
 
 ![The warning that the results are out of date](../_static/images/gui_stale.png)

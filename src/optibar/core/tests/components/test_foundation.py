@@ -56,7 +56,7 @@ class TestFoundation():
         assert len(lengths) <= foundation.config.total_type_number
 
     def test_warnings(self, foundation: Foundation):
-        assert set(foundation.warnings) <= {'min_gap', 'max_gap', 'min_ratio', 'excess_stack'}
+        assert set(foundation.warnings) <= {'min_gap', 'max_gap', 'min_ratio', 'excess_stack', 'ld_spacing'}
 
 
 def test_not_enough_types(input_interpreter: InputInterpreter, config_dict):

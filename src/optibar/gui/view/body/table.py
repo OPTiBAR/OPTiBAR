@@ -4,7 +4,7 @@ from typing import List
 import tkinter.messagebox as messagebox
 from optibar.gui.view.utils.common import IntCombo
 from optibar.gui.view.utils.styles import palette
-from optibar.gui.setting import REBAR_LIST
+from optibar.core.codes import get_code
 
 
 class Excel(ttk.Frame):
@@ -59,7 +59,7 @@ class Excel(ttk.Frame):
         self.number_label = ttk.Label(form, text='Number', anchor='w')
         self.diameter_label = ttk.Label(form, text='Ø', anchor='w')
         self.number_entry = ttk.Entry(form, width=6,  textvariable=self.number_var)
-        self.diameter_combo = IntCombo(form, REBAR_LIST)
+        self.diameter_combo = IntCombo(form, get_code().bar_sizes)
         self.diameter_combo.configure(width=5)
         self.diameter_combo.set_value(20)
         self.set_button = ttk.Button(form, text='Set', command=self.on_enter, style='Accent.TButton')
@@ -86,6 +86,13 @@ class Excel(ttk.Frame):
 
     def _apply_colors(self, *args) -> None:
         self.tree.tag_configure('oddrow', background=palette()['stripe'])
+
+    def set_bar_sizes(self, bar_sizes) -> None:
+        """offers the given diameters only"""
+        self.diameter_combo.set_values(bar_sizes)
+        value = self.diameter_combo.get_value()
+        if value not in bar_sizes:
+            self.diameter_combo.set_value(min(bar_sizes, key=lambda size: (abs(size - value), -size)))
 
     def set_labels(self, labels: List[str]):
         labels = sorted(labels)

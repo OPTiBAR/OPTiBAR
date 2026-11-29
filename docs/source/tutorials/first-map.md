@@ -21,9 +21,9 @@ The OPTiBAR window opens. Along the top is the input file; below it, the setting
 The sample is a mat foundation designed in SAFE 2016 and exported to Microsoft Access.
 It is in the repository at `src/optibar/core/tests/parser/data_files/tonf_m.accdb`.
 
-Press **Open…** next to **Input file**, and choose `tonf_m.accdb`. OPTiBAR loads it right away.
+Press **Open…** at the top right, and choose `tonf_m.accdb`. OPTiBAR loads it right away.
 
-Next to the buttons, the status says **✓ Loaded**, and the **Report** box on the right says the file was parsed successfully.
+The name of the file appears along the top, the status bar at the bottom left says **✓ Loaded**, and the report on the right says the file was parsed successfully.
 
 ![The window after loading the sample](../_static/images/gui_loaded.png)
 
@@ -32,13 +32,12 @@ Next to the buttons, the status says **✓ Loaded**, and the **Report** box on t
 The settings on the left are already filled in with their defaults; leave them as they are.
 
 Press **Calculate**, at the bottom left.
-The button turns into **Stop** and the status line next to it says **Status: Running**.
-After a few seconds it says **Status: Finished**, and the button says **Calculate** again.
+The button turns into **Stop** and the status bar at the bottom right says **Running**.
+After a few seconds it says **Finished**, and the button says **Calculate** again.
 
 ## 4. Look at the results
 
-The results appear in the **Report** box on the right, below the input file.
-They start with the **Mass Summary**: about 9.6 tons of rebars for the sample, of which 4.6 tons are additional rebars.
+The results appear on the right. A row of cards gives the main numbers, and the report below them, after the input file, starts with the **Mass Summary**: about 9.6 tons of rebars for the sample, of which 4.6 tons are additional rebars.
 Below it are the **Cutting Plans**, with the number of 12 m stock bars of each diameter, whether that number is proven optimal, and the waste.
 
 ![The window with the results](../_static/images/gui_results.png)
@@ -57,7 +56,7 @@ The **Total** setting allowed 20 different lengths of additional rebars, but thi
 
 ## 5. Save the drawing
 
-Press **DXF Drawing**, above the report, and save the file as `sample.dxf`.
+Press **DXF drawing**, above the results, and save the file as `sample.dxf`.
 Open it in any CAD program, for example AutoCAD, BricsCAD or a free DXF viewer.
 
 You see a row of sheets with the foundation plan.

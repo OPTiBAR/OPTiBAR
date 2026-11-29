@@ -107,7 +107,8 @@ $L_d$ is rounded up to 1 cm and the overlap length to 5 cm.
 The bend length is $13.7\,d_b$ for 90° hooks and $11\,d_b$ for the 135° hooks of shear rebars, rounded up to 5 cm, for every code.
 $13.7\,d_b$ is about the developed length of the 90° standard hook of ACI 318 (25.3.1): a $12\,d_b$ straight extension after a bend with an inside diameter of $6\,d_b$.
 
-All of them can be changed on the **Special Lengths** page, for example when closely spaced bars or shear rebars call for longer lengths; see [Adjust the detailing of a project](../how-to/adjust-detailing.md).
+All of them can be changed on the **Special Lengths** page, for example when shear rebars call for longer lengths; see [Adjust the detailing of a project](../how-to/adjust-detailing.md).
+As long as the page holds the calculated values, OPTiBAR applies the design code itself; once a value is changed, the whole table is used as it is.
 The drawing lists the overlap lengths used in its tables.
 
 (design-codes)=
@@ -147,20 +148,20 @@ $$
 | Clear spacing at least $2\,d_b$ and clear cover at least $d_b$ | 2.1 | 1.7 |
 | Other cases | 1.4 | 1.1 |
 
-OPTiBAR takes the clear spacing of each strip and level where the required steel is largest, with the typical rebars and the additional rebars there, and the clear cover from the cover of SAFE, which is to the centre of the bars.
-A mat has no stirrups throughout $L_d$, so the shorter case of table 25.4.2.3 for a clear spacing of $d_b$ with minimum stirrups is not used.
-The longer $L_d$ applies to all the rebars of that level, and their overlaps, and the report lists those levels under **Longer Ld**.
-The drawing table of special lengths gives the $L_d$ of the first case.
-
 with $f_y$ and $f'_c$ in MPa and the factors of table 25.4.2.5:
 
 * $\psi_t = 1.3$ for top bars, which have more than 300 mm of fresh concrete below them, and $1.0$ for bottom bars;
 * $\psi_g = 1.0$ up to Grade 420, $1.15$ for Grade 550 and $1.3$ for Grade 690. A yield strength between two grades takes the higher grade, so $f_y = 500$ MPa gets $1.15$.
 
+OPTiBAR takes the clear spacing of each strip and level where the required steel is largest, with the typical rebars and the additional rebars there, and the clear cover from the cover of SAFE, which is to the centre of the bars.
+A mat has no stirrups throughout $L_d$, so the shorter case of table 25.4.2.3 for a clear spacing of $d_b$ with minimum stirrups is not used.
+The longer $L_d$ applies to all the rebars of that level, and their overlaps, and the report lists those levels under **Longer Ld**.
+The drawing table of special lengths gives the $L_d$ of the first case.
+
 The overlap length is $\max(1.3\,L_d,\ 300\ \text{mm})$, a Class B splice (table 25.5.2.1).
 ACI 318 computes it from $L_d$ without its 300 mm minimum; OPTiBAR uses $L_d$ with the minimum, which makes the overlap a few centimetres longer for small bars in strong concrete.
 
-With special lengths set on the **Special Lengths** page, OPTiBAR uses them as they are, whatever the spacing.
+Once a value on the **Special Lengths** page is changed, OPTiBAR uses the lengths of the page as they are, whatever the spacing.
 
 The shear rebars are spaced at most $d/2$ (table 8.7.6.3).
 

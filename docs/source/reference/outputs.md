@@ -3,7 +3,7 @@ Outputs
 
 ## DXF drawing
 
-**DXF Drawing** saves the detailing map as a DXF file in meters. It opens in AutoCAD, AutoCAD LT, BricsCAD and free DXF viewers, and can be saved as DWG from any of them.
+**DXF drawing** saves the detailing map as a DXF file in meters. It opens in AutoCAD, AutoCAD LT, BricsCAD and free DXF viewers, and can be saved as DWG from any of them.
 
 The drawing is laid out in model space as a row of sheets, each with the foundation plan, grids, grid dimensions and columns:
 
@@ -49,16 +49,16 @@ Each row is a cutting pattern with the number of bars to cut that way, the piece
 
 The plans use as few stock bars as possible, and every piece is cut exactly as many times as needed. They are solved exactly with an arc-flow integer program, which proves that no plan uses fewer bars. Its linear relaxation is solved first, and the number of bars it gives, rounded up, is a lower bound that is nearly always the optimum, so the integer program can stop as soon as it reaches it.
 
-The line under each sheet gives the number of bars, whether the plan is proven optimal, and the waste. If the time limit stopped the solver before the proof, it says "not proven optimal" with the fewest bars any plan could use. The PDF drawing and the Report show the same.
+The line under each sheet gives the number of bars, whether the plan is proven optimal, and the waste. If the time limit stopped the solver before the proof, it says "not proven optimal" with the fewest bars any plan could use. The PDF drawing and the report show the same.
 
 ## PDF drawing
 
-**PDF Drawing** saves an A4 sketch: one page per strip with its top and bottom additional rebars, followed by the mass summary, the technical specifications, the piece lists and the cutting plans. It is meant for a quick check, the DXF is the detailing map.
+**PDF drawing** saves an A4 sketch: one page per strip with its top and bottom additional rebars, followed by the mass summary, the technical specifications, the piece lists and the cutting plans. It is meant for a quick check, the DXF is the detailing map.
 
 (results-file)=
 ## Results file and summary
 
-**Save Results** writes two files, for example `foundation_calculation.json` and `foundation_calculation_summary.txt`.
+**Save** writes two files, for example `foundation_calculation.json` and `foundation_calculation_summary.txt`.
 
 The **summary** is the text of the Report box, headed by the input file and the main settings, and ends with every pattern of the cutting plans. It is meant for reading and for attaching to a report.
 
@@ -93,7 +93,7 @@ For an analysis, `result` is a list with the `data` part of every combination, o
 (exported-tables)=
 ## Exported tables
 
-**Export…** saves the results as tables, for a spreadsheet or another program. The file type sets the format:
+**Export tables…** saves the results as tables, for a spreadsheet or another program. The file type sets the format:
 
 - **Excel workbook** (`.xlsx`): a sheet per table, with the headers frozen and filters on. It also opens in Google Sheets and LibreOffice Calc.
 - **CSV files** (`.zip`): a zip with a CSV file per table, numbered in the order below, for example `02_mass_summary.csv`. The files are UTF-8, so Excel shows Ø and ³ correctly.

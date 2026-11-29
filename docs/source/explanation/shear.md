@@ -28,7 +28,7 @@ The designed algorithm for placing shear reinforcement is as follows:
 Choosing the shear types
 ------------------------
 
-The number of shear types in the foundation is set by **Number of Types, Shear**.
+The number of shear types in the foundation is set by **Number of length types, Shear**.
 Sort the distinct required densities of the zones, $\rho_1 < \rho_2 < \ldots < \rho_n$, and let $\ell_i$ be the total length of the zones with density $\rho_i$.
 If $\rho_k$ is a selected density, every zone with a density between the previous selected density and $\rho_k$ gets the type of $\rho_k$.
 The steel used is $\sum_i \ell_i \rho_{s(i)}$, where $\rho_{s(i)}$ is the selected density zone $i$ is assigned to.

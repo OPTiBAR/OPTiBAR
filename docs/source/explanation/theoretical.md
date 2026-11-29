@@ -6,9 +6,7 @@ Note that this algorithm is only applicable when all the pieces obtained in one 
 
 In regions where a concrete column is present, it is sufficient to satisfy the required steel on each of the two faces of the column: the required steel diagram is replaced by a straight line between the faces, see [Columns](../reference/detailing-rules.md#columns).
 
-```{warning}
-The code clause for this rule is not documented yet.
-```
+ACI 318-19 permits this for shallow foundations (13.2.7.1).
 
 The required steel diagram is corrected at the columns with the following algorithm (`Diagram.linearize_period`). The column sides come from the column sizes, see [Columns](../reference/detailing-rules.md#columns).
 

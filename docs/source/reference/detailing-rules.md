@@ -30,7 +30,8 @@ Bars are added until the clear spacing is less than the maximum spacing of the d
 
 ```{warning}
 The 35 cm spacing limit of ACI 318 is a fixed value in OPTiBAR, not derived from the code.
-ACI 318-19 limits the spacing of shrinkage and temperature reinforcement to $\min(5h,\ 45\ \text{cm})$ (24.4.3.3), which is larger for any mat.
+ACI 318-19 designs mat foundations as two-way slabs (13.3.4.1), whose bars may be spaced up to $\min(2h,\ 45\ \text{cm})$ at critical sections and $\min(3h,\ 45\ \text{cm})$ elsewhere (8.7.2.2).
+For any mat thicker than 17.5 cm, 35 cm is the stricter limit.
 ```
 
 (typical-rebars)=
@@ -73,8 +74,9 @@ Extending a bar can let the next bar of the stack be shorter, so OPTiBAR chooses
 
 ```{warning}
 OPTiBAR extends bars past the end of their theoretical length by $d$ only.
-ACI 318 (7.7.3.3 for one-way slabs, 8.7.4.1 for two-way slabs) and IS 456 (26.2.3.1) ask for at least the larger of $d$ and $12 d_b$, which is longer for bars thicker than $d/12$.
+ACI 318 (7.7.3.3, for one-way slabs) and IS 456 (26.2.3.1) ask for at least the larger of $d$ and $12 d_b$, which is longer for bars thicker than $d/12$.
 Check this for thin foundations with large bars.
+For two-way slabs, which include mat foundations (13.3.4.1), ACI 318 also gives minimum bar extensions as fractions of the clear span (8.7.4.1.3, figure 8.7.4.1.3); OPTiBAR does not check them.
 ```
 
 At last, the required lengths are rounded, unified and reduced to the numbers of length types you allow, which gives the **practical** lengths, see [Practical Length](../explanation/practical.md).
@@ -92,9 +94,8 @@ Between the faces of a column, the required steel diagram is replaced by a strai
 So the steel needed under the column is the steel needed at its faces, and the peak of SAFE's diagram inside the column is not used.
 The same is done for the factored moment diagram, see [Resistant Moment](../explanation/moment.md).
 
-```{warning}
-The code clause for taking the steel at the column faces is not documented yet.
-```
+ACI 318 permits the factored moment of a shallow foundation to be taken at the face of a column or pedestal (13.2.7.1, table 13.2.7.1); bars are developed from the same sections (13.2.8.3).
+For a column on a steel base plate, the critical section is halfway between the column face and the edge of the plate, which OPTiBAR does not model.
 
 (special-lengths)=
 Special lengths
@@ -103,6 +104,7 @@ Special lengths
 The development length $L_d$ and the overlap length are calculated from the concrete and steel of the SAFE model with the expressions of the design code, see [Design codes](#design-codes).
 $L_d$ is rounded up to 1 cm and the overlap length to 5 cm.
 The bend length is $13.7\,d_b$ for 90° hooks and $11\,d_b$ for the 135° hooks of shear rebars, rounded up to 5 cm, for every code.
+$13.7\,d_b$ is about the developed length of the 90° standard hook of ACI 318 (25.3.1): a $12\,d_b$ straight extension after a bend with an inside diameter of $6\,d_b$.
 
 All of them can be changed on the **Special Lengths** page, for example when closely spaced bars or shear rebars call for longer lengths; see [Adjust the detailing of a project](../how-to/adjust-detailing.md).
 The drawing lists the overlap lengths used in its tables.
@@ -119,10 +121,10 @@ Choose the same code as in SAFE.
 | Concrete strength read from SAFE | $f'_c$, cylinder strength | $f_{ck}$, cube strength; at least M20 | $f_{ck}$, cylinder strength; C12/15 to C90/105 |
 | Development length $L_d$ | see [ACI 318](#aci-318) | see [IS 456](#is-456) | see [Eurocode 2](#eurocode-2) |
 | Top bars | $L_d$ times $\psi_t = 1.3$ | same $L_d$ as bottom bars | $L_d$ divided by $\eta_1 = 0.7$ |
-| Overlap length | $1.3\,L_d$, Class B splice (25.5.2.1) | $\max(L_d,\ 30\,d_b)$ (26.2.5.1) | $\max(1.5\,L_d,\ 15\,d_b,\ 20\ \text{cm})$ (8.7.3) |
-| Minimum steel ratio $\rho_{min}$ | 0.0018 of $b\,h$ (24.4.3.2) | 0.0012, or 0.0015 for mild steel (26.5.2.1) | $\max(0.26\,f_{ctm}/f_{yk},\ 0.0013)$ of $b\,d$ (9.2.1.1) |
+| Overlap length | $\max(1.3\,L_d,\ 30\ \text{cm})$, Class B splice (25.5.2.1) | $\max(L_d,\ 30\,d_b)$ (26.2.5.1) | $\max(1.5\,L_d,\ 15\,d_b,\ 20\ \text{cm})$ (8.7.3) |
+| Minimum steel ratio $\rho_{min}$ | 0.0018 of $b\,h$ (13.3.4.4, 8.6.1.1) | 0.0012, or 0.0015 for mild steel (26.5.2.1) | $\max(0.26\,f_{ctm}/f_{yk},\ 0.0013)$ of $b\,d$ (9.2.1.1) |
 | Maximum clear spacing of the bars | 35 cm, no clause, see [Thermal rebars](#thermal-rebars) | $\min(3d,\ 30\ \text{cm})$ (26.3.3) | $\min(3h,\ 40\ \text{cm})$ (9.3.1.1) |
-| Maximum spacing of the shear rebars | $h/2$ | $\min(0.75\,d,\ 30\ \text{cm})$ (26.5.1.5) | $0.75\,d$ (9.3.2) |
+| Maximum spacing of the shear rebars | $h/2$, see the warning in [ACI 318](#aci-318) | $\min(0.75\,d,\ 30\ \text{cm})$ (26.5.1.5) | $0.75\,d$ (9.3.2) |
 | Bar sizes (mm) | 8, 10, 12, 14, 16, 18, 20, 22, 25, 28, 32 | 8, 10, 12, 16, 20, 25, 28, 32, 36, 40 | 8, 10, 12, 14, 16, 20, 25, 28, 32, 40 |
 
 Here $h$ is the thinnest foundation thickness and $d$ the effective depth: of the level for the bar spacing, the smallest of the foundation for the shear rebars.
@@ -130,22 +132,34 @@ Here $h$ is the thinnest foundation thickness and $d$ the effective depth: of th
 (aci-318)=
 ### ACI 318
 
-The clause numbers are those of ACI 318-19.
-The simplified expressions for deformed bars in tension (25.4.2.3), with $\psi_e = \lambda = 1$:
+The clause numbers are those of ACI 318-19; they are the same in ACI 318-25.
+A mat foundation is designed and detailed as a two-way slab (13.3.4.1), with the development and splices of chapter 25 (13.2.8.1).
+
+The development length of deformed bars in tension (25.4.2.1, 25.4.2.3), for bars with a clear spacing and a clear cover of at least $d_b$, with $\psi_e = \lambda = 1$:
 
 $$
-  L_d = \left\{
+  L_d = \max\left\{\, \frac{f_y\,\psi_t\,\psi_g}{C\,\sqrt{f'_c}}\, d_b,\ 300\ \text{mm} \,\right\},
+  \qquad C = \left\{
   \begin{array}{lr}
-  \dfrac{f_y\,\psi_t}{2.1\,\sqrt{f'_c}}\, d_b, & d_b < 20\ \text{mm} \\[2ex]
-  \dfrac{f_y\,\psi_t}{1.7\,\sqrt{f'_c}}\, d_b, & d_b \geq 20\ \text{mm}
+  2.1, & d_b < 20\ \text{mm} \\
+  1.7, & d_b \geq 20\ \text{mm}
   \end{array}
   \right.
 $$
 
-with $f_y$ and $f'_c$ in MPa, $\psi_t = 1.3$ for top bars and $1.0$ for bottom bars.
+with $f_y$ and $f'_c$ in MPa and the factors of table 25.4.2.5:
+
+* $\psi_t = 1.3$ for top bars, which have more than 300 mm of fresh concrete below them, and $1.0$ for bottom bars;
+* $\psi_g = 1.0$ up to Grade 420, $1.15$ for Grade 550 and $1.3$ for Grade 690. A yield strength between two grades takes the higher grade, so $f_y = 500$ MPa gets $1.15$.
+
+The overlap length is $\max(1.3\,L_d,\ 300\ \text{mm})$, a Class B splice (table 25.5.2.1).
+ACI 318 computes it from $L_d$ without its 300 mm minimum; OPTiBAR uses $L_d$ with the minimum, which makes the overlap a few centimetres longer for small bars in strong concrete.
 
 ```{warning}
-ACI 318 limits the spacing of shear rebars to $d/2$; OPTiBAR uses $h/2$, which is slightly larger.
+OPTiBAR does not apply these parts of the ACI 318 rules:
+
+* the longer $L_d$ for bars with a clear spacing or a clear cover less than $d_b$ (table 25.4.2.3);
+* the shear rebar spacing of $d/2$ (table 8.7.6.3): OPTiBAR uses $h/2$, which is slightly larger.
 ```
 
 (is-456)=

@@ -23,7 +23,7 @@ Additional rebars are drawn in two colors, so the drawing is easier to check:
 - **Blue** (layers `Additional Rebar Top` and `Additional Rebar Bottom`): each bar is a stack of its own.
   Neighbouring bars can overlap, because their practical lengths are longer than their required lengths, but they don't need an overlap length there.
 - **Magenta** (layer `continuous Rebar`): one bar longer than the 12 m stock length, made of several pieces.
-  Where these pieces overlap, the overlap is the overlap length of the bar, 1.3 times its development length.
+  Where these pieces overlap, the overlap is the overlap length of the bar, from its development length with the rule of the design code, see [Design codes](detailing-rules.md#design-codes).
 
 ![Blue bars are separate stacks; the magenta bar is longer than 12 m and spliced](../_static/images/dxf_splice_colors.svg)
 

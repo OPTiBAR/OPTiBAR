@@ -4,6 +4,7 @@ import pathlib
 import pytest
 
 from optibar.core.codes import CODES, DEFAULT_CODE, get_code, ACI318, IS456, EC2
+from optibar.core.codes.aci318 import grade_factor
 from optibar.core.codes.ec2 import fctm, bond_strength
 from optibar.core.codes.is456 import design_bond_stress
 from optibar.core.components.config import Config
@@ -70,8 +71,32 @@ class TestACI318:
         with pytest.raises(ValueError):
             self.code.ld(fc, fy, 16, "middle")
 
+    def test_grade_factor(self):
+        # table 25.4.2.5: psi_g 1.0 up to Grade 420, 1.15 for Grade 550, 1.3 for Grade 690
+        assert grade_factor(400) == 1.0
+        assert grade_factor(420) == grade_factor(420.4) == 1.0 # a grade converted from other units
+        assert grade_factor(500) == grade_factor(550) == 1.15 # between two grades: the higher one
+        assert grade_factor(600) == grade_factor(690) == 1.3
+
+    def test_ld_grade_550(self):
+        # 16*500*1.15/(2.1*sqrt(30)) = 799.9 mm
+        assert self.code.ld(30 * MPA, 500 * MPA, 16, "bottom") == 0.80
+
+    def test_min_ld(self):
+        # 25.4.2.1(b): 8*400/(2.1*sqrt(30)) = 278.2 mm < 300 mm; top x1.3 = 361.7 mm
+        fc, fy = 30 * MPA, 400 * MPA
+        assert self.code.ld(fc, fy, 8, "bottom") == 0.30
+        assert self.code.ld(fc, fy, 8, "top") == 0.37
+
     def test_overlap(self):
         assert self.code.overlap(0.56, 16) == 0.75 # 1.3 * 0.56 = 0.728
+        assert self.code.overlap(0.20, 8) == 0.30 # table 25.5.2.1: at least 300 mm
+        assert self.code.overlap(0.30, 8) == 0.40 # 0.39
+
+    def test_derived_lengths_minimum(self):
+        # an Ld typed on the Special Lengths page: the top Ld derived from it is at least 300 mm too
+        lengths = self.code.derived_lengths(8, 0.20)
+        assert lengths == {"ld_top": 0.30, "overlap_bottom": 0.30, "overlap_top": 0.35} # 1.3*0.26 = 0.338
 
     def test_rules(self):
         assert self.code.min_ratio(30 * MPA, 400 * MPA, 1.0, 0.9) == 0.0018

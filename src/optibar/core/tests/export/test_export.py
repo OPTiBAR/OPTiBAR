@@ -8,7 +8,7 @@ import pytest
 from openpyxl import load_workbook
 
 from optibar.core.export import FORMATS, export, prepare
-from optibar.core.export.tables import WASTE_LABEL, bar_mass_kg
+from optibar.core.export.tables import WASTE_LABEL, _warnings, bar_mass_kg
 from optibar.core.run import run_calculation
 
 DATA_PATH = pathlib.Path(__file__).parent.parent.joinpath('data_files', 'parsed_data.json')
@@ -115,6 +115,15 @@ class TestPrepare():
     def test_warnings(self, tables, output):
         warnings = output.get('warnings', {})
         assert len(tables['Warnings'].rows) == sum(len(w) for w in warnings.values())
+
+    def test_ratio_warning_of_the_code(self):
+        """the ratio warning names the minimum steel of the design code of the result"""
+        warning = {'min_ratio': [{'strip_name': 'CSA1', 'level': 'top', 'detail': {'num': 10, 'min_num': 12}}]}
+        mpa = 1000 / 9.81
+        spec = {'code': {'name': 'IS456'}, 'material': {'fc': 25 * mpa, 'fy': 415 * mpa}}
+        assert _warnings(warning, spec).rows[0][0] == 'Ratio (0.0012)'
+        spec = {'material': {'fc': 30 * mpa, 'fy': 400 * mpa}} # saved before the codes: ACI 318
+        assert _warnings(warning, spec).rows[0][0] == 'Ratio (0.0018)'
 
     def test_settings_of_the_app(self, output):
         """the app's settings have tuples and lists of exceptions; every value comes out plain"""

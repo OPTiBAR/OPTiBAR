@@ -54,6 +54,11 @@ In that case, and when the spacing is out of range, OPTiBAR places the bars and 
 The values and clauses of the minimum ratio and the spacing limits of each code are given in [Design codes](#design-codes).
 The 35 cm maximum spacing of ACI 318 has no clause, see [Thermal rebars](#thermal-rebars).
 
+```{warning}
+Known bug: the strip width that sets the number of typical rebars is the median of the widths SAFE gives at the stations of the strip. Where a strip runs outside the foundation, SAFE gives a width of zero there, so a strip that lies outside the foundation for more than half of its stations gets no typical rebars, without a warning, and its piece lists have rows of zero pieces.
+Check the typical rebars of such strips, or set their number on the **Strips** page.
+```
+
 (additional-rebars)=
 Additional rebars
 -----------------

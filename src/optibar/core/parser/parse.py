@@ -2,7 +2,7 @@ from __future__ import annotations
 from functools import lru_cache
 from typing import Dict, Union, List, Tuple, Set
 from .source import TableSource, AccessSource, MemorySource, has_access_driver
-from .errors import TableMissingError
+from .errors import TableMissingError, NoStripsError
 
 __all__ = ['V16Parser', 'TableSource', 'AccessSource', 'MemorySource', 'has_access_driver']
 
@@ -494,6 +494,11 @@ class V16Parser():
         flexural_dict = self._extract_flexural_shear_data()
         geometry_dict = self._extract_strip_geometry()
         prop_dict = self._get_strip_prop()
+        if not geometry_dict:
+            raise NoStripsError()
+        undesigned = [strip for strip in geometry_dict if strip not in flexural_dict]
+        if undesigned:
+            raise NoStripsError(undesigned)
         data_list = []
         for strip in geometry_dict:
             strip_dict = {"name": strip}

@@ -129,6 +129,14 @@ uv run pytest src/optibar/gui/tests
 
 The parser tests are skipped when the Microsoft Access ODBC driver is not installed.
 
+SAFE models that must not be published, such as those of customers, stay out of the repository. To test with them,
+set `OPTIBAR_MODELS` to their folder: every `.accdb` and `.mdb` file in it must load and detail with each design code,
+or be refused with the message the app shows.
+
+```bash
+OPTIBAR_MODELS="/path/to/models" uv run pytest src/optibar/core/tests/models -W error
+```
+
 ## 📄 License
 
 OPTiBAR is dual-licensed. You can use it under either of these:

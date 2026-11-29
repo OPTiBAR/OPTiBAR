@@ -4,7 +4,7 @@ import pathlib
 import pytest
 from optibar.core.parser.parse import V16Parser, has_access_driver
 from optibar.core.parser.source import MemorySource, AccessSource
-from optibar.core.parser.errors import TableMissingError
+from optibar.core.parser.errors import NoStripsError, TableMissingError
 from test_parse import validate_foundation, grid_data
 
 DATA_PATH = pathlib.Path(__file__).parent.joinpath('data_files')
@@ -46,6 +46,20 @@ class TestMemorySource():
             V16Parser(MemorySource(tables)).get_foundation()
         assert err.value.table_name == 'Concrete Slab Design 01 - Flexural And Shear Data'
         assert 'DESIGN RESULTS' in err.value.message
+
+    def test_no_strips(self, tables):
+        tables['Object Geometry - Design Strips'] = []
+        with pytest.raises(NoStripsError) as err:
+            V16Parser(MemorySource(tables)).get_foundation()
+        assert err.value.strips == []
+        assert 'no design strips' in err.value.message
+
+    def test_strips_without_design(self, tables):
+        tables['Concrete Slab Design 01 - Flexural And Shear Data'] = []
+        with pytest.raises(NoStripsError) as err:
+            V16Parser(MemorySource(tables)).get_foundation()
+        assert len(err.value.strips) == 3
+        assert 'no design results' in err.value.message
 
 
 @requires_driver

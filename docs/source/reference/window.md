@@ -23,6 +23,7 @@ The state of the input file is on the left of the status bar. Click it to scroll
 | ✓ Loaded | The file is loaded; the calculation can start. |
 | ⚠ Loaded with … warnings | The file is loaded, with warnings in the report, for example more than one concrete material. |
 | ✗ Not loaded: a table is missing | The export doesn't have a table OPTiBAR needs; the report names it, see [SAFE input](safe-input.md). |
+| ✗ Not loaded: no designed strips | The model has no design strips, or they have no design results; draw the strips in SAFE, run the design and export again. |
 | ✗ Not loaded: the file could not be read | The file is not a SAFE export OPTiBAR can read. |
 | ✗ Access ODBC driver missing | The Microsoft Access ODBC driver is not installed; the report links to its download page, see [Install OPTiBAR](../how-to/install.md). |
 

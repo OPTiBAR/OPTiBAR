@@ -505,3 +505,11 @@ class TestEffectiveDiagram():
 
         
         
+
+@pytest.mark.filterwarnings('error')
+def test_resistance_without_bars(mesh, rebar):
+    """where a strip has no bars, for example where it runs outside the slab and has zero width, the
+    resisting moment is zero, without a division by zero"""
+    mesh.set_typical_rebar(rebar, rebar, {"method": "COUNT", "value": 0})
+    diagram = mesh.get_resistance_moment_diagram([1.0] * 10, list(range(10)), rebar.fy, rebar.fc)
+    assert all(value == 0 for value in diagram.get_values())

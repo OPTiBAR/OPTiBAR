@@ -43,6 +43,26 @@ class TableMissingError(Exception):
         self.message = message
         super().__init__(self.message)
 
+class NoStripsError(Exception):
+    """Exception raised when the model has no design strips, or its strips have no design results.
+
+    Attributes:
+        strips -- the strips without design results; empty when the model has no strips
+        message -- explanation of the error
+    """
+    def __init__(self, strips=()):
+        self.strips = list(strips)
+        if self.strips:
+            names = ', '.join(self.strips[:5]) + (', ...' if len(self.strips) > 5 else '')
+            message = (f"The design strips {names} have no design results. "
+                       "Run the design in CSI SAFE and export the access file again.")
+        else:
+            message = ("The model has no design strips. "
+                       "Draw the design strips in CSI SAFE, run the design and export the access file again.")
+        self.message = message
+        super().__init__(self.message)
+
+
 class MultipleMaterialError(Exception):
     """Exception raised when using two different material
 

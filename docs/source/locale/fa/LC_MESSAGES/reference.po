@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-29 19:34+0100\n"
+"POT-Creation-Date: 2026-11-29 22:28+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: fa\n"
@@ -577,7 +577,7 @@ msgid "The **JSON file** holds everything needed to reproduce or post-process th
 msgstr "**فایل JSON** همهٔ آنچه برای بازتولید یا پردازش بعدی نتیجه لازم است را در خود دارد:"
 
 #: ../../source/reference/outputs.md:67 ../../source/reference/outputs.md:81
-#: ../../source/reference/window.md:51
+#: ../../source/reference/window.md:52
 msgid "Key"
 msgstr "کلید"
 
@@ -684,7 +684,7 @@ msgid "Table"
 msgstr "جدول"
 
 #: ../../source/reference/outputs.md:107 ../../source/reference/settings.md:1
-#: ../../source/reference/window.md:31
+#: ../../source/reference/window.md:32
 msgid "Settings"
 msgstr "تنظیمات"
 
@@ -1259,6 +1259,14 @@ msgid "The export doesn't have a table OPTiBAR needs; the report names it, see [
 msgstr "خروجی جدولی را که OPTiBAR نیاز دارد ندارد؛ گزارش نام آن را می‌گوید؛ [ورودی SAFE](safe-input.md) را ببینید."
 
 #: ../../source/reference/window.md:25
+msgid "✗ Not loaded: no designed strips"
+msgstr "✗ Not loaded: no designed strips"
+
+#: ../../source/reference/window.md:25
+msgid "The model has no design strips, or they have no design results; draw the strips in SAFE, run the design and export again."
+msgstr "مدل هیچ نوار طراحی ندارد، یا نوارهای آن نتیجهٔ طراحی ندارند؛ نوارها را در SAFE رسم کنید، طراحی را اجرا کنید و دوباره خروجی بگیرید."
+
+#: ../../source/reference/window.md:25
 msgid "✗ Not loaded: the file could not be read"
 msgstr "✗ Not loaded: the file could not be read"
 
@@ -1274,87 +1282,87 @@ msgstr "✗ Access ODBC driver missing"
 msgid "The Microsoft Access ODBC driver is not installed; the report links to its download page, see [Install OPTiBAR](../how-to/install.md)."
 msgstr "درایور Microsoft Access ODBC نصب نیست؛ گزارش به صفحهٔ دانلود آن پیوند می‌دهد؛ [نصب OPTiBAR](../how-to/install.md) را ببینید."
 
-#: ../../source/reference/window.md:29
+#: ../../source/reference/window.md:30
 msgid "Loading a file, or failing to load one, clears the results. **Calculate** is available only while a file is loaded."
 msgstr "بارگذاری یک فایل، یا ناموفق بودن آن، نتایج را پاک می‌کند. **Calculate** فقط وقتی فایلی بارگذاری شده باشد در دسترس است."
 
-#: ../../source/reference/window.md:33
+#: ../../source/reference/window.md:34
 msgid "The left side holds the **Type of request**, the settings in three pages, **Basic**, **Special Lengths** and **Strips**, see [Settings](settings.md), and **Calculate**. Hover over the name of a setting for a short description. While a calculation runs, **Calculate** turns into **Stop**, and the right of the status bar shows its progress: **Running**, then **Finished**, **Stopped** or **Failed**."
 msgstr "سمت چپ شامل **Type of request**، تنظیمات در سه صفحهٔ **Basic**، **Special Lengths** و **Strips** ([تنظیمات](settings.md) را ببینید)، و **Calculate** است. برای دیدن توضیح کوتاه هر تنظیم، نشانگر را روی نام آن ببرید. هنگام اجرای محاسبه، **Calculate** به **Stop** تبدیل می‌شود و سمت راست نوار وضعیت پیشرفت آن را نشان می‌دهد: **Running**، و سپس **Finished**، **Stopped** یا **Failed**."
 
-#: ../../source/reference/window.md:37
+#: ../../source/reference/window.md:38
 msgid "Results"
 msgstr "نتایج"
 
-#: ../../source/reference/window.md:39
+#: ../../source/reference/window.md:40
 msgid "The buttons next to the title save the results, see [Outputs](outputs.md): **Save** and **Export tables…** after any calculation, **PDF drawing** and **DXF drawing** after a computation, and **Mass diagram** after an analysis. The mass diagram opens in its own window, with a choice of **Total** or **Additional** mass."
 msgstr "دکمه‌های کنار عنوان نتایج را ذخیره می‌کنند ([خروجی‌ها](outputs.md) را ببینید): **Save** و **Export tables…** پس از هر محاسبه، **PDF drawing** و **DXF drawing** پس از محاسبه‌ای از نوع Computation، و **Mass diagram** پس از یک تحلیل. نمودار وزن در پنجرهٔ جداگانه‌ای باز می‌شود و می‌توان وزن **Total** یا **Additional** را انتخاب کرد."
 
-#: ../../source/reference/window.md:41
+#: ../../source/reference/window.md:42
 msgid "After a computation, a row of cards gives the main numbers: the total steel with the shear rebars in it, the typical and the additional rebars, and the waste of the cutting plans. The report below them shows the input file at the top, and the results of the last calculation below it: the mass summary, the cutting plans and the warnings."
 msgstr "پس از یک محاسبه، ردیفی از کارت‌ها اعداد اصلی را نشان می‌دهد: کل فولاد به‌همراه میلگردهای برشی آن، میلگردهای سراسری و تقویتی، و پرت نقشه‌های برش. گزارش زیر آن‌ها فایل ورودی را در بالا و نتایج آخرین محاسبه را زیر آن نشان می‌دهد: خلاصهٔ وزن، نقشه‌های برش و هشدارها."
 
-#: ../../source/reference/window.md:44
+#: ../../source/reference/window.md:45
 msgid "When a setting changes after a calculation, a warning under the title says the results are out of date. The results stay readable; press **Calculate** to update them. The warning goes away when the settings are the same as those of the results again."
 msgstr "وقتی پس از یک محاسبه تنظیمی تغییر کند، هشداری زیر عنوان می‌گوید که نتایج قدیمی شده‌اند. نتایج همچنان خواندنی می‌مانند؛ برای به‌روزرسانی آن‌ها **Calculate** را بزنید. وقتی تنظیمات دوباره با تنظیمات نتایج یکی شوند، هشدار از بین می‌رود."
 
-#: ../../source/reference/window.md:47
+#: ../../source/reference/window.md:48
 msgid "![The warning that the results are out of date](../_static/images/gui_stale.png)"
 msgstr "![هشدار قدیمی بودن نتایج](../_static/images/gui_stale.png)"
 
-#: ../../source/reference/window.md:47
+#: ../../source/reference/window.md:48
 msgid "The warning that the results are out of date"
 msgstr "هشدار قدیمی بودن نتایج"
 
-#: ../../source/reference/window.md:49
+#: ../../source/reference/window.md:50
 msgid "Menus and keys"
 msgstr "منوها و کلیدها"
 
-#: ../../source/reference/window.md:51
+#: ../../source/reference/window.md:52
 msgid "Menu"
 msgstr "منو"
 
-#: ../../source/reference/window.md:51
+#: ../../source/reference/window.md:52
 msgid "Command"
 msgstr "فرمان"
 
-#: ../../source/reference/window.md:51
+#: ../../source/reference/window.md:52
 msgid "File"
 msgstr "File"
 
-#: ../../source/reference/window.md:51
+#: ../../source/reference/window.md:52
 msgid "Open…"
 msgstr "Open…"
 
-#: ../../source/reference/window.md:51
+#: ../../source/reference/window.md:52
 msgid "Ctrl+O"
 msgstr "Ctrl+O"
 
-#: ../../source/reference/window.md:51
+#: ../../source/reference/window.md:52
 msgid "Reload"
 msgstr "Reload"
 
-#: ../../source/reference/window.md:51
+#: ../../source/reference/window.md:52
 msgid "F5"
 msgstr "F5"
 
-#: ../../source/reference/window.md:51
+#: ../../source/reference/window.md:52
 msgid "Exit"
 msgstr "Exit"
 
-#: ../../source/reference/window.md:51
+#: ../../source/reference/window.md:52
 msgid "View"
 msgstr "View"
 
-#: ../../source/reference/window.md:51
+#: ../../source/reference/window.md:52
 msgid "Dark Theme"
 msgstr "Dark Theme"
 
-#: ../../source/reference/window.md:51
+#: ../../source/reference/window.md:52
 msgid "Help"
 msgstr "Help"
 
-#: ../../source/reference/window.md:51
+#: ../../source/reference/window.md:52
 msgid "Documentation, About"
 msgstr "Documentation, About"
 

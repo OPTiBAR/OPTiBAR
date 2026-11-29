@@ -559,6 +559,8 @@ class Mesh():
             Pb = 0.85 * B1 * (fc/fy) * (6e4/(6e4+fy))
             P = As/(b*d)
             def get_Phi():
+                if c <= 0: # no steel: no compression zone, the section is tension controlled
+                    return 0.9
                 Es = 0.003 * (d-c)/c
                 if Es<0.002:
                     Phi = 0.65

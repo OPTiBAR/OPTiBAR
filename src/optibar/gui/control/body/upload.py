@@ -3,7 +3,7 @@ from typing import Dict
 from optibar.gui.view.body.upload import FileBar
 from optibar.gui.control.body.log import ReportLog
 from optibar.core.parser.parse import V16Parser, has_access_driver
-from optibar.core.parser.errors import TableMissingError, DriverMissingError
+from optibar.core.parser.errors import TableMissingError, DriverMissingError, NoStripsError
 
 
 class Upload():
@@ -42,6 +42,9 @@ class Upload():
         elif isinstance(error, TableMissingError):
             lines = [('ERROR', error.message), ('INFO', 'Export the model from SAFE again, with this table.')]
             status = '✗ Not loaded: a table is missing'
+        elif isinstance(error, NoStripsError):
+            lines = [('ERROR', error.message)]
+            status = '✗ Not loaded: no designed strips'
         else:
             lines = [('ERROR', 'There is some unknown error in parsing the access file.')]
             status = '✗ Not loaded: the file could not be read'

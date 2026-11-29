@@ -10,18 +10,20 @@ tutorial, and saves into docs/source/_static/images:
 
 The window has to stay visible on the screen while it runs: the screenshots are taken from the screen.
 """
-import sys, time, pathlib
+import os, sys, time, pathlib
 from PIL import ImageGrab
 from optibar.gui.view.root import Root
 from optibar.gui.control.controller import Controller
 
 REPO = pathlib.Path(__file__).resolve().parents[2]
-SAMPLE = REPO / 'src/optibar/core/tests/parser/data_files/tonf_m.accdb'
+# relative to the repository, so the window shows no folder of the computer the screenshots are taken on
+SAMPLE = pathlib.Path('src/optibar/core/tests/parser/data_files/tonf_m.accdb')
 IMAGES = REPO / 'docs/source/_static/images'
 
 
 def main():
-    out = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else IMAGES
+    out = pathlib.Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else IMAGES
+    os.chdir(REPO)
     root = Root(theme='light')
     Controller(root)
     root.geometry('1859x1087+20+20') # the size of the screenshots, in pixels

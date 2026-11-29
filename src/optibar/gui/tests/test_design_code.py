@@ -123,3 +123,22 @@ def test_calculation_with_eurocode(loaded_app):
     app.calculate()
     assert app.request.status_var.get() == 'Finished'
     assert app.errors() == []
+
+
+@requires_driver
+def test_code_values_of_special_lengths_are_not_sent(loaded_app):
+    """special lengths that are still those of the code leave the code to the engine, so the longer Ld of
+    closely spaced bars applies; lengths the user changed replace those of the code, with no longer Ld"""
+    app = loaded_app
+    app.calculate()
+    assert app.request.status_var.get() == 'Finished'
+    assert 'Longer Ld' in app.log_text()
+
+    special_length = app.settings.setting.advanced.special_length
+    entry = special_length.entries['ld']['bottom'][25]
+    entry.set_value(entry.get_value() + 1)
+    app.calculate()
+    assert app.request.status_var.get() == 'Finished'
+    assert 'Mass Summary' in app.log_text()
+    assert 'Longer Ld' not in app.log_text()
+    assert app.errors() == []

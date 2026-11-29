@@ -45,9 +45,27 @@ class Calc():
     def _current_request(self):
         """the calc type and settings as they are now, or None while an entry is being edited"""
         try:
-            return (self.calc_type.get_value(), self.setting.get_values())
+            return (self.calc_type.get_value(), self._config())
         except Exception:
             return None
+
+    def _config(self) -> Dict:
+        """the settings for the engine. Special lengths that are still the values of the code are left
+        out, so the engine applies the code itself, with the rules that depend on the strip (a longer
+        Ld for closely spaced bars); only lengths the user changed replace those of the code."""
+        config = self.setting.get_values()
+        if self.project_data['is_available'].get():
+            materials = self.project_data['data']['materials']
+            try:
+                code_values = Rebar.get_values(fc=materials['fc'], fy=materials['fy'], code=self.code)
+            except ValueError:
+                return config
+            special = config['special_lengths']
+            as_shown = {item: {subitem: [round(code_values[item][subitem][d] * 100) / 100 for d in special['diameters']]
+                               for subitem in code_values[item]} for item in code_values}
+            if all(special[item] == as_shown[item] for item in as_shown):
+                del config['special_lengths']
+        return config
 
     def _check_stale(self):
         """marks the results out of date when the settings changed after the calculation"""
@@ -142,7 +160,7 @@ class Calc():
             return
 
         calc_type = self.calc_type.get_value()
-        config = self.setting.get_values()
+        config = self._config()
         self.result_data['is_available'].set(False)
         self.result_data['data'] = None
 

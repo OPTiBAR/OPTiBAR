@@ -3,9 +3,9 @@ import tkinter as tk
 from datetime import datetime
 from pathlib import Path
 from tkinter.filedialog import asksaveasfilename
-from tkinter.messagebox import showinfo, showerror
 from typing import Dict
 from optibar.gui.view.body.results import ResultsPane, Diagram, Stat
+from optibar.gui.view.utils.messages import showinfo, showerror
 from optibar.gui.control.body.log import ReportLog
 from optibar.gui.setting import VERSION
 from optibar.core.sketch.sketch import Sketch
@@ -45,8 +45,8 @@ class Result():
                 for stack_num in sorted(data)
             }
         Diagram(self.root, {
-            'Total': ('Total Mass', masses(('additional', 'typical', 'thermal'))),
-            'Additional': ('Additional Rebar Mass', masses(('additional',))),
+            'Total': ('Total mass', masses(('additional', 'typical', 'thermal'))),
+            'Additional': ('Additional rebar mass', masses(('additional',))),
         })
 
     def result_data_changed(self, *args):
@@ -82,7 +82,7 @@ class Result():
     def save_results(self, *args):
         """saves the full result as json and a readable summary next to it (<name>_summary.txt)"""
         path = asksaveasfilename(
-            title='Save Results',
+            title='Save results',
             initialfile=self._default_name() + '.json',
             defaultextension='.json',
             filetypes=[('JSON', '*.json')],
@@ -97,9 +97,9 @@ class Result():
             with open(summary_path, 'w', encoding='utf-8') as f:
                 f.write(self._summary_text())
         except OSError as e:
-            showerror('Save Results', f'The results could not be saved.\n\n{e}')
+            showerror('Save results', f'The results could not be saved.\n\n{e}')
             return
-        showinfo('Save Results', f'Saved:\n{path}\n{summary_path}')
+        showinfo('Save results', f'Saved:\n{path}\n{summary_path}')
 
     def _saved(self) -> Dict:
         """the result as Save Results writes it, and as the export prepares it"""
@@ -116,7 +116,7 @@ class Result():
     def export_results(self, *args):
         """exports the result as tables: an Excel workbook, CSV files in a zip or JSON, by the extension"""
         path = asksaveasfilename(
-            title='Export Results',
+            title='Export results',
             initialfile=self._default_name() + '.xlsx',
             defaultextension='.xlsx',
             filetypes=[(format.name, f'*{format.extension}') for format in FORMATS.values()],
@@ -125,15 +125,15 @@ class Result():
             return
         path = Path(path)
         if path.suffix.lower() not in FORMATS:
-            showerror('Export Results', f"Choose a file ending in {', '.join(FORMATS)}.")
+            showerror('Export results', f"Choose a file ending in {', '.join(FORMATS)}.")
             return
         try:
             export(self._saved(), path)
         except OSError as e:
             # e.g. the workbook is open in Excel
-            showerror('Export Results', f'The results could not be exported.\n\n{e}')
+            showerror('Export results', f'The results could not be exported.\n\n{e}')
             return
-        showinfo('Export Results', f'Saved:\n{path}')
+        showinfo('Export results', f'Saved:\n{path}')
 
     def _summary_text(self) -> str:
         data = self.result_data['data']
@@ -155,7 +155,7 @@ class Result():
 
     def save_drawing(self, kind: str):
         """saves the calculation as a pdf sketch or a dxf detailing map"""
-        title, drawing = {'pdf': ('PDF Drawing', Sketch), 'dxf': ('DXF Drawing', DxfDrawing)}[kind]
+        title, drawing = {'pdf': ('PDF drawing', Sketch), 'dxf': ('DXF drawing', DxfDrawing)}[kind]
         path = asksaveasfilename(
             title=f'Save {title}',
             initialfile=f'{self._default_name()}.{kind}',

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-29 19:34+0100\n"
+"POT-Creation-Date: 2026-12-25 15:08+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: fa\n"
@@ -40,7 +40,7 @@ msgid "From the folder of the repository, run:"
 msgstr "در پوشهٔ مخزن، این دستور را اجرا کنید:"
 
 #: ../../source/tutorials/first-map.md:17
-msgid "The OPTiBAR window opens. Along the top is the input file; below it, the settings are on the left and the results on the right."
+msgid "The OPTiBAR window opens. At the top is the input file; below it, the settings are on the left and the results on the right."
 msgstr "پنجرهٔ OPTiBAR باز می‌شود. در بالای آن فایل ورودی است؛ زیر آن، تنظیمات در سمت چپ و نتایج در سمت راست قرار دارند."
 
 #: ../../source/tutorials/first-map.md:19
@@ -56,8 +56,8 @@ msgid "Press **Open…** at the top right, and choose `tonf_m.accdb`. OPTiBAR lo
 msgstr "دکمهٔ **Open…** را در بالا سمت راست بزنید و `tonf_m.accdb` را انتخاب کنید. OPTiBAR بلافاصله آن را بارگذاری می‌کند."
 
 #: ../../source/tutorials/first-map.md:26
-msgid "The name of the file appears along the top, the status bar at the bottom left says **✓ Loaded**, and the report on the right says the file was parsed successfully."
-msgstr "نام فایل در بالا نمایش داده می‌شود، نوار وضعیت در پایین سمت چپ **✓ Loaded** را نشان می‌دهد و گزارش در سمت راست می‌گوید که فایل با موفقیت خوانده شده است."
+msgid "The name of the file appears under **Input file**, the status bar at the bottom left says **✓ Loaded**, and the report on the right says the file was parsed successfully."
+msgstr "نام فایل زیر **Input file** نمایش داده می‌شود، نوار وضعیت در پایین سمت چپ **✓ Loaded** را نشان می‌دهد و گزارش در سمت راست می‌گوید که فایل با موفقیت خوانده شده است."
 
 #: ../../source/tutorials/first-map.md:28
 msgid "![The window after loading the sample](../_static/images/gui_loaded.png)"
@@ -76,16 +76,16 @@ msgid "The settings on the left are already filled in with their defaults; leave
 msgstr "تنظیمات سمت چپ از پیش با مقادیر پیش‌فرض پر شده‌اند؛ آن‌ها را همان‌طور که هستند رها کنید."
 
 #: ../../source/tutorials/first-map.md:34
-msgid "Press **Calculate**, at the bottom left. The button turns into **Stop** and the status bar at the bottom right says **Running**. After a few seconds it says **Finished**, and the button says **Calculate** again."
-msgstr "دکمهٔ **Calculate** را در پایین سمت چپ بزنید. دکمه به **Stop** تبدیل می‌شود و نوار وضعیت در پایین سمت راست **Running** را نشان می‌دهد. پس از چند ثانیه **Finished** را نشان می‌دهد و دکمه دوباره **Calculate** می‌شود."
+msgid "Press **Calculate**, below the settings. The button turns into **Stop** and the status bar at the bottom right says **Running**. After a few seconds it says **Finished**, and the button says **Calculate** again."
+msgstr "دکمهٔ **Calculate** را در زیر تنظیمات بزنید. دکمه به **Stop** تبدیل می‌شود و نوار وضعیت در پایین سمت راست **Running** را نشان می‌دهد. پس از چند ثانیه **Finished** را نشان می‌دهد و دکمه دوباره **Calculate** می‌شود."
 
 #: ../../source/tutorials/first-map.md:38
 msgid "4. Look at the results"
 msgstr "4. مشاهدهٔ نتایج"
 
 #: ../../source/tutorials/first-map.md:40
-msgid "The results appear on the right. A row of cards gives the main numbers, and the report below them, after the input file, starts with the **Mass Summary**: about 9.6 tons of rebars for the sample, of which 4.6 tons are additional rebars. Below it are the **Cutting Plans**, with the number of 12 m stock bars of each diameter, whether that number is proven optimal, and the waste."
-msgstr "نتایج در سمت راست نمایش داده می‌شوند. ردیفی از کارت‌ها اعداد اصلی را نشان می‌دهد و گزارش زیر آن‌ها، پس از فایل ورودی، با **Mass Summary** (خلاصهٔ وزن) شروع می‌شود: حدود 9.6 تن میلگرد برای نمونه، که 4.6 تن آن میلگرد تقویتی است. زیر آن **Cutting Plans** (نقشه‌های برش) آمده‌اند، با تعداد شاخه‌های 12 متری هر قطر، اینکه آیا این تعداد بهینه بودنش اثبات شده است، و پرت."
+msgid "The results appear on the right. A row of cards gives the main numbers, and the report below them, after the input file, starts with the **Mass summary**: about 9.6 tons of rebars for the sample, of which 4.6 tons are additional rebars. Below it are the **Cutting plans**, with the number of 12 m stock bars of each diameter, whether that number is proven optimal, and the waste."
+msgstr "نتایج در سمت راست نمایش داده می‌شوند. ردیفی از کارت‌ها اعداد اصلی را نشان می‌دهد و گزارش زیر آن‌ها، پس از فایل ورودی، با **Mass summary** (خلاصهٔ وزن) شروع می‌شود: حدود 9.6 تن میلگرد برای نمونه، که 4.6 تن آن میلگرد تقویتی است. زیر آن **Cutting plans** (نقشه‌های برش) آمده‌اند، با تعداد شاخه‌های 12 متری هر قطر، اینکه آیا این تعداد بهینه بودنش اثبات شده است، و پرت."
 
 #: ../../source/tutorials/first-map.md:43
 msgid "![The window with the results](../_static/images/gui_results.png)"
@@ -100,12 +100,12 @@ msgid "Scroll down: the report ends with three warnings."
 msgstr "به پایین بروید: گزارش با سه هشدار تمام می‌شود."
 
 #: ../../source/tutorials/first-map.md:47
-msgid "**Min Gap Warning**: in strip CSN4, the bottom bars are closer than 2.5 cm."
-msgstr "**Min Gap Warning** (هشدار حداقل فاصله): در نوار CSN4، فاصلهٔ میلگردهای پایین کمتر از 2.5 سانتی‌متر است."
+msgid "**Min gap warning**: in strip CSN4, the bottom bars are closer than 2.5 cm."
+msgstr "**Min gap warning** (هشدار حداقل فاصله): در نوار CSN4، فاصلهٔ میلگردهای پایین کمتر از 2.5 سانتی‌متر است."
 
 #: ../../source/tutorials/first-map.md:48
-msgid "**Ratio Warning**: in strips CSA1, CSB1 and CSN4, the typical rebars at a 20 cm interval are less than the minimum steel ratio of ACI 318, 0.0018."
-msgstr "**Ratio Warning** (هشدار نسبت): در نوارهای CSA1، CSB1 و CSN4، میلگردهای سراسری با فاصلهٔ 20 سانتی‌متر کمتر از حداقل نسبت فولاد ACI 318، یعنی 0.0018، هستند."
+msgid "**Ratio warning**: in strips CSA1, CSB1 and CSN4, the typical rebars at a 20 cm interval are less than the minimum steel ratio of ACI 318, 0.0018."
+msgstr "**Ratio warning** (هشدار نسبت): در نوارهای CSA1، CSB1 و CSN4، میلگردهای سراسری با فاصلهٔ 20 سانتی‌متر کمتر از حداقل نسبت فولاد ACI 318، یعنی 0.0018، هستند."
 
 #: ../../source/tutorials/first-map.md:49
 msgid "**Longer Ld**: in the bottom of strips CSA1, CSB1 and CSN4, the bars are closer than twice their diameter where the steel is largest, so ACI 318 asks for a longer development length, and OPTiBAR uses it."

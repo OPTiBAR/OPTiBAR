@@ -14,7 +14,7 @@ From the folder of the repository, run:
 uv run main.py
 ```
 
-The OPTiBAR window opens. Along the top is the input file; below it, the settings are on the left and the results on the right.
+The OPTiBAR window opens. At the top is the input file; below it, the settings are on the left and the results on the right.
 
 ## 2. Load the sample foundation
 
@@ -23,7 +23,7 @@ It is in the repository at `src/optibar/core/tests/parser/data_files/tonf_m.accd
 
 Press **Open…** at the top right, and choose `tonf_m.accdb`. OPTiBAR loads it right away.
 
-The name of the file appears along the top, the status bar at the bottom left says **✓ Loaded**, and the report on the right says the file was parsed successfully.
+The name of the file appears under **Input file**, the status bar at the bottom left says **✓ Loaded**, and the report on the right says the file was parsed successfully.
 
 ![The window after loading the sample](../_static/images/gui_loaded.png)
 
@@ -31,21 +31,21 @@ The name of the file appears along the top, the status bar at the bottom left sa
 
 The settings on the left are already filled in with their defaults; leave them as they are.
 
-Press **Calculate**, at the bottom left.
+Press **Calculate**, below the settings.
 The button turns into **Stop** and the status bar at the bottom right says **Running**.
 After a few seconds it says **Finished**, and the button says **Calculate** again.
 
 ## 4. Look at the results
 
-The results appear on the right. A row of cards gives the main numbers, and the report below them, after the input file, starts with the **Mass Summary**: about 9.6 tons of rebars for the sample, of which 4.6 tons are additional rebars.
-Below it are the **Cutting Plans**, with the number of 12 m stock bars of each diameter, whether that number is proven optimal, and the waste.
+The results appear on the right. A row of cards gives the main numbers, and the report below them, after the input file, starts with the **Mass summary**: about 9.6 tons of rebars for the sample, of which 4.6 tons are additional rebars.
+Below it are the **Cutting plans**, with the number of 12 m stock bars of each diameter, whether that number is proven optimal, and the waste.
 
 ![The window with the results](../_static/images/gui_results.png)
 
 Scroll down: the report ends with three warnings.
 
-* **Min Gap Warning**: in strip CSN4, the bottom bars are closer than 2.5 cm.
-* **Ratio Warning**: in strips CSA1, CSB1 and CSN4, the typical rebars at a 20 cm interval are less than the minimum steel ratio of ACI 318, 0.0018.
+* **Min gap warning**: in strip CSN4, the bottom bars are closer than 2.5 cm.
+* **Ratio warning**: in strips CSA1, CSB1 and CSN4, the typical rebars at a 20 cm interval are less than the minimum steel ratio of ACI 318, 0.0018.
 * **Longer Ld**: in the bottom of strips CSA1, CSB1 and CSN4, the bars are closer than twice their diameter where the steel is largest, so ACI 318 asks for a longer development length, and OPTiBAR uses it.
 
 Warnings don't stop the detailing; they point to strips the designer should check.

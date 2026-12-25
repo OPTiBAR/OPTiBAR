@@ -174,7 +174,7 @@ Bars at the sides of the strip
 ------------------------------
 
 The bars must stay within the strip, less the side cover on both ends.
-Bars that pass the side are bent or cut (`Mesh._bend_stack_base`), with a bend of the length given in [Special Lengths](../reference/detailing-rules.md#special-lengths):
+Bars that pass the side are bent or cut (`Mesh._bend_stack_base`), with a bend of the length given in [Special lengths](../reference/detailing-rules.md#special-lengths):
 
 ```{prf:algorithm} Bending the bars at the sides of the strip
 :label: bend-pieces

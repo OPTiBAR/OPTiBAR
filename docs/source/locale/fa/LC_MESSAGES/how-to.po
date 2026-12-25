@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-29 19:34+0100\n"
+"POT-Creation-Date: 2026-12-25 15:08+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: fa\n"
@@ -24,8 +24,8 @@ msgid "Adjust the detailing of a project"
 msgstr "تنظیم جزئیات آرماتوربندی یک پروژه"
 
 #: ../../source/how-to/adjust-detailing.md:4
-msgid "The **Special Lengths** and **Strips** pages of the settings change the detailing beyond the **Basic** page. Both changes below are optional."
-msgstr "صفحه‌های **Special Lengths** و **Strips** در تنظیمات، جزئیات آرماتوربندی را فراتر از صفحهٔ **Basic** تغییر می‌دهند. هر دو تغییر زیر اختیاری هستند."
+msgid "The **Special lengths** and **Strips** pages of the settings change the detailing beyond the **Basic** page. Both changes below are optional."
+msgstr "صفحه‌های **Special lengths** و **Strips** در تنظیمات، جزئیات آرماتوربندی را فراتر از صفحهٔ **Basic** تغییر می‌دهند. هر دو تغییر زیر اختیاری هستند."
 
 #: ../../source/how-to/adjust-detailing.md:7
 msgid "Change the development, overlap and bend lengths"
@@ -36,16 +36,16 @@ msgid "OPTiBAR calculates these lengths from the concrete and steel of the SAFE 
 msgstr "OPTiBAR این طول‌ها را هنگام بارگذاری فایل، از بتن و فولاد مدل SAFE محاسبه می‌کند؛ [طول‌های ویژه](../reference/detailing-rules.md#special-lengths) را ببینید. وقتی شرایط فونداسیون ایجاب می‌کند آن‌ها را تغییر دهید، مثلاً برای میلگردهایی با فاصلهٔ کم یا میلگردهای برشی."
 
 #: ../../source/how-to/adjust-detailing.md:12
-msgid "![The Special Lengths page](../_static/images/gui_special_lengths.png)"
-msgstr "![صفحهٔ Special Lengths](../_static/images/gui_special_lengths.png)"
+msgid "![The Special lengths page](../_static/images/gui_special_lengths.png)"
+msgstr "![صفحهٔ Special lengths](../_static/images/gui_special_lengths.png)"
 
 #: ../../source/how-to/adjust-detailing.md:12
-msgid "The Special Lengths page"
-msgstr "صفحهٔ Special Lengths"
+msgid "The Special lengths page"
+msgstr "صفحهٔ Special lengths"
 
 #: ../../source/how-to/adjust-detailing.md:14
-msgid "On the **Special Lengths** page, find the row of the bar diameter."
-msgstr "در صفحهٔ **Special Lengths**، ردیف قطر میلگرد را پیدا کنید."
+msgid "On the **Special lengths** page, find the row of the bar diameter."
+msgstr "در صفحهٔ **Special lengths**، ردیف قطر میلگرد را پیدا کنید."
 
 #: ../../source/how-to/adjust-detailing.md:15
 msgid "Edit the value, in cm. With **Automatic** checked, edit only the bottom development length (Ld); the top Ld and the overlaps follow from it."
@@ -104,8 +104,8 @@ msgid "Choose the number of length types"
 msgstr "انتخاب تعداد انواع طول"
 
 #: ../../source/how-to/choose-length-types.md:4
-msgid "The **Number of length types** settings, **Total** and **Stack**, set how many different lengths of additional rebars the drawing may use. Fewer lengths make the foundation easier to build but use more steel; see [Why the number of length types matters](../explanation/intro.md#length-types)."
-msgstr "تنظیمات **Number of length types**، یعنی **Total** و **Stack** (دسته)، تعیین می‌کنند که نقشه از چند طول مختلف میلگرد تقویتی می‌تواند استفاده کند. طول‌های کمتر اجرای فونداسیون را ساده‌تر می‌کنند اما فولاد بیشتری مصرف می‌کنند؛ [چرا تعداد انواع طول مهم است](../explanation/intro.md#length-types) را ببینید."
+msgid "Under **Number of length types of the additional rebars**, **Total** and **Stack** set how many different lengths of additional rebars the drawing may use. Fewer lengths make the foundation easier to build but use more steel; see [Why the number of length types matters](../explanation/intro.md#length-types)."
+msgstr "زیر **Number of length types of the additional rebars** (تعداد انواع طول میلگردهای تقویتی)، تنظیمات **Total** و **Stack** (دسته) تعیین می‌کنند که نقشه از چند طول مختلف میلگرد تقویتی می‌تواند استفاده کند. طول‌های کمتر اجرای فونداسیون را ساده‌تر می‌کنند اما فولاد بیشتری مصرف می‌کنند؛ [چرا تعداد انواع طول مهم است](../explanation/intro.md#length-types) را ببینید."
 
 #: ../../source/how-to/choose-length-types.md:7
 msgid "Start from typical values"
@@ -128,12 +128,12 @@ msgid "Open the foundation with **Open…**."
 msgstr "فونداسیون را با **Open…** باز کنید."
 
 #: ../../source/how-to/choose-length-types.md:17
-msgid "In the settings on the left, set **Type of request** to **Analysis**."
-msgstr "در تنظیمات سمت چپ، **Type of request** را روی **Analysis** بگذارید."
+msgid "Below the settings on the left, set **Type of request** to **Analysis**."
+msgstr "زیر تنظیمات سمت چپ، **Type of request** را روی **Analysis** بگذارید."
 
 #: ../../source/how-to/choose-length-types.md:18
-msgid "Under **Number of length types**, set the range of **Total**, for example 10 to 20, and of **Stack**, for example 2 to 4. A range can span at most 10 for Total and 2 for Stack."
-msgstr "زیر **Number of length types**، بازهٔ **Total** را، مثلاً 10 تا 20، و بازهٔ **Stack** (دسته) را، مثلاً 2 تا 4، تعیین کنید. هر بازه برای Total حداکثر 10 و برای Stack حداکثر 2 واحد می‌تواند باشد."
+msgid "Under **Number of length types of the additional rebars**, set the range of **Total**, for example 10 to 20, and of **Stack**, for example 2 to 4. A range can span at most 10 for Total and 2 for Stack."
+msgstr "زیر **Number of length types of the additional rebars** (تعداد انواع طول میلگردهای تقویتی)، بازهٔ **Total** را، مثلاً 10 تا 20، و بازهٔ **Stack** (دسته) را، مثلاً 2 تا 4، تعیین کنید. هر بازه برای Total حداکثر 10 و برای Stack حداکثر 2 واحد می‌تواند باشد."
 
 #: ../../source/how-to/choose-length-types.md:20
 msgid "Set the other settings as for the final computation, and press **Calculate**. The status bar at the bottom shows the progress; an analysis takes longer than a single computation."
@@ -280,43 +280,43 @@ msgid "Parse the SAFE file, run the calculation, and write the drawings:"
 msgstr "فایل SAFE را بخوانید، محاسبه را اجرا کنید و نقشه‌ها را بنویسید:"
 
 #: ../../source/how-to/python.md:37
-msgid "The settings are those of the app, in meters; see [Settings](../reference/settings.md). The diameters must be bar sizes of the design code, otherwise `run_calculation` raises `ValueError`. The output has the structure of the `result` key of the results file, see [Outputs](../reference/outputs.md#results-file)."
-msgstr "تنظیمات همان تنظیمات برنامه هستند، بر حسب متر؛ [تنظیمات](../reference/settings.md) را ببینید. قطرها باید از اندازه‌های میلگرد آیین‌نامهٔ طراحی باشند، وگرنه `run_calculation` خطای `ValueError` می‌دهد. خروجی ساختار کلید `result` فایل نتایج را دارد؛ [خروجی‌ها](../reference/outputs.md#results-file) را ببینید."
+msgid "The settings are those of the app, in meters; see [Settings](../reference/settings.md). `elimination` holds the **Min. length** of the additional and shear rebars, and `shear` in `type_number` is the **Max. types** of the shear rebars. The diameters must be bar sizes of the design code, otherwise `run_calculation` raises `ValueError`. The output has the structure of the `result` key of the results file, see [Outputs](../reference/outputs.md#results-file)."
+msgstr "تنظیمات همان تنظیمات برنامه هستند، بر حسب متر؛ [تنظیمات](../reference/settings.md) را ببینید. `elimination` مقدار **Min. length** (حداقل طول) میلگردهای تقویتی و میلگردهای برشی را در خود دارد، و `shear` در `type_number` همان **Max. types** (حداکثر تعداد انواع) میلگردهای برشی است. قطرها باید از اندازه‌های میلگرد آیین‌نامهٔ طراحی باشند، وگرنه `run_calculation` خطای `ValueError` می‌دهد. خروجی ساختار کلید `result` فایل نتایج را دارد؛ [خروجی‌ها](../reference/outputs.md#results-file) را ببینید."
 
-#: ../../source/how-to/python.md:41
+#: ../../source/how-to/python.md:42
 msgid "Read the tables from somewhere else"
 msgstr "خواندن جدول‌ها از منبعی دیگر"
 
-#: ../../source/how-to/python.md:43
+#: ../../source/how-to/python.md:44
 msgid "`V16Parser` takes the path of an Access file, or a table source that returns SAFE's tables. `MemorySource` holds tables already in memory, for example tables read from another export: a dict from the table name, as SAFE writes it, to a list of rows, each a dict from the column name to the value. The tables and columns are those of [SAFE input](../reference/safe-input.md), with values in the units of `Program Control`:"
 msgstr "`V16Parser` مسیر یک فایل Access، یا یک منبع جدول را که جدول‌های SAFE را برمی‌گرداند، می‌گیرد. `MemorySource` جدول‌هایی را نگه می‌دارد که از قبل در حافظه‌اند، مثلاً جدول‌هایی که از خروجی دیگری خوانده شده‌اند: یک dict از نام جدول، همان‌طور که SAFE آن را می‌نویسد، به فهرستی از سطرها، که هر کدام یک dict از نام ستون به مقدار است. جدول‌ها و ستون‌ها همان‌های [ورودی SAFE](../reference/safe-input.md) هستند، با مقادیر بر حسب واحدهای `Program Control`:"
 
-#: ../../source/how-to/python.md:58
+#: ../../source/how-to/python.md:59
 msgid "A missing table or column raises `TableMissingError`, as it does for an Access file."
 msgstr "نبودِ یک جدول یا ستون خطای `TableMissingError` می‌دهد، همان‌طور که برای فایل Access."
 
-#: ../../source/how-to/python.md:60
+#: ../../source/how-to/python.md:61
 msgid "Export the results as tables"
 msgstr "خروجی گرفتن از نتایج به صورت جدول"
 
-#: ../../source/how-to/python.md:62
+#: ../../source/how-to/python.md:63
 msgid "`optibar.core.export.export` writes the tables of [Exported tables](../reference/outputs.md#exported-tables) in the format of the file extension: `.xlsx`, `.zip` (CSV files) or `.json`. It takes the result as the results file holds it:"
 msgstr "`optibar.core.export.export` جدول‌های [جدول‌های خروجی](../reference/outputs.md#exported-tables) را با قالبی که پسوند فایل تعیین می‌کند می‌نویسد: `.xlsx`، `.zip` (فایل‌های CSV) یا `.json`. ورودی آن نتیجه است، به همان شکلی که فایل نتایج آن را نگه می‌دارد:"
 
-#: ../../source/how-to/python.md:72
+#: ../../source/how-to/python.md:73
 msgid "`optibar.core.export.prepare` returns the tables themselves, to use them in Python. A results file saved by the app can be exported the same way, after reading it with `json.load`."
 msgstr "`optibar.core.export.prepare` خود جدول‌ها را برمی‌گرداند تا در Python از آن‌ها استفاده شود. از فایل نتایجی که برنامه ذخیره کرده هم می‌توان به همین روش خروجی گرفت، پس از خواندن آن با `json.load`."
 
-#: ../../source/how-to/python.md:74
+#: ../../source/how-to/python.md:75
 msgid "Run an analysis"
 msgstr "اجرای یک تحلیل"
 
-#: ../../source/how-to/python.md:76
+#: ../../source/how-to/python.md:77
 #, python-brace-format
 msgid "Give `type_number[\"total\"]` and `type_number[\"stack\"]` as ranges, for example `{\"from\": 10, \"to\": 20}`, and call `optibar.core.run.run_analysis` with the same arguments. It returns one result per combination, or `{}` where a combination isn't feasible."
 msgstr "`type_number[\"total\"]` و `type_number[\"stack\"]` را به‌صورت بازه بدهید، مثلاً `{\"from\": 10, \"to\": 20}`، و `optibar.core.run.run_analysis` را با همان آرگومان‌ها فراخوانی کنید. این تابع برای هر ترکیب یک نتیجه برمی‌گرداند، یا `{}` برای ترکیب‌هایی که شدنی نیستند."
 
-#: ../../source/how-to/python.md:79
+#: ../../source/how-to/python.md:80
 msgid "There is no command line interface yet."
 msgstr "هنوز رابط خط فرمان وجود ندارد."
 

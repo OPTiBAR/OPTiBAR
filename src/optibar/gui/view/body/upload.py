@@ -3,11 +3,10 @@ from pathlib import Path
 from tkinter import ttk
 from tkinter.filedialog import askopenfilename
 
-from PIL import Image, ImageTk
-
 from optibar.gui.view.body.status import StatusBar
 from optibar.gui.view.body.tooltip import ToolTip
-from optibar.gui.view.utils.styles import themed_image
+from optibar.gui.view.utils.styles import CARD_PADDING
+from optibar.gui.view.utils.spacing import px
 
 # style of the status badge for each kind of status
 STATUS_STYLES = {
@@ -17,14 +16,13 @@ STATUS_STYLES = {
     'warning': 'Warning.TLabel',
     'error': 'Error.TLabel',
 }
-LOGO_SIZE = 30 # px
 
 
 class FileBar(ttk.Frame):
-    """the header of the window: the app name on the left; the input file, Reload and Open… on the right.
+    """the top pane, a card: the input file on the left, Reload and Open… on the right.
     The file shows by its name, the full path is in its tooltip; its status is in the status bar."""
     def __init__(self, parent, status_bar: StatusBar):
-        ttk.Frame.__init__(self, parent, padding=(16, 10, 16, 10))
+        ttk.Frame.__init__(self, parent, style='Card.TFrame', padding=px(*CARD_PADDING))
 
         # variables
         self.path_var = tk.StringVar()
@@ -33,11 +31,7 @@ class FileBar(ttk.Frame):
         self.folder_var = tk.StringVar()
 
         # widgets
-        brand = ttk.Label(self, text=' OPTiBAR', compound='left', style='Brand.TLabel')
-        self.brand = brand
-        self._show_logo()
-        # the gray bars of the logo would vanish on the dark theme, it has a light version
-        self.bind('<<ThemeChanged>>', self._show_logo, add='+')
+        title = ttk.Label(self, text='Input file', style='Section.TLabel')
         file_frame = ttk.Frame(self)
         name_label = ttk.Label(file_frame, textvariable=self.name_var, style='FileName.TLabel')
         folder_label = ttk.Label(file_frame, textvariable=self.folder_var, style='Muted.TLabel')
@@ -51,21 +45,17 @@ class FileBar(ttk.Frame):
         self.status_label = status_label
 
         # geometry
-        brand.grid(row=0, column=0, sticky='w', padx=(0, 32))
-        file_frame.grid(row=0, column=1, sticky='we')
+        title.grid(row=0, column=0, sticky='w', pady=px(0, 6))
+        file_frame.grid(row=1, column=0, sticky='we')
         name_label.grid(row=0, column=0, sticky='w')
-        folder_label.grid(row=0, column=1, sticky='w', padx=(10, 0))
-        load_button.grid(row=0, column=3, padx=(16, 8))
-        browse_button.grid(row=0, column=4)
-        self.columnconfigure(1, weight=1)
+        folder_label.grid(row=0, column=1, sticky='w', padx=px(10, 0))
+        # on the line of the file's name
+        load_button.grid(row=1, column=1, padx=px(16, 8))
+        browse_button.grid(row=1, column=2)
+        self.columnconfigure(0, weight=1)
 
         self.path_var.trace_add('write', self._show_path)
         self._show_path()
-
-    def _show_logo(self, *args) -> None:
-        logo = Image.open(themed_image('logo')).convert('RGBA').resize((LOGO_SIZE, LOGO_SIZE), Image.LANCZOS)
-        self._logo = ImageTk.PhotoImage(logo, master=self)
-        self.brand.configure(image=self._logo)
 
     def _show_path(self, *args) -> None:
         path = self.path_var.get()

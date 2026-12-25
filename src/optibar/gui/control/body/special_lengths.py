@@ -3,7 +3,7 @@ from optibar.core.codes import DEFAULT_CODE, get_code
 
 
 class Rebar():
-    """the values of the Special Lengths page, from the rules of a design code"""
+    """the values of the Special lengths page, from the rules of a design code"""
 
     @staticmethod
     def get_values(fc: float, fy: float, code: str = DEFAULT_CODE) -> Dict[str, Dict[str, Dict[int, float]]]:

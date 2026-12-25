@@ -65,7 +65,7 @@ Additional rebars
 
 Where the required steel is more than the typical rebars provide, the rest is covered by **additional** rebars.
 SAFE only gives the required steel area, so OPTiBAR first places bars to cover the diagram, which gives their **theoretical** lengths, see [Theoretical Length](../explanation/theoretical.md).
-Additional rebars with a theoretical length shorter than **Elimination, Additional** are left out.
+Additional rebars with a theoretical length shorter than **Additional, Min. length** are left out.
 
 Then every bar is extended to its **required** length, so that both conditions below hold at each end:
 
@@ -112,7 +112,7 @@ $L_d$ is rounded up to 1 cm and the overlap length to 5 cm.
 The bend length is $13.7\,d_b$ for 90° hooks and $11\,d_b$ for the 135° hooks of shear rebars, rounded up to 5 cm, for every code.
 $13.7\,d_b$ is about the developed length of the 90° standard hook of ACI 318 (25.3.1): a $12\,d_b$ straight extension after a bend with an inside diameter of $6\,d_b$.
 
-All of them can be changed on the **Special Lengths** page, for example when shear rebars call for longer lengths; see [Adjust the detailing of a project](../how-to/adjust-detailing.md).
+All of them can be changed on the **Special lengths** page, for example when shear rebars call for longer lengths; see [Adjust the detailing of a project](../how-to/adjust-detailing.md).
 As long as the page holds the calculated values, OPTiBAR applies the design code itself; once a value is changed, the whole table is used as it is.
 The drawing lists the overlap lengths used in its tables.
 
@@ -166,7 +166,7 @@ The drawing table of special lengths gives the $L_d$ of the first case.
 The overlap length is $\max(1.3\,L_d,\ 300\ \text{mm})$, a Class B splice (table 25.5.2.1).
 ACI 318 computes it from $L_d$ without its 300 mm minimum; OPTiBAR uses $L_d$ with the minimum, which makes the overlap a few centimetres longer for small bars in strong concrete.
 
-Once a value on the **Special Lengths** page is changed, OPTiBAR uses the lengths of the page as they are, whatever the spacing.
+Once a value on the **Special lengths** page is changed, OPTiBAR uses the lengths of the page as they are, whatever the spacing.
 
 The shear rebars are spaced at most $d/2$ (table 8.7.6.3).
 
@@ -191,7 +191,7 @@ For Fe 415 and M25, $L_d = 40.3\,d_b$.
 ```{note}
 IS 456 gives the length of standard bends as anchorage values, not as the length of the bent leg, so OPTiBAR uses the same bend lengths for every code.
 The thermal rebars get half of the minimum steel in each level, as for ACI 318.
-Change the lengths on the **Special Lengths** page if your project needs other values.
+Change the lengths on the **Special lengths** page if your project needs other values.
 ```
 
 (eurocode-2)=
@@ -221,5 +221,5 @@ The spacing limits are those of slabs: $\min(3h,\ 40\ \text{cm})$ for the bars, 
 
 ```{warning}
 OPTiBAR uses $\alpha_1 \ldots \alpha_5 = 1$, $\eta_1 = 0.7$ for all top bars and $\alpha_6 = 1.5$, which is on the safe side.
-For a thin foundation, staggered laps or a National Annex with other values, change the lengths on the **Special Lengths** page.
+For a thin foundation, staggered laps or a National Annex with other values, change the lengths on the **Special lengths** page.
 ```

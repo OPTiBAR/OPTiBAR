@@ -12,6 +12,8 @@ from typing import Dict
 import sv_ttk
 
 from optibar.gui.setting import IMAGES_PATH
+from optibar.gui.view.utils.controls import style_controls
+from optibar.gui.view.utils.spacing import px
 
 PALETTES = {
     'light': {
@@ -27,8 +29,11 @@ PALETTES = {
 }
 
 
+GAP = 12 # px between the cards of a window, and around them
 # the space inside the cards of the panes, px
-CARD_PADDING = (20, 16, 20, 16)
+CARD_PADDING = (20, 12, 20, 12)
+# the space inside the pages of the settings, px
+PAGE_PADDING = (0, 16, 0, 12)
 
 
 def enable_dpi_awareness() -> None:
@@ -80,8 +85,13 @@ def themed_image(name: str) -> Path:
     return IMAGES_PATH.joinpath(f'{name}.png')
 
 
+def theme_mode() -> str:
+    """'light' or 'dark'"""
+    return 'dark' if sv_ttk.get_theme() == 'dark' else 'light'
+
+
 def palette() -> Dict[str, str]:
-    return PALETTES['dark' if sv_ttk.get_theme() == 'dark' else 'light']
+    return PALETTES[theme_mode()]
 
 
 def set_theme(root: tk.Misc, mode: str) -> None:
@@ -97,7 +107,9 @@ def set_theme(root: tk.Misc, mode: str) -> None:
         root.bind('<<ThemeChanged>>', lambda e: root.after_idle(_clear_label_colors, root), add='+')
         root._label_colors_bound = True
     _scale_fonts(root)
+    _replace_missing_fonts(root)
     set_title_bar(root, mode)
+    style_controls(root, mode)
     colors = palette()
     style = ttk.Style(root)
     style.configure('Link.TLabel', foreground=colors['link'])
@@ -107,19 +119,28 @@ def set_theme(root: tk.Misc, mode: str) -> None:
     style.configure('Success.TLabel', foreground=colors['success'])
     style.configure('Warning.TLabel', foreground=colors['warning'])
     style.configure('Error.TLabel', foreground=colors['error'])
+    # a warning above the results
+    for kind in ('warning', 'error'):
+        style.configure(f'{kind.title()}Banner.TLabel', foreground=colors[kind], background=colors['card_bg'], padding=px(12, 10))
     # the widgets sit on cards of sv-ttk's background color (sv-ttk sets it on every theme change);
     # only the gaps between the cards show the darker color of the window
     style.configure('App.TFrame', background=colors['window_bg'])
+    # for the boxes with round corners, this is the color behind the corners
+    style.configure('Card.TFrame', background=colors['window_bg'])
+    style.configure('StatCard.TFrame', background=colors['card_bg'])
     style.configure('TPanedwindow', background=colors['window_bg'])
     # titled sections instead of boxed groups: the label frames lose their border
     style.layout('TLabelframe', [('Labelframe.padding', {'sticky': 'nswe', 'expand': 1})])
-    style.configure('TLabelframe', padding=(0, 2, 0, 0))
+    style.configure('TLabelframe', padding=px(0, 2, 0, 0), labelmargins=px(0, 0, 0, 4))
     style.configure('TLabelframe.Label', font='SunValleyBodyStrongFont')
     style.configure('Section.TLabel', font='SunValleySubtitleFont')
+    # the sections of a settings page, above the titles of the groups in them
+    style.configure('PageSection.TLabel', font='SunValleyBodyLargeFont')
     style.configure('Unit.TLabel', foreground=colors['muted'])
     style.configure('Status.TLabel', foreground=colors['muted'])
-    # the header: the app name and the input file
-    style.configure('Brand.TLabel', font='SunValleySubtitleFont')
+    # the title bar, on the background of the window
+    style.configure('Brand.TLabel', background=colors['window_bg'])
+    style.configure('TitleBar.TMenubutton', background=colors['window_bg'])
     style.configure('FileName.TLabel', font='SunValleyBodyStrongFont')
     # the cards of the result summary: a caption, a large number and its unit
     subtle = colors['subtle_bg']
@@ -153,6 +174,28 @@ def _scale_fonts(root: tk.Misc) -> None:
                 named.configure(size=max(1, round(-size * 0.75)))
 
 
-def report_font() -> font.Font:
+def _replace_missing_fonts(root: tk.Misc) -> None:
+    """sv-ttk uses Segoe UI, which only Windows has. Elsewhere Tk would replace it with a regular font, also for
+    the semibold titles; use the font of the system instead, in bold for those"""
+    if sys.platform == 'win32':
+        return
+    family = font.nametofont('TkDefaultFont', root).actual('family')
+    for name in root.tk.splitlist(root.tk.call('font', 'names')):
+        if name.startswith('SunValley'):
+            named = font.nametofont(name, root)
+            requested = named.cget('family')
+            if requested.startswith('Segoe UI'):
+                named.configure(family=family, weight='bold' if requested.endswith('Semibold') else 'normal')
+
+
+def report_font(size: int = 10, semibold: bool = False) -> font.Font:
     """the text of the report; its tables are laid out with tab stops, so it needn't be monospaced"""
-    return font.Font(family='Segoe UI', size=10)
+    if sys.platform == 'win32':
+        return font.Font(family='Segoe UI Semibold' if semibold else 'Segoe UI', size=size)
+    family = font.nametofont('TkDefaultFont').actual('family')
+    return font.Font(family=family, size=size, weight='bold' if semibold else 'normal')
+
+
+def mono_font(size: int = 10) -> font.Font:
+    family = 'Consolas' if sys.platform == 'win32' else font.nametofont('TkFixedFont').actual('family')
+    return font.Font(family=family, size=size)

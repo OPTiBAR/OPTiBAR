@@ -10,7 +10,7 @@ OPTiBAR connects these values at the stations of the strip linearly, and then:
 * Near the faces of the columns and crossing strips, within one foundation thickness of the face, caps the required steel at its value at the face. So the critical section is at one thickness from the face.
 
 A **shear zone** is a part of the strip where the required shear steel is more than zero.
-Zones shorter than **Elimination, Shear** get no shear rebars.
+Zones shorter than **Shear, Min. length** get no shear rebars.
 Each zone is designed for the largest required steel in it.
 
 ```{warning}
@@ -28,7 +28,7 @@ The designed algorithm for placing shear reinforcement is as follows:
 Choosing the shear types
 ------------------------
 
-The number of shear types in the foundation is set by **Number of length types, Shear**.
+The number of shear types in the foundation is set by **Shear, Max. types**.
 Sort the distinct required densities of the zones, $\rho_1 < \rho_2 < \ldots < \rho_n$, and let $\ell_i$ be the total length of the zones with density $\rho_i$.
 If $\rho_k$ is a selected density, every zone with a density between the previous selected density and $\rho_k$ gets the type of $\rho_k$.
 The steel used is $\sum_i \ell_i \rho_{s(i)}$, where $\rho_{s(i)}$ is the selected density zone $i$ is assigned to.

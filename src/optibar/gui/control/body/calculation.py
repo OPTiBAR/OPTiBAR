@@ -1,6 +1,6 @@
 from typing import Dict
-from tkinter.messagebox import showerror
 from optibar.gui.view.body.calculation.notebook import SettingsPane
+from optibar.gui.view.utils.messages import showerror
 from optibar.gui.control.utils.job import EngineJob
 from .special_lengths import Rebar
 from optibar.core.codes import DEFAULT_CODE, get_code
@@ -54,6 +54,7 @@ class Calc():
         out, so the engine applies the code itself, with the rules that depend on the strip (a longer
         Ld for closely spaced bars); only lengths the user changed replace those of the code."""
         config = self.setting.get_values()
+        config['type_number'].update(self.calc_type.get_type_number())
         if self.project_data['is_available'].get():
             materials = self.project_data['data']['materials']
             try:
@@ -93,7 +94,7 @@ class Calc():
             try:
                 values = Rebar.get_values(fc=materials['fc'], fy=materials['fy'], code=self.code)
             except ValueError as e: # e.g. a concrete grade the code doesn't allow
-                showerror('Design Code', f'{get_code(self.code).title} can not be used for this model:\n\n{e}')
+                showerror('Design code', f'{get_code(self.code).title} can not be used for this model:\n\n{e}')
                 return False
             self.special_lengths.set_material(fc=materials['fc'], fy=materials['fy'], code=self.code)
             self.special_lengths.set_values(values)
@@ -103,7 +104,7 @@ class Calc():
         self.code = code
         self.code_frame.set_value(code)
         bar_sizes = get_code(code).bar_sizes
-        self.setting.basic.diameter.set_bar_sizes(bar_sizes)
+        self.setting.basic.set_bar_sizes(bar_sizes)
         self.special_lengths.set_bar_sizes(bar_sizes)
         self.setting.advanced.typical.table.set_bar_sizes(bar_sizes)
 
@@ -140,11 +141,7 @@ class Calc():
                 self.reset_pressed()
 
     def calc_type_changed(self, *args):
-        calc_type_value = self.calc_type.get_value()
-        if calc_type_value == 'analysis':
-            self.setting.basic.set_analysis_layout()
-        elif calc_type_value == 'calculation':
-            self.setting.basic.set_calc_layout()
+        self.calc_type.show_fields()
 
     def _stop_job(self):
         if self.job is not None:
@@ -187,7 +184,7 @@ class Calc():
             self.request_frame.stop_progress()
             self.request_frame.set_button_label('Calculate')
             self.request_frame.set_status('Failed')
-            showerror('Calculation Error', 'The calculation failed.\n\n' + message.strip().splitlines()[-1])
+            showerror('Calculation error', 'The calculation failed.\n\n' + message.strip().splitlines()[-1])
             print(message)
 
         self.request_frame.set_button_label('Stop')

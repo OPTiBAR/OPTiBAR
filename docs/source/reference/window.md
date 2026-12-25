@@ -1,8 +1,8 @@
 The window
 ==========
 
-OPTiBAR has one window: the input file along the top, the settings on the left, the results on the right and a status bar at the bottom.
-The border between the settings and the results can be dragged.
+OPTiBAR has one window: the menus in the title bar, the input file below it, the settings on the left, the results on the right and a status bar at the bottom.
+The border between the settings and the results can be dragged. On a screen too low for all the settings, the **Basic** page scrolls.
 
 ![The OPTiBAR window with the results of the sample foundation](../_static/images/gui_results.png)
 
@@ -31,18 +31,18 @@ Loading a file, or failing to load one, clears the results. **Calculate** is ava
 
 ## Settings
 
-The left side holds the **Type of request**, the settings in three pages, **Basic**, **Special Lengths** and **Strips**, see [Settings](settings.md), and **Calculate**.
+The left side holds the settings in three pages, **Basic**, **Special lengths** and **Strips**, then the **Type of request** with the number of length types, see [Settings](settings.md), and **Calculate**.
 Hover over the name of a setting for a short description.
 While a calculation runs, **Calculate** turns into **Stop**, and the right of the status bar shows its progress: **Running**, then **Finished**, **Stopped** or **Failed**.
 
 ## Results
 
-The buttons next to the title save the results, see [Outputs](outputs.md): **Save** and **Export tables…** after any calculation, **PDF drawing** and **DXF drawing** after a computation, and **Mass diagram** after an analysis. The mass diagram opens in its own window, with a choice of **Total** or **Additional** mass.
+The buttons below the title save the results, see [Outputs](outputs.md): **Save** and **Export tables…** after any calculation, **PDF drawing** and **DXF drawing** after a computation, and **Mass diagram** after an analysis. The mass diagram opens in its own window, with a choice of **Total** or **Additional** mass.
 
 After a computation, a row of cards gives the main numbers: the total steel with the shear rebars in it, the typical and the additional rebars, and the waste of the cutting plans.
 The report below them shows the input file at the top, and the results of the last calculation below it: the mass summary, the cutting plans and the warnings.
 
-When a setting changes after a calculation, a warning under the title says the results are out of date.
+When a setting changes after a calculation, a warning below the buttons says the results are out of date.
 The results stay readable; press **Calculate** to update them. The warning goes away when the settings are the same as those of the results again.
 
 ![The warning that the results are out of date](../_static/images/gui_stale.png)
@@ -54,5 +54,7 @@ The results stay readable; press **Calculate** to update them. The warning goes 
 | File | Open… | Ctrl+O |
 | File | Reload | F5 |
 | File | Exit | |
-| View | Dark Theme | |
-| Help | Documentation, About | |
+| View | Dark theme | |
+| Help | Documentation, Check for updates…, About | |
+
+**Alt** and the first letter of a menu, for example **Alt+F**, open it. In an open menu or dropdown list, the arrow keys move, **Enter** chooses and **Esc** closes.

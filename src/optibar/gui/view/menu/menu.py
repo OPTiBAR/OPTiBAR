@@ -18,13 +18,13 @@ class ViewMenu(tk.Menu):
     def __init__(self, parent, root):
         super().__init__(parent)
         self.dark_var = tk.BooleanVar(root, False)
-        self.add_checkbutton(label='Dark Theme', variable=self.dark_var, command=lambda: root.event_generate("<<toggle-theme>>"))
+        self.add_checkbutton(label='Dark theme', variable=self.dark_var, command=lambda: root.event_generate("<<toggle-theme>>"))
 
 
 class MenuBar(tk.Menu):
+    """the menus of the app, for the root to show: as its menu bar, or in the title bar the app draws"""
     def __init__(self, parent):
         tk.Menu.__init__(self, parent)
-        parent['menu'] = self
         self.file = FileMenu(parent=self, root=parent)
         self.add_cascade(menu=self.file, label='File')
         self.view = ViewMenu(parent=self, root=parent)

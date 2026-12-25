@@ -1,6 +1,6 @@
 """Take the screenshots of the app for the docs, from the sample foundation.
 
-Opens the window in the light theme at a fixed size, loads tonf_m.accdb and runs the calculation of the
+Opens the window in the light theme at the size it chooses, loads tonf_m.accdb and runs the calculation of the
 tutorial, and saves into docs/source/_static/images:
 
 - gui_loaded.png: the window after loading the sample
@@ -8,7 +8,7 @@ tutorial, and saves into docs/source/_static/images:
 - gui_special_lengths.png, gui_strips.png: the two other pages of the settings
 - gui_stale.png: the warning that the results are out of date, after Stack changed from 2 to 3
 
-The window has to stay visible on the screen while it runs: the screenshots are taken from the screen.
+The title bar is in the pictures, as the app draws it. The window has to stay visible on the screen while it runs: the screenshots are taken from the screen.
 """
 import os, sys, time, pathlib
 from PIL import ImageGrab
@@ -26,7 +26,7 @@ def main():
     os.chdir(REPO)
     root = Root(theme='light')
     Controller(root)
-    root.geometry('1859x1087+20+20') # the size of the screenshots, in pixels
+    root.geometry('+20+20')
     root.update(); root.lift(); root.attributes('-topmost', True)
 
     def pump(s):
@@ -55,7 +55,7 @@ def main():
     notebook.select(1); shot('gui_special_lengths.png')
     notebook.select(2); shot('gui_strips.png')
     notebook.select(0)
-    stack = notebook.basic.type_num_calc.stack_combo
+    stack = root.settings.calc_type.type_num_calc.stack_combo
     stack.set_value(stack.get_value() + 1)
     shot('gui_stale.png')
     root.destroy()

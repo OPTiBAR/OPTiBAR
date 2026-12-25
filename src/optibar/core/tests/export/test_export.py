@@ -135,13 +135,23 @@ class TestPrepare():
             typical_arrangement={'method': 'INTERVAL', 'value': 0.2, 'exceptions': exceptions},
             special_lengths={'diameters': (8, 10), 'ld': {'top': (0.37, 0.46)}})
         rows = {row[0]: row[1:] for row in prepare(saved_result('calculation', config, output))['Settings'].rows}
-        assert rows['special_lengths.diameters'] == ['8, 10', 'mm']
-        assert rows['special_lengths.ld.top'] == ['0.37, 0.46', 'm']
-        assert rows['typical_arrangement.value'] == [0.2, 'm']
-        assert rows['typical_arrangement.exceptions.1.value'] == [0.15, 'm'] # a spacing
-        assert rows['typical_arrangement.exceptions.2.value'] == [12, None] # a number of bars
-        assert rows['typical_arrangement.exceptions.2.diameter'] == [16, 'mm']
-        assert rows['typical_arrangement.exceptions.1.strip_name'] == ['CSA1', None]
+        assert rows['Special lengths, Diameters'] == ['8, 10', 'mm']
+        assert rows['Special lengths, Ld, Top'] == ['0.37, 0.46', 'm']
+        assert rows['Typical, Interval'] == [0.2, 'm']
+        assert rows['Strips, CSA1 top, Interval'] == [0.15, 'm']
+        assert rows['Strips, CSB1 bottom, Number'] == [12, None]
+        assert rows['Strips, CSB1 bottom, Diameter'] == [16, 'mm']
+
+    def test_settings_have_the_names_of_the_window(self, output):
+        """every setting of the app has a name, not the key of the config"""
+        ranges = {'total': {'from': 10, 'to': 20}, 'stack': {'from': 2, 'to': 4}, 'shear': 4}
+        for type_number in (CONFIG['type_number'], ranges):
+            config = dict(CONFIG, code='IS456', type_number=type_number)
+            rows = {row[0]: row[1:] for row in prepare(saved_result('calculation', config, output))['Settings'].rows}
+            assert not [name for name in rows if '_' in name or '.' in name.replace('Min. ', '').replace('Max. ', '')]
+            assert rows['Design code'] == ['IS 456:2000', None]
+            assert rows['Shear, Max. types'] == [4, None]
+        assert rows['Length types of the additional rebars, Total, To'] == [20, None]
 
     def test_infeasible(self):
         tables = prepare(saved_result('calculation', CONFIG, {'errors': {'min_feasible_num': 12}}))

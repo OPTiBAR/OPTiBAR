@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-29 19:34+0100\n"
+"POT-Creation-Date: 2026-12-25 15:08+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: fa\n"
@@ -310,7 +310,7 @@ msgid "Bars longer than 12 m"
 msgstr "میلگردهای بلندتر از 12 متر"
 
 #: ../../source/explanation/practical.md:51
-msgid "Bars come in 12 m stock lengths, so a bar longer than 12 m is made of several pieces, which overlap by the overlap length $o$ of the bar, see [Special Lengths](../reference/detailing-rules.md#special-lengths). A bar of length $L > 12$ m needs"
+msgid "Bars come in 12 m stock lengths, so a bar longer than 12 m is made of several pieces, which overlap by the overlap length $o$ of the bar, see [Special lengths](../reference/detailing-rules.md#special-lengths). A bar of length $L > 12$ m needs"
 msgstr "میلگردها در شاخه‌های 12 متری عرضه می‌شوند، پس میلگردی بلندتر از 12 متر از چند قطعه ساخته می‌شود که به اندازهٔ طول وصلهٔ $o$ میلگرد روی هم می‌افتند؛ [طول‌های ویژه](../reference/detailing-rules.md#special-lengths) را ببینید. میلگردی به طول $L > 12$ متر به این تعداد"
 
 #: ../../source/explanation/practical.md:58
@@ -532,7 +532,7 @@ msgid "Bars at the sides of the strip"
 msgstr "میلگردها در لبه‌های نوار"
 
 #: ../../source/explanation/required.md:176
-msgid "The bars must stay within the strip, less the side cover on both ends. Bars that pass the side are bent or cut (`Mesh._bend_stack_base`), with a bend of the length given in [Special Lengths](../reference/detailing-rules.md#special-lengths):"
+msgid "The bars must stay within the strip, less the side cover on both ends. Bars that pass the side are bent or cut (`Mesh._bend_stack_base`), with a bend of the length given in [Special lengths](../reference/detailing-rules.md#special-lengths):"
 msgstr "میلگردها باید درون نوار، منهای پوشش جانبی در دو انتها، بمانند. میلگردهایی که از لبه بگذرند خم یا بریده می‌شوند (`Mesh._bend_stack_base`)، با خمی به طول داده‌شده در [طول‌های ویژه](../reference/detailing-rules.md#special-lengths):"
 
 #: ../../source/explanation/required.md:193
@@ -568,8 +568,8 @@ msgid "Near the faces of the columns and crossing strips, within one foundation 
 msgstr "در نزدیکی بر ستون‌ها و نوارهای متقاطع، در فاصلهٔ یک ضخامت فونداسیون از بر، فولاد لازم را به مقدار آن در بر محدود می‌کند. بنابراین مقطع بحرانی در فاصلهٔ یک ضخامت از بر است."
 
 #: ../../source/explanation/shear.md:12
-msgid "A **shear zone** is a part of the strip where the required shear steel is more than zero. Zones shorter than **Elimination, Shear** get no shear rebars. Each zone is designed for the largest required steel in it."
-msgstr "یک **ناحیهٔ برشی** بخشی از نوار است که فولاد برشی لازم در آن بیش از صفر است. ناحیه‌های کوتاه‌تر از **Elimination, Shear** میلگرد برشی نمی‌گیرند. هر ناحیه برای بیشترین فولاد لازم در آن طراحی می‌شود."
+msgid "A **shear zone** is a part of the strip where the required shear steel is more than zero. Zones shorter than **Shear, Min. length** get no shear rebars. Each zone is designed for the largest required steel in it."
+msgstr "یک **ناحیهٔ برشی** بخشی از نوار است که فولاد برشی لازم در آن بیش از صفر است. ناحیه‌های کوتاه‌تر از **Shear, Min. length** میلگرد برشی نمی‌گیرند. هر ناحیه برای بیشترین فولاد لازم در آن طراحی می‌شود."
 
 #: ../../source/explanation/shear.md:17
 msgid "The code clauses for these rules are not documented yet. OPTiBAR takes the critical section at one foundation thickness from the face; design codes usually take it at the effective depth $d$, which is a little closer to the face."
@@ -601,8 +601,8 @@ msgstr "انتخاب انواع برشی"
 
 #: ../../source/explanation/shear.md:31
 #, python-brace-format
-msgid "The number of shear types in the foundation is set by **Number of length types, Shear**. Sort the distinct required densities of the zones, $\\rho_1 < \\rho_2 < \\ldots < \\rho_n$, and let $\\ell_i$ be the total length of the zones with density $\\rho_i$. If $\\rho_k$ is a selected density, every zone with a density between the previous selected density and $\\rho_k$ gets the type of $\\rho_k$. The steel used is $\\sum_i \\ell_i \\rho_{s(i)}$, where $\\rho_{s(i)}$ is the selected density zone $i$ is assigned to. The densities with the least steel are found by dynamic programming, like the practical lengths:"
-msgstr "تعداد انواع برشی در فونداسیون با **Number of length types, Shear** تعیین می‌شود. چگالی‌های لازم متمایز ناحیه‌ها را مرتب کنید، $\\rho_1 < \\rho_2 < \\ldots < \\rho_n$، و فرض کنید $\\ell_i$ طول کل ناحیه‌هایی با چگالی $\\rho_i$ باشد. اگر $\\rho_k$ یک چگالی انتخاب‌شده باشد، هر ناحیه‌ای با چگالی بین چگالی انتخاب‌شدهٔ قبلی و $\\rho_k$ نوع $\\rho_k$ را می‌گیرد. فولاد مصرفی $\\sum_i \\ell_i \\rho_{s(i)}$ است، که در آن $\\rho_{s(i)}$ چگالی انتخاب‌شده‌ای است که ناحیهٔ $i$ به آن اختصاص یافته است. چگالی‌هایی با کمترین فولاد، مانند طول‌های اجرایی، با برنامه‌ریزی پویا به دست می‌آیند:"
+msgid "The number of shear types in the foundation is set by **Shear, Max. types**. Sort the distinct required densities of the zones, $\\rho_1 < \\rho_2 < \\ldots < \\rho_n$, and let $\\ell_i$ be the total length of the zones with density $\\rho_i$. If $\\rho_k$ is a selected density, every zone with a density between the previous selected density and $\\rho_k$ gets the type of $\\rho_k$. The steel used is $\\sum_i \\ell_i \\rho_{s(i)}$, where $\\rho_{s(i)}$ is the selected density zone $i$ is assigned to. The densities with the least steel are found by dynamic programming, like the practical lengths:"
+msgstr "تعداد انواع برشی در فونداسیون با **Shear, Max. types** تعیین می‌شود. چگالی‌های لازم متمایز ناحیه‌ها را مرتب کنید، $\\rho_1 < \\rho_2 < \\ldots < \\rho_n$، و فرض کنید $\\ell_i$ طول کل ناحیه‌هایی با چگالی $\\rho_i$ باشد. اگر $\\rho_k$ یک چگالی انتخاب‌شده باشد، هر ناحیه‌ای با چگالی بین چگالی انتخاب‌شدهٔ قبلی و $\\rho_k$ نوع $\\rho_k$ را می‌گیرد. فولاد مصرفی $\\sum_i \\ell_i \\rho_{s(i)}$ است، که در آن $\\rho_{s(i)}$ چگالی انتخاب‌شده‌ای است که ناحیهٔ $i$ به آن اختصاص یافته است. چگالی‌هایی با کمترین فولاد، مانند طول‌های اجرایی، با برنامه‌ریزی پویا به دست می‌آیند:"
 
 #: ../../source/explanation/shear.md:46
 #, python-brace-format
@@ -698,8 +698,8 @@ msgid "Repeat while the diagram is positive anywhere."
 msgstr "تا وقتی نمودار در جایی مثبت است تکرار کنید."
 
 #: ../../source/explanation/theoretical.md:55
-msgid "The first row holds the longest bars, at the bottom of the stacks; every following row is shorter and lies above. Bars with a theoretical length shorter than **Elimination, Additional** are left out of their row."
-msgstr "ردیف اول بلندترین میلگردها را در پایین دسته‌ها در خود دارد؛ هر ردیف بعدی کوتاه‌تر است و بالاتر قرار می‌گیرد. میلگردهایی با طول تئوری کوتاه‌تر از **Elimination, Additional** از ردیف خود حذف می‌شوند."
+msgid "The first row holds the longest bars, at the bottom of the stacks; every following row is shorter and lies above. Bars with a theoretical length shorter than **Additional, Min. length** are left out of their row."
+msgstr "ردیف اول بلندترین میلگردها را در پایین دسته‌ها در خود دارد؛ هر ردیف بعدی کوتاه‌تر است و بالاتر قرار می‌گیرد. میلگردهایی با طول تئوری کوتاه‌تر از **Additional, Min. length** از ردیف خود حذف می‌شوند."
 
 #: ../../source/explanation/theoretical.md:81
 #, python-brace-format

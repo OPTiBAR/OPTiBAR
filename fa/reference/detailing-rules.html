@@ -1,0 +1,615 @@
+<!doctype html>
+<html class="no-js" lang="fa" data-content_root="../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="فهرست" href="../genindex.html"><link rel="search" title="جستجو" href="../search.html"><link rel="next" title="توضیحات" href="../explanation/index.html"><link rel="prev" title="خروجی‌ها" href="outputs.html">
+        <link rel="prefetch" href="../_static/logo.svg" as="image">
+        <link rel="prefetch" href="../_static/logo-dark.svg" as="image">
+
+    <!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
+        <title>قواعد جزئیات‌سازی - OPTiBAR</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../_static/proof.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/rtl.css?v=17d98959" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=49e2c4c3" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  --color-brand-primary: #b5480d;
+  --color-brand-content: #b5480d;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  --color-brand-primary: #f07a3a;
+  --color-brand-content: #f07a3a;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  --color-brand-primary: #f07a3a;
+  --color-brand-content: #f07a3a;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+<div class="announcement">
+  <aside class="announcement-content">
+     این ترجمه با هوش مصنوعی تهیه شده و بازبینی نشده است. تنها <a href="https://optibar.github.io/OPTiBAR/">نسخهٔ انگلیسی</a> بررسی شده است و در صورت تفاوت، آن نسخه معتبر است. 
+  </aside>
+</div>
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../index.html"><div class="brand">OPTiBAR</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
+  <div class="sidebar-logo-container">
+    <img class="sidebar-logo only-light" src="../_static/logo.svg" alt="Light Logo"/>
+    <img class="sidebar-logo only-dark" src="../_static/logo-dark.svg" alt="Dark Logo"/>
+  </div>
+  
+  
+</a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
+  <input class="sidebar-search" placeholder="جستجو" name="q" aria-label="جستجو">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div>
+<details class="sidebar-languages">
+  <summary aria-label="Language: فارسی">
+    <svg class="sidebar-languages-icon" viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>
+    </svg>
+    <span lang="fa">فارسی</span>
+  </summary>
+  <ul>
+    <li>
+      <a lang="en" hreflang="en" href="../../reference/detailing-rules.html">English</a>
+    </li>
+    <li>
+      <span class="current" lang="fa" aria-current="page">فارسی</span>
+    </li>
+  </ul>
+</details><div class="sidebar-scroll"><div class="sidebar-tree">
+  <ul class="current">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../tutorials/index.html">آموزش‌ها</a><input aria-label="Toggle navigation of آموزش‌ها" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/first-map.html">نخستین نقشهٔ آرماتوربندی شما</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../how-to/index.html">راهنماهای کاربردی</a><input aria-label="Toggle navigation of راهنماهای کاربردی" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../how-to/install.html">نصب OPTiBAR</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../how-to/export-from-safe.html">خروجی گرفتن از مدل در SAFE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../how-to/choose-length-types.html">انتخاب تعداد انواع طول</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../how-to/adjust-detailing.html">تنظیم جزئیات آرماتوربندی یک پروژه</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../how-to/save-results.html">ذخیرهٔ نقشه‌ها و نتایج</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../how-to/python.html">استفاده از OPTiBAR در Python</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current has-children"><a class="reference internal" href="index.html">مرجع</a><input aria-label="Toggle navigation of مرجع" checked="" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="window.html">پنجرهٔ برنامه</a></li>
+<li class="toctree-l2"><a class="reference internal" href="settings.html">تنظیمات</a></li>
+<li class="toctree-l2"><a class="reference internal" href="safe-input.html">ورودی SAFE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="outputs.html">خروجی‌ها</a></li>
+<li class="toctree-l2 current current-page"><a class="current reference internal" href="#">قواعد جزئیات‌سازی</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../explanation/index.html">توضیحات</a><input aria-label="Toggle navigation of توضیحات" class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/intro.html">مفاهیم پایه</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/theoretical.html">طول تئوری</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/required.html">طول لازم</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/practical.html">طول اجرایی</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/moment.html">لنگر مقاوم</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../explanation/shear.html">میلگردهای برشی</a></li>
+</ul>
+</li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="view-this-page">
+  <a class="muted-link" href="../_sources/reference/detailing-rules.md.txt" title="View this page">
+    <svg><use href="#svg-eye"></use></svg>
+    <span class="visually-hidden">View this page</span>
+  </a>
+</div>
+<div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section class="tex2jax_ignore mathjax_ignore" id="detailing-rules">
+<h1>قواعد جزئیات‌سازی<a class="headerlink" href="#detailing-rules" title="Link to this heading">¶</a></h1>
+<p>این صفحه قواعدی را فهرست می‌کند که OPTiBAR هنگام قرار دادن میلگردهای طولی یک نوار رعایت می‌کند: کدام میلگردها قرار می‌گیرند، چه تعداد، و تا کجا ادامه دارند. هر نوار یک تراز بالا و یک تراز پایین دارد و آرماتوربندی هر تراز جداگانه انجام می‌شود. مقادیری که بین آیین‌نامه‌های طراحی متفاوت‌اند، مانند حداقل فولاد، محدودیت‌های فاصله و طول مهاری، برای هر آیین‌نامه در <a class="reference internal" href="#design-codes">آیین‌نامه‌های طراحی</a> آمده‌اند.</p>
+<div class="admonition warning">
+<p class="admonition-title">هشدار</p>
+<p>بندهای آیین‌نامه‌ای پشت چند قاعده در این صفحه هنوز مستند نشده‌اند. جایی که قاعده‌ای مرجع ندارد، آن را با آیین‌نامهٔ طراحی پروژهٔ خود بررسی کنید.</p>
+</div>
+<section id="thermal-and-typical-rebars">
+<h2>میلگردهای حرارتی و میلگردهای سراسری<a class="headerlink" href="#thermal-and-typical-rebars" title="Link to this heading">¶</a></h2>
+<p>ترازی از یک نوار که به فولاد خمشی نیاز ندارد، یعنی جایی که سطح مقطع فولاد لازم SAFE در تمام طول نوار صفر است، میلگردهای <strong>حرارتی</strong> می‌گیرد. هر تراز دیگر میلگردهای <strong>سراسری</strong> می‌گیرد. به همین دلیل نوارهای عرضی یک فونداسیون گسترده اغلب میلگرد حرارتی می‌گیرند: لنگرهای آن‌ها کوچک است. نوار عرضی‌ای که لنگر بزرگی دارد به‌جای آن میلگرد سراسری می‌گیرد.</p>
+<div class="admonition tip">
+<p class="admonition-title">نکته</p>
+<p>برای به کار بردن میلگرد حرارتی در نواری که لنگر بزرگی دارد، آن نوار را از مدل SAFE حذف کنید و میلگردهای آن را دستی به نقشه بیفزایید.</p>
+</div>
+<section id="thermal-rebars">
+<span id="id1"></span><h3>میلگردهای حرارتی<a class="headerlink" href="#thermal-rebars" title="Link to this heading">¶</a></h3>
+<p>میلگردهای حرارتی نسبت حداقل فولاد <span class="math notranslate nohighlight">\(\rho_{min}\)</span> از مقطع کل را دارند، نیمی در بالا و نیمی در پایین: هر تراز دست‌کم <span class="math notranslate nohighlight">\(\rho_{min}\,b\,h/2\)</span> می‌گیرد که به تعداد صحیح میلگرد رو به بالا گرد می‌شود. میلگرد اضافه می‌شود تا فاصلهٔ آزاد کمتر از حداکثر فاصلهٔ مجاز آیین‌نامهٔ طراحی شود.</p>
+<div class="admonition warning">
+<p class="admonition-title">هشدار</p>
+<p>محدودیت فاصلهٔ 35 سانتی‌متری ACI 318 در OPTiBAR مقداری ثابت است و از آیین‌نامه استخراج نشده است. ACI 318-19 فونداسیون‌های گسترده را به‌صورت دال‌های دوطرفه طراحی می‌کند (13.3.4.1) که فاصلهٔ میلگردهای آن‌ها می‌تواند در مقاطع بحرانی تا <span class="math notranslate nohighlight">\(\min(2h,\ 45\ \text{cm})\)</span> و در جاهای دیگر تا <span class="math notranslate nohighlight">\(\min(3h,\ 45\ \text{cm})\)</span> باشد (8.7.2.2). برای هر فونداسیون گسترده با ضخامت بیش از 17.5 سانتی‌متر، 35 سانتی‌متر محدودیت سخت‌گیرانه‌تر است.</p>
+</div>
+</section>
+<section id="typical-rebars">
+<span id="id2"></span><h3>میلگردهای سراسری<a class="headerlink" href="#typical-rebars" title="Link to this heading">¶</a></h3>
+<p>میلگردهای سراسری حداقل فولاد خمشی را در هر ترازی که به فولاد خمشی نیاز دارد تأمین می‌کنند. تعداد آن‌ها از تنظیم <strong>Typical Arrangement</strong> به دست می‌آید:</p>
+<ul class="simple">
+<li><p><strong>Interval</strong> (فاصله): عرض نوار تقسیم بر فاصله، گرد شده به بالا. نواری به عرض 1.10 متر با فاصلهٔ 20 سانتی‌متر 6 میلگرد می‌گیرد.</p></li>
+<li><p><strong>Number</strong> (تعداد)، برای هر نوار و تراز در صفحهٔ <strong>Strips</strong>: تعداد داده‌شده از میلگردها.</p></li>
+</ul>
+<p>این تعداد تا حداقل بالا برده نمی‌شود: می‌توانید کمتر از حداقل فولاد قرار دهید. در این حالت، و وقتی فاصله خارج از محدوده باشد، OPTiBAR میلگردها را قرار می‌دهد و هشداری به گزارش می‌افزاید:</p>
+<ul class="simple">
+<li><p>میلگردهای سراسری کمتر از حداقل نسبت فولاد هستند، <span class="math notranslate nohighlight">\(A_s &lt; \rho_{min}\,b\,h\)</span>؛</p></li>
+<li><p>فاصلهٔ آزاد میلگردها، سراسری و تقویتی با هم، در جایی که فولاد لازم کمترین است بیش از حداکثر فاصلهٔ مجاز است؛</p></li>
+<li><p>فاصلهٔ آزاد در جایی که فولاد لازم بیشترین است کمتر از 2.5 سانتی‌متر یا کمتر از قطر میلگرد است؛</p></li>
+<li><p>برای ACI 318، فاصلهٔ آزاد کمتر از <span class="math notranslate nohighlight">\(2\,d_b\)</span> یا پوشش آزاد کمتر از <span class="math notranslate nohighlight">\(d_b\)</span> است، و در نتیجه آن تراز از <span class="math notranslate nohighlight">\(L_d\)</span> بلندتری استفاده می‌کند؛ <a class="reference internal" href="#aci-318">ACI 318</a> را ببینید.</p></li>
+</ul>
+<p>مقادیر و بندهای حداقل نسبت و محدودیت‌های فاصلهٔ هر آیین‌نامه در <a class="reference internal" href="#design-codes">آیین‌نامه‌های طراحی</a> آمده‌اند. حداکثر فاصلهٔ 35 سانتی‌متری ACI 318 بندی در آیین‌نامه ندارد؛ <a class="reference internal" href="#thermal-rebars">میلگردهای حرارتی</a> را ببینید.</p>
+<div class="admonition warning">
+<p class="admonition-title">هشدار</p>
+<p>اشکال شناخته‌شده: عرض نوار که تعداد میلگردهای سراسری را تعیین می‌کند، میانهٔ عرض‌هایی است که SAFE در ایستگاه‌های نوار می‌دهد. جایی که نوار از فونداسیون بیرون می‌رود، SAFE عرض آن را صفر می‌دهد؛ بنابراین نواری که در بیش از نیمی از ایستگاه‌هایش بیرون از فونداسیون است، بدون هیچ هشداری میلگرد سراسری نمی‌گیرد و فهرست قطعات آن ردیف‌هایی با صفر قطعه دارد. میلگردهای سراسری این نوارها را بررسی کنید، یا تعداد آن‌ها را در صفحهٔ <strong>Strips</strong> تعیین کنید.</p>
+</div>
+</section>
+</section>
+<section id="additional-rebars">
+<span id="id3"></span><h2>میلگردهای تقویتی<a class="headerlink" href="#additional-rebars" title="Link to this heading">¶</a></h2>
+<p>جایی که فولاد لازم بیش از مقداری است که میلگردهای سراسری تأمین می‌کنند، باقی آن با میلگردهای <strong>تقویتی</strong> پوشش داده می‌شود. SAFE فقط سطح مقطع فولاد لازم را می‌دهد، پس OPTiBAR ابتدا میلگردهایی برای پوشش نمودار قرار می‌دهد که <strong>طول‌های تئوری</strong> آن‌ها را به دست می‌دهد؛ <a class="reference internal" href="../explanation/theoretical.html"><span class="std std-doc">طول تئوری</span></a> را ببینید. میلگردهای تقویتی با طول تئوری کوتاه‌تر از <strong>Additional, Min. length</strong> حذف می‌شوند.</p>
+<p>سپس هر میلگرد تا <strong>طول لازم</strong> خود امتداد داده می‌شود، طوری که هر دو شرط زیر در هر انتها برقرار باشند:</p>
+<ol class="arabic simple">
+<li><p>میلگرد دست‌کم به اندازهٔ عمق مؤثر <span class="math notranslate nohighlight">\(d\)</span> از انتهای طول تئوری خود فراتر می‌رود.</p></li>
+<li><p>میلگرد دست‌کم <span class="math notranslate nohighlight">\(L_d\)</span> از نقطه‌ای که در آن به مقاومت کامل نیاز است فراتر می‌رود: برای کوتاه‌ترین میلگرد یک دسته، قلهٔ نمودار، و برای بقیه، انتهای تئوری میلگرد کوتاه‌تر بعدی.</p></li>
+</ol>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[  \text{required end} \geq \max\{\, \text{theoretical end} + d,\ \text{theoretical end of the next shorter bar} + L_d \,\}\]</div>
+</div>
+<p>امتداد دادن یک میلگرد می‌تواند اجازه دهد میلگرد بعدی دسته کوتاه‌تر باشد، پس OPTiBAR امتدادهای کل یک دسته را با هم و با کمترین طول کل انتخاب می‌کند؛ <a class="reference internal" href="../explanation/required.html"><span class="std std-doc">طول لازم</span></a> را ببینید.</p>
+<div class="admonition warning">
+<p class="admonition-title">هشدار</p>
+<p>OPTiBAR میلگردها را فقط به اندازهٔ <span class="math notranslate nohighlight">\(d\)</span> از انتهای طول تئوری آن‌ها فراتر می‌برد. ACI 318 (7.7.3.3، برای دال‌های یک‌طرفه) و IS 456 (26.2.3.1) دست‌کم بزرگ‌ترِ <span class="math notranslate nohighlight">\(d\)</span> و <span class="math notranslate nohighlight">\(12 d_b\)</span> را می‌خواهند، که برای میلگردهای ضخیم‌تر از <span class="math notranslate nohighlight">\(d/12\)</span> بلندتر است. این را برای فونداسیون‌های کم‌ضخامت با میلگردهای درشت بررسی کنید. برای دال‌های دوطرفه، که فونداسیون‌های گسترده را هم شامل می‌شوند (13.3.4.1)، ACI 318 حداقل امتداد میلگردها را نیز به‌صورت کسری از دهانهٔ آزاد تعیین می‌کند (8.7.4.1.3، شکل 8.7.4.1.3)؛ OPTiBAR آن‌ها را بررسی نمی‌کند.</p>
+</div>
+<p>در پایان، طول‌های لازم گرد، یکسان‌سازی و به تعداد انواع طولی که اجازه می‌دهید کاهش داده می‌شوند، که <strong>طول‌های اجرایی</strong> را به دست می‌دهد؛ <a class="reference internal" href="../explanation/practical.html"><span class="std std-doc">طول اجرایی</span></a> را ببینید. همهٔ گام‌ها بدون ورودی کاربر اجرا می‌شوند؛ تنظیمات فقط حدود را تعیین می‌کنند.</p>
+<p>میلگردهایی که به لبهٔ فونداسیون، منهای پوشش جانبی، می‌رسند خم می‌شوند.</p>
+</section>
+<section id="columns">
+<span id="id4"></span><h2>ستون‌ها<a class="headerlink" href="#columns" title="Link to this heading">¶</a></h2>
+<p>OPTiBAR اندازهٔ ستون‌ها را از <strong>Load Size</strong> بارهای نقطه‌ای در SAFE می‌خواند؛ بارهای نقطه‌ای بدون اندازهٔ بار، یا کوچک‌تر از 5 سانتی‌متر، ستون نیستند.</p>
+<p>بین دو بر یک ستون، نمودار فولاد لازم با یک خط راست بین مقادیر آن در دو بر جایگزین می‌شود. بنابراین فولاد لازم زیر ستون همان فولاد لازم در برهای آن است و قلهٔ نمودار SAFE درون ستون به کار نمی‌رود. همین کار برای نمودار لنگر ضریب‌دار انجام می‌شود؛ <a class="reference internal" href="../explanation/moment.html"><span class="std std-doc">لنگر مقاوم</span></a> را ببینید.</p>
+<p>ACI 318 اجازه می‌دهد لنگر ضریب‌دار یک فونداسیون سطحی در بَر ستون یا پدستال گرفته شود (13.2.7.1، جدول 13.2.7.1)؛ مهار میلگردها نیز از همان مقاطع محاسبه می‌شود (13.2.8.3). برای ستونی روی صفحهٔ ستون فولادی، مقطع بحرانی در میانهٔ فاصلهٔ بَر ستون و لبهٔ صفحه است، که OPTiBAR آن را مدل نمی‌کند.</p>
+</section>
+<section id="special-lengths">
+<span id="id5"></span><h2>طول‌های ویژه<a class="headerlink" href="#special-lengths" title="Link to this heading">¶</a></h2>
+<p>طول مهاری <span class="math notranslate nohighlight">\(L_d\)</span> و طول وصله از روی بتن و فولاد مدل SAFE با روابط آیین‌نامهٔ طراحی محاسبه می‌شوند؛ <a class="reference internal" href="#design-codes">آیین‌نامه‌های طراحی</a> را ببینید. <span class="math notranslate nohighlight">\(L_d\)</span> به 1 سانتی‌متر و طول وصله به 5 سانتی‌متر رو به بالا گرد می‌شوند. طول خم برای قلاب‌های 90° برابر <span class="math notranslate nohighlight">\(13.7\,d_b\)</span> و برای قلاب‌های 135° میلگردهای برشی برابر <span class="math notranslate nohighlight">\(11\,d_b\)</span> است، که در همهٔ آیین‌نامه‌ها به 5 سانتی‌متر رو به بالا گرد می‌شود. <span class="math notranslate nohighlight">\(13.7\,d_b\)</span> تقریباً طول بازشدهٔ قلاب استاندارد 90° در ACI 318 (25.3.1) است: یک امتداد مستقیم <span class="math notranslate nohighlight">\(12\,d_b\)</span> پس از خمی با قطر داخلی <span class="math notranslate nohighlight">\(6\,d_b\)</span>.</p>
+<p>همهٔ آن‌ها را می‌توان در صفحهٔ <strong>Special lengths</strong> تغییر داد، مثلاً وقتی میلگردهای برشی طول‌های بلندتری لازم دارند؛ <a class="reference internal" href="../how-to/adjust-detailing.html"><span class="std std-doc">تنظیم جزئیات آرماتوربندی یک پروژه</span></a> را ببینید. تا وقتی صفحه مقادیر محاسبه‌شده را در خود دارد، OPTiBAR خودِ آیین‌نامهٔ طراحی را اعمال می‌کند؛ به محض تغییر یک مقدار، کل جدول همان‌طور که هست به کار می‌رود. نقشه طول‌های وصلهٔ به‌کاررفته را در جدول‌هایش فهرست می‌کند.</p>
+</section>
+<section id="design-codes">
+<span id="id6"></span><h2>آیین‌نامه‌های طراحی<a class="headerlink" href="#design-codes" title="Link to this heading">¶</a></h2>
+<p>SAFE سطح مقطع‌های فولاد لازم را با تنظیم آیین‌نامهٔ طراحی خودش طراحی می‌کند؛ OPTiBAR این سطح مقطع‌ها را می‌خواند و قواعد جزئیات‌سازی آیین‌نامه‌ای را اعمال می‌کند که در تنظیم <strong>Design code</strong> انتخاب شده است. همان آیین‌نامه‌ای را انتخاب کنید که در SAFE به کار رفته است.</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>قاعده</p></th>
+<th class="head"><p>ACI 318</p></th>
+<th class="head"><p>IS 456:2000</p></th>
+<th class="head"><p>Eurocode 2</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>مقاومت بتن، خوانده‌شده از SAFE</p></td>
+<td><p><span class="math notranslate nohighlight">\(f'_c\)</span>، مقاومت استوانه‌ای</p></td>
+<td><p><span class="math notranslate nohighlight">\(f_{ck}\)</span>، مقاومت مکعبی؛ دست‌کم M20</p></td>
+<td><p><span class="math notranslate nohighlight">\(f_{ck}\)</span>، مقاومت استوانه‌ای؛ C12/15 تا C90/105</p></td>
+</tr>
+<tr class="row-odd"><td><p>طول مهاری <span class="math notranslate nohighlight">\(L_d\)</span></p></td>
+<td><p>به <a class="reference internal" href="#aci-318">ACI 318</a> مراجعه کنید</p></td>
+<td><p>به <a class="reference internal" href="#is-456">IS 456</a> مراجعه کنید</p></td>
+<td><p>به <a class="reference internal" href="#eurocode-2">Eurocode 2</a> مراجعه کنید</p></td>
+</tr>
+<tr class="row-even"><td><p>میلگردهای بالا</p></td>
+<td><p><span class="math notranslate nohighlight">\(L_d\)</span> ضرب در <span class="math notranslate nohighlight">\(\psi_t = 1.3\)</span></p></td>
+<td><p>همان <span class="math notranslate nohighlight">\(L_d\)</span> میلگردهای پایین</p></td>
+<td><p><span class="math notranslate nohighlight">\(L_d\)</span> تقسیم بر <span class="math notranslate nohighlight">\(\eta_1 = 0.7\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>طول وصله</p></td>
+<td><p><span class="math notranslate nohighlight">\(\max(1.3\,L_d,\ 30\ \text{cm})\)</span>، وصلهٔ رده B (25.5.2.1)</p></td>
+<td><p><span class="math notranslate nohighlight">\(\max(L_d,\ 30\,d_b)\)</span> (26.2.5.1)</p></td>
+<td><p><span class="math notranslate nohighlight">\(\max(1.5\,L_d,\ 15\,d_b,\ 20\ \text{cm})\)</span> (8.7.3)</p></td>
+</tr>
+<tr class="row-even"><td><p>حداقل نسبت فولاد <span class="math notranslate nohighlight">\(\rho_{min}\)</span></p></td>
+<td><p>0.0018 از <span class="math notranslate nohighlight">\(b\,h\)</span> (13.3.4.4، 8.6.1.1)</p></td>
+<td><p>0.0012، یا 0.0015 برای فولاد نرم (26.5.2.1)</p></td>
+<td><p><span class="math notranslate nohighlight">\(\max(0.26\,f_{ctm}/f_{yk},\ 0.0013)\)</span> از <span class="math notranslate nohighlight">\(b\,d\)</span> (9.2.1.1)</p></td>
+</tr>
+<tr class="row-odd"><td><p>حداکثر فاصلهٔ آزاد میلگردها</p></td>
+<td><p>35 cm، بدون بند آیین‌نامه‌ای، به <a class="reference internal" href="#thermal-rebars">میلگردهای حرارتی</a> مراجعه کنید</p></td>
+<td><p><span class="math notranslate nohighlight">\(\min(3d,\ 30\ \text{cm})\)</span> (26.3.3)</p></td>
+<td><p><span class="math notranslate nohighlight">\(\min(3h,\ 40\ \text{cm})\)</span> (9.3.1.1)</p></td>
+</tr>
+<tr class="row-even"><td><p>حداکثر فاصلهٔ میلگردهای برشی</p></td>
+<td><p><span class="math notranslate nohighlight">\(d/2\)</span> (جدول 8.7.6.3)</p></td>
+<td><p><span class="math notranslate nohighlight">\(\min(0.75\,d,\ 30\ \text{cm})\)</span> (26.5.1.5)</p></td>
+<td><p><span class="math notranslate nohighlight">\(0.75\,d\)</span> (9.3.2)</p></td>
+</tr>
+<tr class="row-odd"><td><p>قطر میلگردها (mm)</p></td>
+<td><p>8, 10, 12, 14, 16, 18, 20, 22, 25, 28, 32</p></td>
+<td><p>8, 10, 12, 16, 20, 25, 28, 32, 36, 40</p></td>
+<td><p>8, 10, 12, 14, 16, 20, 25, 28, 32, 40</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>در اینجا <span class="math notranslate nohighlight">\(h\)</span> کمترین ضخامت فونداسیون و <span class="math notranslate nohighlight">\(d\)</span> عمق مؤثر است: برای فاصلهٔ میلگردها، عمق مؤثر همان تراز، و برای میلگردهای برشی، کمترین عمق مؤثر فونداسیون.</p>
+<section id="aci-318">
+<span id="id7"></span><h3>ACI 318<a class="headerlink" href="#aci-318" title="Link to this heading">¶</a></h3>
+<p>شماره‌های بند مربوط به ACI 318-19 است و در ACI 318-25 نیز همین‌ها هستند. فونداسیون گسترده به‌صورت دال دوطرفه طراحی و آرماتوربندی می‌شود (13.3.4.1)، با مهار و وصله‌های فصل 25 (13.2.8.1).</p>
+<p>طول مهاری میلگردهای آجدار در کشش (25.4.2.1، 25.4.2.3)، با <span class="math notranslate nohighlight">\(\psi_e = \lambda = 1\)</span>:</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[  L_d = \max\left\{\, \frac{f_y\,\psi_t\,\psi_g}{C\,\sqrt{f'_c}}\, d_b,\ 300\ \text{mm} \,\right\}\]</div>
+</div>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p><span class="math notranslate nohighlight">\(C\)</span></p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(d_b &lt; 20\)</span> mm</p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(d_b \geq 20\)</span> mm</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>فاصلهٔ آزاد دست‌کم <span class="math notranslate nohighlight">\(2\,d_b\)</span> و پوشش آزاد دست‌کم <span class="math notranslate nohighlight">\(d_b\)</span></p></td>
+<td><p>2.1</p></td>
+<td><p>1.7</p></td>
+</tr>
+<tr class="row-odd"><td><p>سایر حالت‌ها</p></td>
+<td><p>1.4</p></td>
+<td><p>1.1</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>با <span class="math notranslate nohighlight">\(f_y\)</span> و <span class="math notranslate nohighlight">\(f'_c\)</span> بر حسب MPa و ضرایب جدول 25.4.2.5:</p>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(\psi_t = 1.3\)</span> برای میلگردهای بالا، که بیش از 300 mm بتن تازه زیرشان قرار دارد، و <span class="math notranslate nohighlight">\(1.0\)</span> برای میلگردهای پایین؛</p></li>
+<li><p><span class="math notranslate nohighlight">\(\psi_g = 1.0\)</span> تا Grade 420، <span class="math notranslate nohighlight">\(1.15\)</span> برای Grade 550 و <span class="math notranslate nohighlight">\(1.3\)</span> برای Grade 690. مقاومت تسلیمی که بین دو رده باشد، ردهٔ بالاتر را می‌گیرد؛ بنابراین <span class="math notranslate nohighlight">\(f_y = 500\)</span> MPa ضریب <span class="math notranslate nohighlight">\(1.15\)</span> را می‌گیرد.</p></li>
+</ul>
+<p>OPTiBAR فاصلهٔ آزاد هر نوار و تراز را در جایی می‌گیرد که فولاد لازم بیشترین مقدار را دارد، با میلگردهای سراسری و میلگردهای تقویتی موجود در آنجا، و پوشش آزاد را از پوشش SAFE به دست می‌آورد که تا مرکز میلگردها اندازه‌گیری می‌شود. فونداسیون گسترده در سراسر <span class="math notranslate nohighlight">\(L_d\)</span> خاموت ندارد، بنابراین حالت کوتاه‌تر جدول 25.4.2.3 برای فاصلهٔ آزاد <span class="math notranslate nohighlight">\(d_b\)</span> با حداقل خاموت به کار نمی‌رود. <span class="math notranslate nohighlight">\(L_d\)</span> بلندتر برای همهٔ میلگردهای آن تراز و وصله‌هایشان اعمال می‌شود و گزارش، آن ترازها را زیر <strong>Longer Ld</strong> فهرست می‌کند. جدول طول‌های ویژه در نقشه، <span class="math notranslate nohighlight">\(L_d\)</span> حالت اول را نشان می‌دهد.</p>
+<p>طول وصله برابر <span class="math notranslate nohighlight">\(\max(1.3\,L_d,\ 300\ \text{mm})\)</span> است، یعنی وصلهٔ رده B (جدول 25.5.2.1). ACI 318 آن را از <span class="math notranslate nohighlight">\(L_d\)</span> بدون حداقل 300 mm آن محاسبه می‌کند؛ OPTiBAR از <span class="math notranslate nohighlight">\(L_d\)</span> همراه با این حداقل استفاده می‌کند که طول وصله را برای میلگردهای کوچک در بتن پرمقاومت چند سانتی‌متر بلندتر می‌کند.</p>
+<p>وقتی مقداری در صفحهٔ <strong>Special lengths</strong> تغییر کند، OPTiBAR طول‌های آن صفحه را همان‌طور که هستند به کار می‌برد، فارغ از فاصلهٔ میلگردها.</p>
+<p>فاصلهٔ میلگردهای برشی حداکثر <span class="math notranslate nohighlight">\(d/2\)</span> است (جدول 8.7.6.3).</p>
+</section>
+<section id="is-456">
+<span id="id8"></span><h3>IS 456<a class="headerlink" href="#is-456" title="Link to this heading">¶</a></h3>
+<p>طول مهاری میلگردها در کشش (26.2.1):</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[  L_d = \frac{0.87\,f_y}{4\,\tau_{bd}}\, d_b\]</div>
+</div>
+<p>با <span class="math notranslate nohighlight">\(f_y\)</span> بر حسب MPa و تنش پیوستگی طراحی <span class="math notranslate nohighlight">\(\tau_{bd}\)</span> ردهٔ بتن، که برای میلگردهای آجدار (<span class="math notranslate nohighlight">\(f_y &gt; 300\)</span> MPa) به میزان 60% افزایش می‌یابد:</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>رده</p></th>
+<th class="head"><p>M20</p></th>
+<th class="head"><p>M25</p></th>
+<th class="head"><p>M30</p></th>
+<th class="head"><p>M35</p></th>
+<th class="head"><p>M40 و بالاتر</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\tau_{bd}\)</span> (MPa)</p></td>
+<td><p>1.2</p></td>
+<td><p>1.4</p></td>
+<td><p>1.5</p></td>
+<td><p>1.7</p></td>
+<td><p>1.9</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>رده‌ای که بین دو ستون باشد، ستون پایین‌تر را می‌گیرد. برای Fe 415 و M25، <span class="math notranslate nohighlight">\(L_d = 40.3\,d_b\)</span>.</p>
+<div class="admonition note">
+<p class="admonition-title">توجه</p>
+<p>IS 456 طول خم‌های استاندارد را به‌صورت مقدار مهاری می‌دهد، نه به‌صورت طول ساق خم‌شده؛ از این رو OPTiBAR برای همهٔ آیین‌نامه‌ها از طول‌های خم یکسان استفاده می‌کند. میلگردهای حرارتی، مانند ACI 318، نصف حداقل فولاد را در هر تراز می‌گیرند. اگر پروژهٔ شما به مقادیر دیگری نیاز دارد، طول‌ها را در صفحهٔ <strong>Special lengths</strong> تغییر دهید.</p>
+</div>
+</section>
+<section id="eurocode-2">
+<span id="id9"></span><h3>Eurocode 2<a class="headerlink" href="#eurocode-2" title="Link to this heading">¶</a></h3>
+<p>EN 1992-1-1:2004 با مقادیر توصیه‌شده و بدون پیوست ملی: <span class="math notranslate nohighlight">\(\gamma_c = 1.5\)</span>، <span class="math notranslate nohighlight">\(\gamma_s = 1.15\)</span>، <span class="math notranslate nohighlight">\(\alpha_{ct} = 1.0\)</span>. طول مهاری طراحی یک میلگرد مستقیم در کشش، با <span class="math notranslate nohighlight">\(\alpha_1 \ldots \alpha_5 = 1\)</span> (8.4.3، 8.4.4):</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[  L_d = \max\left\{\, \frac{d_b}{4}\,\frac{f_{yd}}{f_{bd}},\ 10\,d_b,\ 100\ \text{mm} \,\right\},
+  \qquad f_{yd} = \frac{f_{yk}}{\gamma_s}\]</div>
+</div>
+<p>با مقاومت پیوستگی میلگردهای آجدار (8.4.2)</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[  f_{bd} = 2.25\,\eta_1\,\eta_2\,\frac{\alpha_{ct}\,0.7\,f_{ctm}}{\gamma_c},
+  \qquad f_{ctm} = 0.30\,f_{ck}^{2/3} \ \ (f_{ck} \leq 50\ \text{MPa})\]</div>
+</div>
+<p>که در آن <span class="math notranslate nohighlight">\(f_{ctm}\)</span> از جدول 3.1 به دست می‌آید و به مقدار آن برای C60/75 محدود می‌شود، و <span class="math notranslate nohighlight">\(\eta_2 = 1\)</span> برای میلگردهای تا 32 میلی‌متر و <span class="math notranslate nohighlight">\((132 - d_b)/100\)</span> برای میلگردهای بزرگ‌تر است. <span class="math notranslate nohighlight">\(\eta_1 = 1\)</span> برای میلگردهای پایین و <span class="math notranslate nohighlight">\(0.7\)</span> برای میلگردهای بالا است: میلگردهای بالای فونداسیونی که ضخامت آن بیش از 250 میلی‌متر باشد در شرایط پیوستگی نامناسب قرار دارند (شکل 8.2). برای C30/37 و <span class="math notranslate nohighlight">\(f_{yk} = 500\)</span> MPa، برای میلگردهای پایین <span class="math notranslate nohighlight">\(L_d = 35.7\,d_b\)</span> و برای میلگردهای بالا <span class="math notranslate nohighlight">\(51.1\,d_b\)</span> است.</p>
+<p>طول وصله با <span class="math notranslate nohighlight">\(\alpha_6 = 1.5\)</span> محاسبه می‌شود، با فرض وصلهٔ همهٔ میلگردها در یک مقطع (جدول 8.3). محدودیت‌های فاصله همان محدودیت‌های دال‌ها هستند: <span class="math notranslate nohighlight">\(\min(3h,\ 40\ \text{cm})\)</span> برای میلگردها، و <span class="math notranslate nohighlight">\(0.75\,d\)</span> بین ردیف‌های متوالی میلگردهای برشی.</p>
+<div class="admonition warning">
+<p class="admonition-title">هشدار</p>
+<p>OPTiBAR از <span class="math notranslate nohighlight">\(\alpha_1 \ldots \alpha_5 = 1\)</span>، <span class="math notranslate nohighlight">\(\eta_1 = 0.7\)</span> برای همهٔ میلگردهای بالا و <span class="math notranslate nohighlight">\(\alpha_6 = 1.5\)</span> استفاده می‌کند که در جهت اطمینان است. برای فونداسیون کم‌ضخامت، وصله‌های غیرهم‌محل (یک‌درمیان) یا پیوست ملی با مقادیر دیگر، طول‌ها را در صفحهٔ <strong>Special lengths</strong> تغییر دهید.</p>
+</div>
+</section>
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="../explanation/index.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">توضیحات</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="outputs.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">خروجی‌ها</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2023, Sina Hajikazemi, Amir Salar
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">قواعد جزئیات‌سازی</a><ul>
+<li><a class="reference internal" href="#thermal-and-typical-rebars">میلگردهای حرارتی و میلگردهای سراسری</a><ul>
+<li><a class="reference internal" href="#thermal-rebars">میلگردهای حرارتی</a></li>
+<li><a class="reference internal" href="#typical-rebars">میلگردهای سراسری</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#additional-rebars">میلگردهای تقویتی</a></li>
+<li><a class="reference internal" href="#columns">ستون‌ها</a></li>
+<li><a class="reference internal" href="#special-lengths">طول‌های ویژه</a></li>
+<li><a class="reference internal" href="#design-codes">آیین‌نامه‌های طراحی</a><ul>
+<li><a class="reference internal" href="#aci-318">ACI 318</a></li>
+<li><a class="reference internal" href="#is-456">IS 456</a></li>
+<li><a class="reference internal" href="#eurocode-2">Eurocode 2</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="../_static/documentation_options.js?v=30788233"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="../_static/translations.js?v=5df48d09"></script>
+    <script src="../_static/rtl.js?v=49fd4989"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    </body>
+</html>

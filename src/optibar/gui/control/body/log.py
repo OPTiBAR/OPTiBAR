@@ -35,6 +35,7 @@ class ReportLog():
             log.write_lines(self.results)
         elif not self.input:
             log.write_lines([
+                ('HEADING', 'No file open'),
                 ('MUTED', 'To start, open the Access file exported from SAFE:'),
                 ('MUTED', 'File > Open, or the Open… button at the top right.'),
             ])

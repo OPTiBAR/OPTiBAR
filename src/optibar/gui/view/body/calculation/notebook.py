@@ -1,33 +1,10 @@
 import tkinter as tk
 from tkinter import ttk
-from optibar.gui.view.body.tooltip import CreateToolTip
 from .basic import Setting as BasicSetting
 from .advanced import Setting as AdvancedSetting
-from optibar.gui.view.utils.styles import CARD_PADDING
+from .calc_type import CalcType
+from optibar.gui.view.utils.styles import CARD_PADDING, PAGE_PADDING
 from optibar.gui.view.body.status import StatusBar
-
-
-class CalcType(ttk.LabelFrame):
-    def __init__(self, parent):
-        ttk.LabelFrame.__init__(self, parent, text='Type of request')
-        # variable and widget
-        self.type_var = tk.StringVar()
-        self.type_var.set('calculation')
-        computation_radio = ttk.Radiobutton(self, text='Computation', cursor='question_arrow', variable=self.type_var, value='calculation', command=self.changed_fun)
-        CreateToolTip(computation_radio, 'computation')
-        analysis_radio = ttk.Radiobutton(self, text='Analysis', cursor='question_arrow', variable=self.type_var, value='analysis', command=self.changed_fun)
-        CreateToolTip(analysis_radio, 'analysis')
-        self.analysis_radio = analysis_radio
-        # geometry
-        computation_radio.grid(row=0, column=0, sticky='w', padx=(0, 24), pady=(4, 0))
-        analysis_radio.grid(row=0, column=1, sticky='w', pady=(4, 0))
-
-    def get_value(self):
-        return self.type_var.get()
-
-    def changed_fun(self):
-        self.event_generate("<<calc-type-changed>>")
-    
 
 
 class Setting(ttk.Notebook):
@@ -66,13 +43,11 @@ class CalcRequest(ttk.Frame):
 
         
         #widgets
-        rule = ttk.Separator(self, orient=tk.HORIZONTAL)
         self.progress = status_bar.progress
         self.calculate_button = ttk.Button(self, textvariable=self.button_var, command=self.calc_fun, style='Accent.TButton', width=16)
 
         #geometry
-        rule.grid(row=0, column=0, sticky='we', pady=(0, 12))
-        self.calculate_button.grid(row=1, column=0, sticky='e', ipady=2)
+        self.calculate_button.grid(row=0, column=0, sticky='e', ipady=2)
         self.columnconfigure(0, weight=1)
     
     def set_status(self, value: str) -> None:
@@ -121,24 +96,26 @@ class CalcRequest(ttk.Frame):
 
 
 class SettingsPane(ttk.Frame):
-    """the left pane, a card: the type of request, the settings, and the Calculate button"""
+    """the left pane, a card: the settings every request shares, then the type of
+    request with the settings that depend on it, and the Calculate button"""
     def __init__(self, parent, status_bar: StatusBar):
         # the gray margin to the results card; the card is inside it
         ttk.Frame.__init__(self, parent, style='App.TFrame', padding=(0, 0, 6, 0))
         card = ttk.Frame(self, style='Card.TFrame', padding=CARD_PADDING)
 
         title = ttk.Label(card, text='Settings', style='Section.TLabel')
-        self.calc_type = CalcType(card)
         self.setting = Setting(card)
+        self.calc_type = CalcType(card)
         self.request = CalcRequest(card, status_bar)
 
         # geometry
         card.grid(row=0, column=0, sticky='news')
-        title.grid(row=0, column=0, sticky='w', pady=(0, 8))
-        self.calc_type.grid(row=1, column=0, sticky='news', pady=(0, 14))
-        self.setting.grid(row=2, column=0, sticky='news', pady=(0, 14))
+        title.grid(row=0, column=0, sticky='w', pady=(0, 14))
+        self.setting.grid(row=1, column=0, sticky='news', pady=(0, 26))
+        # in line with the content of the pages; 1 px for the border of the notebook
+        self.calc_type.grid(row=2, column=0, sticky='news', padx=PAGE_PADDING[0] + 1, pady=(0, 28))
         self.request.grid(row=3, column=0, sticky='news')
         card.columnconfigure(0, weight=1)
-        card.rowconfigure(2, weight=1)
+        card.rowconfigure(1, weight=1)
         self.columnconfigure(0, weight=1)
         self.rowconfigure(0, weight=1)

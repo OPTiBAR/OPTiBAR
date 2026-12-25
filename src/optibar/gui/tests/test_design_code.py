@@ -23,7 +23,7 @@ def test_default_is_aci(app):
     basic = app.settings.setting.basic
     assert basic.code.var.get() == 'ACI 318'
     assert basic.get_values()['code'] == 'ACI318'
-    assert combo_values(basic.diameter.typical_combo) == ACI_SIZES
+    assert combo_values(basic.typical.diameter_combo) == ACI_SIZES
     assert app.settings.setting.advanced.special_length.bar_sizes == ACI_SIZES
     assert combo_values(app.settings.setting.advanced.typical.table.diameter_combo) == ACI_SIZES
 
@@ -32,14 +32,13 @@ def test_choose_code_without_file(app):
     choose_code(app, 'IS 456:2000')
     basic = app.settings.setting.basic
     assert basic.get_values()['code'] == 'IS456'
-    diameter = basic.diameter
-    for combo in (diameter.typical_combo, diameter.additional_combo, diameter.thermal_combo, diameter.shear_combo):
+    for combo in (basic.typical.diameter_combo, basic.additional.diameter_combo, basic.thermal.diameter_combo, basic.shear.diameter_combo):
         assert combo_values(combo) == IS_SIZES
         assert combo.get_value() in IS_SIZES
     # 18 and 14 aren't IS sizes: the nearest, the larger one on a tie
-    assert diameter.typical_combo.get_value() == 20
-    assert diameter.shear_combo.get_value() == 16
-    assert diameter.additional_combo.get_value() == 25 # kept
+    assert basic.typical.diameter_combo.get_value() == 20
+    assert basic.shear.diameter_combo.get_value() == 16
+    assert basic.additional.diameter_combo.get_value() == 25 # kept
     special_length = app.settings.setting.advanced.special_length
     assert special_length.bar_sizes == IS_SIZES
     assert not special_length.row_labels[18].winfo_ismapped()
@@ -81,7 +80,7 @@ def test_code_the_model_can_not_use(loaded_app, monkeypatch):
     # back to ACI 318, with its sizes and lengths
     basic = app.settings.setting.basic
     assert basic.get_values()['code'] == 'ACI318'
-    assert combo_values(basic.diameter.typical_combo) == ACI_SIZES
+    assert combo_values(basic.typical.diameter_combo) == ACI_SIZES
     assert app.settings.setting.advanced.special_length.get_values() == before
 
 
@@ -104,9 +103,9 @@ def test_choose_eurocode(app):
     basic = app.settings.setting.basic
     assert basic.get_values()['code'] == 'EC2'
     sizes = get_code('EC2').bar_sizes
-    assert combo_values(basic.diameter.typical_combo) == sizes
-    assert basic.diameter.typical_combo.get_value() == 20 # 18 isn't a size: the nearest, the larger on a tie
-    assert basic.diameter.shear_combo.get_value() == 14 # kept
+    assert combo_values(basic.typical.diameter_combo) == sizes
+    assert basic.typical.diameter_combo.get_value() == 20 # 18 isn't a size: the nearest, the larger on a tie
+    assert basic.shear.diameter_combo.get_value() == 14 # kept
     assert app.settings.setting.advanced.special_length.bar_sizes == sizes
     assert app.errors() == []
 

@@ -9,7 +9,7 @@ from matplotlib.figure import Figure
 
 
 class FileFrame(ttk.Frame):
-    """the actions on a result, right of the title of the results card"""
+    """the actions on a result, below the title of the results card"""
     def __init__(self, parent):
         ttk.Frame.__init__(self, parent)
 
@@ -59,7 +59,7 @@ class SummaryCards(ttk.Frame):
     def show(self, stats: List[Stat]) -> None:
         self.clear()
         for i, stat in enumerate(stats):
-            card = ttk.Frame(self, style='Stat.TFrame', padding=(14, 10, 14, 10))
+            card = ttk.Frame(self, style='Stat.TFrame', padding=(16, 14, 16, 14))
             ttk.Label(card, text=stat.caption, style='StatCaption.TLabel').grid(row=0, column=0, sticky='w')
             # the unit follows the number, on its baseline
             value = ttk.Frame(card, style='Stat.TFrame')
@@ -69,10 +69,11 @@ class SummaryCards(ttk.Frame):
             note = ttk.Label(card, text=stat.note, style='StatNote.TLabel')
             note.grid(row=2, column=0, sticky='w')
             # narrow cards wrap their note instead of cutting it
-            card.bind('<Configure>', lambda e, note=note: note.configure(wraplength=max(60, e.width - 28)))
-            card.grid(row=0, column=i, sticky='nswe', padx=(0 if i == 0 else 10, 0))
+            card.bind('<Configure>', lambda e, note=note: note.configure(wraplength=max(60, e.width - 32)))
+            card.grid(row=0, column=i, sticky='nswe', padx=(0 if i == 0 else 12, 0))
             self.columnconfigure(i, weight=1, uniform='stat')
             self.cards.append(card)
+        self.grid_configure(pady=(0, 28)) # only with cards, an empty row takes no space
 
     def clear(self) -> None:
         for card in self.cards:
@@ -80,6 +81,8 @@ class SummaryCards(ttk.Frame):
         for i in range(len(self.cards)):
             self.columnconfigure(i, weight=0, uniform='')
         self.cards = []
+        self.configure(height=1) # an empty frame keeps the height of its last content otherwise
+        self.grid_configure(pady=0)
 
 
 class Diagram():
@@ -157,22 +160,22 @@ class ResultsPane(ttk.Frame):
         title = ttk.Label(card, text='Results', style='Section.TLabel')
         self.files = FileFrame(card)
         # shown when the settings changed after the calculation
-        self.stale_label = ttk.Label(card, style='Warning.TLabel', justify='left',
+        self.stale_label = ttk.Label(card, style='WarningBanner.TLabel', justify='left',
             text='⚠ The settings changed after this calculation. Press Calculate to update the results.')
-        card.bind('<Configure>', lambda e: self.stale_label.configure(wraplength=max(200, e.width - 40)))
+        card.bind('<Configure>', lambda e: self.stale_label.configure(wraplength=max(200, e.width - 70)))
         self.summary = SummaryCards(card)
         self.log = LogWindow(card)
 
         # geometry
         card.grid(row=0, column=0, sticky='news')
-        title.grid(row=0, column=0, sticky='w', pady=(0, 10))
-        self.files.grid(row=0, column=1, sticky='e', pady=(0, 10))
-        self.stale_label.grid(row=1, column=0, columnspan=2, sticky='w', pady=(0, 10))
+        title.grid(row=0, column=0, sticky='w', pady=(0, 14))
+        self.files.grid(row=1, column=0, sticky='w', pady=(0, 24))
+        self.stale_label.grid(row=2, column=0, sticky='we', pady=(0, 16))
         self.stale_label.grid_remove()
-        self.summary.grid(row=2, column=0, columnspan=2, sticky='we', pady=(0, 12))
-        self.log.grid(row=3, column=0, columnspan=2, sticky='news')
-        card.columnconfigure(1, weight=1)
-        card.rowconfigure(3, weight=1)
+        self.summary.grid(row=3, column=0, sticky='we')
+        self.log.grid(row=4, column=0, sticky='news')
+        card.columnconfigure(0, weight=1)
+        card.rowconfigure(4, weight=1)
         self.columnconfigure(0, weight=1)
         self.rowconfigure(0, weight=1)
 

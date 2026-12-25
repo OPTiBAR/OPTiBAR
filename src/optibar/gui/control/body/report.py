@@ -79,33 +79,36 @@ def calc_report(output: Dict) -> Report:
     )
     report += cutting_report(output['data'].get('cut', []))
 
-    # warnings
+    # warnings, a section with a table for each kind
+    warnings = []
     warning_data = output.get('warnings', {})
     if 'min_gap' in warning_data:
         rows = [[i + 1, w['strip_name'], w['level'], w['detail']['gap'] * 100, w['detail']['min_gap'] * 100]
                 for i, w in enumerate(warning_data['min_gap'])]
-        report += _warning_table("Min Gap Warning", ['#', 'Strip', 'Level', 'Gap (cm)', 'Min gap (cm)'], rows)
+        warnings += _warning_table("Min Gap Warning", ['#', 'Strip', 'Level', 'Gap (cm)', 'Min gap (cm)'], rows)
     if 'min_ratio' in warning_data:
         rows = [[i + 1, w['strip_name'], w['level'], w['detail']['num'], w['detail']['min_num']]
                 for i, w in enumerate(warning_data['min_ratio'])]
         spec = output['data']['technical_spec']
         min_ratio = code_of_output(spec).min_ratio_label(spec['material']['fc'], spec['material']['fy'])
-        report += _warning_table(f"Ratio Warning ({min_ratio})", ['#', 'Strip', 'Level', 'Bars', 'Min bars'], rows)
+        warnings += _warning_table(f"Ratio Warning ({min_ratio})", ['#', 'Strip', 'Level', 'Bars', 'Min bars'], rows)
     if 'max_gap' in warning_data:
         rows = [[i + 1, w['strip_name'], w['level'], w['detail']['gap'] * 100, w['detail']['max_gap'] * 100]
                 for i, w in enumerate(warning_data['max_gap'])]
-        report += _warning_table("Max Gap Warning", ['#', 'Strip', 'Level', 'Gap (cm)', 'Max gap (cm)'], rows)
+        warnings += _warning_table("Max Gap Warning", ['#', 'Strip', 'Level', 'Gap (cm)', 'Max gap (cm)'], rows)
     if 'ld_spacing' in warning_data:
         rows = [[i + 1, w['strip_name'], w['level'], w['detail']['gap'] * 100, w['detail']['min_gap'] * 100,
                  w['detail']['cover'] * 100,
                  ', '.join(f"Ø{d}: {ld * 100:.0f}" for d, ld in zip(w['detail']['diameters'], w['detail']['ld']))]
                 for i, w in enumerate(warning_data['ld_spacing'])]
-        report += _warning_table("Longer Ld (clear spacing < 2 db or cover < db)",
-                                 ['#', 'Strip', 'Level', 'Gap (cm)', '2 db (cm)', 'Cover (cm)', 'Ld (cm)'], rows)
+        warnings += _warning_table("Longer Ld (clear spacing < 2 db or cover < db)",
+                                   ['#', 'Strip', 'Level', 'Gap (cm)', '2 db (cm)', 'Cover (cm)', 'Ld (cm)'], rows)
     if 'excess_stack' in warning_data:
         rows = [[i + 1, w['strip_name'], w['level'], ', '.join(map(str, w['excess_list']))]
                 for i, w in enumerate(warning_data['excess_stack'])]
-        report += _warning_table("Excess Stack Number", ['#', 'Strip', 'Level', 'Length types used'], rows)
+        warnings += _warning_table("Excess Stack Number", ['#', 'Strip', 'Level', 'Length types used'], rows)
+    if warnings:
+        report += _heading('Warnings') + warnings
     return report
 
 
@@ -234,5 +237,5 @@ def analysis_summary(results: List[Dict]) -> List[Tuple[str, str, str, str]]:
         additional, stack, total = min((r[1], r[2], r[3]) for r in runs)
         stats.append(('Lightest additional', _tons(additional), 't', f'{total} types · stack {stack}'))
         heaviest = max(r[0] for r in runs)
-        stats.append(('Saving', _tons(heaviest - mass), 't', 'heaviest − lightest run'))
+        stats.append(('Saving', _tons(heaviest - mass), 't', 'heaviest − lightest'))
     return stats

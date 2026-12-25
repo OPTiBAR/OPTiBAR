@@ -1,8 +1,9 @@
 from optibar.gui.view.body.table import Excel
 from optibar.gui.view.body.tooltip import ToolTip
 import tkinter as tk
-from tkinter import ttk
+from tkinter import font, ttk
 from optibar.gui.view.utils.common import IntEntry
+from optibar.gui.view.utils.styles import PAGE_PADDING
 from typing import List, Dict
 from optibar.gui.setting import REBAR_LIST
 from optibar.core.codes import DEFAULT_CODE, get_code
@@ -24,18 +25,18 @@ class Setting():
 class Typical(ttk.Frame):
     """the Strips page: the typical rebars of single strips and levels, by number and diameter"""
     def __init__(self, parent):
-        ttk.Frame.__init__(self, parent, padding=(2, 12, 2, 4))
+        ttk.Frame.__init__(self, parent, padding=PAGE_PADDING)
 
         title = ttk.Label(self, text='Typical rebars by strip', style='TLabelframe.Label')
-        # a fixed width: wrapping to the page would widen the page, and the hint again
-        hint = ttk.Label(self, style='Muted.TLabel', justify='left', wraplength=440,
+        # a fixed width, about 55 characters: wrapping to the page would widen the page, and the hint again
+        hint = ttk.Label(self, style='Muted.TLabel', justify='left', wraplength=font.nametofont('SunValleyBodyFont', self).measure('0' * 55),
             text='Select a strip and level, then set the number and diameter of its typical rebars. '
                  'They replace the interval of the Basic page for that strip and level.')
         self.table = Excel(self)
 
         # geometry
         title.grid(row=0, column=0, sticky='w')
-        hint.grid(row=1, column=0, sticky='w', pady=(2, 10))
+        hint.grid(row=1, column=0, sticky='w', pady=(4, 16))
         self.table.grid(row=2, column=0, sticky='ewns')
         self.columnconfigure(0, weight=1)
         self.rowconfigure(2, weight=1)
@@ -60,7 +61,7 @@ class Typical(ttk.Frame):
 class SpecialLength(ttk.Frame):
     """the Special Lengths page: the development length, overlap and bend of each bar diameter"""
     def __init__(self, parent):
-        ttk.Frame.__init__(self, parent, padding=(2, 12, 2, 4))
+        ttk.Frame.__init__(self, parent, padding=PAGE_PADDING)
         column_names = (
             'Bottom',
             'Top',
@@ -114,14 +115,14 @@ class SpecialLength(ttk.Frame):
 
         # geometry
         title.grid(row=0, column=0, columnspan=7, sticky='w')
-        material_label.grid(row=1, column=0, columnspan=7, sticky='w', pady=(2, 10))
+        material_label.grid(row=1, column=0, columnspan=7, sticky='w', pady=(4, 16))
         ld_label.grid(row=2, column=1, columnspan=2, sticky='w', padx=(10, 0), pady=(0, 2))
         overlap_label.grid(row=2, column=3, columnspan=2, sticky='w', padx=(10, 0), pady=(0, 2))
         bend_label.grid(row=2, column=5, columnspan=2, sticky='w', padx=(10, 0), pady=(0, 2))
         ttk.Label(self, text='Ø mm', style='Muted.TLabel').grid(row=3, column=0, padx=(0, 6), pady=(0, 4), sticky='e')
         for i, column in enumerate(column_names):
             ttk.Label(self, text=column, style='Muted.TLabel').grid(row=3, column=i+1, sticky='w',
-                padx=(10, 2) if i % 2 == 0 else (2, 10), pady=(0, 4))
+                padx=(10, 5) if i % 2 == 0 else (5, 10), pady=(0, 4))
 
         self.row_labels = {}
         for i, rebar in enumerate(REBAR_LIST):
@@ -132,15 +133,15 @@ class SpecialLength(ttk.Frame):
             j = 0
             for item in entries:
                 for subitem in entries[item]:
-                    self.entries[item][subitem][rebar].grid(row=i+4, column=j+1, pady=2)
+                    self.entries[item][subitem][rebar].grid(row=i+4, column=j+1, pady=4, sticky='we')
                     if j%2 == 0:
-                        self.entries[item][subitem][rebar].grid(padx=(10,2))
+                        self.entries[item][subitem][rebar].grid(padx=(10,5))
                     else:
-                        self.entries[item][subitem][rebar].grid(padx=(2,10))
+                        self.entries[item][subitem][rebar].grid(padx=(5,10))
                     j += 1
 
-        check.grid(row=len(REBAR_LIST)+4, column=1, columnspan=3, sticky='w', padx=8, pady=(12, 0))
-        reset_button.grid(row=len(REBAR_LIST)+4, column=4, columnspan=3, padx=(0, 10), pady=(12, 0), sticky='e')
+        check.grid(row=len(REBAR_LIST)+4, column=1, columnspan=3, sticky='w', padx=8, pady=(16, 0))
+        reset_button.grid(row=len(REBAR_LIST)+4, column=4, columnspan=3, padx=(0, 10), pady=(16, 0), sticky='e')
         # the diameter column keeps its width; the entry columns share the rest
         self.columnconfigure(0, weight=0)
         for j in range(1, len(column_names)+1):

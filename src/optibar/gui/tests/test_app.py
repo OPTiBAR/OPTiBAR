@@ -112,7 +112,7 @@ def run_calculation(app):
 
 def run_analysis(app):
     app.set_calc_type('analysis')
-    analysis = app.settings.setting.basic.type_num_analysis
+    analysis = app.settings.calc_type.type_num_analysis
     analysis.total_frame.combo_from.set_value(10)
     analysis.total_frame.combo_to.set_value(11)
     analysis.stack_frame.combo_from.set_value(2)
@@ -146,7 +146,7 @@ def test_stale_results(loaded_app):
     run_calculation(app)
     app.update(1)
     assert not app.results.stale_label.winfo_ismapped()
-    stack = app.settings.setting.basic.type_num_calc.stack_combo
+    stack = app.settings.calc_type.type_num_calc.stack_combo
     stack.set_value(stack.get_value() + 1)
     app.wait_until(lambda: app.results.stale_label.winfo_ismapped(), timeout=5)
     assert 'Mass Summary' in app.log_text() # the old results stay readable
@@ -291,7 +291,7 @@ def test_progress_bar(loaded_app):
 
     values = []
     app.set_calc_type('analysis')
-    analysis = app.settings.setting.basic.type_num_analysis
+    analysis = app.settings.calc_type.type_num_analysis
     analysis.total_frame.combo_from.set_value(10)
     analysis.total_frame.combo_to.set_value(11)
     analysis.stack_frame.combo_from.set_value(2)

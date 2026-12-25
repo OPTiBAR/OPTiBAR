@@ -1,3 +1,4 @@
+import sys
 import tkinter as tk
 from tkinter import ttk
 from typing import Optional
@@ -56,11 +57,21 @@ class Root(tk.Tk):
 
     def _set_size(self):
         """opens at a size that fits both panes, centered and within the screen"""
+        # a window already on the screen may keep the size it was first shown with: on Linux, the window
+        # manager's answer to that size can arrive after the new one is set
+        hidden = sys.platform != 'win32'
+        if hidden:
+            self.withdraw()
         self.update_idletasks()
         # the report pane gets more room than the settings, for its wide tables
         width = min(max(int(2.2 * self.settings.winfo_reqwidth()) + 60, 1200), int(self.winfo_screenwidth() * 0.92))
-        height = min(max(self.settings.winfo_reqheight() + self.file_bar.winfo_reqheight() + 60, 720), int(self.winfo_screenheight() * 0.88))
+        needed = self.file_bar.winfo_reqheight() + self.settings.winfo_reqheight() + 2 * GAP + self.status_bar.winfo_reqheight()
+        height = min(max(needed, 720), int(self.winfo_screenheight() * 0.88))
         x = (self.winfo_screenwidth() - width) // 2
         y = (self.winfo_screenheight() - height) // 3
         self.geometry(f'{width}x{height}+{x}+{y}')
-        self.minsize(min(width, 1000), min(height, 640))
+        # narrower, the buttons of the results would be cut
+        both_panes = self.settings.winfo_reqwidth() + self.results.winfo_reqwidth() + 3 * GAP
+        self.minsize(min(width, both_panes), min(height, 640))
+        if hidden:
+            self.deiconify()

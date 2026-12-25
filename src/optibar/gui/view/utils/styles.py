@@ -18,17 +18,21 @@ PALETTES = {
         'text_bg': '#fafafa', 'text_fg': '#1c1c1c', 'muted': '#6b6b6b', 'border': '#d0d0d0',
         'success': '#0f7b0f', 'warning': '#9d5d00', 'error': '#c42b1c', 'link': '#005fb8',
         'stripe': '#f0f0f0', 'tooltip_bg': '#f9f9f9', 'card_bg': '#fafafa', 'subtle_bg': '#f0f0f0', 'window_bg': '#e8e8e8',
+        'warning_bg': '#fff4ce', 'error_bg': '#fde7e9',
     },
     'dark': {
         'text_bg': '#1c1c1c', 'text_fg': '#e4e4e4', 'muted': '#9d9d9d', 'border': '#3f3f3f',
         'success': '#6ccb5f', 'warning': '#fce100', 'error': '#ff99a4', 'link': '#60cdff',
         'stripe': '#252525', 'tooltip_bg': '#2b2b2b', 'card_bg': '#1c1c1c', 'subtle_bg': '#282828', 'window_bg': '#111111',
+        'warning_bg': '#433519', 'error_bg': '#442726',
     },
 }
 
 
 # the space inside the cards of the panes, px
 CARD_PADDING = (20, 16, 20, 16)
+# the space inside the pages of the settings, px
+PAGE_PADDING = (24, 20, 24, 20)
 
 
 def enable_dpi_awareness() -> None:
@@ -97,6 +101,7 @@ def set_theme(root: tk.Misc, mode: str) -> None:
         root.bind('<<ThemeChanged>>', lambda e: root.after_idle(_clear_label_colors, root), add='+')
         root._label_colors_bound = True
     _scale_fonts(root)
+    _replace_missing_fonts(root)
     set_title_bar(root, mode)
     colors = palette()
     style = ttk.Style(root)
@@ -107,15 +112,19 @@ def set_theme(root: tk.Misc, mode: str) -> None:
     style.configure('Success.TLabel', foreground=colors['success'])
     style.configure('Warning.TLabel', foreground=colors['warning'])
     style.configure('Error.TLabel', foreground=colors['error'])
+    # a warning above the results
+    style.configure('WarningBanner.TLabel', foreground=colors['warning'], background=colors['warning_bg'], padding=(12, 10))
     # the widgets sit on cards of sv-ttk's background color (sv-ttk sets it on every theme change);
     # only the gaps between the cards show the darker color of the window
     style.configure('App.TFrame', background=colors['window_bg'])
     style.configure('TPanedwindow', background=colors['window_bg'])
     # titled sections instead of boxed groups: the label frames lose their border
     style.layout('TLabelframe', [('Labelframe.padding', {'sticky': 'nswe', 'expand': 1})])
-    style.configure('TLabelframe', padding=(0, 2, 0, 0))
+    style.configure('TLabelframe', padding=(0, 2, 0, 0), labelmargins=(0, 0, 0, 8))
     style.configure('TLabelframe.Label', font='SunValleyBodyStrongFont')
     style.configure('Section.TLabel', font='SunValleySubtitleFont')
+    # the sections of a settings page, above the titles of the groups in them
+    style.configure('PageSection.TLabel', font='SunValleyBodyLargeFont')
     style.configure('Unit.TLabel', foreground=colors['muted'])
     style.configure('Status.TLabel', foreground=colors['muted'])
     # the header: the app name and the input file
@@ -153,6 +162,28 @@ def _scale_fonts(root: tk.Misc) -> None:
                 named.configure(size=max(1, round(-size * 0.75)))
 
 
-def report_font() -> font.Font:
+def _replace_missing_fonts(root: tk.Misc) -> None:
+    """sv-ttk uses Segoe UI, which only Windows has. Elsewhere Tk would replace it with a regular font, also for
+    the semibold titles; use the font of the system instead, in bold for those"""
+    if sys.platform == 'win32':
+        return
+    family = font.nametofont('TkDefaultFont', root).actual('family')
+    for name in root.tk.splitlist(root.tk.call('font', 'names')):
+        if name.startswith('SunValley'):
+            named = font.nametofont(name, root)
+            requested = named.cget('family')
+            if requested.startswith('Segoe UI'):
+                named.configure(family=family, weight='bold' if requested.endswith('Semibold') else 'normal')
+
+
+def report_font(size: int = 10, semibold: bool = False) -> font.Font:
     """the text of the report; its tables are laid out with tab stops, so it needn't be monospaced"""
-    return font.Font(family='Segoe UI', size=10)
+    if sys.platform == 'win32':
+        return font.Font(family='Segoe UI Semibold' if semibold else 'Segoe UI', size=size)
+    family = font.nametofont('TkDefaultFont').actual('family')
+    return font.Font(family=family, size=size, weight='bold' if semibold else 'normal')
+
+
+def mono_font(size: int = 10) -> font.Font:
+    family = 'Consolas' if sys.platform == 'win32' else font.nametofont('TkFixedFont').actual('family')
+    return font.Font(family=family, size=size)

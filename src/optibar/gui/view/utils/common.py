@@ -1,17 +1,21 @@
 import re
 import tkinter as tk
 import webbrowser
-from tkinter import font, ttk
+from tkinter import ttk
 from typing import List, Sequence, Tuple
-from optibar.gui.view.utils.styles import palette, report_font
+from optibar.gui.view.utils.styles import mono_font, palette, report_font
 
 INDENT = 4
 # the report's tables come as lines of cells padded with spaces, at least this many between two cells
 CELL_GAP = re.compile(r' {3,}')
 NUMBER = re.compile(r'^[-+]?[\d.,]+%?$')
 DASHES = ('-', '–')
+TITLES = ('HEADING', 'WARNING_HEADING')
 TABLE_LINES = ('RULE', 'ROW', 'ROW_ALT', 'TOTAL')
 COLUMN_SPACE = 36 # px between the columns of a table
+BANNER_PADDING = 12 # px around the text of an error or a warning
+SECTION_SPACE = 40 # px above the title of a section
+GROUP_SPACE = 28 # px above the title of a group in a section
 TABLE_MARGIN = 6 # px before the first column, also the padding of the striped rows
 
 
@@ -24,13 +28,12 @@ class LogWindow(ttk.Frame):
         body = report_font()
         self._fonts = {
             'body': body,
-            'bold': font.Font(family=body.cget('family') + ' Semibold', size=body.cget('size')),
-            'heading': font.Font(family='Segoe UI Semibold', size=body.cget('size') + 3),
-            'mono': font.Font(family='Consolas', size=body.cget('size')),
+            'bold': report_font(semibold=True),
+            'mono': mono_font(body.cget('size')),
         }
         self._tables = 0
         text = tk.Text(self, wrap= "none", width=40, relief='flat', borderwidth=0, highlightthickness=0,
-            padx=4, pady=4, font=body, state='disabled', spacing1=1, spacing3=1)
+            padx=0, pady=0, font=body, state='disabled', spacing1=1, spacing3=1)
         self.text = text
         yscroll = ttk.Scrollbar(self, orient = 'vertical', command = text.yview)
         xscroll = ttk.Scrollbar(self, orient = 'horizontal', command = text.xview)
@@ -72,22 +75,31 @@ class LogWindow(ttk.Frame):
         colors = palette()
         self.text.configure(background=colors['text_bg'], foreground=colors['text_fg'], insertbackground=colors['text_fg'],
             selectbackground=colors['link'])
-        self.text.tag_configure('ERROR', foreground=colors['error'])
-        self.text.tag_configure('WARNING', foreground=colors['warning'])
-        self.text.tag_configure('SUCCESS', foreground=colors['success'])
-        self.text.tag_configure('INFO', foreground=colors['text_fg'])
+        # errors and warnings are banners, as wide as the report
+        for tag, name in (('ERROR', 'error'), ('WARNING', 'warning')):
+            background = colors[name + '_bg']
+            self.text.tag_configure(tag, foreground=colors[name], background=background, wrap='word',
+                lmargin1=BANNER_PADDING, lmargin2=BANNER_PADDING, rmargin=BANNER_PADDING,
+                lmargincolor=background, rmargincolor=background, spacing1=8, spacing3=8)
+        # messages wrap; only the tables, which would be unreadable wrapped, scroll sideways
+        self.text.tag_configure('SUCCESS', foreground=colors['success'], wrap='word')
+        self.text.tag_configure('INFO', foreground=colors['text_fg'], wrap='word')
         # report sections and tables, see gui/control/body/report.py
-        self.text.tag_configure('HEADING', foreground=colors['text_fg'], font=self._fonts['heading'], spacing1=10)
-        self.text.tag_configure('WARNING_HEADING', foreground=colors['warning'], font=self._fonts['heading'], spacing1=10)
-        self.text.tag_configure('TABLE_HEAD', foreground=colors['muted'], font=self._fonts['bold'], spacing3=6)
+        # the titles look like those of the settings: large for a section, bold for a group in it
+        self.text.tag_configure('HEADING', foreground=colors['text_fg'], font='SunValleyBodyLargeFont', spacing1=SECTION_SPACE, spacing3=12)
+        self.text.tag_configure('WARNING_HEADING', foreground=colors['warning'], font='SunValleyBodyStrongFont', spacing1=GROUP_SPACE, spacing3=8)
+        self.text.tag_configure('TABLE_HEAD', foreground=colors['muted'], font=self._fonts['bold'], spacing1=4, spacing3=8)
         self.text.tag_configure('RULE', foreground=colors['border'], font=self._fonts['mono'])
-        self.text.tag_configure('ROW', foreground=colors['text_fg'], spacing1=4, spacing3=4)
-        self.text.tag_configure('ROW_ALT', foreground=colors['text_fg'], background=colors['stripe'], spacing1=4, spacing3=4)
+        self.text.tag_configure('ROW', foreground=colors['text_fg'], spacing1=6, spacing3=6)
+        self.text.tag_configure('ROW_ALT', foreground=colors['text_fg'], background=colors['stripe'], spacing1=6, spacing3=6)
         self.text.tag_configure('TOTAL', foreground=colors['text_fg'], font=self._fonts['bold'], spacing1=8)
         # a table that couldn't be split into cells keeps its padded columns
         self.text.tag_configure('MONO', font=self._fonts['mono'])
-        self.text.tag_configure('MUTED', foreground=colors['muted'])
+        self.text.tag_configure('MUTED', foreground=colors['muted'], wrap='word')
         self.text.tag_configure('LINK', foreground=colors['link'], underline=True)
+        # no space above the first line, nor above a group right below the title of its section
+        self.text.tag_configure('NO_SPACE_ABOVE', spacing1=0)
+        self.text.tag_raise('NO_SPACE_ABOVE')
     
     def clear(self) -> None:
         self.text['state'] = 'normal'
@@ -108,7 +120,9 @@ class LogWindow(ttk.Frame):
 
     def write_lines(self, lines: List) -> None:
         """writes (tag, text) pairs, tag being one of SUCCESS, INFO, WARNING, ERROR, or one of the
-        lines of a table: TABLE_HEAD, then RULE, ROW, ROW_ALT and TOTAL lines"""
+        lines of a table: TABLE_HEAD, then RULE, ROW, ROW_ALT and TOTAL lines. The empty lines, which
+        structure the summary file, are left out: here the titles bring their own space"""
+        lines = [line for line in lines if line != ('INFO', '')]
         i = 0
         while i < len(lines):
             if lines[i][0] == 'TABLE_HEAD':
@@ -118,7 +132,11 @@ class LogWindow(ttk.Frame):
                 self._write_table(lines[i:end])
                 i = end
             else:
-                self._write(lines[i][1], lines[i][0], 0)
+                tag, text = lines[i]
+                first = self.text.index('end-1c') == '1.0'
+                if tag in TITLES and (first or (i > 0 and lines[i-1][0] in TITLES)):
+                    tag = (tag, 'NO_SPACE_ABOVE')
+                self._write(text, tag, 0)
                 i += 1
 
     def _write_table(self, lines: Sequence[Tuple[str, str]]) -> None:
@@ -152,8 +170,9 @@ class LogWindow(ttk.Frame):
     def _write(self, data_str: str, tag, indent: int):
         self.text['state'] = 'normal'
         info_str = indent * INDENT * ' ' + data_str
-        # the newline stays untagged, so a striped row is shaded as wide as its table, not the whole box
-        self.text.insert('end', info_str, tag, '\n', ())
+        # the newline of a banner is tagged, to shade the whole width of the report. Others stay untagged,
+        # so a striped row is only shaded as wide as its table
+        self.text.insert('end', info_str, tag, '\n', tag if tag in ('ERROR', 'WARNING') else ())
         self.text['state'] = 'disabled'
 
 

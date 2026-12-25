@@ -55,7 +55,7 @@ def main():
     notebook.select(1); shot('gui_special_lengths.png')
     notebook.select(2); shot('gui_strips.png')
     notebook.select(0)
-    stack = notebook.basic.type_num_calc.stack_combo
+    stack = root.settings.calc_type.type_num_calc.stack_combo
     stack.set_value(stack.get_value() + 1)
     shot('gui_stale.png')
     root.destroy()

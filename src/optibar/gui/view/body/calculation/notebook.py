@@ -49,7 +49,7 @@ class CalcRequest(ttk.Frame):
         self.calculate_button = ttk.Button(self, textvariable=self.button_var, command=self.calc_fun, style='Accent.TButton', width=16)
 
         #geometry
-        self.calculate_button.grid(row=0, column=0, sticky='e', ipady=px(2))
+        self.calculate_button.grid(row=0, column=0, sticky='e', ipady=px(1))
         self.columnconfigure(0, weight=1)
     
     def set_status(self, value: str) -> None:
@@ -112,12 +112,12 @@ class SettingsPane(ttk.Frame):
 
         # geometry
         card.grid(row=0, column=0, sticky='news')
-        title.grid(row=0, column=0, sticky='w', pady=px(0, 14))
+        title.grid(row=0, column=0, sticky='w', pady=px(0, 6))
         self.setting.grid(row=1, column=0, sticky='news')
         # parts the pages from what stays the same below them
-        ttk.Separator(card, orient=tk.HORIZONTAL).grid(row=2, column=0, sticky='we', pady=px(4, 24))
+        ttk.Separator(card, orient=tk.HORIZONTAL).grid(row=2, column=0, sticky='we', pady=px(0, 18))
         # in line with the fields of the pages, which keep space for a scrollbar
-        self.calc_type.grid(row=3, column=0, sticky='news', padx=px(0, ScrollFrame.BAR_SPACE), pady=px(0, 28))
+        self.calc_type.grid(row=3, column=0, sticky='news', padx=px(0, ScrollFrame.BAR_SPACE), pady=px(0, 20))
         self.request.grid(row=4, column=0, sticky='news')
         card.columnconfigure(0, weight=1)
         card.rowconfigure(1, weight=1)

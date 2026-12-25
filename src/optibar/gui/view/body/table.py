@@ -72,7 +72,7 @@ class Excel(ttk.Frame):
         # geometry
         tree.grid(row=0, column=0, sticky='nswe')
         verscrlbar.grid(row=0, column=1, sticky='ns', padx=px(4, 0))
-        form.grid(row=1, column=0, columnspan=2, sticky='we', pady=px(12, 0))
+        form.grid(row=1, column=0, columnspan=2, sticky='we', pady=px(8, 0))
         self.number_label.grid(row=0, column=0, sticky='w', padx=px(0, 8))
         self.number_entry.grid(row=0, column=1, sticky='w', padx=px(0, 16))
         self.diameter_label.grid(row=0, column=2, sticky='w', padx=px(0, 8))

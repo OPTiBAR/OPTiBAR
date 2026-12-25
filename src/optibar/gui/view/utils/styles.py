@@ -31,9 +31,9 @@ PALETTES = {
 
 GAP = 12 # px between the cards of a window, and around them
 # the space inside the cards of the panes, px
-CARD_PADDING = (20, 16, 20, 16)
+CARD_PADDING = (20, 12, 20, 12)
 # the space inside the pages of the settings, px
-PAGE_PADDING = (0, 20, 0, 20)
+PAGE_PADDING = (0, 16, 0, 12)
 
 
 def enable_dpi_awareness() -> None:
@@ -131,7 +131,7 @@ def set_theme(root: tk.Misc, mode: str) -> None:
     style.configure('TPanedwindow', background=colors['window_bg'])
     # titled sections instead of boxed groups: the label frames lose their border
     style.layout('TLabelframe', [('Labelframe.padding', {'sticky': 'nswe', 'expand': 1})])
-    style.configure('TLabelframe', padding=px(0, 2, 0, 0), labelmargins=px(0, 0, 0, 8))
+    style.configure('TLabelframe', padding=px(0, 2, 0, 0), labelmargins=px(0, 0, 0, 4))
     style.configure('TLabelframe.Label', font='SunValleyBodyStrongFont')
     style.configure('Section.TLabel', font='SunValleySubtitleFont')
     # the sections of a settings page, above the titles of the groups in them

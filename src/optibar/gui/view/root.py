@@ -16,6 +16,8 @@ from optibar.gui.view.utils.styles import GAP, enable_dpi_awareness, set_theme, 
 from optibar.gui.setting import IMAGES_PATH
 from optibar.gui.view.utils.spacing import px, set_space_scale
 
+LEAST_PAGE = 0.62 # of the height of a settings page, in the lowest window
+
 
 class Root(tk.Tk):
     """one window: the title bar with the menus, then three cards, the input file across the window, the settings on
@@ -85,14 +87,16 @@ class Root(tk.Tk):
         left, top, screen_width, screen_height = main_monitor(self)
         # the report pane gets more room than the settings, for its wide tables
         width = min(max(int(2.2 * self.settings.winfo_reqwidth()) + px(60), px(1200)), int(screen_width * 0.92))
-        # the size that shows every label and field; the window doesn't get smaller, where the screen has the space
+        # the size that shows every label and field
         needed_width, needed = self.winfo_reqwidth(), self.winfo_reqheight()
         width = min(max(width, needed_width), screen_width)
         height = min(max(needed, px(720)), int(screen_height * 0.88))
         x = left + (screen_width - width) // 2
         y = top + (screen_height - height) // 3
         self.geometry(f'{width}x{height}+{x}+{y}')
-        self.minsize(min(width, needed_width), min(height, needed))
+        # no narrower than that, but lower: the pages of the settings and the report scroll then
+        page = self.settings.setting.winfo_reqheight()
+        self.minsize(min(width, needed_width), min(height, needed - round(page * (1 - LEAST_PAGE))))
         self.panes.set_least_widths(self.settings.winfo_reqwidth(), self.results.winfo_reqwidth())
         if hidden:
             self.deiconify()

@@ -31,10 +31,10 @@ class CalcType(ttk.Frame):
         self.type_num_analysis = TypeNumAnalysis(self)
 
         # geometry
-        title.grid(row=0, column=0, columnspan=3, sticky='w', pady=px(0, 14))
+        title.grid(row=0, column=0, columnspan=3, sticky='w', pady=px(0, 6))
         computation_radio.grid(row=1, column=0, sticky='w', padx=px(0, 32))
         analysis_radio.grid(row=1, column=1, sticky='w')
-        types_title.grid(row=2, column=0, columnspan=3, sticky='w', pady=px(26, 14))
+        types_title.grid(row=2, column=0, columnspan=3, sticky='w', pady=px(12, 8))
         for fields in (self.type_num_calc, self.type_num_analysis):
             fields.grid(row=3, column=0, columnspan=3, sticky='we')
         self.columnconfigure(2, weight=1)

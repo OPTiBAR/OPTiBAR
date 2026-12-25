@@ -61,7 +61,7 @@ class SummaryCards(ttk.Frame):
     def show(self, stats: List[Stat]) -> None:
         self.clear()
         for i, stat in enumerate(stats):
-            card = ttk.Frame(self, style='StatCard.TFrame', padding=px(16, 14, 16, 14))
+            card = ttk.Frame(self, style='StatCard.TFrame', padding=px(16, 8, 16, 8))
             ttk.Label(card, text=stat.caption, style='StatCaption.TLabel').grid(row=0, column=0, sticky='w')
             # the unit follows the number, on its baseline
             value = ttk.Frame(card, style='Stat.TFrame')
@@ -75,7 +75,7 @@ class SummaryCards(ttk.Frame):
             card.grid(row=0, column=i, sticky='nswe', padx=px(0 if i == 0 else 12, 0))
             self.columnconfigure(i, weight=1, uniform='stat')
             self.cards.append(card)
-        self.grid_configure(pady=px(0, 28)) # only with cards, an empty row takes no space
+        self.grid_configure(pady=px(0, 14)) # only with cards, an empty row takes no space
 
     def clear(self) -> None:
         for card in self.cards:
@@ -172,9 +172,9 @@ class ResultsPane(ttk.Frame):
 
         # geometry
         card.grid(row=0, column=0, sticky='news')
-        title.grid(row=0, column=0, sticky='w', pady=px(0, 14))
-        self.files.grid(row=1, column=0, sticky='w', pady=px(0, 24))
-        self.stale_label.grid(row=2, column=0, sticky='we', pady=px(0, 16))
+        title.grid(row=0, column=0, sticky='w', pady=px(0, 8))
+        self.files.grid(row=1, column=0, sticky='w', pady=px(0, 14))
+        self.stale_label.grid(row=2, column=0, sticky='we', pady=px(0, 10))
         self.stale_label.grid_remove()
         self.summary.grid(row=3, column=0, sticky='we')
         self.log.grid(row=4, column=0, sticky='news')

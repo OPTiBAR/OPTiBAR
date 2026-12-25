@@ -4,7 +4,7 @@ from typing import Tuple, Union
 
 from optibar.gui.view.utils.frame import main_monitor
 
-WINDOW_HEIGHT = 1080 # px the main window needs to show everything, on a display without scaling
+WINDOW_HEIGHT = 880 # px the main window needs to show everything, on a display without scaling
 _scale = 1.0
 
 

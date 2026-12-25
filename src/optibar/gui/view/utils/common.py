@@ -16,8 +16,8 @@ TITLES = ('HEADING', 'WARNING_HEADING')
 TABLE_LINES = ('RULE', 'ROW', 'ROW_ALT', 'TOTAL')
 COLUMN_SPACE = 36 # px between the columns of a table
 BANNER_PADDING = 12 # px left and right of the text of an error or a warning
-SECTION_SPACE = 40 # px above the title of a section
-GROUP_SPACE = 28 # px above the title of a group in a section
+SECTION_SPACE = 22 # px above the title of a section
+GROUP_SPACE = 16 # px above the title of a group in a section
 TABLE_MARGIN = 6 # px before the first column, also the padding of the striped rows
 
 
@@ -86,13 +86,13 @@ class LogWindow(ttk.Frame):
         self.text.tag_configure('INFO', foreground=colors['text_fg'], wrap='word')
         # report sections and tables, see gui/control/body/report.py
         # the titles look like those of the settings: large for a section, bold for a group in it
-        self.text.tag_configure('HEADING', foreground=colors['text_fg'], font='SunValleyBodyLargeFont', spacing1=px(SECTION_SPACE), spacing3=px(12))
-        self.text.tag_configure('WARNING_HEADING', foreground=colors['warning'], font='SunValleyBodyStrongFont', spacing1=px(GROUP_SPACE), spacing3=px(8))
-        self.text.tag_configure('TABLE_HEAD', foreground=colors['muted'], font=self._fonts['bold'], spacing1=px(4), spacing3=px(8))
+        self.text.tag_configure('HEADING', foreground=colors['text_fg'], font='SunValleyBodyLargeFont', spacing1=px(SECTION_SPACE), spacing3=px(6))
+        self.text.tag_configure('WARNING_HEADING', foreground=colors['warning'], font='SunValleyBodyStrongFont', spacing1=px(GROUP_SPACE), spacing3=px(4))
+        self.text.tag_configure('TABLE_HEAD', foreground=colors['muted'], font=self._fonts['bold'], spacing1=px(2), spacing3=px(4))
         self.text.tag_configure('RULE', foreground=colors['border'], font=self._fonts['mono'])
-        self.text.tag_configure('ROW', foreground=colors['text_fg'], spacing1=px(6), spacing3=px(6))
-        self.text.tag_configure('ROW_ALT', foreground=colors['text_fg'], background=colors['stripe'], spacing1=px(6), spacing3=px(6))
-        self.text.tag_configure('TOTAL', foreground=colors['text_fg'], font=self._fonts['bold'], spacing1=px(8))
+        self.text.tag_configure('ROW', foreground=colors['text_fg'], spacing1=px(3), spacing3=px(3))
+        self.text.tag_configure('ROW_ALT', foreground=colors['text_fg'], background=colors['stripe'], spacing1=px(3), spacing3=px(3))
+        self.text.tag_configure('TOTAL', foreground=colors['text_fg'], font=self._fonts['bold'], spacing1=px(5))
         # a table that couldn't be split into cells keeps its padded columns
         self.text.tag_configure('MONO', font=self._fonts['mono'])
         self.text.tag_configure('MUTED', foreground=colors['muted'], wrap='word')

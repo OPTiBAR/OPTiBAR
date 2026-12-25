@@ -45,7 +45,7 @@ class FileBar(ttk.Frame):
         self.status_label = status_label
 
         # geometry
-        title.grid(row=0, column=0, sticky='w', pady=px(0, 8))
+        title.grid(row=0, column=0, sticky='w', pady=px(0, 6))
         file_frame.grid(row=1, column=0, sticky='we')
         name_label.grid(row=0, column=0, sticky='w')
         folder_label.grid(row=0, column=1, sticky='w', padx=px(10, 0))

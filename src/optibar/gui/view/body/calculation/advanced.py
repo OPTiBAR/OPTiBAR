@@ -37,7 +37,7 @@ class Typical(ttk.Frame):
 
         # geometry
         title.grid(row=0, column=0, sticky='w')
-        hint.grid(row=1, column=0, sticky='w', pady=px(4, 16))
+        hint.grid(row=1, column=0, sticky='w', pady=px(2, 10))
         self.table.grid(row=2, column=0, sticky='ewns')
         self.columnconfigure(0, weight=1)
         self.rowconfigure(2, weight=1)
@@ -120,11 +120,11 @@ class SpecialLength(ttk.Frame):
 
         # geometry
         title.grid(row=0, column=0, columnspan=2, sticky='w')
-        material_label.grid(row=1, column=0, columnspan=2, sticky='w', pady=px(4, 16))
+        material_label.grid(row=1, column=0, columnspan=2, sticky='w', pady=px(2, 10))
         head.grid(row=2, column=0, columnspan=2, sticky='we', padx=px(0, ScrollFrame.BAR_SPACE), pady=px(0, 4))
         self.rows.grid(row=3, column=0, columnspan=2, sticky='news')
-        check.grid(row=4, column=0, sticky='w', pady=px(16, 0))
-        reset_button.grid(row=4, column=1, sticky='e', padx=px(0, ScrollFrame.BAR_SPACE), pady=px(16, 0))
+        check.grid(row=4, column=0, sticky='w', pady=px(10, 0))
+        reset_button.grid(row=4, column=1, sticky='e', padx=px(0, ScrollFrame.BAR_SPACE), pady=px(10, 0))
         self.columnconfigure(0, weight=1)
         self.rowconfigure(3, weight=1)
 
@@ -143,7 +143,7 @@ class SpecialLength(ttk.Frame):
             self.row_labels[rebar].grid(row=i, column=0, padx=px(0, 6), sticky='e')
             columns = [entries[item][subitem][rebar] for item in entries for subitem in entries[item]]
             for j, entry in enumerate(columns):
-                entry.grid(row=i, column=j+1, padx=column_padding(j), pady=px(4), sticky='we')
+                entry.grid(row=i, column=j+1, padx=column_padding(j), pady=px(3), sticky='we')
         # the diameter column keeps its width; the entry columns share the rest
         entry_width = max(entry.winfo_reqwidth() for entry in columns) + 15
         for table in (head, self.rows.inner):

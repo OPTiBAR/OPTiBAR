@@ -9,9 +9,9 @@ from typing import Dict, Optional, Sequence, Tuple
 
 FIELD_SPACE = 20 # px between a label and its field
 UNIT_SPACE = 10 # px between a field and its unit
-ROW_SPACE = 7 # px above and below each row
-GROUP_SPACE = 36 # px between two rows of groups
-LINE_SPACE = 26 # px above and below the line between the sections
+ROW_SPACE = 4 # px above and below each row
+GROUP_SPACE = 18 # px between two rows of groups
+LINE_SPACE = (14, 18) # px above and below the line between the sections
 
 
 class Group(ttk.LabelFrame):
@@ -159,10 +159,10 @@ class Setting(ttk.Frame):
 
         # geometry: two columns, to fit the settings pane. The line sets the whole foundation apart from the
         # rebars; the groups of rebars are equals, so only space separates them
-        self._place_title(0, 'General', space=10)
+        self._place_title(0, 'General', space=4)
         self._place_row(1, self.code, self.cover)
-        ttk.Separator(page, orient=tk.HORIZONTAL).grid(row=2, column=0, columnspan=2, sticky='we', pady=px(LINE_SPACE))
-        self._place_title(3, 'Rebars', space=22) # more, as the titles of the groups follow
+        ttk.Separator(page, orient=tk.HORIZONTAL).grid(row=2, column=0, columnspan=2, sticky='we', pady=px(*LINE_SPACE))
+        self._place_title(3, 'Rebars', space=10) # more, as the titles of the groups follow
         self._place_row(4, self.typical, self.additional)
         page.rowconfigure(5, minsize=px(GROUP_SPACE))
         self._place_row(6, self.shear, self.thermal)

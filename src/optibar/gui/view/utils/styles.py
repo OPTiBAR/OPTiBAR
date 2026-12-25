@@ -12,6 +12,7 @@ from typing import Dict
 import sv_ttk
 
 from optibar.gui.setting import IMAGES_PATH
+from optibar.gui.view.utils.controls import style_controls
 
 PALETTES = {
     'light': {
@@ -84,8 +85,13 @@ def themed_image(name: str) -> Path:
     return IMAGES_PATH.joinpath(f'{name}.png')
 
 
+def theme_mode() -> str:
+    """'light' or 'dark'"""
+    return 'dark' if sv_ttk.get_theme() == 'dark' else 'light'
+
+
 def palette() -> Dict[str, str]:
-    return PALETTES['dark' if sv_ttk.get_theme() == 'dark' else 'light']
+    return PALETTES[theme_mode()]
 
 
 def set_theme(root: tk.Misc, mode: str) -> None:
@@ -103,6 +109,7 @@ def set_theme(root: tk.Misc, mode: str) -> None:
     _scale_fonts(root)
     _replace_missing_fonts(root)
     set_title_bar(root, mode)
+    style_controls(root, mode)
     colors = palette()
     style = ttk.Style(root)
     style.configure('Link.TLabel', foreground=colors['link'])
@@ -127,12 +134,9 @@ def set_theme(root: tk.Misc, mode: str) -> None:
     style.configure('PageSection.TLabel', font='SunValleyBodyLargeFont')
     style.configure('Unit.TLabel', foreground=colors['muted'])
     style.configure('Status.TLabel', foreground=colors['muted'])
-    # the title bar, on the background of the window; its menu buttons have no border or arrow
+    # the title bar, on the background of the window
     style.configure('Brand.TLabel', background=colors['window_bg'])
-    style.layout('TitleBar.TMenubutton', [('Menubutton.padding', {'sticky': 'nswe', 'expand': 1, 'children': [
-        ('Menubutton.label', {'sticky': ''})]})])
-    style.configure('TitleBar.TMenubutton', background=colors['window_bg'], padding=(12, 6))
-    style.map('TitleBar.TMenubutton', background=[('active', colors['border']), ('pressed', colors['border'])])
+    style.configure('TitleBar.TMenubutton', background=colors['window_bg'])
     style.configure('FileName.TLabel', font='SunValleyBodyStrongFont')
     # the cards of the result summary: a caption, a large number and its unit
     subtle = colors['subtle_bg']

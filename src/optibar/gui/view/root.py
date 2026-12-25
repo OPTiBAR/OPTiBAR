@@ -10,7 +10,8 @@ from optibar.gui.view.body.results import ResultsPane
 from optibar.gui.view.menu.menu import MenuBar
 from optibar.gui.view.titlebar import TitleBar
 from optibar.gui.view.utils.common import Panes
-from optibar.gui.view.utils.frame import window_frame
+from optibar.gui.view.utils.dropdown import use_dropdowns
+from optibar.gui.view.utils.frame import main_monitor, window_frame
 from optibar.gui.view.utils.styles import enable_dpi_awareness, set_theme, system_theme
 from optibar.gui.setting import IMAGES_PATH
 
@@ -32,6 +33,7 @@ class Root(tk.Tk):
         tk.Tk.__init__(self, className='Optibar') # Tk would write OPTiBAR like this too
         theme = theme or system_theme()
         set_theme(self, theme)
+        use_dropdowns(self)
 
         # title and icon
         self.option_add('*tearOff', False)
@@ -70,7 +72,7 @@ class Root(tk.Tk):
         self._set_size()
 
     def _set_size(self):
-        """opens at a size that fits both panes, centered and within the screen"""
+        """opens at a size that fits both panes, centered on the main monitor and within it"""
         # a window already on the screen may keep the size it was first shown with: on Linux, the window
         # manager's answer to that size can arrive after the new one is set
         hidden = sys.platform != 'win32'
@@ -80,14 +82,15 @@ class Root(tk.Tk):
         # its final size: the theme changes the paddings after the page is made
         self.settings.setting.basic.scroll.ask_for_content()
         self.update_idletasks()
+        left, top, screen_width, screen_height = main_monitor(self)
         # the report pane gets more room than the settings, for its wide tables
-        width = min(max(int(2.2 * self.settings.winfo_reqwidth()) + 60, 1200), int(self.winfo_screenwidth() * 0.92))
+        width = min(max(int(2.2 * self.settings.winfo_reqwidth()) + 60, 1200), int(screen_width * 0.92))
         # the size that shows every label and field; the window doesn't get smaller, where the screen has the space
         needed_width, needed = self.winfo_reqwidth(), self.winfo_reqheight()
-        width = min(max(width, needed_width), self.winfo_screenwidth())
-        height = min(max(needed, 720), int(self.winfo_screenheight() * 0.88))
-        x = (self.winfo_screenwidth() - width) // 2
-        y = (self.winfo_screenheight() - height) // 3
+        width = min(max(width, needed_width), screen_width)
+        height = min(max(needed, 720), int(screen_height * 0.88))
+        x = left + (screen_width - width) // 2
+        y = top + (screen_height - height) // 3
         self.geometry(f'{width}x{height}+{x}+{y}')
         self.minsize(min(width, needed_width), min(height, needed))
         self.panes.set_least_widths(self.settings.winfo_reqwidth(), self.results.winfo_reqwidth())

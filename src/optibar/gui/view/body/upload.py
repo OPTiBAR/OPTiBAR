@@ -44,13 +44,13 @@ class FileBar(ttk.Frame):
         self.status_label = status_label
 
         # geometry
-        title.grid(row=0, column=0, sticky='w', pady=(0, 14))
+        title.grid(row=0, column=0, sticky='w', pady=(0, 8))
         file_frame.grid(row=1, column=0, sticky='we')
         name_label.grid(row=0, column=0, sticky='w')
         folder_label.grid(row=0, column=1, sticky='w', padx=(10, 0))
-        # beside both lines, so the card stays low
-        load_button.grid(row=0, column=1, rowspan=2, padx=(16, 8))
-        browse_button.grid(row=0, column=2, rowspan=2)
+        # on the line of the file's name
+        load_button.grid(row=1, column=1, padx=(16, 8))
+        browse_button.grid(row=1, column=2)
         self.columnconfigure(0, weight=1)
 
         self.path_var.trace_add('write', self._show_path)

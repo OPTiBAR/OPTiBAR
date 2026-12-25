@@ -6,7 +6,7 @@ give access to its connection.
 import ctypes
 import ctypes.util
 import tkinter as tk
-from typing import Optional
+from typing import Optional, Tuple
 
 from optibar.gui.view.utils.frame import EDGES, MOVE, WindowFrame
 
@@ -118,3 +118,31 @@ def load_x11() -> Optional[ctypes.CDLL]:
     for name in ('XFree', 'XFlush', 'XCloseDisplay'):
         getattr(x11, name).argtypes = [pointer]
     return x11
+
+
+class _Monitor(ctypes.Structure):
+    _fields_ = [('number', ctypes.c_int), ('x', ctypes.c_short), ('y', ctypes.c_short), ('width', ctypes.c_short), ('height', ctypes.c_short)]
+
+
+def main_monitor(window: tk.Misc) -> Optional[Tuple[int, int, int, int]]:
+    """the left, top, width and height of the main monitor, or None if the system doesn't tell"""
+    x11 = load_x11()
+    try:
+        xinerama = ctypes.CDLL(ctypes.util.find_library('Xinerama') or 'libXinerama.so.1')
+    except OSError:
+        return None
+    display = x11 and x11.XOpenDisplay(window.winfo_screen().encode())
+    if not display:
+        return None
+    xinerama.XineramaQueryScreens.argtypes = [ctypes.c_void_p, ctypes.POINTER(ctypes.c_int)]
+    xinerama.XineramaQueryScreens.restype = ctypes.POINTER(_Monitor)
+    count = ctypes.c_int()
+    monitors = xinerama.XineramaQueryScreens(display, ctypes.byref(count))
+    area = None
+    if monitors:
+        if count.value:
+            first = monitors[0] # the main one comes first
+            area = (first.x, first.y, first.width, first.height)
+        x11.XFree(monitors)
+    x11.XCloseDisplay(display)
+    return area

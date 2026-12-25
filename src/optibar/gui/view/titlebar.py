@@ -4,6 +4,7 @@ from tkinter import font, ttk
 from PIL import Image, ImageTk
 
 from optibar.gui.view.menu.menu import MenuBar
+from optibar.gui.view.utils.dropdown import MenuButton
 from optibar.gui.view.utils.frame import MOVE, WindowFrame
 from optibar.gui.view.utils.styles import palette, themed_image
 
@@ -24,18 +25,18 @@ class TitleBar(ttk.Frame):
         ttk.Frame.__init__(self, root, style='App.TFrame')
         self.root = root
         self.frame = frame
-        self.menus = (menu.file, menu.view, menu.help)
         self._unit = font.nametofont('SunValleyBodyFont', self).metrics('linespace') # follows the display scaling
         self._pressed = None
 
         # widgets
         self.name_label = ttk.Label(self, text='OPTiBAR', style='Brand.TLabel') # the image replaces the text
         menus = ttk.Frame(self, style='App.TFrame')
+        titles = []
         for i, (label, items) in enumerate((('File', menu.file), ('View', menu.view), ('Help', menu.help))):
-            button = ttk.Menubutton(menus, text=label, menu=items, style='TitleBar.TMenubutton', takefocus=False)
+            button = MenuButton(menus, label, items, titles)
             button.grid(row=0, column=i)
             # as in a menu bar: Alt and the first letter open the menu
-            root.bind(f'<Alt-{label[0].lower()}>', lambda e, button=button: button.event_generate('<<Invoke>>'))
+            root.bind(f'<Alt-{label[0].lower()}>', lambda e, button=button: button.open(keyboard=True))
         buttons = ttk.Frame(self, style='App.TFrame')
         self.minimize_button = WindowButton(buttons, 'minimize', self._unit, root.iconify)
         self.maximize_button = WindowButton(buttons, 'maximize', self._unit, self.toggle_maximized)
@@ -75,9 +76,6 @@ class TitleBar(ttk.Frame):
         colors = palette()
         self.root.configure(background=colors['window_bg'], highlightbackground=colors['border'], highlightcolor=colors['border'])
         self.frame.set_color(colors['window_bg'])
-        for menu in self.menus:
-            menu.configure(relief='flat', borderwidth=1, activeborderwidth=self._unit // 4, background=colors['card_bg'],
-                foreground=colors['text_fg'], activebackground=colors['border'], activeforeground=colors['text_fg'])
         for button in (self.minimize_button, self.maximize_button, self.close_button):
             button.draw()
 

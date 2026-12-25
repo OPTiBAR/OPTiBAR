@@ -3,7 +3,7 @@ system for the rest here: to leave out its own, and to move and resize the windo
 import os
 import sys
 import tkinter as tk
-from typing import Optional
+from typing import Optional, Tuple
 
 MOVE = 'move'
 EDGES = ('nw', 'n', 'ne', 'e', 'se', 's', 'sw', 'w') # to resize from
@@ -56,3 +56,21 @@ def window_frame(window: tk.Tk) -> Optional[WindowFrame]:
         if display:
             return (WaylandFrame if os.environ.get('WAYLAND_DISPLAY') else X11Frame)(window, x11, display)
     return None
+
+
+def round_window(window: tk.Toplevel) -> bool:
+    """lets the system round the corners of a window without a frame, and draw its border; False where it can't"""
+    if sys.platform == 'win32':
+        from optibar.gui.view.utils import win32
+        return win32.round_window(window)
+    return False
+
+
+def main_monitor(window: tk.Misc) -> Tuple[int, int, int, int]:
+    """the left, top, width and height of the main monitor. For Tk, all the monitors are one screen on Linux"""
+    if sys.platform.startswith('linux'):
+        from optibar.gui.view.utils import x11
+        area = x11.main_monitor(window)
+        if area is not None:
+            return area
+    return 0, 0, window.winfo_screenwidth(), window.winfo_screenheight()

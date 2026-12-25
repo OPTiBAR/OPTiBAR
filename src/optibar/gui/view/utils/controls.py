@@ -1,0 +1,268 @@
+"""the shapes of the buttons, input fields, dropdowns, radio buttons, checkboxes and table headers.
+
+sv-ttk draws them from small pictures of a fixed size, so on a scaled display the text grows but the corners and
+the space around the text don't. These are drawn for the scaling of the display instead.
+"""
+import io
+import tkinter as tk
+from tkinter import ttk
+from typing import Dict, List, Optional, Sequence, Tuple
+
+from PIL import Image, ImageDraw
+
+COLORS = {
+    'light': {
+        'fg': '#1c1c1c', 'disabled_fg': '#a0a0a0', 'ring': '#1c1c1c', 'card': '#fafafa',
+        'accent_fg': '#ffffff', 'accent': '#005fb8', 'accent_hover': '#1a70c2', 'accent_pressed': '#004f9a',
+        'accent_disabled': '#c8c8c8', 'accent_disabled_fg': '#ffffff',
+        'button': '#ffffff', 'button_hover': '#f0f0f0', 'button_pressed': '#e6e6e6', 'button_disabled': '#f7f7f7',
+        'field': '#ffffff', 'field_disabled': '#f4f4f4',
+        'border': '#c4c4c4', 'border_hover': '#8c8c8c', 'border_disabled': '#e2e2e2', 'error': '#c42b1c',
+        'arrow': '#5c5c5c', 'mark_border': '#767676', 'heading': '#f0f0f0', 'heading_fg': '#4a4a4a',
+        'popup': '#ffffff', 'popup_hover': '#ececec', 'popup_border': '#cfcfcf', 'muted': '#6b6b6b', 'title_hover': '#d6d6d6',
+    },
+    'dark': {
+        'fg': '#fafafa', 'disabled_fg': '#757575', 'ring': '#ffffff', 'card': '#1c1c1c',
+        'accent_fg': '#000000', 'accent': '#57c8ff', 'accent_hover': '#7ad4ff', 'accent_pressed': '#46a9d8',
+        'accent_disabled': '#3a3a3a', 'accent_disabled_fg': '#8a8a8a',
+        'button': '#2d2d2d', 'button_hover': '#383838', 'button_pressed': '#262626', 'button_disabled': '#222222',
+        'field': '#282828', 'field_disabled': '#222222',
+        'border': '#4a4a4a', 'border_hover': '#7a7a7a', 'border_disabled': '#303030', 'error': '#ff99a4',
+        'arrow': '#c0c0c0', 'mark_border': '#9a9a9a', 'heading': '#282828', 'heading_fg': '#c8c8c8',
+        'popup': '#2b2b2b', 'popup_hover': '#3b3b3b', 'popup_border': '#484848', 'muted': '#a6a6a6', 'title_hover': '#333333',
+    },
+}
+
+# in px of a display without scaling
+RADIUS = 6
+BUTTON_PADDING = (14, 6)
+FIELD_PADDING = (10, 6)
+ARROW_WIDTH = 28
+MARK_SIZE = 18 # of a radio button and a checkbox
+MARK_SPACE = 8 # between them and their label
+HEADING_PADDING = (8, 6)
+POPUP_RADIUS = 8 # of the lists of dropdown.py
+HIGHLIGHT_RADIUS = 5 # of a row in them, and of a title in the menu bar
+
+SMOOTH = 8 # the shapes are drawn this many times larger, then shrunk, for smooth edges
+
+
+def style_controls(root: tk.Misc, mode: str) -> None:
+    """gives the current theme, of the given mode, the app's controls"""
+    colors = COLORS[mode]
+    style = ttk.Style(root)
+    scale = root.winfo_fpixels('1i') / 96
+    if 'App.Button.button' not in style.element_names(): # a theme keeps its elements
+        _create_elements(root, style, colors, scale)
+
+    def px(*values: int) -> Tuple[int, ...]:
+        return tuple(round(value * scale) for value in values)
+
+    for name, fg, disabled_fg in (('TButton', 'fg', 'disabled_fg'), ('Accent.TButton', 'accent_fg', 'accent_disabled_fg')):
+        element = 'App.AccentButton.button' if name.startswith('Accent') else 'App.Button.button'
+        style.layout(name, [(element, {'sticky': 'nswe', 'children': [
+            ('Button.padding', {'sticky': 'nswe', 'children': [('Button.label', {'sticky': 'nswe'})]})]})])
+        style.configure(name, padding=px(*BUTTON_PADDING), anchor='center', foreground=colors[fg])
+        style.map(name, foreground=[('disabled', colors[disabled_fg])])
+
+    arrows = {
+        'TEntry': [],
+        'TCombobox': ['App.Combobox.downarrow'],
+        'TSpinbox': ['App.Spinbox.downarrow', 'App.Spinbox.uparrow'], # from the right
+    }
+    for name, elements in arrows.items():
+        kind = name[1:]
+        style.layout(name, [('App.Entry.field', {'sticky': 'nswe', 'children': [
+            *((element, {'side': 'right', 'sticky': 'ns'}) for element in elements),
+            (f'{kind}.padding', {'sticky': 'nswe', 'children': [(f'{kind}.textarea', {'sticky': 'nswe'})]})]})])
+        x, y = px(*FIELD_PADDING)
+        style.configure(name, padding=(x, y, 0 if elements else x, y), foreground=colors['fg'])
+        style.map(name, foreground=[('disabled', colors['disabled_fg'])],
+            # where the text can't be edited, a chosen value isn't shown as selected text
+            selectbackground=[('readonly', colors['field'])], selectforeground=[('readonly', colors['fg'])])
+
+    for kind in ('Radiobutton', 'Checkbutton'):
+        style.layout(f'T{kind}', [(f'{kind}.padding', {'sticky': 'nswe', 'children': [
+            (f'App.{kind}.indicator', {'side': 'left', 'sticky': ''}),
+            (f'{kind}.label', {'side': 'left', 'sticky': 'nswe'})]})])
+        style.configure(f'T{kind}', padding=(0, *px(4)), foreground=colors['fg'])
+        style.map(f'T{kind}', foreground=[('disabled', colors['disabled_fg'])])
+
+    # one band across the table; its columns aren't buttons
+    style.layout('Treeview.Heading', [('App.Treeheading.cell', {'sticky': 'nswe', 'children': [
+        ('Treeheading.padding', {'sticky': 'nswe', 'children': [('Treeheading.text', {'sticky': 'we'})]})]})])
+    style.configure('Treeview.Heading', padding=px(*HEADING_PADDING), foreground=colors['heading_fg'],
+        font='SunValleyBodyStrongFont')
+
+    # the lists of dropdown.py: a menu, or the values of a dropdown
+    style.configure('Dropdown.TFrame', background=colors['popup'])
+    style.configure('DropdownLine.TFrame', background=colors['popup_border'])
+    style.layout('DropdownRow.TFrame', [('App.DropdownRow.border', {'sticky': 'nswe'})])
+    style.configure('DropdownRow.TFrame', background=colors['popup'])
+    style.layout('DropdownCheck.TLabel', [('App.DropdownCheck.indicator', {'sticky': ''})])
+    for name, color in (('Check', 'fg'), ('Text', 'fg'), ('Shortcut', 'muted')):
+        label = f'Dropdown{name}.TLabel'
+        style.configure(label, background=colors['popup'], foreground=colors[color])
+        style.map(label, background=[('active', '!disabled', colors['popup_hover'])],
+            foreground=[('disabled', colors['disabled_fg'])] + ([('selected', colors['accent'])] if name == 'Text' else []))
+    # the titles of the menu bar have no arrow, and a background only under the pointer
+    style.layout('TitleBar.TMenubutton', [('App.TitleBar.button', {'sticky': 'nswe', 'children': [
+        ('Menubutton.padding', {'sticky': 'nswe', 'children': [('Menubutton.label', {'sticky': ''})]})]})])
+    style.configure('TitleBar.TMenubutton', padding=px(12, 5))
+
+
+def _create_elements(root: tk.Misc, style: ttk.Style, colors: Dict[str, str], scale: float) -> None:
+    # an image lives as long as its Python object
+    images = root.__dict__.setdefault('_control_images', [])
+    radius = round(RADIUS * scale)
+    corner = radius + 1 # the part of an image that isn't repeated to fill the widget
+    line = max(1, round(scale))
+
+    def image(picture: Image.Image) -> tk.PhotoImage:
+        data = io.BytesIO()
+        picture.save(data, 'png')
+        images.append(tk.PhotoImage(master=root, data=data.getvalue()))
+        return images[-1]
+
+    def box(fill: str, border: str, width: int = line, gap: Optional[str] = None, radius: int = radius) -> tk.PhotoImage:
+        """a rounded box; with a gap, a line of that color parts the border from the fill"""
+        size = (2 * radius + 10) * SMOOTH
+        picture = Image.new('RGBA', (size, size))
+        draw = ImageDraw.Draw(picture)
+        layers = [(0, border), (width, gap), (width + line, fill)] if gap else [(0, border), (width, fill)]
+        for inset, color in layers:
+            start = inset * SMOOTH
+            draw.rounded_rectangle((start, start, size - 1 - start, size - 1 - start), max(0, radius - inset) * SMOOTH, color)
+        return image(_shrink(picture))
+
+    def arrow(color: str, up: bool) -> tk.PhotoImage:
+        width, height, margin = 9 * scale * SMOOTH, 4.5 * scale * SMOOTH, scale * SMOOTH
+        picture = Image.new('RGBA', (_whole(width + 2 * margin), _whole(height + 2 * margin)))
+        top, bottom = (margin + height, margin) if up else (margin, margin + height)
+        points = [(margin, top), (margin + width / 2, bottom), (margin + width, top)]
+        stroke = 1.4 * scale * SMOOTH
+        _stroke(ImageDraw.Draw(picture), points, color, stroke)
+        return image(_shrink(picture))
+
+    ring = 2 * line
+
+    def mark(kind: str, fill: str, border: str, sign: Optional[str] = None, dash: bool = False, focus: bool = False) -> tk.PhotoImage:
+        """a radio button or a checkbox; sign is the color of its dot or tick, None when it isn't chosen"""
+        side = round(MARK_SIZE * scale) * SMOOTH
+        picture = Image.new('RGBA', (side, side))
+        draw = ImageDraw.Draw(picture)
+
+        def shape(inset: float, color: str) -> None:
+            corner = side / 2 if kind == 'Radiobutton' else 4 * scale * SMOOTH
+            area = (inset, inset, side - 1 - inset, side - 1 - inset)
+            draw.rounded_rectangle(area, max(0, corner - inset), color)
+
+        inset = 0
+        if focus:
+            shape(0, colors['ring'])
+            shape(ring * SMOOTH, colors['card'])
+            inset = (ring + line) * SMOOTH
+        shape(inset, border)
+        shape(inset + line * SMOOTH, fill)
+        if sign is not None:
+            size = side - 2 * inset
+            if kind == 'Radiobutton':
+                shape(inset + size * 0.29, sign)
+            else:
+                points = [(0.27, 0.5), (0.73, 0.5)] if dash else [(0.25, 0.52), (0.43, 0.69), (0.76, 0.33)]
+                _stroke(draw, [(inset + x * size, inset + y * size) for x, y in points], sign, 0.1 * size)
+        return image(_shrink(picture))
+    options = {'border': corner, 'padding': 0, 'sticky': 'nswe'}
+    for name, fill, border in (('Button', 'button', 'border'), ('AccentButton', 'accent', None)):
+        def button(state: str = '', **ring_options) -> tk.PhotoImage:
+            color = colors[fill + state]
+            edge = color if border is None else colors['border_disabled' if state == '_disabled' else border]
+            return box(color, **{'border': edge, **ring_options})
+        focus = {'border': colors['ring'], 'width': ring, 'gap': colors['card']}
+        style.element_create(f'App.{name}.button', 'image', button(),
+            ('disabled', button('_disabled')), ('pressed', button('_pressed')),
+            ('active', 'focus', button('_hover', **focus)), ('focus', button(**focus)),
+            ('active', button('_hover')), **options)
+
+    style.element_create('App.Entry.field', 'image', box(colors['field'], colors['border']),
+        ('disabled', box(colors['field_disabled'], colors['border_disabled'])),
+        ('invalid', box(colors['field'], colors['error'], ring)),
+        ('focus', box(colors['field'], colors['accent'], ring)),
+        ('hover', box(colors['field'], colors['border_hover'])), **options)
+    for name, up in (('Combobox.downarrow', False), ('Spinbox.downarrow', False), ('Spinbox.uparrow', True)):
+        style.element_create(f'App.{name}', 'image', arrow(colors['arrow'], up),
+            ('disabled', arrow(colors['disabled_fg'], up)), width=round(ARROW_WIDTH * scale), sticky='')
+
+    for kind in ('Radiobutton', 'Checkbutton'):
+        def empty(fill: str = 'field', border: str = 'mark_border', focus: bool = False) -> tk.PhotoImage:
+            return mark(kind, colors[fill], colors[border], focus=focus)
+        def chosen(fill: str = 'accent', sign: str = 'accent_fg', **more: bool) -> tk.PhotoImage:
+            return mark(kind, colors[fill], colors[fill], colors[sign], **more)
+        # a checkbox without a value shows a dash. ttk also puts a radio button without one in this state
+        partly = [('alternate', 'disabled', chosen('accent_disabled', 'accent_disabled_fg', dash=True)),
+            ('alternate', 'focus', chosen(dash=True, focus=True)), ('alternate', chosen(dash=True))]
+        style.element_create(f'App.{kind}.indicator', 'image', empty(),
+            *(partly if kind == 'Checkbutton' else []),
+            ('selected', 'disabled', chosen('accent_disabled', 'accent_disabled_fg')),
+            ('disabled', empty('field_disabled', 'border_disabled')),
+            ('selected', 'pressed', chosen('accent_pressed')), ('pressed', empty('button_pressed')),
+            ('selected', 'focus', chosen(focus=True)), ('focus', empty(focus=True)),
+            ('selected', 'active', chosen('accent_hover')), ('selected', chosen()), ('active', empty('button_hover', 'fg')),
+            width=round((MARK_SIZE + MARK_SPACE) * scale), sticky='w')
+
+    highlight = round(HIGHLIGHT_RADIUS * scale)
+    empty = image(Image.new('RGBA', (2 * highlight + 10, 2 * highlight + 10)))
+    options = {'border': highlight + 1, 'padding': 0, 'sticky': 'nswe'}
+    hovered = box(colors['popup_hover'], colors['popup_hover'], radius=highlight)
+    style.element_create('App.DropdownRow.border', 'image', empty, ('active', '!disabled', hovered), **options)
+    hovered = box(colors['title_hover'], colors['title_hover'], radius=highlight)
+    style.element_create('App.TitleBar.button', 'image', empty, ('active', hovered), ('pressed', hovered), **options)
+    side = round(14 * scale) * SMOOTH
+    picture = Image.new('RGBA', (side, side))
+    _stroke(ImageDraw.Draw(picture), [(0.12 * side, 0.52 * side), (0.38 * side, 0.78 * side), (0.88 * side, 0.24 * side)],
+        colors['fg'], 1.5 * scale * SMOOTH)
+    style.element_create('App.DropdownCheck.indicator', 'image', image(Image.new('RGBA', (side // SMOOTH, side // SMOOTH))),
+        ('selected', image(_shrink(picture))), sticky='')
+
+    heading = Image.new('RGB', (8, 8 + line), colors['heading'])
+    heading.paste(colors['border'], (0, 8, 8, 8 + line))
+    style.element_create('App.Treeheading.cell', 'image', image(heading), border=(0, 0, 0, line), padding=0, sticky='nswe')
+
+
+def rounded_box(size: Tuple[int, int], radius: int, line: int, fill: str, border: str, corners: Sequence[str]) -> Image.Image:
+    """an opaque box with rounded corners
+
+    Args:
+        corners: the colors behind the corners: top left, top right, bottom left, bottom right
+    """
+    width, height = size
+    picture = Image.new('RGB', size, border)
+    picture.paste(fill, (line, line, width - line, height - line))
+    # a circle, of which each corner shows a quarter
+    side = 2 * radius * SMOOTH
+    for i, color in enumerate(corners):
+        circle = Image.new('RGB', (side, side), color)
+        draw = ImageDraw.Draw(circle)
+        draw.ellipse((0, 0, side - 1, side - 1), border)
+        inset = line * SMOOTH
+        draw.ellipse((inset, inset, side - 1 - inset, side - 1 - inset), fill)
+        right, bottom = i % 2, i // 2
+        part = _shrink(circle).crop((right * radius, bottom * radius, (right + 1) * radius, (bottom + 1) * radius))
+        picture.paste(part, (right * (width - radius), bottom * (height - radius)))
+    return picture
+
+
+def _stroke(draw: ImageDraw.ImageDraw, points: List[Tuple[float, float]], color: str, width: float) -> None:
+    """a line with round ends"""
+    draw.line(points, color, round(width), joint='curve')
+    for x, y in (points[0], points[-1]):
+        draw.ellipse((x - width / 2, y - width / 2, x + width / 2, y + width / 2), color)
+
+
+def _whole(length: float) -> int:
+    """the nearest size that shrinks to whole pixels"""
+    return max(1, round(length / SMOOTH)) * SMOOTH
+
+
+def _shrink(picture: Image.Image) -> Image.Image:
+    return picture.resize((picture.width // SMOOTH, picture.height // SMOOTH), Image.Resampling.BOX)

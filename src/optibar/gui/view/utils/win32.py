@@ -13,6 +13,7 @@ WM_NCLBUTTONDOWN = 0xA1
 # the parts of a frame, as WM_NCLBUTTONDOWN names them
 HIT = {MOVE: 2, 'w': 10, 'e': 11, 'n': 12, 'nw': 13, 'ne': 14, 's': 15, 'sw': 16, 'se': 17}
 DWMWA_BORDER_COLOR, DWMWA_CAPTION_COLOR = 34, 35 # Windows 11; earlier versions refuse them
+DWMWA_WINDOW_CORNER_PREFERENCE, DWMWCP_ROUND = 33, 2 # these too
 
 
 class WindowsFrame(WindowFrame):
@@ -75,3 +76,17 @@ class WindowsFrame(WindowFrame):
     @maximized.setter
     def maximized(self, value: bool) -> None:
         self.window.state('zoomed' if value else 'normal')
+
+
+def round_window(window: tk.Toplevel) -> bool:
+    """rounded corners, a thin border and a shadow for a window without a frame, on Windows 11"""
+    try:
+        user32 = ctypes.WinDLL('user32')
+        user32.GetAncestor.argtypes = [wintypes.HWND, wintypes.UINT]
+        user32.GetAncestor.restype = wintypes.HWND
+        handle = user32.GetAncestor(window.winfo_id(), 2) # GA_ROOT: the window Tk puts around its own, if any
+        value = ctypes.c_int(DWMWCP_ROUND)
+        return ctypes.windll.dwmapi.DwmSetWindowAttribute(wintypes.HWND(handle), DWMWA_WINDOW_CORNER_PREFERENCE,
+            ctypes.byref(value), ctypes.sizeof(value)) == 0
+    except (AttributeError, OSError):
+        return False

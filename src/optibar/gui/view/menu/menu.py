@@ -22,9 +22,9 @@ class ViewMenu(tk.Menu):
 
 
 class MenuBar(tk.Menu):
+    """the menus of the app, for the root to show: as its menu bar, or in the title bar the app draws"""
     def __init__(self, parent):
         tk.Menu.__init__(self, parent)
-        parent['menu'] = self
         self.file = FileMenu(parent=self, root=parent)
         self.add_cascade(menu=self.file, label='File')
         self.view = ViewMenu(parent=self, root=parent)

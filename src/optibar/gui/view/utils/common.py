@@ -2,7 +2,7 @@ import re
 import tkinter as tk
 import webbrowser
 from tkinter import ttk
-from typing import List, Sequence, Tuple
+from typing import List, Optional, Sequence, Tuple
 from optibar.gui.view.utils.styles import mono_font, palette, report_font
 
 INDENT = 4
@@ -206,8 +206,14 @@ class ScrollFrame(ttk.Frame):
         """the height the frame asks for, px; it grows and shrinks with the space it gets"""
         self.canvas.configure(height=height)
 
+    def ask_for_content(self) -> None:
+        """asks for the size of the content, so it only scrolls in a window that is too low for it"""
+        self.inner.update_idletasks()
+        self.canvas.configure(width=self.inner.winfo_reqwidth(), height=self.inner.winfo_reqheight())
+
     def bind_scrolling(self) -> None:
-        """the mouse wheel scrolls anywhere over the content, and a widget that gets the focus comes into view"""
+        """the mouse wheel scrolls anywhere over the content, and a widget that gets the focus comes into view.
+        While there is something to scroll, the wheel doesn't change the value of the combobox under it"""
         tag = f'Scroll{self}'
         self.bind_class(tag, '<MouseWheel>', lambda e: self._scroll(-e.delta / 120 * 3))
         self.bind_class(tag, '<Button-4>', lambda e: self._scroll(-3)) # the wheel on Linux before Tk 9
@@ -234,17 +240,20 @@ class ScrollFrame(ttk.Frame):
     def _fits(self) -> bool:
         return self.inner.winfo_reqheight() <= self.canvas.winfo_height()
 
-    def _scroll(self, steps: float) -> None:
-        if steps and not self._fits():
+    def _scroll(self, steps: float) -> Optional[str]:
+        if self._fits():
+            return None
+        if steps:
             self.canvas.yview_scroll(int(steps) or (1 if steps > 0 else -1), 'units')
+        return 'break'
 
-    def _touchpad(self, event) -> None:
+    def _touchpad(self, event) -> Optional[str]:
         # Tk 9 packs both directions, in px, into one number
         _, dy = self.tk.splitlist(self.tk.call('tk::PreciseScrollDeltas', event.delta))
         self._touchpad_rest -= int(dy)
         steps = int(self._touchpad_rest / self.STEP)
         self._touchpad_rest -= steps * self.STEP
-        self._scroll(steps)
+        return self._scroll(steps)
 
     def _content_changed(self, event) -> None:
         self.canvas.configure(scrollregion=(0, 0, event.width, event.height))
@@ -258,6 +267,35 @@ class ScrollFrame(ttk.Frame):
 
     def _apply_colors(self, *args) -> None:
         self.canvas.configure(background=palette()['card_bg'])
+
+
+class Panes(ttk.PanedWindow):
+    """two panes side by side; the sash stops where one of them would cut its content"""
+    def __init__(self, parent):
+        ttk.PanedWindow.__init__(self, parent, orient=tk.HORIZONTAL)
+        self._least = (0, 0)
+        self.bind('<B1-Motion>', self._drag)
+        self.bind('<Configure>', lambda e: self._keep_least())
+
+    def set_least_widths(self, left: int, right: int) -> None:
+        self._least = (left, right)
+        self._keep_least()
+
+    def _drag(self, event) -> str:
+        self.tk.call('ttk::panedwindow::Drag', self, event.x, event.y)
+        self._keep_least()
+        return 'break' # instead of Tk's own binding, which has no limits
+
+    def _keep_least(self) -> None:
+        if len(self.panes()) < 2 or self.winfo_width() <= 1: # not shown yet
+            return
+        left, right = self._least
+        position = self.sashpos(0)
+        sash = self.winfo_width() - position - self.nametowidget(self.panes()[1]).winfo_width()
+        # in a window too narrow for both, the settings keep their width
+        wanted = max(left, min(position, self.winfo_width() - right - max(sash, 0)))
+        if wanted != position:
+            self.sashpos(0, wanted)
 
 
 class Popup():

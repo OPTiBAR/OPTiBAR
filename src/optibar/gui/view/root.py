@@ -8,6 +8,9 @@ from optibar.gui.view.body.upload import FileBar
 from optibar.gui.view.body.calculation.notebook import SettingsPane
 from optibar.gui.view.body.results import ResultsPane
 from optibar.gui.view.menu.menu import MenuBar
+from optibar.gui.view.titlebar import TitleBar
+from optibar.gui.view.utils.common import Panes
+from optibar.gui.view.utils.frame import window_frame
 from optibar.gui.view.utils.styles import enable_dpi_awareness, set_theme, system_theme
 from optibar.gui.setting import IMAGES_PATH
 
@@ -15,15 +18,18 @@ GAP = 12 # px between the cards, and around them
 
 
 class Root(tk.Tk):
-    """one window: the app and the input file across the top, then two cards, the settings on the left
-    and the results on the right, and the status bar at the bottom
+    """one window: the title bar with the menus, then three cards, the input file across the window, the settings on
+    the left and the results on the right, and the status bar at the bottom
+
+    The app draws its title bar where it can (see window_frame()), elsewhere it has the system's.
 
     Args:
         theme: 'light' or 'dark'; by default the one Windows uses for apps
     """
     def __init__(self, theme: Optional[str] = None):
         enable_dpi_awareness()
-        tk.Tk.__init__(self)
+        # the name Linux desktops know the window by: packaging/linux/install.py gives it its icon
+        tk.Tk.__init__(self, className='Optibar') # Tk would write OPTiBAR like this too
         theme = theme or system_theme()
         set_theme(self, theme)
 
@@ -33,24 +39,32 @@ class Root(tk.Tk):
         self.iconphoto(True, tk.PhotoImage(file=IMAGES_PATH.joinpath('logo.png')))
 
         # widgets
+        frame = window_frame(self)
         self.menu = MenuBar(self)
         self.menu.view.dark_var.set(theme == 'dark')
+        if frame is None:
+            self['menu'] = self.menu
+        else:
+            frame.remove()
+            self.title_bar = TitleBar(self, self.menu, frame)
+            self.title_bar.grid(row=0, column=0, sticky='ew')
         self.status_bar = StatusBar(self)
-        self.file_bar = FileBar(self, self.status_bar)
         body = ttk.Frame(self, style='App.TFrame', padding=(GAP, GAP, GAP, GAP))
-        self.panes = ttk.PanedWindow(body, orient=tk.HORIZONTAL)
+        self.body = body
+        self.file_bar = FileBar(body, self.status_bar)
+        self.panes = Panes(body)
         self.settings = SettingsPane(self.panes, self.status_bar)
         self.results = ResultsPane(self.panes)
         self.panes.add(self.settings, weight=0)
         self.panes.add(self.results, weight=1)
 
         # geometry
-        self.file_bar.grid(row=0, column=0, sticky='ew')
         body.grid(row=1, column=0, sticky='ewns')
         self.status_bar.grid(row=2, column=0, sticky='ew')
-        self.panes.grid(row=0, column=0, sticky='ewns')
+        self.file_bar.grid(row=0, column=0, sticky='ew', pady=(0, GAP))
+        self.panes.grid(row=1, column=0, sticky='ewns')
         body.columnconfigure(0, weight=1)
-        body.rowconfigure(0, weight=1)
+        body.rowconfigure(1, weight=1)
         self.columnconfigure(0, weight=1)
         self.rowconfigure(1, weight=1)
         self._set_size()
@@ -63,15 +77,19 @@ class Root(tk.Tk):
         if hidden:
             self.withdraw()
         self.update_idletasks()
+        # its final size: the theme changes the paddings after the page is made
+        self.settings.setting.basic.scroll.ask_for_content()
+        self.update_idletasks()
         # the report pane gets more room than the settings, for its wide tables
         width = min(max(int(2.2 * self.settings.winfo_reqwidth()) + 60, 1200), int(self.winfo_screenwidth() * 0.92))
-        needed = self.file_bar.winfo_reqheight() + self.settings.winfo_reqheight() + 2 * GAP + self.status_bar.winfo_reqheight()
+        # the size that shows every label and field; the window doesn't get smaller, where the screen has the space
+        needed_width, needed = self.winfo_reqwidth(), self.winfo_reqheight()
+        width = min(max(width, needed_width), self.winfo_screenwidth())
         height = min(max(needed, 720), int(self.winfo_screenheight() * 0.88))
         x = (self.winfo_screenwidth() - width) // 2
         y = (self.winfo_screenheight() - height) // 3
         self.geometry(f'{width}x{height}+{x}+{y}')
-        # narrower, the buttons of the results would be cut
-        both_panes = self.settings.winfo_reqwidth() + self.results.winfo_reqwidth() + 3 * GAP
-        self.minsize(min(width, both_panes), min(height, 640))
+        self.minsize(min(width, needed_width), min(height, needed))
+        self.panes.set_least_widths(self.settings.winfo_reqwidth(), self.results.winfo_reqwidth())
         if hidden:
             self.deiconify()

@@ -127,8 +127,12 @@ def set_theme(root: tk.Misc, mode: str) -> None:
     style.configure('PageSection.TLabel', font='SunValleyBodyLargeFont')
     style.configure('Unit.TLabel', foreground=colors['muted'])
     style.configure('Status.TLabel', foreground=colors['muted'])
-    # the header: the app name and the input file
-    style.configure('Brand.TLabel', font='SunValleySubtitleFont')
+    # the title bar, on the background of the window; its menu buttons have no border or arrow
+    style.configure('Brand.TLabel', background=colors['window_bg'])
+    style.layout('TitleBar.TMenubutton', [('Menubutton.padding', {'sticky': 'nswe', 'expand': 1, 'children': [
+        ('Menubutton.label', {'sticky': ''})]})])
+    style.configure('TitleBar.TMenubutton', background=colors['window_bg'], padding=(12, 6))
+    style.map('TitleBar.TMenubutton', background=[('active', colors['border']), ('pressed', colors['border'])])
     style.configure('FileName.TLabel', font='SunValleyBodyStrongFont')
     # the cards of the result summary: a caption, a large number and its unit
     subtle = colors['subtle_bg']

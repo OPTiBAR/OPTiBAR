@@ -93,7 +93,7 @@ class Diagram():
     """
     def __init__(self, root, series: Dict[str, Tuple[str, Dict[int, Dict[str, List]]]]) -> None:
         self.series = series
-        window = tk.Toplevel(root)
+        window = tk.Toplevel(root, class_='Optibar') # like the main window, for its icon in Linux docks
         window.title('Mass Diagram')
         window.configure(background=palette()['card_bg'])
         main = ttk.Frame(window, padding=(16, 12))

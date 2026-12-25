@@ -1,7 +1,7 @@
 from optibar.gui.view.body.tooltip import CreateToolTip
 import tkinter as tk
 from tkinter import font, ttk
-from optibar.gui.view.utils.common import IntCombo, IntEntry
+from optibar.gui.view.utils.common import IntCombo, IntEntry, ScrollFrame
 from optibar.gui.view.utils.styles import PAGE_PADDING
 from optibar.core.codes import CODES, DEFAULT_CODE, get_code
 from typing import Dict, Optional, Sequence, Tuple
@@ -142,30 +142,39 @@ class Setting(ttk.Frame):
     """the Basic page, the settings that a computation and an analysis share: those of the whole foundation
     at the top, then a group for each type of rebars"""
     def __init__(self, parent):
-        ttk.Frame.__init__(self, parent, padding=PAGE_PADDING)
-        self.code = DesignCode(self)
-        self.cover = Cover(self)
-        self.typical = Typical(self)
-        self.additional = Additional(self)
-        self.shear = Shear(self)
-        self.thermal = Thermal(self)
+        ttk.Frame.__init__(self, parent)
+        # scrolls on screens too low for the whole page
+        self.scroll = ScrollFrame(self)
+        page = self.scroll.inner
+        self.page = page
+        left, top, right, bottom = PAGE_PADDING
+        page.configure(padding=(left, top, right - ScrollFrame.BAR_SPACE, bottom))
+        self.code = DesignCode(page)
+        self.cover = Cover(page)
+        self.typical = Typical(page)
+        self.additional = Additional(page)
+        self.shear = Shear(page)
+        self.thermal = Thermal(page)
 
         # geometry: two columns, to fit the settings pane. The line sets the whole foundation apart from the
         # rebars; the groups of rebars are equals, so only space separates them
         self._place_title(0, 'General', space=10)
         self._place_row(1, self.code, self.cover)
-        ttk.Separator(self, orient=tk.HORIZONTAL).grid(row=2, column=0, columnspan=2, sticky='we', pady=LINE_SPACE)
+        ttk.Separator(page, orient=tk.HORIZONTAL).grid(row=2, column=0, columnspan=2, sticky='we', pady=LINE_SPACE)
         self._place_title(3, 'Rebars', space=22) # more, as the titles of the groups follow
         self._place_row(4, self.typical, self.additional)
-        self.rowconfigure(5, minsize=GROUP_SPACE)
+        page.rowconfigure(5, minsize=GROUP_SPACE)
         self._place_row(6, self.shear, self.thermal)
-        self.columnconfigure(0, weight=1, uniform='groups')
-        self.columnconfigure(1, weight=1, uniform='groups')
-        # groups keep their natural height, the space left over stays below them
-        self.rowconfigure(7, weight=1)
+        page.columnconfigure(0, weight=1, uniform='groups')
+        page.columnconfigure(1, weight=1, uniform='groups')
+        self.scroll.grid(row=0, column=0, sticky='news')
+        self.columnconfigure(0, weight=1)
+        self.rowconfigure(0, weight=1)
+        self.scroll.ask_for_content()
+        self.scroll.bind_scrolling()
 
     def _place_title(self, row: int, text: str, space: int) -> None:
-        ttk.Label(self, text=text, style='PageSection.TLabel').grid(row=row, column=0, columnspan=2, sticky='w', pady=(0, space))
+        ttk.Label(self.page, text=text, style='PageSection.TLabel').grid(row=row, column=0, columnspan=2, sticky='w', pady=(0, space))
 
     @staticmethod
     def _place_row(row: int, left: Group, right: Group) -> None:

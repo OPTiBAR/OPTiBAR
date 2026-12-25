@@ -307,7 +307,8 @@ def rounded_box(size: Tuple[int, int], radius: int, line: int, fill: str, border
         draw = ImageDraw.Draw(circle)
         draw.ellipse((0, 0, side - 1, side - 1), border)
         inset = line * SMOOTH
-        draw.ellipse((inset, inset, side - 1 - inset, side - 1 - inset), fill)
+        if radius > line: # else the corner is all border, as on Windows without scaling
+            draw.ellipse((inset, inset, side - 1 - inset, side - 1 - inset), fill)
         right, bottom = i % 2, i // 2
         part = _shrink(circle).crop((right * radius, bottom * radius, (right + 1) * radius, (bottom + 1) * radius))
         picture.paste(part, (right * (width - radius), bottom * (height - radius)))

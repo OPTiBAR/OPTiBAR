@@ -176,6 +176,90 @@ class LogWindow(ttk.Frame):
         self.text['state'] = 'disabled'
 
 
+class ScrollFrame(ttk.Frame):
+    """a frame whose content, the children of its attribute inner, scrolls up and down when it is higher than the
+    frame. Call set_height and bind_scrolling when the content is complete."""
+    BAR_SPACE = 20 # px right of the content, kept free also while the scrollbar is hidden
+    STEP = 18 # px
+
+    def __init__(self, parent):
+        ttk.Frame.__init__(self, parent)
+        self._touchpad_rest = 0
+        self.canvas = tk.Canvas(self, width=1, highlightthickness=0, borderwidth=0, yscrollincrement=self.STEP)
+        self.inner = ttk.Frame(self.canvas)
+        self.scrollbar = ttk.Scrollbar(self, orient=tk.VERTICAL, command=self.canvas.yview)
+        self.canvas.configure(yscrollcommand=self._show_position)
+        self._window = self.canvas.create_window(0, 0, anchor='nw', window=self.inner)
+
+        self.canvas.grid(row=0, column=0, sticky='news')
+        self.scrollbar.grid(row=0, column=1, sticky='nse')
+        self.columnconfigure(0, weight=1)
+        self.columnconfigure(1, minsize=self.BAR_SPACE)
+        self.rowconfigure(0, weight=1)
+
+        self.inner.bind('<Configure>', self._content_changed)
+        self.canvas.bind('<Configure>', lambda e: self.canvas.itemconfigure(self._window, width=e.width))
+        self._apply_colors()
+        self.bind('<<ThemeChanged>>', self._apply_colors)
+
+    def set_height(self, height: int) -> None:
+        """the height the frame asks for, px; it grows and shrinks with the space it gets"""
+        self.canvas.configure(height=height)
+
+    def bind_scrolling(self) -> None:
+        """the mouse wheel scrolls anywhere over the content, and a widget that gets the focus comes into view"""
+        tag = f'Scroll{self}'
+        self.bind_class(tag, '<MouseWheel>', lambda e: self._scroll(-e.delta / 120 * 3))
+        self.bind_class(tag, '<Button-4>', lambda e: self._scroll(-3)) # the wheel on Linux before Tk 9
+        self.bind_class(tag, '<Button-5>', lambda e: self._scroll(3))
+        self.bind_class(tag, '<FocusIn>', lambda e: self.see(e.widget))
+        if self.tk.call('package', 'vcompare', self.tk.call('info', 'patchlevel'), '9.0') >= 0:
+            self.bind_class(tag, '<TouchpadScroll>', self._touchpad)
+        def add(widget: tk.Misc) -> None:
+            widget.bindtags((tag,) + tuple(widget.bindtags()))
+            for child in widget.winfo_children():
+                add(child)
+        add(self.canvas)
+
+    def see(self, widget: tk.Misc) -> None:
+        """scrolls as little as needed to show the widget"""
+        top = widget.winfo_rooty() - self.inner.winfo_rooty()
+        bottom = top + widget.winfo_height()
+        first, height = self.canvas.canvasy(0), self.canvas.winfo_height()
+        if top < first:
+            self._scroll((top - first) // self.STEP)
+        elif bottom > first + height:
+            self._scroll(-((first + height - bottom) // self.STEP))
+
+    def _fits(self) -> bool:
+        return self.inner.winfo_reqheight() <= self.canvas.winfo_height()
+
+    def _scroll(self, steps: float) -> None:
+        if steps and not self._fits():
+            self.canvas.yview_scroll(int(steps) or (1 if steps > 0 else -1), 'units')
+
+    def _touchpad(self, event) -> None:
+        # Tk 9 packs both directions, in px, into one number
+        _, dy = self.tk.splitlist(self.tk.call('tk::PreciseScrollDeltas', event.delta))
+        self._touchpad_rest -= int(dy)
+        steps = int(self._touchpad_rest / self.STEP)
+        self._touchpad_rest -= steps * self.STEP
+        self._scroll(steps)
+
+    def _content_changed(self, event) -> None:
+        self.canvas.configure(scrollregion=(0, 0, event.width, event.height))
+
+    def _show_position(self, first: str, last: str) -> None:
+        if float(first) <= 0 and float(last) >= 1:
+            self.scrollbar.grid_remove()
+        else:
+            self.scrollbar.grid()
+        self.scrollbar.set(first, last)
+
+    def _apply_colors(self, *args) -> None:
+        self.canvas.configure(background=palette()['card_bg'])
+
+
 class Popup():
     def __init__(self,root,title) -> None:
         # it needs that root should be registered
@@ -235,11 +319,14 @@ class IntCombo(ttk.Combobox):
 
 class IntEntry(ttk.Entry):
     def __init__(self, parent, upper_bound:float = float('inf')):
-        super().__init__(parent, width=10,  validate="focusout", validatecommand=self.validate_entry)
+        super().__init__(parent, width=10)
         self.upper_bound = upper_bound
         self.str_var = tk.StringVar()
         self['textvariable'] = self.str_var
         self.last_valid = ''
+        # Not ttk's own validation: it marks the field invalid whenever the
+        # text is changed while validating, as validate_entry does.
+        self.bind('<FocusOut>', lambda event: self.validate_entry(), add='+')
     
     def set_value(self, value: str) -> None:
         self.str_var.set(value)
@@ -266,14 +353,13 @@ class IntEntry(ttk.Entry):
         except:
             return False
     
-    def validate_entry(self):
+    def validate_entry(self) -> None:
+        """Tidy a valid value; put the last valid one back otherwise."""
         value = self.str_var.get()
         if self._valid(value):
             self.set_value(str(int(value)))
-            return True
         else:
             self.set_value(self.last_valid)
-            return False
             
 
         

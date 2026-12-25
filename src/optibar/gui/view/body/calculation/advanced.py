@@ -2,7 +2,7 @@ from optibar.gui.view.body.table import Excel
 from optibar.gui.view.body.tooltip import ToolTip
 import tkinter as tk
 from tkinter import font, ttk
-from optibar.gui.view.utils.common import IntEntry
+from optibar.gui.view.utils.common import IntEntry, ScrollFrame
 from optibar.gui.view.utils.styles import PAGE_PADDING
 from typing import List, Dict
 from optibar.gui.setting import REBAR_LIST
@@ -59,7 +59,9 @@ class Typical(ttk.Frame):
 
 
 class SpecialLength(ttk.Frame):
-    """the Special Lengths page: the development length, overlap and bend of each bar diameter"""
+    """the Special Lengths page: the development length, overlap and bend of each bar diameter. The rows
+    scroll below the column titles, so the page needn't be as high as its table."""
+    MIN_ROWS = 5 # visible in the smallest height the page asks for
     def __init__(self, parent):
         ttk.Frame.__init__(self, parent, padding=PAGE_PADDING)
         column_names = (
@@ -86,6 +88,8 @@ class SpecialLength(ttk.Frame):
             }
         }
         self.entries = entries
+        self.rows = ScrollFrame(self)
+        head = ttk.Frame(self)
         for item in entries:
             if item == 'bend':
                 upper_bound = 100
@@ -93,16 +97,16 @@ class SpecialLength(ttk.Frame):
                 upper_bound = 400
             for subitem in entries[item]:
                 for rebar in REBAR_LIST:
-                    entries[item][subitem][rebar] = IntEntry(self, upper_bound)
+                    entries[item][subitem][rebar] = IntEntry(self.rows.inner, upper_bound)
                     entries[item][subitem][rebar].configure(width=5)
 
         self.material_var = tk.StringVar(self)
         self.material_var.set('Concrete and steel: open a file first')
         title = ttk.Label(self, text='Lengths by bar diameter (cm)', style='TLabelframe.Label')
         material_label = ttk.Label(self, textvariable=self.material_var, style='Muted.TLabel')
-        ld_label = ttk.Label(self, text='Ld', style='TLabelframe.Label')
-        overlap_label = ttk.Label(self, text='Overlap', style='TLabelframe.Label')
-        bend_label = ttk.Label(self, text='Bend', style='TLabelframe.Label')
+        ld_label = ttk.Label(head, text='Ld', style='TLabelframe.Label')
+        overlap_label = ttk.Label(head, text='Overlap', style='TLabelframe.Label')
+        bend_label = ttk.Label(head, text='Bend', style='TLabelframe.Label')
 
         check_var = tk.BooleanVar(self, False)
         self.check_var = check_var
@@ -114,38 +118,39 @@ class SpecialLength(ttk.Frame):
         reset_button = ttk.Button(self, command=lambda: self.event_generate('<<reset-pressed>>'), text='Reset to code values')
 
         # geometry
-        title.grid(row=0, column=0, columnspan=7, sticky='w')
-        material_label.grid(row=1, column=0, columnspan=7, sticky='w', pady=(4, 16))
-        ld_label.grid(row=2, column=1, columnspan=2, sticky='w', padx=(10, 0), pady=(0, 2))
-        overlap_label.grid(row=2, column=3, columnspan=2, sticky='w', padx=(10, 0), pady=(0, 2))
-        bend_label.grid(row=2, column=5, columnspan=2, sticky='w', padx=(10, 0), pady=(0, 2))
-        ttk.Label(self, text='Ø mm', style='Muted.TLabel').grid(row=3, column=0, padx=(0, 6), pady=(0, 4), sticky='e')
+        title.grid(row=0, column=0, columnspan=2, sticky='w')
+        material_label.grid(row=1, column=0, columnspan=2, sticky='w', pady=(4, 16))
+        head.grid(row=2, column=0, columnspan=2, sticky='we', padx=(0, ScrollFrame.BAR_SPACE), pady=(0, 4))
+        self.rows.grid(row=3, column=0, columnspan=2, sticky='news')
+        check.grid(row=4, column=0, sticky='w', pady=(16, 0))
+        reset_button.grid(row=4, column=1, sticky='e', padx=(0, ScrollFrame.BAR_SPACE), pady=(16, 0))
+        self.columnconfigure(0, weight=1)
+        self.rowconfigure(3, weight=1)
+
+        # the titles, in the same columns as the entries below them
+        column_padding = lambda column: (10, 5) if column % 2 == 0 else (5, 10)
+        for i, label in enumerate((ld_label, overlap_label, bend_label)):
+            label.grid(row=0, column=2*i + 1, columnspan=2, sticky='w', padx=(10, 0), pady=(0, 2))
+        size_title = ttk.Label(head, text='Ø mm', style='Muted.TLabel')
+        size_title.grid(row=1, column=0, padx=(0, 6), sticky='e')
         for i, column in enumerate(column_names):
-            ttk.Label(self, text=column, style='Muted.TLabel').grid(row=3, column=i+1, sticky='w',
-                padx=(10, 5) if i % 2 == 0 else (5, 10), pady=(0, 4))
+            ttk.Label(head, text=column, style='Muted.TLabel').grid(row=1, column=i+1, sticky='w', padx=column_padding(i))
 
         self.row_labels = {}
         for i, rebar in enumerate(REBAR_LIST):
-            self.row_labels[rebar] = ttk.Label(self, text=str(rebar))
-            self.row_labels[rebar].grid(row=i+4, column=0, padx=(0, 6), sticky='e')
-        
-        for i,rebar in enumerate(REBAR_LIST):
-            j = 0
-            for item in entries:
-                for subitem in entries[item]:
-                    self.entries[item][subitem][rebar].grid(row=i+4, column=j+1, pady=4, sticky='we')
-                    if j%2 == 0:
-                        self.entries[item][subitem][rebar].grid(padx=(10,5))
-                    else:
-                        self.entries[item][subitem][rebar].grid(padx=(5,10))
-                    j += 1
-
-        check.grid(row=len(REBAR_LIST)+4, column=1, columnspan=3, sticky='w', padx=8, pady=(16, 0))
-        reset_button.grid(row=len(REBAR_LIST)+4, column=4, columnspan=3, padx=(0, 10), pady=(16, 0), sticky='e')
+            self.row_labels[rebar] = ttk.Label(self.rows.inner, text=str(rebar))
+            self.row_labels[rebar].grid(row=i, column=0, padx=(0, 6), sticky='e')
+            columns = [entries[item][subitem][rebar] for item in entries for subitem in entries[item]]
+            for j, entry in enumerate(columns):
+                entry.grid(row=i, column=j+1, padx=column_padding(j), pady=4, sticky='we')
         # the diameter column keeps its width; the entry columns share the rest
-        self.columnconfigure(0, weight=0)
-        for j in range(1, len(column_names)+1):
-            self.columnconfigure(j,weight=1)
+        entry_width = max(entry.winfo_reqwidth() for entry in columns) + 15
+        for table in (head, self.rows.inner):
+            table.columnconfigure(0, minsize=size_title.winfo_reqwidth() + 6)
+            for j in range(1, len(column_names)+1):
+                table.columnconfigure(j, weight=1, uniform='entries', minsize=entry_width)
+        self.rows.set_height(self.MIN_ROWS * (columns[0].winfo_reqheight() + 8))
+        self.rows.bind_scrolling()
         self.bar_sizes = REBAR_LIST
         self.set_bar_sizes(get_code().bar_sizes)
 

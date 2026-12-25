@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-29 19:34+0100\n"
+"POT-Creation-Date: 2026-12-25 14:38+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: fa\n"
@@ -40,7 +40,7 @@ msgid "From the folder of the repository, run:"
 msgstr "در پوشهٔ مخزن، این دستور را اجرا کنید:"
 
 #: ../../source/tutorials/first-map.md:17
-msgid "The OPTiBAR window opens. Along the top is the input file; below it, the settings are on the left and the results on the right."
+msgid "The OPTiBAR window opens. At the top is the input file; below it, the settings are on the left and the results on the right."
 msgstr "پنجرهٔ OPTiBAR باز می‌شود. در بالای آن فایل ورودی است؛ زیر آن، تنظیمات در سمت چپ و نتایج در سمت راست قرار دارند."
 
 #: ../../source/tutorials/first-map.md:19
@@ -56,8 +56,8 @@ msgid "Press **Open…** at the top right, and choose `tonf_m.accdb`. OPTiBAR lo
 msgstr "دکمهٔ **Open…** را در بالا سمت راست بزنید و `tonf_m.accdb` را انتخاب کنید. OPTiBAR بلافاصله آن را بارگذاری می‌کند."
 
 #: ../../source/tutorials/first-map.md:26
-msgid "The name of the file appears along the top, the status bar at the bottom left says **✓ Loaded**, and the report on the right says the file was parsed successfully."
-msgstr "نام فایل در بالا نمایش داده می‌شود، نوار وضعیت در پایین سمت چپ **✓ Loaded** را نشان می‌دهد و گزارش در سمت راست می‌گوید که فایل با موفقیت خوانده شده است."
+msgid "The name of the file appears under **Input file**, the status bar at the bottom left says **✓ Loaded**, and the report on the right says the file was parsed successfully."
+msgstr "نام فایل زیر **Input file** نمایش داده می‌شود، نوار وضعیت در پایین سمت چپ **✓ Loaded** را نشان می‌دهد و گزارش در سمت راست می‌گوید که فایل با موفقیت خوانده شده است."
 
 #: ../../source/tutorials/first-map.md:28
 msgid "![The window after loading the sample](../_static/images/gui_loaded.png)"
@@ -76,8 +76,8 @@ msgid "The settings on the left are already filled in with their defaults; leave
 msgstr "تنظیمات سمت چپ از پیش با مقادیر پیش‌فرض پر شده‌اند؛ آن‌ها را همان‌طور که هستند رها کنید."
 
 #: ../../source/tutorials/first-map.md:34
-msgid "Press **Calculate**, at the bottom left. The button turns into **Stop** and the status bar at the bottom right says **Running**. After a few seconds it says **Finished**, and the button says **Calculate** again."
-msgstr "دکمهٔ **Calculate** را در پایین سمت چپ بزنید. دکمه به **Stop** تبدیل می‌شود و نوار وضعیت در پایین سمت راست **Running** را نشان می‌دهد. پس از چند ثانیه **Finished** را نشان می‌دهد و دکمه دوباره **Calculate** می‌شود."
+msgid "Press **Calculate**, below the settings. The button turns into **Stop** and the status bar at the bottom right says **Running**. After a few seconds it says **Finished**, and the button says **Calculate** again."
+msgstr "دکمهٔ **Calculate** را در زیر تنظیمات بزنید. دکمه به **Stop** تبدیل می‌شود و نوار وضعیت در پایین سمت راست **Running** را نشان می‌دهد. پس از چند ثانیه **Finished** را نشان می‌دهد و دکمه دوباره **Calculate** می‌شود."
 
 #: ../../source/tutorials/first-map.md:38
 msgid "4. Look at the results"

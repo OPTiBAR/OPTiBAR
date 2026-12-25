@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-29 22:49+0100\n"
+"POT-Creation-Date: 2026-12-25 14:38+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: fa\n"
@@ -107,8 +107,8 @@ msgid "Additional rebars"
 msgstr "میلگردهای تقویتی"
 
 #: ../../source/reference/detailing-rules.md:66
-msgid "Where the required steel is more than the typical rebars provide, the rest is covered by **additional** rebars. SAFE only gives the required steel area, so OPTiBAR first places bars to cover the diagram, which gives their **theoretical** lengths, see [Theoretical Length](../explanation/theoretical.md). Additional rebars with a theoretical length shorter than **Elimination, Additional** are left out."
-msgstr "جایی که فولاد لازم بیش از مقداری است که میلگردهای سراسری تأمین می‌کنند، باقی آن با میلگردهای **تقویتی** پوشش داده می‌شود. SAFE فقط سطح مقطع فولاد لازم را می‌دهد، پس OPTiBAR ابتدا میلگردهایی برای پوشش نمودار قرار می‌دهد که **طول‌های تئوری** آن‌ها را به دست می‌دهد؛ [طول تئوری](../explanation/theoretical.md) را ببینید. میلگردهای تقویتی با طول تئوری کوتاه‌تر از **Elimination, Additional** حذف می‌شوند."
+msgid "Where the required steel is more than the typical rebars provide, the rest is covered by **additional** rebars. SAFE only gives the required steel area, so OPTiBAR first places bars to cover the diagram, which gives their **theoretical** lengths, see [Theoretical Length](../explanation/theoretical.md). Additional rebars with a theoretical length shorter than **Additional, Min. length** are left out."
+msgstr "جایی که فولاد لازم بیش از مقداری است که میلگردهای سراسری تأمین می‌کنند، باقی آن با میلگردهای **تقویتی** پوشش داده می‌شود. SAFE فقط سطح مقطع فولاد لازم را می‌دهد، پس OPTiBAR ابتدا میلگردهایی برای پوشش نمودار قرار می‌دهد که **طول‌های تئوری** آن‌ها را به دست می‌دهد؛ [طول تئوری](../explanation/theoretical.md) را ببینید. میلگردهای تقویتی با طول تئوری کوتاه‌تر از **Additional, Min. length** حذف می‌شوند."
 
 #: ../../source/reference/detailing-rules.md:70
 msgid "Then every bar is extended to its **required** length, so that both conditions below hold at each end:"
@@ -180,7 +180,7 @@ msgstr "قاعده"
 
 #: ../../source/reference/detailing-rules.md:126
 #: ../../source/reference/detailing-rules.md:140
-#: ../../source/reference/settings.md:19
+#: ../../source/reference/settings.md:14
 msgid "ACI 318"
 msgstr "ACI 318"
 
@@ -693,8 +693,8 @@ msgid "Settings"
 msgstr "تنظیمات"
 
 #: ../../source/reference/outputs.md:107
-msgid "Every setting of the calculation, with its unit."
-msgstr "همهٔ تنظیمات محاسبه، با واحدشان."
+msgid "Every setting of the calculation, by its name in the window, with its unit."
+msgstr "همهٔ تنظیمات محاسبه، با نامشان در پنجره و واحدشان."
 
 #: ../../source/reference/outputs.md:107
 msgid "Mass Summary"
@@ -925,254 +925,267 @@ msgid "SAFE v20 and later (v20, v21, v22, v23) are built on a new platform, and 
 msgstr "SAFE v20 و نسخه‌های بعدی (v20، v21، v22، v23) بر بستری جدید ساخته شده‌اند و جدول‌های خروجی نام‌های متفاوتی دارند: برای نمونه، نتایج طراحی نوارها در «Concrete Slab Design Summary - Flexure and Shear Data» است. این فایل‌ها هنوز پشتیبانی نمی‌شوند."
 
 #: ../../source/reference/settings.md:4
-msgid "The settings on the left of the window, in the **Basic**, **Special Lengths** and **Strips** pages. Hover over the name of a setting in the app for a short description. **View > Dark Theme** switches the app to a dark theme."
-msgstr "تنظیمات سمت چپ پنجره، در صفحه‌های **Basic**، **Special Lengths** و **Strips**. برای دیدن توضیح کوتاه هر تنظیم، نشانگر را در برنامه روی نام آن ببرید. **View > Dark Theme** برنامه را به پوستهٔ تیره می‌برد."
+msgid "The settings on the left of the window: the **Basic**, **Special Lengths** and **Strips** pages, and the **Type of request** below them. Hover over the name of a setting in the app for a short description. **View > Dark Theme** switches the app to a dark theme."
+msgstr "تنظیمات سمت چپ پنجره: صفحه‌های **Basic**، **Special Lengths** و **Strips**، و زیر آن‌ها **Type of request**. برای دیدن توضیح کوتاه هر تنظیم، نشانگر را در برنامه روی نام آن ببرید. **View > Dark Theme** برنامه را به پوستهٔ تیره می‌برد."
 
 #: ../../source/reference/settings.md:8
-msgid "Type of request"
-msgstr "Type of request (نوع درخواست)"
-
-#: ../../source/reference/settings.md:10
-msgid "Value"
-msgstr "مقدار"
-
-#: ../../source/reference/settings.md:10 ../../source/reference/settings.md:17
-#: ../../source/reference/settings.md:38 ../../source/reference/window.md:11
-#: ../../source/reference/window.md:19
-msgid "Meaning"
-msgstr "معنا"
-
-#: ../../source/reference/settings.md:10
-msgid "Computation"
-msgstr "Computation"
-
-#: ../../source/reference/settings.md:10
-msgid "Details the foundation once, with the settings below."
-msgstr "آرماتوربندی فونداسیون را یک بار، با تنظیمات زیر، انجام می‌دهد."
-
-#: ../../source/reference/settings.md:10
-msgid "Analysis"
-msgstr "Analysis"
-
-#: ../../source/reference/settings.md:10
-msgid "Repeats the detailing for a range of Total and Stack, and compares the rebar mass of each combination."
-msgstr "آرماتوربندی را برای بازه‌ای از Total و Stack (دسته) تکرار می‌کند و وزن میلگرد هر ترکیب را مقایسه می‌کند."
-
-#: ../../source/reference/settings.md:15
 msgid "Basic"
 msgstr "Basic"
 
-#: ../../source/reference/settings.md:17 ../../source/reference/settings.md:38
+#: ../../source/reference/settings.md:10
+msgid "The **Basic** page has the **General** settings, and those of each type of **Rebars** in a group of its own."
+msgstr "صفحهٔ **Basic** تنظیمات **General** (عمومی) را دارد، و تنظیمات هر نوع از میلگردها (**Rebars**) را در گروهی جداگانه."
+
+#: ../../source/reference/settings.md:12 ../../source/reference/settings.md:29
+#: ../../source/reference/settings.md:47
 msgid "Setting"
 msgstr "تنظیم"
 
-#: ../../source/reference/settings.md:17
+#: ../../source/reference/settings.md:12 ../../source/reference/settings.md:29
+#: ../../source/reference/settings.md:40 ../../source/reference/settings.md:47
+#: ../../source/reference/window.md:11 ../../source/reference/window.md:19
+msgid "Meaning"
+msgstr "معنا"
+
+#: ../../source/reference/settings.md:12
 msgid "Unit"
 msgstr "واحد"
 
-#: ../../source/reference/settings.md:17
+#: ../../source/reference/settings.md:12 ../../source/reference/settings.md:47
 msgid "Default"
 msgstr "پیش‌فرض"
 
-#: ../../source/reference/settings.md:17
+#: ../../source/reference/settings.md:12 ../../source/reference/settings.md:47
 msgid "Values"
 msgstr "مقادیر"
 
-#: ../../source/reference/settings.md:17
+#: ../../source/reference/settings.md:12
 msgid "Design code"
 msgstr "Design code (آیین‌نامهٔ طراحی)"
 
-#: ../../source/reference/settings.md:17
+#: ../../source/reference/settings.md:12
 msgid "The code whose detailing rules are applied: development and overlap lengths, minimum steel, spacing limits and bar sizes; see [Design codes](detailing-rules.md#design-codes). Changing it recalculates the **Special Lengths**."
 msgstr "آیین‌نامه‌ای که قواعد آرماتوربندی آن اعمال می‌شود: طول‌های مهاری و وصله، حداقل فولاد، محدودیت‌های فاصله و قطرهای میلگرد؛ [آیین‌نامه‌های طراحی](detailing-rules.md#design-codes) را ببینید. تغییر آن، **Special Lengths** را دوباره محاسبه می‌کند."
 
-#: ../../source/reference/settings.md:19
+#: ../../source/reference/settings.md:14
 msgid "ACI 318, IS 456:2000, Eurocode 2"
 msgstr "ACI 318، IS 456:2000، Eurocode 2"
 
-#: ../../source/reference/settings.md:19
-msgid "Diameter, Typical"
-msgstr "Diameter, Typical"
+#: ../../source/reference/settings.md:14
+msgid "Side cover"
+msgstr "Side cover (پوشش جانبی)"
 
-#: ../../source/reference/settings.md:19
-msgid "Diameter of the typical rebars."
-msgstr "قطر میلگردهای سراسری."
-
-#: ../../source/reference/settings.md:19
-msgid "mm"
-msgstr "mm"
-
-#: ../../source/reference/settings.md:19
-msgid "the bar sizes of the design code: 8, 10, 12, 14, 16, 18, 20, 22, 25, 28, 32 for ACI 318; 8, 10, 12, 16, 20, 25, 28, 32, 36, 40 for IS 456; 8, 10, 12, 14, 16, 20, 25, 28, 32, 40 for Eurocode 2. A diameter the newly chosen code doesn't have becomes the nearest one."
-msgstr "قطرهای میلگرد آیین‌نامهٔ طراحی: 8، 10، 12، 14، 16، 18، 20، 22، 25، 28، 32 برای ACI 318؛ 8، 10، 12، 16، 20، 25، 28، 32، 36، 40 برای IS 456؛ 8، 10، 12، 14، 16، 20، 25، 28، 32، 40 برای Eurocode 2. قطری که در آیین‌نامهٔ تازه انتخاب‌شده وجود ندارد به نزدیک‌ترین قطر تبدیل می‌شود."
-
-#: ../../source/reference/settings.md:19
-msgid "Diameter, Additional"
-msgstr "Diameter, Additional"
-
-#: ../../source/reference/settings.md:19
-msgid "Diameter of the additional rebars."
-msgstr "قطر میلگردهای تقویتی."
-
-#: ../../source/reference/settings.md:19
-msgid "as above"
-msgstr "مانند بالا"
-
-#: ../../source/reference/settings.md:19
-msgid "Diameter, Thermal"
-msgstr "Diameter, Thermal"
-
-#: ../../source/reference/settings.md:19
-msgid "Diameter of the thermal rebars."
-msgstr "قطر میلگردهای حرارتی."
-
-#: ../../source/reference/settings.md:19
-msgid "Diameter, Shear"
-msgstr "Diameter, Shear"
-
-#: ../../source/reference/settings.md:19
-msgid "Diameter of the shear rebars."
-msgstr "قطر میلگردهای برشی."
-
-#: ../../source/reference/settings.md:19
-msgid "Typical arrangement, Interval"
-msgstr "Typical arrangement, Interval"
-
-#: ../../source/reference/settings.md:19
-msgid "Spacing of the typical rebars; a strip gets its width divided by the interval, rounded up."
-msgstr "فاصلهٔ میلگردهای سراسری؛ هر نوار به تعداد عرض خود تقسیم بر این فاصله، گرد شده به بالا، میلگرد می‌گیرد."
-
-#: ../../source/reference/settings.md:19
-msgid "cm"
-msgstr "cm"
-
-#: ../../source/reference/settings.md:19
-msgid "up to 100"
-msgstr "تا 100"
-
-#: ../../source/reference/settings.md:19
-msgid "Cover, Side cover"
-msgstr "Cover, Side cover (پوشش جانبی)"
-
-#: ../../source/reference/settings.md:19
+#: ../../source/reference/settings.md:14
 msgid "Distance from the side of the foundation to the ends of the longitudinal rebars."
 msgstr "فاصله از لبهٔ فونداسیون تا انتهای میلگردهای طولی."
 
-#: ../../source/reference/settings.md:19
+#: ../../source/reference/settings.md:14
+msgid "cm"
+msgstr "cm"
+
+#: ../../source/reference/settings.md:14
 msgid "up to 20"
 msgstr "تا 20"
 
-#: ../../source/reference/settings.md:19
-msgid "Elimination, Additional"
-msgstr "Elimination, Additional"
+#: ../../source/reference/settings.md:14
+msgid "Typical, Diameter"
+msgstr "Typical, Diameter (قطر میلگرد سراسری)"
 
-#: ../../source/reference/settings.md:19
+#: ../../source/reference/settings.md:14
+msgid "Diameter of the typical rebars."
+msgstr "قطر میلگردهای سراسری."
+
+#: ../../source/reference/settings.md:14
+msgid "mm"
+msgstr "mm"
+
+#: ../../source/reference/settings.md:14
+msgid "the bar sizes of the design code: 8, 10, 12, 14, 16, 18, 20, 22, 25, 28, 32 for ACI 318; 8, 10, 12, 16, 20, 25, 28, 32, 36, 40 for IS 456; 8, 10, 12, 14, 16, 20, 25, 28, 32, 40 for Eurocode 2. A diameter the newly chosen code doesn't have becomes the nearest one."
+msgstr "قطرهای میلگرد آیین‌نامهٔ طراحی: 8، 10، 12، 14، 16، 18، 20، 22، 25، 28، 32 برای ACI 318؛ 8، 10، 12، 16، 20، 25، 28، 32، 36، 40 برای IS 456؛ 8، 10، 12، 14، 16، 20، 25، 28، 32، 40 برای Eurocode 2. قطری که در آیین‌نامهٔ تازه انتخاب‌شده وجود ندارد به نزدیک‌ترین قطر تبدیل می‌شود."
+
+#: ../../source/reference/settings.md:14
+msgid "Typical, Interval"
+msgstr "Typical, Interval (فاصلهٔ میلگردهای سراسری)"
+
+#: ../../source/reference/settings.md:14
+msgid "Spacing of the typical rebars; a strip gets its width divided by the interval, rounded up."
+msgstr "فاصلهٔ میلگردهای سراسری؛ هر نوار به تعداد عرض خود تقسیم بر این فاصله، گرد شده به بالا، میلگرد می‌گیرد."
+
+#: ../../source/reference/settings.md:14
+msgid "up to 100"
+msgstr "تا 100"
+
+#: ../../source/reference/settings.md:14
+msgid "Additional, Diameter"
+msgstr "Additional, Diameter (قطر میلگرد تقویتی)"
+
+#: ../../source/reference/settings.md:14
+msgid "Diameter of the additional rebars."
+msgstr "قطر میلگردهای تقویتی."
+
+#: ../../source/reference/settings.md:14
+msgid "as above"
+msgstr "مانند بالا"
+
+#: ../../source/reference/settings.md:14
+msgid "Additional, Min. length"
+msgstr "Additional, Min. length (حداقل طول میلگرد تقویتی)"
+
+#: ../../source/reference/settings.md:14
 msgid "Additional rebars with a theoretical length shorter than this are left out."
 msgstr "میلگردهای تقویتی با طول تئوری کوتاه‌تر از این مقدار حذف می‌شوند."
 
-#: ../../source/reference/settings.md:19
+#: ../../source/reference/settings.md:14
 msgid "m"
 msgstr "m"
 
-#: ../../source/reference/settings.md:19
+#: ../../source/reference/settings.md:14
 msgid "0 to 2, in steps of 0.1"
 msgstr "0 تا 2، با گام 0.1"
 
-#: ../../source/reference/settings.md:19
-msgid "Elimination, Shear"
-msgstr "Elimination, Shear"
+#: ../../source/reference/settings.md:14
+msgid "Shear, Diameter"
+msgstr "Shear, Diameter (قطر میلگرد برشی)"
 
-#: ../../source/reference/settings.md:19
+#: ../../source/reference/settings.md:14
+msgid "Diameter of the shear rebars."
+msgstr "قطر میلگردهای برشی."
+
+#: ../../source/reference/settings.md:14
+msgid "Shear, Min. length"
+msgstr "Shear, Min. length (حداقل طول ناحیهٔ برشی)"
+
+#: ../../source/reference/settings.md:14
 msgid "Parts of a strip that need shear rebars and are shorter than this get none."
 msgstr "بخش‌هایی از نوار که به میلگرد برشی نیاز دارند و کوتاه‌تر از این مقدارند، میلگرد برشی نمی‌گیرند."
 
-#: ../../source/reference/settings.md:19
+#: ../../source/reference/settings.md:14
 msgid "0 to 5, in steps of 0.5"
 msgstr "0 تا 5، با گام 0.5"
 
-#: ../../source/reference/settings.md:19
-msgid "Number of length types, Total"
-msgstr "Number of length types, Total"
+#: ../../source/reference/settings.md:14
+msgid "Shear, Max. types"
+msgstr "Shear, Max. types (حداکثر تعداد انواع برشی)"
 
-#: ../../source/reference/settings.md:19
-msgid "Maximum number of different lengths of additional rebars in the whole foundation."
-msgstr "حداکثر تعداد طول‌های مختلف میلگردهای تقویتی در کل فونداسیون."
-
-#: ../../source/reference/settings.md:19
-msgid "10 to 40"
-msgstr "10 تا 40"
-
-#: ../../source/reference/settings.md:19
-msgid "Number of length types, Stack"
-msgstr "Number of length types, Stack (تعداد انواع طول در هر دسته)"
-
-#: ../../source/reference/settings.md:19
-msgid "Maximum number of different lengths of additional rebars in one stack."
-msgstr "حداکثر تعداد طول‌های مختلف میلگردهای تقویتی در یک دسته."
-
-#: ../../source/reference/settings.md:19
-msgid "1 to 5"
-msgstr "1 تا 5"
-
-#: ../../source/reference/settings.md:19
-msgid "Number of length types, Shear"
-msgstr "Number of length types, Shear"
-
-#: ../../source/reference/settings.md:19
+#: ../../source/reference/settings.md:14
 msgid "Maximum number of different shear rebar arrangements in the foundation."
 msgstr "حداکثر تعداد آرایش‌های مختلف میلگرد برشی در فونداسیون."
 
-#: ../../source/reference/settings.md:32
-msgid "For an **Analysis**, Total and Stack are ranges, **From** and **To**: Total from 10 to 20 by default, spanning at most 10; Stack from 2 to 4, spanning at most 2."
-msgstr "برای یک **Analysis**، مقادیر Total و Stack (دسته) بازه هستند، با **From** و **To**: Total به‌طور پیش‌فرض از 10 تا 20، با گسترهٔ حداکثر 10؛ Stack از 2 تا 4، با گسترهٔ حداکثر 2."
+#: ../../source/reference/settings.md:14 ../../source/reference/settings.md:47
+msgid "1 to 5"
+msgstr "1 تا 5"
 
-#: ../../source/reference/settings.md:34
+#: ../../source/reference/settings.md:14
+msgid "Thermal, Diameter"
+msgstr "Thermal, Diameter (قطر میلگرد حرارتی)"
+
+#: ../../source/reference/settings.md:14
+msgid "Diameter of the thermal rebars."
+msgstr "قطر میلگردهای حرارتی."
+
+#: ../../source/reference/settings.md:25
 msgid "The covers of the top and bottom faces are read from the SAFE model."
 msgstr "پوشش‌های وجه بالا و پایین از مدل SAFE خوانده می‌شوند."
 
-#: ../../source/reference/settings.md:36
+#: ../../source/reference/settings.md:27
 msgid "Special Lengths and Strips"
 msgstr "Special Lengths و Strips"
 
-#: ../../source/reference/settings.md:38
+#: ../../source/reference/settings.md:29
 msgid "Special Lengths"
 msgstr "Special Lengths (طول‌های ویژه)"
 
-#: ../../source/reference/settings.md:38
+#: ../../source/reference/settings.md:29
 msgid "The development length (Ld, top and bottom), overlap length (top and bottom) and bend lengths (90° and 135°) of each bar diameter, in cm. Calculated from the materials of the SAFE model when the file is loaded, see [Special lengths](detailing-rules.md#special-lengths). Values left as calculated let the engine apply the design code itself; changed values replace it."
 msgstr "طول مهاری (Ld، بالا و پایین)، طول وصله (بالا و پایین) و طول‌های خم (90 و 135 درجه) هر قطر میلگرد، بر حسب سانتی‌متر. این مقادیر هنگام بارگذاری فایل از مصالح مدل SAFE محاسبه می‌شوند؛ [طول‌های ویژه](detailing-rules.md#special-lengths) را ببینید. اگر مقادیر همان مقادیر محاسبه‌شده بمانند، موتور محاسبه خودش آیین‌نامهٔ طراحی را اعمال می‌کند؛ مقادیر تغییر داده‌شده جایگزین آن می‌شوند."
 
-#: ../../source/reference/settings.md:40
+#: ../../source/reference/settings.md:31
 msgid "Special Lengths, Automatic"
 msgstr "Special Lengths, Automatic"
 
-#: ../../source/reference/settings.md:40
+#: ../../source/reference/settings.md:31
 msgid "When checked, the top Ld and the overlaps follow from the bottom Ld."
 msgstr "وقتی فعال باشد، Ld بالا و طول‌های وصله از Ld پایین به دست می‌آیند."
 
-#: ../../source/reference/settings.md:40
+#: ../../source/reference/settings.md:31
 msgid "Special Lengths, Reset to code values"
 msgstr "Special Lengths, Reset to code values"
 
-#: ../../source/reference/settings.md:40
+#: ../../source/reference/settings.md:31
 msgid "Restores the calculated values."
 msgstr "مقادیر محاسبه‌شده را بازمی‌گرداند."
 
-#: ../../source/reference/settings.md:40
+#: ../../source/reference/settings.md:31
 msgid "Strips"
 msgstr "Strips"
 
-#: ../../source/reference/settings.md:40
+#: ../../source/reference/settings.md:31
 msgid "The number and diameter of the typical rebars of single strips and levels, instead of the interval. **Set** applies them, **Clear** removes them."
 msgstr "تعداد و قطر میلگردهای سراسری نوارها و ترازهای جداگانه، به‌جای فاصله. **Set** آن‌ها را اعمال می‌کند و **Clear** آن‌ها را حذف می‌کند."
+
+#: ../../source/reference/settings.md:36
+msgid "Type of request"
+msgstr "Type of request (نوع درخواست)"
+
+#: ../../source/reference/settings.md:38
+msgid "Below the pages, the same for all of them."
+msgstr "زیر صفحه‌ها قرار دارد و برای همهٔ آن‌ها یکسان است."
+
+#: ../../source/reference/settings.md:40
+msgid "Value"
+msgstr "مقدار"
+
+#: ../../source/reference/settings.md:40
+msgid "Computation"
+msgstr "Computation"
+
+#: ../../source/reference/settings.md:40
+msgid "Details the foundation once, with the settings above."
+msgstr "آرماتوربندی فونداسیون را یک بار، با تنظیمات بالا، انجام می‌دهد."
+
+#: ../../source/reference/settings.md:40
+msgid "Analysis"
+msgstr "Analysis"
+
+#: ../../source/reference/settings.md:40
+msgid "Repeats the detailing for a range of Total and Stack, and compares the rebar mass of each combination."
+msgstr "آرماتوربندی را برای بازه‌ای از Total و Stack (دسته) تکرار می‌کند و وزن میلگرد هر ترکیب را مقایسه می‌کند."
+
+#: ../../source/reference/settings.md:45
+msgid "The **Number of length types of the additional rebars** depends on the type of request:"
+msgstr "**Number of length types of the additional rebars** (تعداد انواع طول میلگردهای تقویتی) به نوع درخواست بستگی دارد:"
+
+#: ../../source/reference/settings.md:47
+msgid "Total"
+msgstr "Total (کل)"
+
+#: ../../source/reference/settings.md:47
+msgid "Maximum number of different lengths of additional rebars in the whole foundation."
+msgstr "حداکثر تعداد طول‌های مختلف میلگردهای تقویتی در کل فونداسیون."
+
+#: ../../source/reference/settings.md:47
+msgid "10 to 40"
+msgstr "10 تا 40"
+
+#: ../../source/reference/settings.md:47
+msgid "Stack"
+msgstr "Stack (دسته)"
+
+#: ../../source/reference/settings.md:47
+msgid "Maximum number of different lengths of additional rebars in one stack."
+msgstr "حداکثر تعداد طول‌های مختلف میلگردهای تقویتی در یک دسته."
+
+#: ../../source/reference/settings.md:52
+msgid "For an **Analysis**, Total and Stack are ranges: Total from 10 to 20 by default, spanning at most 10; Stack from 2 to 4, spanning at most 2."
+msgstr "برای یک **Analysis**، مقادیر Total و Stack (دسته) بازه هستند: Total به‌طور پیش‌فرض از 10 تا 20، با گسترهٔ حداکثر 10؛ Stack از 2 تا 4، با گسترهٔ حداکثر 2."
 
 #: ../../source/reference/window.md:1
 msgid "The window"
 msgstr "پنجرهٔ برنامه"
 
 #: ../../source/reference/window.md:4
-msgid "OPTiBAR has one window: the input file along the top, the settings on the left, the results on the right and a status bar at the bottom. The border between the settings and the results can be dragged."
-msgstr "OPTiBAR یک پنجره دارد: فایل ورودی در بالا، تنظیمات در سمت چپ، نتایج در سمت راست و نوار وضعیت در پایین. مرز بین تنظیمات و نتایج را می‌توان کشید."
+msgid "OPTiBAR has one window: the menus in the title bar, the input file below it, the settings on the left, the results on the right and a status bar at the bottom. The border between the settings and the results can be dragged. On a screen too low for all the settings, the **Basic** page scrolls."
+msgstr "OPTiBAR یک پنجره دارد: منوها در نوار عنوان، فایل ورودی زیر آن، تنظیمات در سمت چپ، نتایج در سمت راست و نوار وضعیت در پایین. مرز بین تنظیمات و نتایج را می‌توان کشید. اگر ارتفاع صفحهٔ نمایش برای همهٔ تنظیمات کافی نباشد، صفحهٔ **Basic** پیمایش می‌شود."
 
 #: ../../source/reference/window.md:7
 msgid "![The OPTiBAR window with the results of the sample foundation](../_static/images/gui_results.png)"
@@ -1291,24 +1304,24 @@ msgid "Loading a file, or failing to load one, clears the results. **Calculate**
 msgstr "بارگذاری یک فایل، یا ناموفق بودن آن، نتایج را پاک می‌کند. **Calculate** فقط وقتی فایلی بارگذاری شده باشد در دسترس است."
 
 #: ../../source/reference/window.md:34
-msgid "The left side holds the **Type of request**, the settings in three pages, **Basic**, **Special Lengths** and **Strips**, see [Settings](settings.md), and **Calculate**. Hover over the name of a setting for a short description. While a calculation runs, **Calculate** turns into **Stop**, and the right of the status bar shows its progress: **Running**, then **Finished**, **Stopped** or **Failed**."
-msgstr "سمت چپ شامل **Type of request**، تنظیمات در سه صفحهٔ **Basic**، **Special Lengths** و **Strips** ([تنظیمات](settings.md) را ببینید)، و **Calculate** است. برای دیدن توضیح کوتاه هر تنظیم، نشانگر را روی نام آن ببرید. هنگام اجرای محاسبه، **Calculate** به **Stop** تبدیل می‌شود و سمت راست نوار وضعیت پیشرفت آن را نشان می‌دهد: **Running**، و سپس **Finished**، **Stopped** یا **Failed**."
+msgid "The left side holds the settings in three pages, **Basic**, **Special Lengths** and **Strips**, then the **Type of request** with the number of length types, see [Settings](settings.md), and **Calculate**. Hover over the name of a setting for a short description. While a calculation runs, **Calculate** turns into **Stop**, and the right of the status bar shows its progress: **Running**, then **Finished**, **Stopped** or **Failed**."
+msgstr "سمت چپ شامل تنظیمات در سه صفحهٔ **Basic**، **Special Lengths** و **Strips**، سپس **Type of request** همراه با تعداد انواع طول ([تنظیمات](settings.md) را ببینید)، و **Calculate** است. برای دیدن توضیح کوتاه هر تنظیم، نشانگر را روی نام آن ببرید. هنگام اجرای محاسبه، **Calculate** به **Stop** تبدیل می‌شود و سمت راست نوار وضعیت پیشرفت آن را نشان می‌دهد: **Running**، و سپس **Finished**، **Stopped** یا **Failed**."
 
 #: ../../source/reference/window.md:38
 msgid "Results"
 msgstr "نتایج"
 
 #: ../../source/reference/window.md:40
-msgid "The buttons next to the title save the results, see [Outputs](outputs.md): **Save** and **Export tables…** after any calculation, **PDF drawing** and **DXF drawing** after a computation, and **Mass diagram** after an analysis. The mass diagram opens in its own window, with a choice of **Total** or **Additional** mass."
-msgstr "دکمه‌های کنار عنوان نتایج را ذخیره می‌کنند ([خروجی‌ها](outputs.md) را ببینید): **Save** و **Export tables…** پس از هر محاسبه، **PDF drawing** و **DXF drawing** پس از محاسبه‌ای از نوع Computation، و **Mass diagram** پس از یک تحلیل. نمودار وزن در پنجرهٔ جداگانه‌ای باز می‌شود و می‌توان وزن **Total** یا **Additional** را انتخاب کرد."
+msgid "The buttons below the title save the results, see [Outputs](outputs.md): **Save** and **Export tables…** after any calculation, **PDF drawing** and **DXF drawing** after a computation, and **Mass diagram** after an analysis. The mass diagram opens in its own window, with a choice of **Total** or **Additional** mass."
+msgstr "دکمه‌های زیر عنوان نتایج را ذخیره می‌کنند ([خروجی‌ها](outputs.md) را ببینید): **Save** و **Export tables…** پس از هر محاسبه، **PDF drawing** و **DXF drawing** پس از محاسبه‌ای از نوع Computation، و **Mass diagram** پس از یک تحلیل. نمودار وزن در پنجرهٔ جداگانه‌ای باز می‌شود و می‌توان وزن **Total** یا **Additional** را انتخاب کرد."
 
 #: ../../source/reference/window.md:42
 msgid "After a computation, a row of cards gives the main numbers: the total steel with the shear rebars in it, the typical and the additional rebars, and the waste of the cutting plans. The report below them shows the input file at the top, and the results of the last calculation below it: the mass summary, the cutting plans and the warnings."
 msgstr "پس از یک محاسبه، ردیفی از کارت‌ها اعداد اصلی را نشان می‌دهد: کل فولاد به‌همراه میلگردهای برشی آن، میلگردهای سراسری و تقویتی، و پرت نقشه‌های برش. گزارش زیر آن‌ها فایل ورودی را در بالا و نتایج آخرین محاسبه را زیر آن نشان می‌دهد: خلاصهٔ وزن، نقشه‌های برش و هشدارها."
 
 #: ../../source/reference/window.md:45
-msgid "When a setting changes after a calculation, a warning under the title says the results are out of date. The results stay readable; press **Calculate** to update them. The warning goes away when the settings are the same as those of the results again."
-msgstr "وقتی پس از یک محاسبه تنظیمی تغییر کند، هشداری زیر عنوان می‌گوید که نتایج قدیمی شده‌اند. نتایج همچنان خواندنی می‌مانند؛ برای به‌روزرسانی آن‌ها **Calculate** را بزنید. وقتی تنظیمات دوباره با تنظیمات نتایج یکی شوند، هشدار از بین می‌رود."
+msgid "When a setting changes after a calculation, a warning below the buttons says the results are out of date. The results stay readable; press **Calculate** to update them. The warning goes away when the settings are the same as those of the results again."
+msgstr "وقتی پس از یک محاسبه تنظیمی تغییر کند، هشداری زیر دکمه‌ها می‌گوید که نتایج قدیمی شده‌اند. نتایج همچنان خواندنی می‌مانند؛ برای به‌روزرسانی آن‌ها **Calculate** را بزنید. وقتی تنظیمات دوباره با تنظیمات نتایج یکی شوند، هشدار از بین می‌رود."
 
 #: ../../source/reference/window.md:48
 msgid "![The warning that the results are out of date](../_static/images/gui_stale.png)"
@@ -1367,6 +1380,10 @@ msgid "Help"
 msgstr "Help"
 
 #: ../../source/reference/window.md:52
-msgid "Documentation, About"
-msgstr "Documentation, About"
+msgid "Documentation, Check for Updates…, About"
+msgstr "Documentation, Check for Updates…, About"
+
+#: ../../source/reference/window.md:60
+msgid "**Alt** and the first letter of a menu, for example **Alt+F**, open it. In an open menu or dropdown list, the arrow keys move, **Enter** chooses and **Esc** closes."
+msgstr "کلید **Alt** همراه با حرف اول یک منو، مثلاً **Alt+F**، آن را باز می‌کند. در منو یا فهرست بازشده، کلیدهای جهت‌دار جابه‌جا می‌شوند، **Enter** انتخاب می‌کند و **Esc** می‌بندد."
 

@@ -14,7 +14,7 @@ From the folder of the repository, run:
 uv run main.py
 ```
 
-The OPTiBAR window opens. Along the top is the input file; below it, the settings are on the left and the results on the right.
+The OPTiBAR window opens. At the top is the input file; below it, the settings are on the left and the results on the right.
 
 ## 2. Load the sample foundation
 
@@ -23,7 +23,7 @@ It is in the repository at `src/optibar/core/tests/parser/data_files/tonf_m.accd
 
 Press **Open…** at the top right, and choose `tonf_m.accdb`. OPTiBAR loads it right away.
 
-The name of the file appears along the top, the status bar at the bottom left says **✓ Loaded**, and the report on the right says the file was parsed successfully.
+The name of the file appears under **Input file**, the status bar at the bottom left says **✓ Loaded**, and the report on the right says the file was parsed successfully.
 
 ![The window after loading the sample](../_static/images/gui_loaded.png)
 
@@ -31,7 +31,7 @@ The name of the file appears along the top, the status bar at the bottom left sa
 
 The settings on the left are already filled in with their defaults; leave them as they are.
 
-Press **Calculate**, at the bottom left.
+Press **Calculate**, below the settings.
 The button turns into **Stop** and the status bar at the bottom right says **Running**.
 After a few seconds it says **Finished**, and the button says **Calculate** again.
 

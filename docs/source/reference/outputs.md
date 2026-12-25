@@ -106,7 +106,7 @@ For a computation, the tables are:
 
 | Table | Content |
 | --- | --- |
-| Settings | Every setting of the calculation, with its unit. |
+| Settings | Every setting of the calculation, by its name in the window, with its unit. |
 | Mass Summary | Rebar mass in t by type, top and bottom, and the total. |
 | Typical Rebars, Thermal Rebars, Additional Rebars | The piece lists: position (`T1`, `A3`, ...), diameter, shape (straight, or bent at one or both ends), number, length and weight in kg. The positions are those of the drawing and the cutting plans. |
 | Shear Rebars | The piece list of the stirrups: position (`S1`, ...), diameter, number, length and weight. |

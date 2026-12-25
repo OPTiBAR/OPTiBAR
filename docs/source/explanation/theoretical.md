@@ -53,7 +53,7 @@ The additional rebars are found row by row (`Mesh._insert_additional`):
 3. Repeat while the diagram is positive anywhere.
 
 The first row holds the longest bars, at the bottom of the stacks; every following row is shorter and lies above.
-Bars with a theoretical length shorter than **Elimination, Additional** are left out of their row.
+Bars with a theoretical length shorter than **Additional, Min. length** are left out of their row.
 
 ```{prf:algorithm} Theoretical pieces of one row
 :label: theoretical-piece

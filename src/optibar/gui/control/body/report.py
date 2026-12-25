@@ -185,15 +185,23 @@ def settings_report(config: Dict) -> Report:
     type_number = config['type_number']
     def type_value(value):
         return f"{value['from']} to {value['to']}" if isinstance(value, dict) else str(value)
+    def centimeters(value):
+        return f'{100 * value:.6g}'
+    diameter, min_length = config['diameter'], config['elimination']
+    # the names, order and units of the window
     rows = [
         ['Design code', get_code(config.get('code', DEFAULT_CODE)).title],
-        ['Diameter typical / additional / thermal / shear (mm)', ' / '.join(str(config['diameter'][k]) for k in ('typical', 'additional', 'thermal', 'shear'))],
-        ['Typical interval (m)', str(config['typical_arrangement']['value'])],
-        ['Side cover (m)', str(config['side_cover'])],
-        ['Elimination additional / shear (m)', f"{config['elimination']['additional']} / {config['elimination']['shear']}"],
-        ['Number of length types, total', type_value(type_number['total'])],
-        ['Number of length types, stack', type_value(type_number['stack'])],
-        ['Number of shear types', type_value(type_number['shear'])],
+        ['Side cover (cm)', centimeters(config['side_cover'])],
+        ['Typical, Diameter (mm)', str(diameter['typical'])],
+        ['Typical, Interval (cm)', centimeters(config['typical_arrangement']['value'])],
+        ['Additional, Diameter (mm)', str(diameter['additional'])],
+        ['Additional, Min. length (m)', f"{min_length['additional']:.6g}"],
+        ['Shear, Diameter (mm)', str(diameter['shear'])],
+        ['Shear, Min. length (m)', f"{min_length['shear']:.6g}"],
+        ['Shear, Max. types', type_value(type_number['shear'])],
+        ['Thermal, Diameter (mm)', str(diameter['thermal'])],
+        ['Length types of the additional rebars, Total', type_value(type_number['total'])],
+        ['Length types of the additional rebars, Stack', type_value(type_number['stack'])],
     ]
     return _heading('Settings') + table(['Setting', 'Value'], rows)
 

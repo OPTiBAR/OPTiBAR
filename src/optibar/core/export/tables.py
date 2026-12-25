@@ -15,7 +15,7 @@ from typing import Any, Dict, Iterable, List, Optional
 
 from optibar.core.optimization.cut import LABEL_PREFIX, WASTE_LABEL, pattern_text
 from optibar.core.setting import STEEL_DENSITY
-from optibar.core.codes import code_of_output
+from optibar.core.codes import code_of_output, get_code
 
 SHAPES = {'no_side': 'straight', 'one_side': 'bent at one end', 'two_side': 'bent at both ends'}
 REBAR_TYPES = (('typical', 'Typical Rebars'), ('thermal', 'Thermal Rebars'), ('additional', 'Additional Rebars'))
@@ -93,12 +93,31 @@ def prepare(saved: Dict) -> Tables:
 
 # --- settings ---------------------------------------------------------------------------------
 
-# the unit of a setting and the settings under it; the first match counts, so more specific keys come first.
-# The value of a typical arrangement (or of an exception to it) is a spacing in m only for the INTERVAL
-# method, see _settings.
-SETTING_UNITS = {
-    'diameter': 'mm', 'side_cover': 'm', 'elimination': 'm',
-    'special_lengths.diameters': 'mm', 'special_lengths': 'm',
+# the settings as the window names them, in its order, with their units; the keys are those of the config
+SETTING_NAMES = {
+    'code': ('Design code', None),
+    'side_cover': ('Side cover', 'm'),
+    'diameter.typical': ('Typical, Diameter', 'mm'),
+    'typical_arrangement.value': ('Typical, Interval', 'm'),
+    'diameter.additional': ('Additional, Diameter', 'mm'),
+    'elimination.additional': ('Additional, Min. length', 'm'),
+    'diameter.shear': ('Shear, Diameter', 'mm'),
+    'elimination.shear': ('Shear, Min. length', 'm'),
+    'type_number.shear': ('Shear, Max. types', None),
+    'diameter.thermal': ('Thermal, Diameter', 'mm'),
+    'type_number.total': ('Length types of the additional rebars, Total', None),
+    'type_number.total.from': ('Length types of the additional rebars, Total, From', None),
+    'type_number.total.to': ('Length types of the additional rebars, Total, To', None),
+    'type_number.stack': ('Length types of the additional rebars, Stack', None),
+    'type_number.stack.from': ('Length types of the additional rebars, Stack, From', None),
+    'type_number.stack.to': ('Length types of the additional rebars, Stack, To', None),
+    'special_lengths.diameters': ('Special Lengths, Diameters', 'mm'),
+    'special_lengths.ld.bottom': ('Special Lengths, Ld, Bottom', 'm'),
+    'special_lengths.ld.top': ('Special Lengths, Ld, Top', 'm'),
+    'special_lengths.overlap.bottom': ('Special Lengths, Overlap, Bottom', 'm'),
+    'special_lengths.overlap.top': ('Special Lengths, Overlap, Top', 'm'),
+    'special_lengths.bend.B90': ('Special Lengths, Bend, 90°', 'm'),
+    'special_lengths.bend.B135': ('Special Lengths, Bend, 135°', 'm'),
 }
 
 
@@ -108,10 +127,7 @@ def _flatten(config: Dict, prefix: str = '') -> Iterable[tuple]:
         if isinstance(value, dict):
             yield from _flatten(value, name + '.')
         elif isinstance(value, (list, tuple)):
-            if value and isinstance(value[0], dict): # e.g. the exceptions of the typical arrangement
-                yield from _flatten({str(i): item for i, item in enumerate(value, start=1)}, name + '.')
-            else:
-                yield name, ', '.join(map(str, value))
+            yield name, ', '.join(map(str, value))
         elif value is None or isinstance(value, (int, float, str, bool)):
             yield name, value
         else:
@@ -120,16 +136,23 @@ def _flatten(config: Dict, prefix: str = '') -> Iterable[tuple]:
 
 def _settings(config: Dict) -> Table:
     table = Table('Settings', columns('Setting', 'Value', 'Unit'))
-    settings = dict(_flatten(config))
-    for name, value in settings.items():
-        unit = next((u for key, u in SETTING_UNITS.items() if name == key or name.startswith(key + '.')), None)
-        if name.startswith('typical_arrangement.'):
-            group = name.rsplit('.', 1)[0]
-            if name.endswith('.value') and settings.get(f'{group}.method') == 'INTERVAL':
-                unit = 'm'
-            elif name.endswith('.diameter'):
-                unit = 'mm'
-        table.rows.append([name, value, unit])
+    typical = dict(config.get('typical_arrangement') or {})
+    exceptions = typical.pop('exceptions', None) or [] # the typical rebars of single strips
+    if typical.get('method') == 'INTERVAL': # the name of the value tells it
+        del typical['method']
+    settings = dict(_flatten({**config, 'typical_arrangement': typical}))
+    if 'code' in settings:
+        settings['code'] = get_code(settings['code']).title
+    for key, (name, unit) in SETTING_NAMES.items():
+        if key in settings:
+            table.rows.append([name, settings.pop(key), unit])
+    # a setting the window doesn't have keeps its key
+    table.rows += [[key, value, None] for key, value in settings.items()]
+    for item in exceptions:
+        strip = f"Strips, {item['strip_name']} {item['level']}"
+        is_interval = item['method'] == 'INTERVAL'
+        table.rows.append([f"{strip}, {'Interval' if is_interval else 'Number'}", item['value'], 'm' if is_interval else None])
+        table.rows.append([f'{strip}, Diameter', item['diameter'], 'mm'])
     return table
 
 

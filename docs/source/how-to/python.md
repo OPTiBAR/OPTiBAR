@@ -35,6 +35,7 @@ else:
 ```
 
 The settings are those of the app, in meters; see [Settings](../reference/settings.md).
+`elimination` holds the **Min. length** of the additional and shear rebars, and `shear` in `type_number` is the **Max. types** of the shear rebars.
 The diameters must be bar sizes of the design code, otherwise `run_calculation` raises `ValueError`.
 The output has the structure of the `result` key of the results file, see [Outputs](../reference/outputs.md#results-file).
 

@@ -65,7 +65,7 @@ Additional rebars
 
 Where the required steel is more than the typical rebars provide, the rest is covered by **additional** rebars.
 SAFE only gives the required steel area, so OPTiBAR first places bars to cover the diagram, which gives their **theoretical** lengths, see [Theoretical Length](../explanation/theoretical.md).
-Additional rebars with a theoretical length shorter than **Elimination, Additional** are left out.
+Additional rebars with a theoretical length shorter than **Additional, Min. length** are left out.
 
 Then every bar is extended to its **required** length, so that both conditions below hold at each end:
 

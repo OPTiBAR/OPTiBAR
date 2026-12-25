@@ -6,14 +6,15 @@ from optibar.gui.view.utils.common import IntEntry, ScrollFrame
 from optibar.gui.view.utils.styles import PAGE_PADDING
 from typing import List, Dict
 from optibar.gui.setting import REBAR_LIST
+from optibar.gui.view.utils.spacing import px
 from optibar.core.codes import DEFAULT_CODE, get_code
 
 class Setting():
-    """the advanced settings, as two pages of the settings notebook: Special Lengths and Strips"""
+    """the advanced settings, as two pages of the settings notebook: Special lengths and Strips"""
     def __init__(self, notebook: ttk.Notebook):
         self.special_length = SpecialLength(notebook)
         self.typical = Typical(notebook)
-        notebook.add(self.special_length, text='Special Lengths')
+        notebook.add(self.special_length, text='Special lengths')
         notebook.add(self.typical, text='Strips')
 
     def get_values(self):
@@ -25,7 +26,7 @@ class Setting():
 class Typical(ttk.Frame):
     """the Strips page: the typical rebars of single strips and levels, by number and diameter"""
     def __init__(self, parent):
-        ttk.Frame.__init__(self, parent, padding=PAGE_PADDING)
+        ttk.Frame.__init__(self, parent, padding=px(*PAGE_PADDING))
 
         title = ttk.Label(self, text='Typical rebars by strip', style='TLabelframe.Label')
         # a fixed width, about 55 characters: wrapping to the page would widen the page, and the hint again
@@ -36,7 +37,7 @@ class Typical(ttk.Frame):
 
         # geometry
         title.grid(row=0, column=0, sticky='w')
-        hint.grid(row=1, column=0, sticky='w', pady=(4, 16))
+        hint.grid(row=1, column=0, sticky='w', pady=px(4, 16))
         self.table.grid(row=2, column=0, sticky='ewns')
         self.columnconfigure(0, weight=1)
         self.rowconfigure(2, weight=1)
@@ -59,11 +60,11 @@ class Typical(ttk.Frame):
 
 
 class SpecialLength(ttk.Frame):
-    """the Special Lengths page: the development length, overlap and bend of each bar diameter. The rows
+    """the Special lengths page: the development length, overlap and bend of each bar diameter. The rows
     scroll below the column titles, so the page needn't be as high as its table."""
     MIN_ROWS = 5 # visible in the smallest height the page asks for
     def __init__(self, parent):
-        ttk.Frame.__init__(self, parent, padding=PAGE_PADDING)
+        ttk.Frame.__init__(self, parent, padding=px(*PAGE_PADDING))
         column_names = (
             'Bottom',
             'Top',
@@ -119,34 +120,34 @@ class SpecialLength(ttk.Frame):
 
         # geometry
         title.grid(row=0, column=0, columnspan=2, sticky='w')
-        material_label.grid(row=1, column=0, columnspan=2, sticky='w', pady=(4, 16))
-        head.grid(row=2, column=0, columnspan=2, sticky='we', padx=(0, ScrollFrame.BAR_SPACE), pady=(0, 4))
+        material_label.grid(row=1, column=0, columnspan=2, sticky='w', pady=px(4, 16))
+        head.grid(row=2, column=0, columnspan=2, sticky='we', padx=px(0, ScrollFrame.BAR_SPACE), pady=px(0, 4))
         self.rows.grid(row=3, column=0, columnspan=2, sticky='news')
-        check.grid(row=4, column=0, sticky='w', pady=(16, 0))
-        reset_button.grid(row=4, column=1, sticky='e', padx=(0, ScrollFrame.BAR_SPACE), pady=(16, 0))
+        check.grid(row=4, column=0, sticky='w', pady=px(16, 0))
+        reset_button.grid(row=4, column=1, sticky='e', padx=px(0, ScrollFrame.BAR_SPACE), pady=px(16, 0))
         self.columnconfigure(0, weight=1)
         self.rowconfigure(3, weight=1)
 
         # the titles, in the same columns as the entries below them
-        column_padding = lambda column: (10, 5) if column % 2 == 0 else (5, 10)
+        column_padding = lambda column: px(10, 5) if column % 2 == 0 else px(5, 10)
         for i, label in enumerate((ld_label, overlap_label, bend_label)):
-            label.grid(row=0, column=2*i + 1, columnspan=2, sticky='w', padx=(10, 0), pady=(0, 2))
+            label.grid(row=0, column=2*i + 1, columnspan=2, sticky='w', padx=px(10, 0), pady=px(0, 2))
         size_title = ttk.Label(head, text='Ø mm', style='Muted.TLabel')
-        size_title.grid(row=1, column=0, padx=(0, 6), sticky='e')
+        size_title.grid(row=1, column=0, padx=px(0, 6), sticky='e')
         for i, column in enumerate(column_names):
             ttk.Label(head, text=column, style='Muted.TLabel').grid(row=1, column=i+1, sticky='w', padx=column_padding(i))
 
         self.row_labels = {}
         for i, rebar in enumerate(REBAR_LIST):
             self.row_labels[rebar] = ttk.Label(self.rows.inner, text=str(rebar))
-            self.row_labels[rebar].grid(row=i, column=0, padx=(0, 6), sticky='e')
+            self.row_labels[rebar].grid(row=i, column=0, padx=px(0, 6), sticky='e')
             columns = [entries[item][subitem][rebar] for item in entries for subitem in entries[item]]
             for j, entry in enumerate(columns):
-                entry.grid(row=i, column=j+1, padx=column_padding(j), pady=4, sticky='we')
+                entry.grid(row=i, column=j+1, padx=column_padding(j), pady=px(4), sticky='we')
         # the diameter column keeps its width; the entry columns share the rest
         entry_width = max(entry.winfo_reqwidth() for entry in columns) + 15
         for table in (head, self.rows.inner):
-            table.columnconfigure(0, minsize=size_title.winfo_reqwidth() + 6)
+            table.columnconfigure(0, minsize=size_title.winfo_reqwidth() + px(6))
             for j in range(1, len(column_names)+1):
                 table.columnconfigure(j, weight=1, uniform='entries', minsize=entry_width)
         self.rows.set_height(self.MIN_ROWS * (columns[0].winfo_reqheight() + 8))

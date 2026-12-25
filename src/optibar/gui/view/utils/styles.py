@@ -13,27 +13,27 @@ import sv_ttk
 
 from optibar.gui.setting import IMAGES_PATH
 from optibar.gui.view.utils.controls import style_controls
+from optibar.gui.view.utils.spacing import px
 
 PALETTES = {
     'light': {
         'text_bg': '#fafafa', 'text_fg': '#1c1c1c', 'muted': '#6b6b6b', 'border': '#d0d0d0',
         'success': '#0f7b0f', 'warning': '#9d5d00', 'error': '#c42b1c', 'link': '#005fb8',
         'stripe': '#f0f0f0', 'tooltip_bg': '#f9f9f9', 'card_bg': '#fafafa', 'subtle_bg': '#f0f0f0', 'window_bg': '#e8e8e8',
-        'warning_bg': '#fff4ce', 'error_bg': '#fde7e9',
     },
     'dark': {
         'text_bg': '#1c1c1c', 'text_fg': '#e4e4e4', 'muted': '#9d9d9d', 'border': '#3f3f3f',
         'success': '#6ccb5f', 'warning': '#fce100', 'error': '#ff99a4', 'link': '#60cdff',
         'stripe': '#252525', 'tooltip_bg': '#2b2b2b', 'card_bg': '#1c1c1c', 'subtle_bg': '#282828', 'window_bg': '#111111',
-        'warning_bg': '#433519', 'error_bg': '#442726',
     },
 }
 
 
+GAP = 12 # px between the cards of a window, and around them
 # the space inside the cards of the panes, px
 CARD_PADDING = (20, 16, 20, 16)
 # the space inside the pages of the settings, px
-PAGE_PADDING = (24, 20, 24, 20)
+PAGE_PADDING = (0, 20, 0, 20)
 
 
 def enable_dpi_awareness() -> None:
@@ -120,14 +120,18 @@ def set_theme(root: tk.Misc, mode: str) -> None:
     style.configure('Warning.TLabel', foreground=colors['warning'])
     style.configure('Error.TLabel', foreground=colors['error'])
     # a warning above the results
-    style.configure('WarningBanner.TLabel', foreground=colors['warning'], background=colors['warning_bg'], padding=(12, 10))
+    for kind in ('warning', 'error'):
+        style.configure(f'{kind.title()}Banner.TLabel', foreground=colors[kind], background=colors['card_bg'], padding=px(12, 10))
     # the widgets sit on cards of sv-ttk's background color (sv-ttk sets it on every theme change);
     # only the gaps between the cards show the darker color of the window
     style.configure('App.TFrame', background=colors['window_bg'])
+    # for the boxes with round corners, this is the color behind the corners
+    style.configure('Card.TFrame', background=colors['window_bg'])
+    style.configure('StatCard.TFrame', background=colors['card_bg'])
     style.configure('TPanedwindow', background=colors['window_bg'])
     # titled sections instead of boxed groups: the label frames lose their border
     style.layout('TLabelframe', [('Labelframe.padding', {'sticky': 'nswe', 'expand': 1})])
-    style.configure('TLabelframe', padding=(0, 2, 0, 0), labelmargins=(0, 0, 0, 8))
+    style.configure('TLabelframe', padding=px(0, 2, 0, 0), labelmargins=px(0, 0, 0, 8))
     style.configure('TLabelframe.Label', font='SunValleyBodyStrongFont')
     style.configure('Section.TLabel', font='SunValleySubtitleFont')
     # the sections of a settings page, above the titles of the groups in them

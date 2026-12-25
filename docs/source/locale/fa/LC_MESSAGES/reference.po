@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-25 14:38+0100\n"
+"POT-Creation-Date: 2026-12-25 15:08+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: fa\n"
@@ -155,6 +155,7 @@ msgid "ACI 318 permits the factored moment of a shallow foundation to be taken a
 msgstr "ACI 318 اجازه می‌دهد لنگر ضریب‌دار یک فونداسیون سطحی در بَر ستون یا پدستال گرفته شود (13.2.7.1، جدول 13.2.7.1)؛ مهار میلگردها نیز از همان مقاطع محاسبه می‌شود (13.2.8.3). برای ستونی روی صفحهٔ ستون فولادی، مقطع بحرانی در میانهٔ فاصلهٔ بَر ستون و لبهٔ صفحه است، که OPTiBAR آن را مدل نمی‌کند."
 
 #: ../../source/reference/detailing-rules.md:107
+#: ../../source/reference/settings.md:29
 msgid "Special lengths"
 msgstr "طول‌های ویژه"
 
@@ -163,8 +164,8 @@ msgid "The development length $L_d$ and the overlap length are calculated from t
 msgstr "طول مهاری $L_d$ و طول وصله از روی بتن و فولاد مدل SAFE با روابط آیین‌نامهٔ طراحی محاسبه می‌شوند؛ [آیین‌نامه‌های طراحی](#design-codes) را ببینید. $L_d$ به 1 سانتی‌متر و طول وصله به 5 سانتی‌متر رو به بالا گرد می‌شوند. طول خم برای قلاب‌های 90° برابر $13.7\\,d_b$ و برای قلاب‌های 135° میلگردهای برشی برابر $11\\,d_b$ است، که در همهٔ آیین‌نامه‌ها به 5 سانتی‌متر رو به بالا گرد می‌شود. $13.7\\,d_b$ تقریباً طول بازشدهٔ قلاب استاندارد 90° در ACI 318 (25.3.1) است: یک امتداد مستقیم $12\\,d_b$ پس از خمی با قطر داخلی $6\\,d_b$."
 
 #: ../../source/reference/detailing-rules.md:115
-msgid "All of them can be changed on the **Special Lengths** page, for example when shear rebars call for longer lengths; see [Adjust the detailing of a project](../how-to/adjust-detailing.md). As long as the page holds the calculated values, OPTiBAR applies the design code itself; once a value is changed, the whole table is used as it is. The drawing lists the overlap lengths used in its tables."
-msgstr "همهٔ آن‌ها را می‌توان در صفحهٔ **Special Lengths** تغییر داد، مثلاً وقتی میلگردهای برشی طول‌های بلندتری لازم دارند؛ [تنظیم جزئیات آرماتوربندی یک پروژه](../how-to/adjust-detailing.md) را ببینید. تا وقتی صفحه مقادیر محاسبه‌شده را در خود دارد، OPTiBAR خودِ آیین‌نامهٔ طراحی را اعمال می‌کند؛ به محض تغییر یک مقدار، کل جدول همان‌طور که هست به کار می‌رود. نقشه طول‌های وصلهٔ به‌کاررفته را در جدول‌هایش فهرست می‌کند."
+msgid "All of them can be changed on the **Special lengths** page, for example when shear rebars call for longer lengths; see [Adjust the detailing of a project](../how-to/adjust-detailing.md). As long as the page holds the calculated values, OPTiBAR applies the design code itself; once a value is changed, the whole table is used as it is. The drawing lists the overlap lengths used in its tables."
+msgstr "همهٔ آن‌ها را می‌توان در صفحهٔ **Special lengths** تغییر داد، مثلاً وقتی میلگردهای برشی طول‌های بلندتری لازم دارند؛ [تنظیم جزئیات آرماتوربندی یک پروژه](../how-to/adjust-detailing.md) را ببینید. تا وقتی صفحه مقادیر محاسبه‌شده را در خود دارد، OPTiBAR خودِ آیین‌نامهٔ طراحی را اعمال می‌کند؛ به محض تغییر یک مقدار، کل جدول همان‌طور که هست به کار می‌رود. نقشه طول‌های وصلهٔ به‌کاررفته را در جدول‌هایش فهرست می‌کند."
 
 #: ../../source/reference/detailing-rules.md:120
 msgid "Design codes"
@@ -340,8 +341,8 @@ msgid "The overlap length is $\\max(1.3\\,L_d,\\ 300\\ \\text{mm})$, a Class B s
 msgstr "طول وصله برابر $\\max(1.3\\,L_d,\\ 300\\ \\text{mm})$ است، یعنی وصلهٔ رده B (جدول 25.5.2.1). ACI 318 آن را از $L_d$ بدون حداقل 300 mm آن محاسبه می‌کند؛ OPTiBAR از $L_d$ همراه با این حداقل استفاده می‌کند که طول وصله را برای میلگردهای کوچک در بتن پرمقاومت چند سانتی‌متر بلندتر می‌کند."
 
 #: ../../source/reference/detailing-rules.md:169
-msgid "Once a value on the **Special Lengths** page is changed, OPTiBAR uses the lengths of the page as they are, whatever the spacing."
-msgstr "وقتی مقداری در صفحهٔ **Special Lengths** تغییر کند، OPTiBAR طول‌های آن صفحه را همان‌طور که هستند به کار می‌برد، فارغ از فاصلهٔ میلگردها."
+msgid "Once a value on the **Special lengths** page is changed, OPTiBAR uses the lengths of the page as they are, whatever the spacing."
+msgstr "وقتی مقداری در صفحهٔ **Special lengths** تغییر کند، OPTiBAR طول‌های آن صفحه را همان‌طور که هستند به کار می‌برد، فارغ از فاصلهٔ میلگردها."
 
 #: ../../source/reference/detailing-rules.md:171
 msgid "The shear rebars are spaced at most $d/2$ (table 8.7.6.3)."
@@ -394,8 +395,8 @@ msgid "A grade between two columns takes the lower one. For Fe 415 and M25, $L_d
 msgstr "رده‌ای که بین دو ستون باشد، ستون پایین‌تر را می‌گیرد. برای Fe 415 و M25، $L_d = 40.3\\,d_b$."
 
 #: ../../source/reference/detailing-rules.md:192
-msgid "IS 456 gives the length of standard bends as anchorage values, not as the length of the bent leg, so OPTiBAR uses the same bend lengths for every code. The thermal rebars get half of the minimum steel in each level, as for ACI 318. Change the lengths on the **Special Lengths** page if your project needs other values."
-msgstr "IS 456 طول خم‌های استاندارد را به‌صورت مقدار مهاری می‌دهد، نه به‌صورت طول ساق خم‌شده؛ از این رو OPTiBAR برای همهٔ آیین‌نامه‌ها از طول‌های خم یکسان استفاده می‌کند. میلگردهای حرارتی، مانند ACI 318، نصف حداقل فولاد را در هر تراز می‌گیرند. اگر پروژهٔ شما به مقادیر دیگری نیاز دارد، طول‌ها را در صفحهٔ **Special Lengths** تغییر دهید."
+msgid "IS 456 gives the length of standard bends as anchorage values, not as the length of the bent leg, so OPTiBAR uses the same bend lengths for every code. The thermal rebars get half of the minimum steel in each level, as for ACI 318. Change the lengths on the **Special lengths** page if your project needs other values."
+msgstr "IS 456 طول خم‌های استاندارد را به‌صورت مقدار مهاری می‌دهد، نه به‌صورت طول ساق خم‌شده؛ از این رو OPTiBAR برای همهٔ آیین‌نامه‌ها از طول‌های خم یکسان استفاده می‌کند. میلگردهای حرارتی، مانند ACI 318، نصف حداقل فولاد را در هر تراز می‌گیرند. اگر پروژهٔ شما به مقادیر دیگری نیاز دارد، طول‌ها را در صفحهٔ **Special lengths** تغییر دهید."
 
 #: ../../source/reference/detailing-rules.md:200
 #, python-brace-format
@@ -417,8 +418,8 @@ msgid "The overlap length takes $\\alpha_6 = 1.5$, all bars lapped in one sectio
 msgstr "طول وصله با $\\alpha_6 = 1.5$ محاسبه می‌شود، با فرض وصلهٔ همهٔ میلگردها در یک مقطع (جدول 8.3). محدودیت‌های فاصله همان محدودیت‌های دال‌ها هستند: $\\min(3h,\\ 40\\ \\text{cm})$ برای میلگردها، و $0.75\\,d$ بین ردیف‌های متوالی میلگردهای برشی."
 
 #: ../../source/reference/detailing-rules.md:223
-msgid "OPTiBAR uses $\\alpha_1 \\ldots \\alpha_5 = 1$, $\\eta_1 = 0.7$ for all top bars and $\\alpha_6 = 1.5$, which is on the safe side. For a thin foundation, staggered laps or a National Annex with other values, change the lengths on the **Special Lengths** page."
-msgstr "OPTiBAR از $\\alpha_1 \\ldots \\alpha_5 = 1$، $\\eta_1 = 0.7$ برای همهٔ میلگردهای بالا و $\\alpha_6 = 1.5$ استفاده می‌کند که در جهت اطمینان است. برای فونداسیون کم‌ضخامت، وصله‌های غیرهم‌محل (یک‌درمیان) یا پیوست ملی با مقادیر دیگر، طول‌ها را در صفحهٔ **Special Lengths** تغییر دهید."
+msgid "OPTiBAR uses $\\alpha_1 \\ldots \\alpha_5 = 1$, $\\eta_1 = 0.7$ for all top bars and $\\alpha_6 = 1.5$, which is on the safe side. For a thin foundation, staggered laps or a National Annex with other values, change the lengths on the **Special lengths** page."
+msgstr "OPTiBAR از $\\alpha_1 \\ldots \\alpha_5 = 1$، $\\eta_1 = 0.7$ برای همهٔ میلگردهای بالا و $\\alpha_6 = 1.5$ استفاده می‌کند که در جهت اطمینان است. برای فونداسیون کم‌ضخامت، وصله‌های غیرهم‌محل (یک‌درمیان) یا پیوست ملی با مقادیر دیگر، طول‌ها را در صفحهٔ **Special lengths** تغییر دهید."
 
 #: ../../source/reference/index.rst:2
 msgid "Reference"
@@ -925,8 +926,8 @@ msgid "SAFE v20 and later (v20, v21, v22, v23) are built on a new platform, and 
 msgstr "SAFE v20 و نسخه‌های بعدی (v20، v21، v22، v23) بر بستری جدید ساخته شده‌اند و جدول‌های خروجی نام‌های متفاوتی دارند: برای نمونه، نتایج طراحی نوارها در «Concrete Slab Design Summary - Flexure and Shear Data» است. این فایل‌ها هنوز پشتیبانی نمی‌شوند."
 
 #: ../../source/reference/settings.md:4
-msgid "The settings on the left of the window: the **Basic**, **Special Lengths** and **Strips** pages, and the **Type of request** below them. Hover over the name of a setting in the app for a short description. **View > Dark Theme** switches the app to a dark theme."
-msgstr "تنظیمات سمت چپ پنجره: صفحه‌های **Basic**، **Special Lengths** و **Strips**، و زیر آن‌ها **Type of request**. برای دیدن توضیح کوتاه هر تنظیم، نشانگر را در برنامه روی نام آن ببرید. **View > Dark Theme** برنامه را به پوستهٔ تیره می‌برد."
+msgid "The settings on the left of the window: the **Basic**, **Special lengths** and **Strips** pages, and the **Type of request** below them. Hover over the name of a setting in the app for a short description. **View > Dark theme** switches the app to a dark theme."
+msgstr "تنظیمات سمت چپ پنجره: صفحه‌های **Basic**، **Special lengths** و **Strips**، و زیر آن‌ها **Type of request**. برای دیدن توضیح کوتاه هر تنظیم، نشانگر را در برنامه روی نام آن ببرید. **View > Dark theme** برنامه را به پوستهٔ تیره می‌برد."
 
 #: ../../source/reference/settings.md:8
 msgid "Basic"
@@ -964,8 +965,8 @@ msgid "Design code"
 msgstr "Design code (آیین‌نامهٔ طراحی)"
 
 #: ../../source/reference/settings.md:12
-msgid "The code whose detailing rules are applied: development and overlap lengths, minimum steel, spacing limits and bar sizes; see [Design codes](detailing-rules.md#design-codes). Changing it recalculates the **Special Lengths**."
-msgstr "آیین‌نامه‌ای که قواعد آرماتوربندی آن اعمال می‌شود: طول‌های مهاری و وصله، حداقل فولاد، محدودیت‌های فاصله و قطرهای میلگرد؛ [آیین‌نامه‌های طراحی](detailing-rules.md#design-codes) را ببینید. تغییر آن، **Special Lengths** را دوباره محاسبه می‌کند."
+msgid "The code whose detailing rules are applied: development and overlap lengths, minimum steel, spacing limits and bar sizes; see [Design codes](detailing-rules.md#design-codes). Changing it recalculates the **Special lengths**."
+msgstr "آیین‌نامه‌ای که قواعد آرماتوربندی آن اعمال می‌شود: طول‌های مهاری و وصله، حداقل فولاد، محدودیت‌های فاصله و قطرهای میلگرد؛ [آیین‌نامه‌های طراحی](detailing-rules.md#design-codes) را ببینید. تغییر آن، **Special lengths** را دوباره محاسبه می‌کند."
 
 #: ../../source/reference/settings.md:14
 msgid "ACI 318, IS 456:2000, Eurocode 2"
@@ -1088,28 +1089,24 @@ msgid "The covers of the top and bottom faces are read from the SAFE model."
 msgstr "پوشش‌های وجه بالا و پایین از مدل SAFE خوانده می‌شوند."
 
 #: ../../source/reference/settings.md:27
-msgid "Special Lengths and Strips"
-msgstr "Special Lengths و Strips"
-
-#: ../../source/reference/settings.md:29
-msgid "Special Lengths"
-msgstr "Special Lengths (طول‌های ویژه)"
+msgid "Special lengths and Strips"
+msgstr "Special lengths و Strips"
 
 #: ../../source/reference/settings.md:29
 msgid "The development length (Ld, top and bottom), overlap length (top and bottom) and bend lengths (90° and 135°) of each bar diameter, in cm. Calculated from the materials of the SAFE model when the file is loaded, see [Special lengths](detailing-rules.md#special-lengths). Values left as calculated let the engine apply the design code itself; changed values replace it."
 msgstr "طول مهاری (Ld، بالا و پایین)، طول وصله (بالا و پایین) و طول‌های خم (90 و 135 درجه) هر قطر میلگرد، بر حسب سانتی‌متر. این مقادیر هنگام بارگذاری فایل از مصالح مدل SAFE محاسبه می‌شوند؛ [طول‌های ویژه](detailing-rules.md#special-lengths) را ببینید. اگر مقادیر همان مقادیر محاسبه‌شده بمانند، موتور محاسبه خودش آیین‌نامهٔ طراحی را اعمال می‌کند؛ مقادیر تغییر داده‌شده جایگزین آن می‌شوند."
 
 #: ../../source/reference/settings.md:31
-msgid "Special Lengths, Automatic"
-msgstr "Special Lengths, Automatic"
+msgid "Special lengths, Automatic"
+msgstr "Special lengths, Automatic"
 
 #: ../../source/reference/settings.md:31
 msgid "When checked, the top Ld and the overlaps follow from the bottom Ld."
 msgstr "وقتی فعال باشد، Ld بالا و طول‌های وصله از Ld پایین به دست می‌آیند."
 
 #: ../../source/reference/settings.md:31
-msgid "Special Lengths, Reset to code values"
-msgstr "Special Lengths, Reset to code values"
+msgid "Special lengths, Reset to code values"
+msgstr "Special lengths, Reset to code values"
 
 #: ../../source/reference/settings.md:31
 msgid "Restores the calculated values."
@@ -1304,8 +1301,8 @@ msgid "Loading a file, or failing to load one, clears the results. **Calculate**
 msgstr "بارگذاری یک فایل، یا ناموفق بودن آن، نتایج را پاک می‌کند. **Calculate** فقط وقتی فایلی بارگذاری شده باشد در دسترس است."
 
 #: ../../source/reference/window.md:34
-msgid "The left side holds the settings in three pages, **Basic**, **Special Lengths** and **Strips**, then the **Type of request** with the number of length types, see [Settings](settings.md), and **Calculate**. Hover over the name of a setting for a short description. While a calculation runs, **Calculate** turns into **Stop**, and the right of the status bar shows its progress: **Running**, then **Finished**, **Stopped** or **Failed**."
-msgstr "سمت چپ شامل تنظیمات در سه صفحهٔ **Basic**، **Special Lengths** و **Strips**، سپس **Type of request** همراه با تعداد انواع طول ([تنظیمات](settings.md) را ببینید)، و **Calculate** است. برای دیدن توضیح کوتاه هر تنظیم، نشانگر را روی نام آن ببرید. هنگام اجرای محاسبه، **Calculate** به **Stop** تبدیل می‌شود و سمت راست نوار وضعیت پیشرفت آن را نشان می‌دهد: **Running**، و سپس **Finished**، **Stopped** یا **Failed**."
+msgid "The left side holds the settings in three pages, **Basic**, **Special lengths** and **Strips**, then the **Type of request** with the number of length types, see [Settings](settings.md), and **Calculate**. Hover over the name of a setting for a short description. While a calculation runs, **Calculate** turns into **Stop**, and the right of the status bar shows its progress: **Running**, then **Finished**, **Stopped** or **Failed**."
+msgstr "سمت چپ شامل تنظیمات در سه صفحهٔ **Basic**، **Special lengths** و **Strips**، سپس **Type of request** همراه با تعداد انواع طول ([تنظیمات](settings.md) را ببینید)، و **Calculate** است. برای دیدن توضیح کوتاه هر تنظیم، نشانگر را روی نام آن ببرید. هنگام اجرای محاسبه، **Calculate** به **Stop** تبدیل می‌شود و سمت راست نوار وضعیت پیشرفت آن را نشان می‌دهد: **Running**، و سپس **Finished**، **Stopped** یا **Failed**."
 
 #: ../../source/reference/window.md:38
 msgid "Results"
@@ -1372,16 +1369,16 @@ msgid "View"
 msgstr "View"
 
 #: ../../source/reference/window.md:52
-msgid "Dark Theme"
-msgstr "Dark Theme"
+msgid "Dark theme"
+msgstr "Dark theme"
 
 #: ../../source/reference/window.md:52
 msgid "Help"
 msgstr "Help"
 
 #: ../../source/reference/window.md:52
-msgid "Documentation, Check for Updates…, About"
-msgstr "Documentation, Check for Updates…, About"
+msgid "Documentation, Check for updates…, About"
+msgstr "Documentation, Check for updates…, About"
 
 #: ../../source/reference/window.md:60
 msgid "**Alt** and the first letter of a menu, for example **Alt+F**, open it. In an open menu or dropdown list, the arrow keys move, **Enter** chooses and **Esc** closes."

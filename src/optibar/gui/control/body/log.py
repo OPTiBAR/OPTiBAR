@@ -30,7 +30,7 @@ class ReportLog():
         log = self.log
         log.clear()
         if self.input:
-            log.write_lines([('HEADING', 'Input File'), ('INFO', '')] + self.input + [('INFO', '')])
+            log.write_lines([('HEADING', 'Input file'), ('INFO', '')] + self.input + [('INFO', '')])
         if self.results:
             log.write_lines(self.results)
         elif not self.input:

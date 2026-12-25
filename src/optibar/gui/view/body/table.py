@@ -1,9 +1,10 @@
 import tkinter as tk
 from tkinter import ttk
 from typing import List
-import tkinter.messagebox as messagebox
 from optibar.gui.view.utils.common import IntCombo
+from optibar.gui.view.utils.messages import showerror
 from optibar.gui.view.utils.styles import palette
+from optibar.gui.view.utils.spacing import px
 from optibar.core.codes import get_code
 
 
@@ -44,14 +45,14 @@ class Excel(ttk.Frame):
         self._apply_colors()
         self.bind('<<ThemeChanged>>', self._apply_colors)
         tree.configure(yscrollcommand = verscrlbar.set)
-        tree.column('strip', anchor='center', width=80)
-        tree.column('level', anchor='center', width=80)
-        tree.column('number', anchor='center', width=80)
-        tree.column('diameter', anchor='center', width=80)
-        tree.heading('strip', text='Strip')
-        tree.heading('level', text='Level')
-        tree.heading('number', text='Number')
-        tree.heading('diameter', text='Ø (mm)')
+        tree.column('strip', anchor='w', width=px(80))
+        tree.column('level', anchor='w', width=px(80))
+        tree.column('number', anchor='e', width=px(80))
+        tree.column('diameter', anchor='e', width=px(80))
+        tree.heading('strip', text='Strip', anchor='w')
+        tree.heading('level', text='Level', anchor='w')
+        tree.heading('number', text='Number', anchor='e')
+        tree.heading('diameter', text='Ø (mm)', anchor='e')
         tree.bind("<Double-1>", self.on_select)
         tree.bind("<Return>", self.on_select)
 
@@ -70,14 +71,14 @@ class Excel(ttk.Frame):
 
         # geometry
         tree.grid(row=0, column=0, sticky='nswe')
-        verscrlbar.grid(row=0, column=1, sticky='ns', padx=(4, 0))
-        form.grid(row=1, column=0, columnspan=2, sticky='we', pady=(12, 0))
-        self.number_label.grid(row=0, column=0, sticky='w', padx=(0, 8))
-        self.number_entry.grid(row=0, column=1, sticky='w', padx=(0, 16))
-        self.diameter_label.grid(row=0, column=2, sticky='w', padx=(0, 8))
+        verscrlbar.grid(row=0, column=1, sticky='ns', padx=px(4, 0))
+        form.grid(row=1, column=0, columnspan=2, sticky='we', pady=px(12, 0))
+        self.number_label.grid(row=0, column=0, sticky='w', padx=px(0, 8))
+        self.number_entry.grid(row=0, column=1, sticky='w', padx=px(0, 16))
+        self.diameter_label.grid(row=0, column=2, sticky='w', padx=px(0, 8))
         self.diameter_combo.grid(row=0, column=3, sticky='w')
-        ttk.Label(form, text='mm', style='Unit.TLabel').grid(row=0, column=4, sticky='w', padx=(6, 0))
-        self.delete_button.grid(row=0, column=6, sticky='e', padx=(0, 8))
+        ttk.Label(form, text='mm', style='Unit.TLabel').grid(row=0, column=4, sticky='w', padx=px(6, 0))
+        self.delete_button.grid(row=0, column=6, sticky='e', padx=px(0, 8))
         self.set_button.grid(row=0, column=7, sticky='e')
         form.columnconfigure(5, weight=1)
 
@@ -105,7 +106,7 @@ class Excel(ttk.Frame):
         i = 0
         for label in labels:
             for level in ('Top', 'Bottom'):
-                if i%2 == 0:
+                if i%2 == 1: # as in the report
                     tree.insert("", "end", values=(label,level),tags = ('oddrow',))
                 else:
                     tree.insert("", "end", values=(label,level))
@@ -121,10 +122,10 @@ class Excel(ttk.Frame):
         try:
             value = int(self.number_var.get())
             if value < 0:
-                messagebox.showerror(title='Positive number', message= 'The number of rebars should be a non-negative number.')
+                showerror(title='Positive number', message= 'The number of rebars should be a non-negative number.')
                 return False
         except:
-            messagebox.showerror(title='Integer number', message= 'The number should be an Integer.')
+            showerror(title='Integer number', message= 'The number should be an Integer.')
             return False
         return True
 

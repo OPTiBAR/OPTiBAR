@@ -1,7 +1,7 @@
 Adjust the detailing of a project
 =================================
 
-The **Special Lengths** and **Strips** pages of the settings change the detailing beyond the **Basic** page.
+The **Special lengths** and **Strips** pages of the settings change the detailing beyond the **Basic** page.
 Both changes below are optional.
 
 ## Change the development, overlap and bend lengths
@@ -9,9 +9,9 @@ Both changes below are optional.
 OPTiBAR calculates these lengths from the concrete and steel of the SAFE model when the file is loaded; see [Special lengths](../reference/detailing-rules.md#special-lengths).
 Change them when the conditions of the foundation call for it, for example closely spaced bars or shear rebars.
 
-![The Special Lengths page](../_static/images/gui_special_lengths.png)
+![The Special lengths page](../_static/images/gui_special_lengths.png)
 
-1. On the **Special Lengths** page, find the row of the bar diameter.
+1. On the **Special lengths** page, find the row of the bar diameter.
 2. Edit the value, in cm.
    With **Automatic** checked, edit only the bottom development length (Ld); the top Ld and the overlaps follow from it.
 3. Press **Calculate** again.

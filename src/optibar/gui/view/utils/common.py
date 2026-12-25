@@ -3,7 +3,9 @@ import tkinter as tk
 import webbrowser
 from tkinter import ttk
 from typing import List, Optional, Sequence, Tuple
-from optibar.gui.view.utils.styles import mono_font, palette, report_font
+from optibar.gui.view.utils.styles import CARD_PADDING, GAP, mono_font, palette, report_font
+from optibar.gui.view.utils.windowbar import add_window_bar, show_over
+from optibar.gui.view.utils.spacing import px
 
 INDENT = 4
 # the report's tables come as lines of cells padded with spaces, at least this many between two cells
@@ -13,7 +15,7 @@ DASHES = ('-', '–')
 TITLES = ('HEADING', 'WARNING_HEADING')
 TABLE_LINES = ('RULE', 'ROW', 'ROW_ALT', 'TOTAL')
 COLUMN_SPACE = 36 # px between the columns of a table
-BANNER_PADDING = 12 # px around the text of an error or a warning
+BANNER_PADDING = 12 # px left and right of the text of an error or a warning
 SECTION_SPACE = 40 # px above the title of a section
 GROUP_SPACE = 28 # px above the title of a group in a section
 TABLE_MARGIN = 6 # px before the first column, also the padding of the striped rows
@@ -32,19 +34,20 @@ class LogWindow(ttk.Frame):
             'mono': mono_font(body.cget('size')),
         }
         self._tables = 0
+        self._banners = []
         text = tk.Text(self, wrap= "none", width=40, relief='flat', borderwidth=0, highlightthickness=0,
-            padx=0, pady=0, font=body, state='disabled', spacing1=1, spacing3=1)
+            padx=0, pady=0, font=body, state='disabled', spacing1=px(1), spacing3=px(1))
         self.text = text
         yscroll = ttk.Scrollbar(self, orient = 'vertical', command = text.yview)
         xscroll = ttk.Scrollbar(self, orient = 'horizontal', command = text.xview)
         text['yscrollcommand'] = yscroll.set
         text['xscrollcommand'] = xscroll.set
         text.grid(column = 0, row = 0, sticky = 'nwes')
-        xscroll.grid(column = 0, row = 1, sticky = 'we', pady=(4, 0))
+        xscroll.grid(column = 0, row = 1, sticky = 'we', pady=px(4, 0))
         # only shown when needed
         self._autohide(xscroll, 'x')
         self._autohide(yscroll, 'y')
-        yscroll.grid(column = 1, row = 0, sticky = 'ns', padx=(4, 0))
+        yscroll.grid(column = 1, row = 0, sticky = 'ns', padx=px(4, 0))
         self.grid_columnconfigure(0, weight = 1)
         self.grid_rowconfigure(0, weight = 1)
         self.grid_columnconfigure(1, weight = 0)
@@ -55,6 +58,7 @@ class LogWindow(ttk.Frame):
         text.tag_bind('LINK', '<Enter>', lambda e: text.configure(cursor='hand2'))
         text.tag_bind('LINK', '<Leave>', lambda e: text.configure(cursor=''))
 
+        text.bind('<Configure>', self._fit_banners)
         self._apply_colors()
         self.bind('<<ThemeChanged>>', self._apply_colors)
 
@@ -75,24 +79,20 @@ class LogWindow(ttk.Frame):
         colors = palette()
         self.text.configure(background=colors['text_bg'], foreground=colors['text_fg'], insertbackground=colors['text_fg'],
             selectbackground=colors['link'])
-        # errors and warnings are banners, as wide as the report
-        for tag, name in (('ERROR', 'error'), ('WARNING', 'warning')):
-            background = colors[name + '_bg']
-            self.text.tag_configure(tag, foreground=colors[name], background=background, wrap='word',
-                lmargin1=BANNER_PADDING, lmargin2=BANNER_PADDING, rmargin=BANNER_PADDING,
-                lmargincolor=background, rmargincolor=background, spacing1=8, spacing3=8)
+        # shown as a banner in place of the text, which is still there to copy
+        self.text.tag_configure('BANNER', elide=True)
         # messages wrap; only the tables, which would be unreadable wrapped, scroll sideways
         self.text.tag_configure('SUCCESS', foreground=colors['success'], wrap='word')
         self.text.tag_configure('INFO', foreground=colors['text_fg'], wrap='word')
         # report sections and tables, see gui/control/body/report.py
         # the titles look like those of the settings: large for a section, bold for a group in it
-        self.text.tag_configure('HEADING', foreground=colors['text_fg'], font='SunValleyBodyLargeFont', spacing1=SECTION_SPACE, spacing3=12)
-        self.text.tag_configure('WARNING_HEADING', foreground=colors['warning'], font='SunValleyBodyStrongFont', spacing1=GROUP_SPACE, spacing3=8)
-        self.text.tag_configure('TABLE_HEAD', foreground=colors['muted'], font=self._fonts['bold'], spacing1=4, spacing3=8)
+        self.text.tag_configure('HEADING', foreground=colors['text_fg'], font='SunValleyBodyLargeFont', spacing1=px(SECTION_SPACE), spacing3=px(12))
+        self.text.tag_configure('WARNING_HEADING', foreground=colors['warning'], font='SunValleyBodyStrongFont', spacing1=px(GROUP_SPACE), spacing3=px(8))
+        self.text.tag_configure('TABLE_HEAD', foreground=colors['muted'], font=self._fonts['bold'], spacing1=px(4), spacing3=px(8))
         self.text.tag_configure('RULE', foreground=colors['border'], font=self._fonts['mono'])
-        self.text.tag_configure('ROW', foreground=colors['text_fg'], spacing1=6, spacing3=6)
-        self.text.tag_configure('ROW_ALT', foreground=colors['text_fg'], background=colors['stripe'], spacing1=6, spacing3=6)
-        self.text.tag_configure('TOTAL', foreground=colors['text_fg'], font=self._fonts['bold'], spacing1=8)
+        self.text.tag_configure('ROW', foreground=colors['text_fg'], spacing1=px(6), spacing3=px(6))
+        self.text.tag_configure('ROW_ALT', foreground=colors['text_fg'], background=colors['stripe'], spacing1=px(6), spacing3=px(6))
+        self.text.tag_configure('TOTAL', foreground=colors['text_fg'], font=self._fonts['bold'], spacing1=px(8))
         # a table that couldn't be split into cells keeps its padded columns
         self.text.tag_configure('MONO', font=self._fonts['mono'])
         self.text.tag_configure('MUTED', foreground=colors['muted'], wrap='word')
@@ -155,12 +155,12 @@ class LogWindow(ttk.Frame):
         ]
         fonts = {'TABLE_HEAD': self._fonts['bold'], 'TOTAL': self._fonts['bold']}
         widths = [max(fonts.get(tag, self._fonts['body']).measure(cells[i]) for tag, cells in rows) for i in range(columns)]
-        tabs, x = [], TABLE_MARGIN
+        tabs, x = [], px(TABLE_MARGIN)
         for i in range(columns):
             tabs += [x + widths[i], 'right'] if numeric[i] else [x, 'left']
-            x += widths[i] + COLUMN_SPACE
+            x += widths[i] + px(COLUMN_SPACE)
         # a last stop, so every striped row is as wide as the table
-        tabs += [x - COLUMN_SPACE + TABLE_MARGIN, 'left']
+        tabs += [x - px(COLUMN_SPACE) + px(TABLE_MARGIN), 'left']
         self._tables += 1
         table_tag = f'TABLE_{self._tables}'
         self.text.tag_configure(table_tag, tabs=tabs)
@@ -170,10 +170,37 @@ class LogWindow(ttk.Frame):
     def _write(self, data_str: str, tag, indent: int):
         self.text['state'] = 'normal'
         info_str = indent * INDENT * ' ' + data_str
-        # the newline of a banner is tagged, to shade the whole width of the report. Others stay untagged,
-        # so a striped row is only shaded as wide as its table
-        self.text.insert('end', info_str, tag, '\n', tag if tag in ('ERROR', 'WARNING') else ())
+        if tag in ('ERROR', 'WARNING'):
+            self._add_banner(data_str, tag)
+            tag = (tag, 'BANNER')
+        # the newline stays untagged, so a striped row is only shaded as wide as its table
+        self.text.insert('end', info_str, tag, '\n')
         self.text['state'] = 'disabled'
+
+
+    def _add_banner(self, message: str, kind: str) -> None:
+        """an error or a warning in a box as wide as the report, at the end of it"""
+        banner = ttk.Label(self.text, text=message, style=f'{kind.title()}Banner.TLabel', justify='left')
+        self._banners = [b for b in self._banners if b.winfo_exists()] + [banner] # clear() destroys them
+        # the wheel scrolls the report over a banner, too
+        for sequence in ('<MouseWheel>', '<TouchpadScroll>'):
+            try:
+                banner.bind(sequence, lambda e, sequence=sequence: self.text.event_generate(sequence, delta=e.delta))
+            except tk.TclError: # Tk 8.6 has no touchpad events
+                pass
+        for button in (4, 5):
+            banner.bind(f'<Button-{button}>', lambda e, button=button: self.text.event_generate(f'<Button-{button}>'))
+        self._fit_banners()
+        self.text.window_create('end', window=banner, stretch=False, pady=px(4))
+
+    def _fit_banners(self, *args) -> None:
+        width, space = self.text.winfo_width(), px(BANNER_PADDING)
+        for banner in self._banners:
+            if banner.winfo_exists() and width > 1:
+                # the text wraps, and spaces on the right make the box as wide as the report
+                text_width = max(100, width - 2 * space)
+                natural = self._fonts['body'].measure(str(banner.cget('text')))
+                banner.configure(wraplength=text_width, padding=(space, px(10), max(space, width - space - min(natural, text_width)), px(10)))
 
 
 class ScrollFrame(ttk.Frame):
@@ -194,7 +221,7 @@ class ScrollFrame(ttk.Frame):
         self.canvas.grid(row=0, column=0, sticky='news')
         self.scrollbar.grid(row=0, column=1, sticky='nse')
         self.columnconfigure(0, weight=1)
-        self.columnconfigure(1, minsize=self.BAR_SPACE)
+        self.columnconfigure(1, minsize=px(self.BAR_SPACE))
         self.rowconfigure(0, weight=1)
 
         self.inner.bind('<Configure>', self._content_changed)
@@ -298,31 +325,45 @@ class Panes(ttk.PanedWindow):
             self.sashpos(0, wanted)
 
 
+def card_body(window: tk.Misc) -> Tuple[ttk.Frame, ttk.Frame]:
+    """the content of a small window, in the style of the main one: a card on the gray of the window
+
+    Returns:
+        the frame to place in the window, and the card in it for the content
+    """
+    body = ttk.Frame(window, style='App.TFrame', padding=px(GAP))
+    card = ttk.Frame(body, style='Card.TFrame', padding=px(*CARD_PADDING))
+    card.grid(row=0, column=0, sticky='nsew')
+    body.columnconfigure(0, weight=1)
+    body.rowconfigure(0, weight=1)
+    return body, card
+
+
 class Popup():
-    def __init__(self,root,title) -> None:
+    """a dialog of the main window; a subclass fills main, a card, then calls show()"""
+    def __init__(self, root, title) -> None:
         # it needs that root should be registered
         window = tk.Toplevel(root)
-        window.title(title)
-        self._window = window
-        main = ttk.Frame(self._window)
-        main.grid(sticky='nsew')
-        self.main = main
-        window.grid_columnconfigure(0, weight=1)
-        window.grid_rowconfigure(0, weight=1)
-
-
-        # the position of top left corner of the popup relative to the root window
-        x = root.winfo_x()
-        width = root.winfo_width()
-        y = root.winfo_y()
-        height = root.winfo_height()
-        window.geometry("+%d+%d" % (x + width * .4, y + height * .2))
-
-        window.protocol("WM_DELETE_WINDOW", self.close) # intercept close button
+        self._root = root
+        self._window = self.window = window
         window.transient(root) # dialog window is related to main
+        self._bar = add_window_bar(window, title, buttons=('close',), close=self.close)
+        if self._bar is not None:
+            self._bar.grid(row=0, column=0, sticky='ew')
+        body, self.main = card_body(window)
+        body.grid(row=1, column=0, sticky='nsew')
+        window.grid_columnconfigure(0, weight=1)
+        window.grid_rowconfigure(1, weight=1)
+        window.protocol("WM_DELETE_WINDOW", self.close) # intercept close button
+        window.bind('<Escape>', lambda e: self.close())
+
+    def show(self) -> None:
+        """opens it over the middle of the root window, and keeps the input until it is closed"""
+        window = self._window
+        show_over(window, self._root)
         window.wait_visibility() # can't grab until window appears, so we wait
         window.grab_set() # ensure all input goes to our window
-        # window.wait_window()
+        window.focus_set()
 
     def close(self):
         self._window.grab_release()

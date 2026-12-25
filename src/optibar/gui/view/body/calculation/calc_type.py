@@ -4,6 +4,7 @@ from typing import Dict, Tuple
 
 from optibar.gui.view.body.tooltip import CreateToolTip
 from optibar.gui.view.utils.common import IntCombo
+from optibar.gui.view.utils.spacing import px
 from .basic import Group
 
 TOTAL_VALUES = range(10, 41)
@@ -30,10 +31,10 @@ class CalcType(ttk.Frame):
         self.type_num_analysis = TypeNumAnalysis(self)
 
         # geometry
-        title.grid(row=0, column=0, columnspan=3, sticky='w', pady=(0, 14))
-        computation_radio.grid(row=1, column=0, sticky='w', padx=(0, 32))
+        title.grid(row=0, column=0, columnspan=3, sticky='w', pady=px(0, 14))
+        computation_radio.grid(row=1, column=0, sticky='w', padx=px(0, 32))
         analysis_radio.grid(row=1, column=1, sticky='w')
-        types_title.grid(row=2, column=0, columnspan=3, sticky='w', pady=(26, 14))
+        types_title.grid(row=2, column=0, columnspan=3, sticky='w', pady=px(26, 14))
         for fields in (self.type_num_calc, self.type_num_analysis):
             fields.grid(row=3, column=0, columnspan=3, sticky='we')
         self.columnconfigure(2, weight=1)
@@ -71,7 +72,7 @@ class _Halves(ttk.Frame):
 
     def _half(self, column: int, text: str, tooltip: str) -> ttk.Frame:
         half = ttk.Frame(self)
-        half.grid(row=0, column=column, sticky='we', padx=(0, HALF_SPACE) if column == 0 else (HALF_SPACE, 0))
+        half.grid(row=0, column=column, sticky='we', padx=px(*((0, HALF_SPACE) if column == 0 else (HALF_SPACE, 0))))
         label = ttk.Label(half, text=text, cursor='question_arrow')
         CreateToolTip(label, tooltip)
         label.grid(row=0, column=0, sticky='w')
@@ -116,7 +117,7 @@ class TypeNumAnalysis(_Halves):
             self.combo_to.bind('<<ComboboxSelected>>', self.to_fun)
 
             self.combo_from.grid(row=0, column=1, sticky='we')
-            ttk.Label(parent, text='to', style='Unit.TLabel').grid(row=0, column=2, padx=10)
+            ttk.Label(parent, text='to', style='Unit.TLabel').grid(row=0, column=2, padx=px(10))
             self.combo_to.grid(row=0, column=3, sticky='we')
             parent.columnconfigure(1, weight=1, uniform='ends')
             parent.columnconfigure(3, weight=1, uniform='ends')

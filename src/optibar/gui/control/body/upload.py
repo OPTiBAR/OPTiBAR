@@ -71,7 +71,7 @@ class Upload():
                 parser.close()
 
         lines = [
-            ('SUCCESS', 'File Parsed Successfully.'),
+            ('SUCCESS', 'File parsed successfully.'),
             ('INFO', f"{Path(file_path).name}: {len(input_data['strips'])} strips"),
         ]
         warnings = []

@@ -1,4 +1,4 @@
-"""the shapes of the buttons, input fields, dropdowns, radio buttons, checkboxes and table headers.
+"""the shapes of the cards, buttons, input fields, dropdowns, radio buttons, checkboxes, tabs and scrollbars.
 
 sv-ttk draws them from small pictures of a fixed size, so on a scaled display the text grows but the corners and
 the space around the text don't. These are drawn for the scaling of the display instead.
@@ -18,7 +18,9 @@ COLORS = {
         'button': '#ffffff', 'button_hover': '#f0f0f0', 'button_pressed': '#e6e6e6', 'button_disabled': '#f7f7f7',
         'field': '#ffffff', 'field_disabled': '#f4f4f4',
         'border': '#c4c4c4', 'border_hover': '#8c8c8c', 'border_disabled': '#e2e2e2', 'error': '#c42b1c',
-        'arrow': '#5c5c5c', 'mark_border': '#767676', 'heading': '#f0f0f0', 'heading_fg': '#4a4a4a',
+        'arrow': '#5c5c5c', 'mark_border': '#767676',
+        'window': '#e8e8e8', 'card_border': '#dadada', 'stat': '#f0f0f0', 'warning_bg': '#fff4ce', 'error_bg': '#fde7e9',
+        'thumb': '#c2c2c2', 'thumb_hover': '#8c8c8c',
         'popup': '#ffffff', 'popup_hover': '#ececec', 'popup_border': '#cfcfcf', 'muted': '#6b6b6b', 'title_hover': '#d6d6d6',
     },
     'dark': {
@@ -28,22 +30,28 @@ COLORS = {
         'button': '#2d2d2d', 'button_hover': '#383838', 'button_pressed': '#262626', 'button_disabled': '#222222',
         'field': '#282828', 'field_disabled': '#222222',
         'border': '#4a4a4a', 'border_hover': '#7a7a7a', 'border_disabled': '#303030', 'error': '#ff99a4',
-        'arrow': '#c0c0c0', 'mark_border': '#9a9a9a', 'heading': '#282828', 'heading_fg': '#c8c8c8',
+        'arrow': '#c0c0c0', 'mark_border': '#9a9a9a',
+        'window': '#111111', 'card_border': '#303030', 'stat': '#282828', 'warning_bg': '#433519', 'error_bg': '#442726',
+        'thumb': '#5a5a5a', 'thumb_hover': '#8a8a8a',
         'popup': '#2b2b2b', 'popup_hover': '#3b3b3b', 'popup_border': '#484848', 'muted': '#a6a6a6', 'title_hover': '#333333',
     },
 }
 
 # in px of a display without scaling
-RADIUS = 6
+RADIUS = 1.5 # only a hint of a round corner, the same on everything
 BUTTON_PADDING = (14, 6)
 FIELD_PADDING = (10, 6)
 ARROW_WIDTH = 28
 MARK_SIZE = 18 # of a radio button and a checkbox
 MARK_SPACE = 8 # between them and their label
-HEADING_PADDING = (8, 6)
-POPUP_RADIUS = 8 # of the lists of dropdown.py
-HIGHLIGHT_RADIUS = 5 # of a row in them, and of a title in the menu bar
+CELL_PADDING = 8 # left and right of the text in a table
+CARD_RADIUS = RADIUS
+TAB_PADDING = (12, 8)
+SCROLLBAR_WIDTH = 8
+POPUP_RADIUS = RADIUS # of the lists of dropdown.py
+HIGHLIGHT_RADIUS = RADIUS # of a row in them, and of a title in the menu bar
 
+TILE = 256 # px of the part of an image that is repeated to fill a large box; opaque and not small, or drawing is slow
 SMOOTH = 8 # the shapes are drawn this many times larger, then shrunk, for smooth edges
 
 
@@ -88,11 +96,35 @@ def style_controls(root: tk.Misc, mode: str) -> None:
         style.configure(f'T{kind}', padding=(0, *px(4)), foreground=colors['fg'])
         style.map(f'T{kind}', foreground=[('disabled', colors['disabled_fg'])])
 
-    # one band across the table; its columns aren't buttons
-    style.layout('Treeview.Heading', [('App.Treeheading.cell', {'sticky': 'nswe', 'children': [
-        ('Treeheading.padding', {'sticky': 'nswe', 'children': [('Treeheading.text', {'sticky': 'we'})]})]})])
-    style.configure('Treeview.Heading', padding=px(*HEADING_PADDING), foreground=colors['heading_fg'],
+    # a table looks like those of the report: no lines, and its titles aren't buttons
+    style.layout('Treeview', [('Treeview.treearea', {'sticky': 'nswe'})])
+    style.layout('Treeview.Heading', [('Treeheading.padding', {'sticky': 'nswe', 'children': [('Treeheading.text', {'sticky': 'we'})]})])
+    style.configure('Treeview.Heading', padding=px(CELL_PADDING, 6), foreground=colors['muted'], background=colors['card'],
         font='SunValleyBodyStrongFont')
+    style.map('Treeview.Heading', background=[], foreground=[])
+    style.configure('Treeview.Cell', padding=px(CELL_PADDING, 0))
+
+    # boxes with round corners; the background of the style is the color behind the corners, see styles.py
+    for name, element in (('Card.TFrame', 'Card'), ('StatCard.TFrame', 'StatCard')):
+        style.layout(name, [(f'App.{element}.border', {'sticky': 'nswe'})])
+    for name, element in (('WarningBanner.TLabel', 'WarningBanner'), ('ErrorBanner.TLabel', 'ErrorBanner')):
+        style.layout(name, [(f'App.{element}.border', {'sticky': 'nswe', 'children': [
+            ('Label.padding', {'sticky': 'nswe', 'children': [('Label.label', {'sticky': 'nswe'})]})]})])
+
+    # the tabs are titles, with a line under the chosen one
+    style.layout('TNotebook', [('App.Notebook.client', {'sticky': 'nswe'})])
+    style.configure('TNotebook', padding=(0, max(1, round(scale)), 0, 0), tabmargins=0, background=colors['card'])
+    style.layout('TNotebook.Tab', [('App.Notebook.tab', {'sticky': 'nswe', 'children': [
+        ('Notebook.padding', {'sticky': 'nswe', 'children': [('Notebook.label', {'sticky': ''})]})]})])
+    style.configure('TNotebook.Tab', padding=px(*TAB_PADDING), foreground=colors['muted'], background=colors['card'])
+    style.map('TNotebook.Tab', foreground=[('selected', colors['fg']), ('active', colors['fg'])], background=[])
+
+    # the scrollbars are only their thumb
+    for orient, along in (('Vertical', 'ns'), ('Horizontal', 'we')):
+        style.layout(f'{orient}.TScrollbar', [(f'App.{orient}.Scrollbar.trough', {'sticky': 'nswe', 'children': [
+            (f'App.{orient}.Scrollbar.thumb', {'expand': 1, 'sticky': 'nswe'})]})])
+        style.configure(f'{orient}.TScrollbar', background=colors['card'])
+    style.configure('Dropdown.Vertical.TScrollbar', background=colors['popup'])
 
     # the lists of dropdown.py: a menu, or the values of a dropdown
     style.configure('Dropdown.TFrame', background=colors['popup'])
@@ -115,8 +147,10 @@ def _create_elements(root: tk.Misc, style: ttk.Style, colors: Dict[str, str], sc
     # an image lives as long as its Python object
     images = root.__dict__.setdefault('_control_images', [])
     radius = round(RADIUS * scale)
-    corner = radius + 1 # the part of an image that isn't repeated to fill the widget
     line = max(1, round(scale))
+    ring = 2 * line # around the widget with the focus
+    # the part of an image that isn't repeated to fill the widget: the round corners, and the ring with its gap
+    corner = max(radius, ring + line) + 1
 
     def image(picture: Image.Image) -> tk.PhotoImage:
         data = io.BytesIO()
@@ -126,7 +160,7 @@ def _create_elements(root: tk.Misc, style: ttk.Style, colors: Dict[str, str], sc
 
     def box(fill: str, border: str, width: int = line, gap: Optional[str] = None, radius: int = radius) -> tk.PhotoImage:
         """a rounded box; with a gap, a line of that color parts the border from the fill"""
-        size = (2 * radius + 10) * SMOOTH
+        size = (2 * max(radius, corner) + 10) * SMOOTH
         picture = Image.new('RGBA', (size, size))
         draw = ImageDraw.Draw(picture)
         layers = [(0, border), (width, gap), (width + line, fill)] if gap else [(0, border), (width, fill)]
@@ -144,8 +178,6 @@ def _create_elements(root: tk.Misc, style: ttk.Style, colors: Dict[str, str], sc
         _stroke(ImageDraw.Draw(picture), points, color, stroke)
         return image(_shrink(picture))
 
-    ring = 2 * line
-
     def mark(kind: str, fill: str, border: str, sign: Optional[str] = None, dash: bool = False, focus: bool = False) -> tk.PhotoImage:
         """a radio button or a checkbox; sign is the color of its dot or tick, None when it isn't chosen"""
         side = round(MARK_SIZE * scale) * SMOOTH
@@ -153,7 +185,7 @@ def _create_elements(root: tk.Misc, style: ttk.Style, colors: Dict[str, str], sc
         draw = ImageDraw.Draw(picture)
 
         def shape(inset: float, color: str) -> None:
-            corner = side / 2 if kind == 'Radiobutton' else 4 * scale * SMOOTH
+            corner = side / 2 if kind == 'Radiobutton' else RADIUS * scale * SMOOTH
             area = (inset, inset, side - 1 - inset, side - 1 - inset)
             draw.rounded_rectangle(area, max(0, corner - inset), color)
 
@@ -224,9 +256,39 @@ def _create_elements(root: tk.Misc, style: ttk.Style, colors: Dict[str, str], sc
     style.element_create('App.DropdownCheck.indicator', 'image', image(Image.new('RGBA', (side // SMOOTH, side // SMOOTH))),
         ('selected', image(_shrink(picture))), sticky='')
 
-    heading = Image.new('RGB', (8, 8 + line), colors['heading'])
-    heading.paste(colors['border'], (0, 8, 8, 8 + line))
-    style.element_create('App.Treeheading.cell', 'image', image(heading), border=(0, 0, 0, line), padding=0, sticky='nswe')
+    card = round(CARD_RADIUS * scale)
+    for name, fill, border, corner, behind in (('Card', 'card', 'card_border', card, 'window'), ('StatCard', 'stat', 'stat', radius, 'card'),
+            ('WarningBanner', 'warning_bg', 'warning_bg', radius, 'card'), ('ErrorBanner', 'error_bg', 'error_bg', radius, 'card')):
+        picture = rounded_box((2 * corner + TILE, 2 * corner + TILE), corner, line, colors[fill], colors[border], [colors[behind]] * 4)
+        style.element_create(f'App.{name}.border', 'image', image(picture), border=corner + 1, padding=0, sticky='nswe',
+            width=2 * corner + 2, height=2 * corner + 2)
+
+    client = Image.new('RGB', (TILE, TILE + line), colors['card'])
+    client.paste(colors['card_border'], (0, 0, TILE, line))
+    style.element_create('App.Notebook.client', 'image', image(client), border=(0, line, 0, 0), padding=0, sticky='nswe',
+        width=1, height=line)
+    stripe = round(3 * scale)
+    def tab(fill: str, stripe_color: str) -> tk.PhotoImage:
+        picture = Image.new('RGB', (8, 8 + stripe), colors[fill])
+        picture.paste(colors[stripe_color], (0, 8, 8, 8 + stripe))
+        return image(picture)
+    style.element_create('App.Notebook.tab', 'image', tab('card', 'card'), ('selected', 'focus', tab('button_hover', 'accent')),
+        ('selected', tab('card', 'accent')), ('active', tab('card', 'card_border')), border=(0, 0, 0, stripe), padding=0, sticky='nswe')
+
+    width = max(4, round(SCROLLBAR_WIDTH * scale))
+    def thumb(color: str, vertical: bool) -> tk.PhotoImage:
+        size = (width * SMOOTH, 4 * width * SMOOTH) if vertical else (4 * width * SMOOTH, width * SMOOTH)
+        picture = Image.new('RGBA', size)
+        ImageDraw.Draw(picture).rounded_rectangle((0, 0, size[0] - 1, size[1] - 1), min(radius, width / 2) * SMOOTH, colors[color])
+        return image(_shrink(picture))
+    for orient in ('Vertical', 'Horizontal'):
+        vertical = orient == 'Vertical'
+        end = width // 2 + 1
+        style.element_create(f'App.{orient}.Scrollbar.trough', 'image', image(Image.new('RGBA', (width, width))), padding=0, sticky='nswe')
+        style.element_create(f'App.{orient}.Scrollbar.thumb', 'image', thumb('thumb', vertical),
+            ('disabled', image(Image.new('RGBA', (width, 4 * width) if vertical else (4 * width, width)))), # as large: Tk hangs without a middle to repeat
+            ('pressed', thumb('thumb_hover', vertical)),
+            ('active', thumb('thumb_hover', vertical)), border=(0, end) if vertical else (end, 0), padding=0, sticky='nswe')
 
 
 def rounded_box(size: Tuple[int, int], radius: int, line: int, fill: str, border: str, corners: Sequence[str]) -> Image.Image:

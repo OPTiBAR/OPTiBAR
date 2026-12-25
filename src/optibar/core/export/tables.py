@@ -111,13 +111,13 @@ SETTING_NAMES = {
     'type_number.stack': ('Length types of the additional rebars, Stack', None),
     'type_number.stack.from': ('Length types of the additional rebars, Stack, From', None),
     'type_number.stack.to': ('Length types of the additional rebars, Stack, To', None),
-    'special_lengths.diameters': ('Special Lengths, Diameters', 'mm'),
-    'special_lengths.ld.bottom': ('Special Lengths, Ld, Bottom', 'm'),
-    'special_lengths.ld.top': ('Special Lengths, Ld, Top', 'm'),
-    'special_lengths.overlap.bottom': ('Special Lengths, Overlap, Bottom', 'm'),
-    'special_lengths.overlap.top': ('Special Lengths, Overlap, Top', 'm'),
-    'special_lengths.bend.B90': ('Special Lengths, Bend, 90°', 'm'),
-    'special_lengths.bend.B135': ('Special Lengths, Bend, 135°', 'm'),
+    'special_lengths.diameters': ('Special lengths, Diameters', 'mm'),
+    'special_lengths.ld.bottom': ('Special lengths, Ld, Bottom', 'm'),
+    'special_lengths.ld.top': ('Special lengths, Ld, Top', 'm'),
+    'special_lengths.overlap.bottom': ('Special lengths, Overlap, Bottom', 'm'),
+    'special_lengths.overlap.top': ('Special lengths, Overlap, Top', 'm'),
+    'special_lengths.bend.B90': ('Special lengths, Bend, 90°', 'm'),
+    'special_lengths.bend.B135': ('Special lengths, Bend, 135°', 'm'),
 }
 
 

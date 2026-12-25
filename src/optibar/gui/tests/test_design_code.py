@@ -91,7 +91,7 @@ def test_calculation_with_is456(loaded_app):
     app.calculate()
     assert app.request.status_var.get() == 'Finished'
     assert app.errors() == []
-    assert 'Mass Summary' in app.log_text()
+    assert 'Mass summary' in app.log_text()
 
 
 def test_codes_offered(app):
@@ -138,6 +138,6 @@ def test_code_values_of_special_lengths_are_not_sent(loaded_app):
     entry.set_value(entry.get_value() + 1)
     app.calculate()
     assert app.request.status_var.get() == 'Finished'
-    assert 'Mass Summary' in app.log_text()
+    assert 'Mass summary' in app.log_text()
     assert 'Longer Ld' not in app.log_text()
     assert app.errors() == []

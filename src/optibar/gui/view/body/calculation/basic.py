@@ -3,6 +3,7 @@ import tkinter as tk
 from tkinter import font, ttk
 from optibar.gui.view.utils.common import IntCombo, IntEntry, ScrollFrame
 from optibar.gui.view.utils.styles import PAGE_PADDING
+from optibar.gui.view.utils.spacing import px
 from optibar.core.codes import CODES, DEFAULT_CODE, get_code
 from typing import Dict, Optional, Sequence, Tuple
 
@@ -35,7 +36,7 @@ class Group(ttk.LabelFrame):
     def column_widths(cls, widget: tk.Misc) -> Tuple[int, int]:
         """the widths of the label and the unit columns, px"""
         body = font.nametofont('SunValleyBodyFont', widget)
-        return max(map(body.measure, cls.LONG_LABELS)) + FIELD_SPACE, body.measure(cls.LONGEST_UNIT) + UNIT_SPACE
+        return max(map(body.measure, cls.LONG_LABELS)) + px(FIELD_SPACE), body.measure(cls.LONGEST_UNIT) + px(UNIT_SPACE)
 
     def add_row(self, text: str, field: tk.Widget, unit: str = '', tooltip: Optional[str] = None) -> None:
         """tooltip is the name of the help text of the label"""
@@ -43,10 +44,10 @@ class Group(ttk.LabelFrame):
         if tooltip is not None:
             label.configure(cursor='question_arrow')
             CreateToolTip(label, tooltip)
-        label.grid(row=self._rows, column=0, sticky='w', padx=(0, FIELD_SPACE), pady=ROW_SPACE)
-        field.grid(row=self._rows, column=1, sticky='we', pady=ROW_SPACE)
+        label.grid(row=self._rows, column=0, sticky='w', padx=px(0, FIELD_SPACE), pady=px(ROW_SPACE))
+        field.grid(row=self._rows, column=1, sticky='we', pady=px(ROW_SPACE))
         if unit:
-            ttk.Label(self, text=unit, style='Unit.TLabel').grid(row=self._rows, column=2, sticky='w', padx=(UNIT_SPACE, 0), pady=ROW_SPACE)
+            ttk.Label(self, text=unit, style='Unit.TLabel').grid(row=self._rows, column=2, sticky='w', padx=px(UNIT_SPACE, 0), pady=px(ROW_SPACE))
         self._rows += 1
 
 
@@ -148,7 +149,7 @@ class Setting(ttk.Frame):
         page = self.scroll.inner
         self.page = page
         left, top, right, bottom = PAGE_PADDING
-        page.configure(padding=(left, top, right - ScrollFrame.BAR_SPACE, bottom))
+        page.configure(padding=px(left, top, max(0, right - ScrollFrame.BAR_SPACE), bottom))
         self.code = DesignCode(page)
         self.cover = Cover(page)
         self.typical = Typical(page)
@@ -160,10 +161,10 @@ class Setting(ttk.Frame):
         # rebars; the groups of rebars are equals, so only space separates them
         self._place_title(0, 'General', space=10)
         self._place_row(1, self.code, self.cover)
-        ttk.Separator(page, orient=tk.HORIZONTAL).grid(row=2, column=0, columnspan=2, sticky='we', pady=LINE_SPACE)
+        ttk.Separator(page, orient=tk.HORIZONTAL).grid(row=2, column=0, columnspan=2, sticky='we', pady=px(LINE_SPACE))
         self._place_title(3, 'Rebars', space=22) # more, as the titles of the groups follow
         self._place_row(4, self.typical, self.additional)
-        page.rowconfigure(5, minsize=GROUP_SPACE)
+        page.rowconfigure(5, minsize=px(GROUP_SPACE))
         self._place_row(6, self.shear, self.thermal)
         page.columnconfigure(0, weight=1, uniform='groups')
         page.columnconfigure(1, weight=1, uniform='groups')
@@ -174,12 +175,12 @@ class Setting(ttk.Frame):
         self.scroll.bind_scrolling()
 
     def _place_title(self, row: int, text: str, space: int) -> None:
-        ttk.Label(self.page, text=text, style='PageSection.TLabel').grid(row=row, column=0, columnspan=2, sticky='w', pady=(0, space))
+        ttk.Label(self.page, text=text, style='PageSection.TLabel').grid(row=row, column=0, columnspan=2, sticky='w', pady=px(0, space))
 
     @staticmethod
     def _place_row(row: int, left: Group, right: Group) -> None:
-        left.grid(row=row, column=0, sticky='nwe', padx=(0, 20))
-        right.grid(row=row, column=1, sticky='nwe', padx=(20, 0))
+        left.grid(row=row, column=0, sticky='nwe', padx=px(0, 20))
+        right.grid(row=row, column=1, sticky='nwe', padx=px(20, 0))
 
     def set_bar_sizes(self, bar_sizes: Sequence[int]) -> None:
         for group in (self.typical, self.additional, self.shear, self.thermal):

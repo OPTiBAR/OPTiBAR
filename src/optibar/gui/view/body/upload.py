@@ -6,6 +6,7 @@ from tkinter.filedialog import askopenfilename
 from optibar.gui.view.body.status import StatusBar
 from optibar.gui.view.body.tooltip import ToolTip
 from optibar.gui.view.utils.styles import CARD_PADDING
+from optibar.gui.view.utils.spacing import px
 
 # style of the status badge for each kind of status
 STATUS_STYLES = {
@@ -21,7 +22,7 @@ class FileBar(ttk.Frame):
     """the top pane, a card: the input file on the left, Reload and Open… on the right.
     The file shows by its name, the full path is in its tooltip; its status is in the status bar."""
     def __init__(self, parent, status_bar: StatusBar):
-        ttk.Frame.__init__(self, parent, style='Card.TFrame', padding=CARD_PADDING)
+        ttk.Frame.__init__(self, parent, style='Card.TFrame', padding=px(*CARD_PADDING))
 
         # variables
         self.path_var = tk.StringVar()
@@ -44,12 +45,12 @@ class FileBar(ttk.Frame):
         self.status_label = status_label
 
         # geometry
-        title.grid(row=0, column=0, sticky='w', pady=(0, 8))
+        title.grid(row=0, column=0, sticky='w', pady=px(0, 8))
         file_frame.grid(row=1, column=0, sticky='we')
         name_label.grid(row=0, column=0, sticky='w')
-        folder_label.grid(row=0, column=1, sticky='w', padx=(10, 0))
+        folder_label.grid(row=0, column=1, sticky='w', padx=px(10, 0))
         # on the line of the file's name
-        load_button.grid(row=1, column=1, padx=(16, 8))
+        load_button.grid(row=1, column=1, padx=px(16, 8))
         browse_button.grid(row=1, column=2)
         self.columnconfigure(0, weight=1)
 

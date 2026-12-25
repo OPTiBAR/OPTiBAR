@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-25 14:38+0100\n"
+"POT-Creation-Date: 2026-12-25 15:08+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: fa\n"
@@ -84,8 +84,8 @@ msgid "4. Look at the results"
 msgstr "4. مشاهدهٔ نتایج"
 
 #: ../../source/tutorials/first-map.md:40
-msgid "The results appear on the right. A row of cards gives the main numbers, and the report below them, after the input file, starts with the **Mass Summary**: about 9.6 tons of rebars for the sample, of which 4.6 tons are additional rebars. Below it are the **Cutting Plans**, with the number of 12 m stock bars of each diameter, whether that number is proven optimal, and the waste."
-msgstr "نتایج در سمت راست نمایش داده می‌شوند. ردیفی از کارت‌ها اعداد اصلی را نشان می‌دهد و گزارش زیر آن‌ها، پس از فایل ورودی، با **Mass Summary** (خلاصهٔ وزن) شروع می‌شود: حدود 9.6 تن میلگرد برای نمونه، که 4.6 تن آن میلگرد تقویتی است. زیر آن **Cutting Plans** (نقشه‌های برش) آمده‌اند، با تعداد شاخه‌های 12 متری هر قطر، اینکه آیا این تعداد بهینه بودنش اثبات شده است، و پرت."
+msgid "The results appear on the right. A row of cards gives the main numbers, and the report below them, after the input file, starts with the **Mass summary**: about 9.6 tons of rebars for the sample, of which 4.6 tons are additional rebars. Below it are the **Cutting plans**, with the number of 12 m stock bars of each diameter, whether that number is proven optimal, and the waste."
+msgstr "نتایج در سمت راست نمایش داده می‌شوند. ردیفی از کارت‌ها اعداد اصلی را نشان می‌دهد و گزارش زیر آن‌ها، پس از فایل ورودی، با **Mass summary** (خلاصهٔ وزن) شروع می‌شود: حدود 9.6 تن میلگرد برای نمونه، که 4.6 تن آن میلگرد تقویتی است. زیر آن **Cutting plans** (نقشه‌های برش) آمده‌اند، با تعداد شاخه‌های 12 متری هر قطر، اینکه آیا این تعداد بهینه بودنش اثبات شده است، و پرت."
 
 #: ../../source/tutorials/first-map.md:43
 msgid "![The window with the results](../_static/images/gui_results.png)"
@@ -100,12 +100,12 @@ msgid "Scroll down: the report ends with three warnings."
 msgstr "به پایین بروید: گزارش با سه هشدار تمام می‌شود."
 
 #: ../../source/tutorials/first-map.md:47
-msgid "**Min Gap Warning**: in strip CSN4, the bottom bars are closer than 2.5 cm."
-msgstr "**Min Gap Warning** (هشدار حداقل فاصله): در نوار CSN4، فاصلهٔ میلگردهای پایین کمتر از 2.5 سانتی‌متر است."
+msgid "**Min gap warning**: in strip CSN4, the bottom bars are closer than 2.5 cm."
+msgstr "**Min gap warning** (هشدار حداقل فاصله): در نوار CSN4، فاصلهٔ میلگردهای پایین کمتر از 2.5 سانتی‌متر است."
 
 #: ../../source/tutorials/first-map.md:48
-msgid "**Ratio Warning**: in strips CSA1, CSB1 and CSN4, the typical rebars at a 20 cm interval are less than the minimum steel ratio of ACI 318, 0.0018."
-msgstr "**Ratio Warning** (هشدار نسبت): در نوارهای CSA1، CSB1 و CSN4، میلگردهای سراسری با فاصلهٔ 20 سانتی‌متر کمتر از حداقل نسبت فولاد ACI 318، یعنی 0.0018، هستند."
+msgid "**Ratio warning**: in strips CSA1, CSB1 and CSN4, the typical rebars at a 20 cm interval are less than the minimum steel ratio of ACI 318, 0.0018."
+msgstr "**Ratio warning** (هشدار نسبت): در نوارهای CSA1، CSB1 و CSN4، میلگردهای سراسری با فاصلهٔ 20 سانتی‌متر کمتر از حداقل نسبت فولاد ACI 318، یعنی 0.0018، هستند."
 
 #: ../../source/tutorials/first-map.md:49
 msgid "**Longer Ld**: in the bottom of strips CSA1, CSB1 and CSN4, the bars are closer than twice their diameter where the steel is largest, so ACI 318 asks for a longer development length, and OPTiBAR uses it."

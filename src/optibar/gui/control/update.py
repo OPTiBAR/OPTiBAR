@@ -13,13 +13,13 @@ import urllib.error
 import urllib.request
 import webbrowser
 from dataclasses import dataclass
-from tkinter.messagebox import showerror, showinfo
 from typing import Optional
 
 from packaging.version import InvalidVersion, Version
 
 from optibar.gui.setting import LATEST_RELEASE_API, RELEASES_URL, VERSION
 from optibar.gui.view.menu.help import UpdateAvailable
+from optibar.gui.view.utils.messages import showerror, showinfo
 
 TIMEOUT = 10 # s
 POLL_MS = 200
@@ -129,19 +129,19 @@ class UpdateCheck():
     def _show(self, result) -> None:
         if isinstance(result, Exception):
             if self.manual:
-                showerror('Check for Updates', f'Could not check for updates:\n{result}\n\n'
+                showerror('Check for updates', f'Could not check for updates:\n{result}\n\n'
                     f'You can look for a new version on {RELEASES_URL}', parent=self.root)
             return
         if result is None:
             if self.manual:
-                showinfo('Check for Updates', 'No release of OPTiBAR has been published yet.', parent=self.root)
+                showinfo('Check for updates', 'No release of OPTiBAR has been published yet.', parent=self.root)
             return
         if is_newer(result) and (self.manual or result.version != skipped_version()):
             dialog = UpdateAvailable(self.root, VERSION, result.version)
             dialog.download_button['command'] = lambda: (webbrowser.open(result.url), dialog.close())
             dialog.skip_button['command'] = lambda: (skip_version(result.version), dialog.close())
         elif self.manual and parse_version(VERSION) is None:
-            showinfo('Check for Updates', f'This is a development build ({VERSION}); the latest release is '
+            showinfo('Check for updates', f'This is a development build ({VERSION}); the latest release is '
                 f'{result.version}.', parent=self.root)
         elif self.manual:
-            showinfo('Check for Updates', f'OPTiBAR {VERSION} is the latest version.', parent=self.root)
+            showinfo('Check for updates', f'OPTiBAR {VERSION} is the latest version.', parent=self.root)

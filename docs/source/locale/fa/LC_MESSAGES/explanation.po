@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-25 14:38+0100\n"
+"POT-Creation-Date: 2026-12-25 15:08+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: fa\n"
@@ -310,7 +310,7 @@ msgid "Bars longer than 12 m"
 msgstr "میلگردهای بلندتر از 12 متر"
 
 #: ../../source/explanation/practical.md:51
-msgid "Bars come in 12 m stock lengths, so a bar longer than 12 m is made of several pieces, which overlap by the overlap length $o$ of the bar, see [Special Lengths](../reference/detailing-rules.md#special-lengths). A bar of length $L > 12$ m needs"
+msgid "Bars come in 12 m stock lengths, so a bar longer than 12 m is made of several pieces, which overlap by the overlap length $o$ of the bar, see [Special lengths](../reference/detailing-rules.md#special-lengths). A bar of length $L > 12$ m needs"
 msgstr "میلگردها در شاخه‌های 12 متری عرضه می‌شوند، پس میلگردی بلندتر از 12 متر از چند قطعه ساخته می‌شود که به اندازهٔ طول وصلهٔ $o$ میلگرد روی هم می‌افتند؛ [طول‌های ویژه](../reference/detailing-rules.md#special-lengths) را ببینید. میلگردی به طول $L > 12$ متر به این تعداد"
 
 #: ../../source/explanation/practical.md:58
@@ -532,7 +532,7 @@ msgid "Bars at the sides of the strip"
 msgstr "میلگردها در لبه‌های نوار"
 
 #: ../../source/explanation/required.md:176
-msgid "The bars must stay within the strip, less the side cover on both ends. Bars that pass the side are bent or cut (`Mesh._bend_stack_base`), with a bend of the length given in [Special Lengths](../reference/detailing-rules.md#special-lengths):"
+msgid "The bars must stay within the strip, less the side cover on both ends. Bars that pass the side are bent or cut (`Mesh._bend_stack_base`), with a bend of the length given in [Special lengths](../reference/detailing-rules.md#special-lengths):"
 msgstr "میلگردها باید درون نوار، منهای پوشش جانبی در دو انتها، بمانند. میلگردهایی که از لبه بگذرند خم یا بریده می‌شوند (`Mesh._bend_stack_base`)، با خمی به طول داده‌شده در [طول‌های ویژه](../reference/detailing-rules.md#special-lengths):"
 
 #: ../../source/explanation/required.md:193

@@ -7,7 +7,7 @@ import os
 import sys
 import tkinter as tk
 from tkinter import font, ttk
-from typing import Callable, List, NamedTuple, Optional, Sequence
+from typing import Callable, List, NamedTuple, Optional, Sequence, Tuple
 
 from PIL import ImageTk
 
@@ -28,6 +28,50 @@ class Item(NamedTuple):
     enabled: bool = True
     checked: Optional[bool] = None # None where it can't be
     chosen: bool = False # the current value of a dropdown
+
+
+def draw_popup(window: tk.Toplevel, back: tk.Label, area: Tuple[int, int, int, int], radius: int, line: int,
+        fill: str, border: str) -> Optional[ImageTk.PhotoImage]:
+    """gives a window without a frame, not shown yet, round corners and a border. A window has square corners: where
+    the system can't round them, they get the color behind them
+
+    Args:
+        back: a label behind the content, for the picture of the border; the caller places it over the whole window
+        area: left, top, width and height of the window
+    Returns:
+        the picture, for the caller to keep, or None if the system draws the border
+    """
+    window.configure(background=fill)
+    if round_window(window):
+        back.place_forget()
+        return None
+    x, y, width, height = area
+    corners = [_color_at(window, x + right * (width - 1), y + bottom * (height - 1)) for bottom in (0, 1) for right in (0, 1)]
+    if 'GNOME' in os.environ.get('XDG_CURRENT_DESKTOP', ''):
+        corners = [_darken(window, color, SHADOW) for color in corners]
+    image = ImageTk.PhotoImage(rounded_box((width, height), radius, line, fill, border, corners), master=window)
+    back.configure(image=image)
+    return image
+
+
+def _darken(window: tk.Misc, color: str, amount: float) -> str:
+    return '#' + ''.join(f'{round(value / 257 * (1 - amount)):02x}' for value in window.winfo_rgb(color))
+
+
+def _color_at(window: tk.Misc, x: int, y: int) -> str:
+    """the background of the app at a point of the screen"""
+    # the background of these styles is the color outside of their round corners
+    boxes = {'Card.TFrame': 'card', 'StatCard.TFrame': 'stat'}
+    widget = window.winfo_containing(x, y)
+    while widget is not None:
+        kind = widget.winfo_class()
+        if kind in ('Frame', 'Canvas', 'Text'):
+            return str(widget.cget('background'))
+        if kind in ('TFrame', 'TPanedwindow', 'TNotebook'):
+            style = str(widget.cget('style')) or kind
+            return COLORS[theme_mode()][boxes[style]] if style in boxes else str(ttk.Style(window).lookup(style, 'background'))
+        widget = widget.master
+    return palette()['window_bg']
 
 
 class Dropdown(tk.Toplevel):
@@ -76,7 +120,7 @@ class Dropdown(tk.Toplevel):
             self._rows.append(row)
         self._scrollbar = None
         if len(self.items) > MOST_ROWS:
-            self._scrollbar = ttk.Scrollbar(self._frame, orient='vertical', command=self._scroll_to)
+            self._scrollbar = ttk.Scrollbar(self._frame, orient='vertical', style='Dropdown.Vertical.TScrollbar', command=self._scroll_to)
             self._scrollbar.grid(row=0, column=1, rowspan=MOST_ROWS, sticky='ns', padx=(self._px(4), 0))
         # the longest text sets the width, also while it is scrolled away
         longest = max(font.nametofont('SunValleyBodyFont', self).measure(item.text) for item in self.items)
@@ -133,34 +177,9 @@ class Dropdown(tk.Toplevel):
         self.update_idletasks()
 
     def _draw_border(self) -> None:
-        """a window has square corners. Where the system can't round them, the corners get the color behind them"""
         colors = COLORS[theme_mode()]
-        self.configure(background=colors['popup'])
-        if round_window(self): # the system draws the border, too
-            self._back.place_forget()
-            return
-        x, y, width, height = self._area
-        corners = [self._color_at(x + right * (width - 1), y + bottom * (height - 1)) for bottom in (0, 1) for right in (0, 1)]
-        if 'GNOME' in os.environ.get('XDG_CURRENT_DESKTOP', ''):
-            corners = [self._darken(color, SHADOW) for color in corners]
-        self._image = ImageTk.PhotoImage(rounded_box((width, height), self._px(POPUP_RADIUS), max(1, self._px(1)),
-            colors['popup'], colors['popup_border'], corners), master=self)
-        self._back.configure(image=self._image)
-
-    def _darken(self, color: str, amount: float) -> str:
-        return '#' + ''.join(f'{round(value / 257 * (1 - amount)):02x}' for value in self.winfo_rgb(color))
-
-    def _color_at(self, x: int, y: int) -> str:
-        """the background of the window at a point of the screen"""
-        widget = self.winfo_containing(x, y)
-        while widget is not None:
-            kind = widget.winfo_class()
-            if kind in ('Frame', 'Canvas', 'Text'):
-                return str(widget.cget('background'))
-            if kind in ('TFrame', 'TPanedwindow', 'TNotebook'):
-                return str(ttk.Style(self).lookup(str(widget.cget('style')) or kind, 'background'))
-            widget = widget.master
-        return palette()['window_bg']
+        self._image = draw_popup(self, self._back, self._area, self._px(POPUP_RADIUS), max(1, self._px(1)),
+            colors['popup'], colors['popup_border'])
 
     def _grab(self) -> None:
         self.focus_force()

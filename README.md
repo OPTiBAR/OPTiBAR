@@ -85,7 +85,7 @@ uv run python packaging/linux/install.py
 
 1. In SAFE, export the model to an Access database, including the **Model Definition** and **Design Results** tables.
 2. Press **Open…** (or **File > Open**, Ctrl+O) and choose the `.accdb` / `.mdb` file. The status bar at the bottom says whether it loaded.
-3. In the settings on the left, choose **Computation** for one detailing, or **Analysis** to compare a range of length types. Adjust diameters, spacing, cover and the number of length types, and optionally the **Special Lengths** and the typical rebars of single **Strips**. Press **Calculate**.
+3. In the settings on the left, choose **Computation** for one detailing, or **Analysis** to compare a range of length types. Adjust diameters, spacing, cover and the number of length types, and optionally the **Special lengths** and the typical rebars of single **Strips**. Press **Calculate**.
 4. The **Results** on the right show the mass summary and warnings. Save the results (JSON and summary), use **Export tables…** for the tables (Excel, CSV or JSON), or save the **DXF drawing** or the **PDF drawing**. For an analysis, **Mass diagram** plots the mass against the number of length types. When you change a setting, a warning says the results are out of date until you calculate again.
 
 See the [tutorial](https://optibar.github.io/OPTiBAR/tutorials/first-map.html) and the [how-to guides](https://optibar.github.io/OPTiBAR/how-to/index.html) for details.

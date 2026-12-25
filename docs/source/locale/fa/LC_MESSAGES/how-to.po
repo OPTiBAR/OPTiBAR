@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-25 14:38+0100\n"
+"POT-Creation-Date: 2026-12-25 15:08+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: fa\n"
@@ -24,8 +24,8 @@ msgid "Adjust the detailing of a project"
 msgstr "تنظیم جزئیات آرماتوربندی یک پروژه"
 
 #: ../../source/how-to/adjust-detailing.md:4
-msgid "The **Special Lengths** and **Strips** pages of the settings change the detailing beyond the **Basic** page. Both changes below are optional."
-msgstr "صفحه‌های **Special Lengths** و **Strips** در تنظیمات، جزئیات آرماتوربندی را فراتر از صفحهٔ **Basic** تغییر می‌دهند. هر دو تغییر زیر اختیاری هستند."
+msgid "The **Special lengths** and **Strips** pages of the settings change the detailing beyond the **Basic** page. Both changes below are optional."
+msgstr "صفحه‌های **Special lengths** و **Strips** در تنظیمات، جزئیات آرماتوربندی را فراتر از صفحهٔ **Basic** تغییر می‌دهند. هر دو تغییر زیر اختیاری هستند."
 
 #: ../../source/how-to/adjust-detailing.md:7
 msgid "Change the development, overlap and bend lengths"
@@ -36,16 +36,16 @@ msgid "OPTiBAR calculates these lengths from the concrete and steel of the SAFE 
 msgstr "OPTiBAR این طول‌ها را هنگام بارگذاری فایل، از بتن و فولاد مدل SAFE محاسبه می‌کند؛ [طول‌های ویژه](../reference/detailing-rules.md#special-lengths) را ببینید. وقتی شرایط فونداسیون ایجاب می‌کند آن‌ها را تغییر دهید، مثلاً برای میلگردهایی با فاصلهٔ کم یا میلگردهای برشی."
 
 #: ../../source/how-to/adjust-detailing.md:12
-msgid "![The Special Lengths page](../_static/images/gui_special_lengths.png)"
-msgstr "![صفحهٔ Special Lengths](../_static/images/gui_special_lengths.png)"
+msgid "![The Special lengths page](../_static/images/gui_special_lengths.png)"
+msgstr "![صفحهٔ Special lengths](../_static/images/gui_special_lengths.png)"
 
 #: ../../source/how-to/adjust-detailing.md:12
-msgid "The Special Lengths page"
-msgstr "صفحهٔ Special Lengths"
+msgid "The Special lengths page"
+msgstr "صفحهٔ Special lengths"
 
 #: ../../source/how-to/adjust-detailing.md:14
-msgid "On the **Special Lengths** page, find the row of the bar diameter."
-msgstr "در صفحهٔ **Special Lengths**، ردیف قطر میلگرد را پیدا کنید."
+msgid "On the **Special lengths** page, find the row of the bar diameter."
+msgstr "در صفحهٔ **Special lengths**، ردیف قطر میلگرد را پیدا کنید."
 
 #: ../../source/how-to/adjust-detailing.md:15
 msgid "Edit the value, in cm. With **Automatic** checked, edit only the bottom development length (Ld); the top Ld and the overlaps follow from it."

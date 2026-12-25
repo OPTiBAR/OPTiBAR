@@ -1,4 +1,6 @@
 import tkinter as tk
+from optibar.gui.view.utils.controls import RADIUS
+from optibar.gui.view.utils.dropdown import draw_popup
 from optibar.gui.view.utils.styles import palette
 
 class ToolTip(object):
@@ -38,17 +40,25 @@ class ToolTip(object):
         x = self.widget.winfo_pointerx() + 4
         y = self.widget.winfo_rooty() + self.widget.winfo_height() + 4
         # creates a toplevel window
-        self.tw = tk.Toplevel(self.widget)
+        window = tk.Toplevel(self.widget)
+        self.tw = window
+        window.withdraw() # until its border is drawn
         # Leaves only the label and removes the app window
-        self.tw.wm_overrideredirect(True)
-        self.tw.wm_geometry("+%d+%d" % (x, y))
+        window.wm_overrideredirect(True)
         colors = palette()
-        label = tk.Label(self.tw, text=self.text, justify='left',
-                       background=colors['tooltip_bg'], foreground=colors['text_fg'],
-                       highlightthickness=1, highlightbackground=colors['border'], borderwidth=0,
-                       font='SunValleyCaptionFont', wraplength = self.wraplength)
-        label.pack(ipadx=8, ipady=5)
-    
+        scale = window.winfo_fpixels('1i') / 96
+        back = tk.Label(window, borderwidth=0, highlightthickness=0)
+        back.place(x=0, y=0, relwidth=1, relheight=1)
+        label = tk.Label(window, text=self.text, justify='left', background=colors['tooltip_bg'], foreground=colors['text_fg'],
+            borderwidth=0, highlightthickness=0, padx=0, pady=0, font='SunValleyCaptionFont', wraplength=round(self.wraplength * scale))
+        label.pack(padx=round(10 * scale), pady=round(6 * scale))
+        window.update_idletasks()
+        width, height = window.winfo_reqwidth(), window.winfo_reqheight()
+        window.wm_geometry(f'{width}x{height}+{x}+{y}')
+        self._image = draw_popup(window, back, (x, y, width, height), round(RADIUS * scale), max(1, round(scale)),
+            colors['tooltip_bg'], colors['border'])
+        window.deiconify()
+
     def hidetip(self):
         tw = self.tw
         self.tw= None

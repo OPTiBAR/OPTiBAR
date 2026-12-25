@@ -1,9 +1,9 @@
 Settings
 ========
 
-The settings on the left of the window: the **Basic**, **Special Lengths** and **Strips** pages, and the **Type of request** below them.
+The settings on the left of the window: the **Basic**, **Special lengths** and **Strips** pages, and the **Type of request** below them.
 Hover over the name of a setting in the app for a short description.
-**View > Dark Theme** switches the app to a dark theme.
+**View > Dark theme** switches the app to a dark theme.
 
 ## Basic
 
@@ -11,7 +11,7 @@ The **Basic** page has the **General** settings, and those of each type of **Reb
 
 | Setting | Meaning | Unit | Default | Values |
 | --- | --- | --- | --- | --- |
-| Design code | The code whose detailing rules are applied: development and overlap lengths, minimum steel, spacing limits and bar sizes; see [Design codes](detailing-rules.md#design-codes). Changing it recalculates the **Special Lengths**. | | ACI 318 | ACI 318, IS 456:2000, Eurocode 2 |
+| Design code | The code whose detailing rules are applied: development and overlap lengths, minimum steel, spacing limits and bar sizes; see [Design codes](detailing-rules.md#design-codes). Changing it recalculates the **Special lengths**. | | ACI 318 | ACI 318, IS 456:2000, Eurocode 2 |
 | Side cover | Distance from the side of the foundation to the ends of the longitudinal rebars. | cm | 5 | up to 20 |
 | Typical, Diameter | Diameter of the typical rebars. | mm | 18 | the bar sizes of the design code: 8, 10, 12, 14, 16, 18, 20, 22, 25, 28, 32 for ACI 318; 8, 10, 12, 16, 20, 25, 28, 32, 36, 40 for IS 456; 8, 10, 12, 14, 16, 20, 25, 28, 32, 40 for Eurocode 2. A diameter the newly chosen code doesn't have becomes the nearest one. |
 | Typical, Interval | Spacing of the typical rebars; a strip gets its width divided by the interval, rounded up. | cm | 20 | up to 100 |
@@ -24,13 +24,13 @@ The **Basic** page has the **General** settings, and those of each type of **Reb
 
 The covers of the top and bottom faces are read from the SAFE model.
 
-## Special Lengths and Strips
+## Special lengths and Strips
 
 | Setting | Meaning |
 | --- | --- |
-| Special Lengths | The development length (Ld, top and bottom), overlap length (top and bottom) and bend lengths (90° and 135°) of each bar diameter, in cm. Calculated from the materials of the SAFE model when the file is loaded, see [Special lengths](detailing-rules.md#special-lengths). Values left as calculated let the engine apply the design code itself; changed values replace it. |
-| Special Lengths, Automatic | When checked, the top Ld and the overlaps follow from the bottom Ld. |
-| Special Lengths, Reset to code values | Restores the calculated values. |
+| Special lengths | The development length (Ld, top and bottom), overlap length (top and bottom) and bend lengths (90° and 135°) of each bar diameter, in cm. Calculated from the materials of the SAFE model when the file is loaded, see [Special lengths](detailing-rules.md#special-lengths). Values left as calculated let the engine apply the design code itself; changed values replace it. |
+| Special lengths, Automatic | When checked, the top Ld and the overlaps follow from the bottom Ld. |
+| Special lengths, Reset to code values | Restores the calculated values. |
 | Strips | The number and diameter of the typical rebars of single strips and levels, instead of the interval. **Set** applies them, **Clear** removes them. |
 
 ## Type of request

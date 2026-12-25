@@ -135,8 +135,8 @@ class TestPrepare():
             typical_arrangement={'method': 'INTERVAL', 'value': 0.2, 'exceptions': exceptions},
             special_lengths={'diameters': (8, 10), 'ld': {'top': (0.37, 0.46)}})
         rows = {row[0]: row[1:] for row in prepare(saved_result('calculation', config, output))['Settings'].rows}
-        assert rows['Special Lengths, Diameters'] == ['8, 10', 'mm']
-        assert rows['Special Lengths, Ld, Top'] == ['0.37, 0.46', 'm']
+        assert rows['Special lengths, Diameters'] == ['8, 10', 'mm']
+        assert rows['Special lengths, Ld, Top'] == ['0.37, 0.46', 'm']
         assert rows['Typical, Interval'] == [0.2, 'm']
         assert rows['Strips, CSA1 top, Interval'] == [0.15, 'm']
         assert rows['Strips, CSB1 bottom, Number'] == [12, None]

@@ -62,13 +62,13 @@ def calc_report(output: Dict) -> Report:
     if 'errors' in output:
         return [('ERROR', f"The minimum feasible total number of length types is {output['errors']['min_feasible_num']}")]
 
-    report = _heading('Mass Summary')
+    report = _heading('Mass summary')
     # masses can come as int 0, show them like the others
     rebar = {kind: ({level: float(v) for level, v in value.items()} if isinstance(value, dict) else float(value))
              for kind, value in output['data']['summary']['rebar'].items()}
     level_sum = lambda level: sum(rebar[kind][level] for kind in ('typical', 'thermal', 'additional'))
     report += table(
-        ["Type of Rebars", "Top (t)", "Bottom (t)", "Total (t)"],
+        ["Type of rebars", "Top (t)", "Bottom (t)", "Total (t)"],
         [
             ["Typical", rebar['typical']['top'], rebar['typical']['bottom'], rebar['typical']['top'] + rebar['typical']['bottom']],
             ["Thermal", rebar['thermal']['top'], rebar['thermal']['bottom'], rebar['thermal']['top'] + rebar['thermal']['bottom']],
@@ -85,17 +85,17 @@ def calc_report(output: Dict) -> Report:
     if 'min_gap' in warning_data:
         rows = [[i + 1, w['strip_name'], w['level'], w['detail']['gap'] * 100, w['detail']['min_gap'] * 100]
                 for i, w in enumerate(warning_data['min_gap'])]
-        warnings += _warning_table("Min Gap Warning", ['#', 'Strip', 'Level', 'Gap (cm)', 'Min gap (cm)'], rows)
+        warnings += _warning_table("Min gap warning", ['#', 'Strip', 'Level', 'Gap (cm)', 'Min gap (cm)'], rows)
     if 'min_ratio' in warning_data:
         rows = [[i + 1, w['strip_name'], w['level'], w['detail']['num'], w['detail']['min_num']]
                 for i, w in enumerate(warning_data['min_ratio'])]
         spec = output['data']['technical_spec']
         min_ratio = code_of_output(spec).min_ratio_label(spec['material']['fc'], spec['material']['fy'])
-        warnings += _warning_table(f"Ratio Warning ({min_ratio})", ['#', 'Strip', 'Level', 'Bars', 'Min bars'], rows)
+        warnings += _warning_table(f"Ratio warning ({min_ratio})", ['#', 'Strip', 'Level', 'Bars', 'Min bars'], rows)
     if 'max_gap' in warning_data:
         rows = [[i + 1, w['strip_name'], w['level'], w['detail']['gap'] * 100, w['detail']['max_gap'] * 100]
                 for i, w in enumerate(warning_data['max_gap'])]
-        warnings += _warning_table("Max Gap Warning", ['#', 'Strip', 'Level', 'Gap (cm)', 'Max gap (cm)'], rows)
+        warnings += _warning_table("Max gap warning", ['#', 'Strip', 'Level', 'Gap (cm)', 'Max gap (cm)'], rows)
     if 'ld_spacing' in warning_data:
         rows = [[i + 1, w['strip_name'], w['level'], w['detail']['gap'] * 100, w['detail']['min_gap'] * 100,
                  w['detail']['cover'] * 100,
@@ -106,7 +106,7 @@ def calc_report(output: Dict) -> Report:
     if 'excess_stack' in warning_data:
         rows = [[i + 1, w['strip_name'], w['level'], ', '.join(map(str, w['excess_list']))]
                 for i, w in enumerate(warning_data['excess_stack'])]
-        warnings += _warning_table("Excess Stack Number", ['#', 'Strip', 'Level', 'Length types used'], rows)
+        warnings += _warning_table("Excess stack number", ['#', 'Strip', 'Level', 'Length types used'], rows)
     if warnings:
         report += _heading('Warnings') + warnings
     return report
@@ -128,7 +128,7 @@ def cutting_report(plans: List[Dict], overview: bool = True, detailed: bool = Fa
     report = []
     if overview:
         stock = plans[0]['stock_length']
-        report += _heading('Cutting Plans')
+        report += _heading('Cutting plans')
         report += table(
             ["Diameter (mm)", f"Bars ({stock:g} m)", "Optimal", "Waste (m)", "Waste (%)", "Patterns"],
             [[plan['diameter'], plan['bars'], _optimal_cell(plan), float(plan['waste']), 100 * plan['waste_ratio'], len(plan['patterns'])]
@@ -138,7 +138,7 @@ def cutting_report(plans: List[Dict], overview: bool = True, detailed: bool = Fa
     if detailed:
         for plan in plans:
             optimality = optimality_text(plan)
-            report += _heading(f"Cutting Plan, diameter {plan['diameter']}" + (f" ({optimality})" if optimality else ''))
+            report += _heading(f"Cutting plan, diameter {plan['diameter']}" + (f" ({optimality})" if optimality else ''))
             report += table(
                 ['#', 'Bars', 'Pieces (m), position in the piece lists', 'Waste (m)'],
                 [[i, pattern['number'], pattern_text(pattern), f"{pattern['waste']:g}"]
@@ -158,7 +158,7 @@ def analysis_report(results: List[Dict]) -> Report:
                 masses['thermal'], masses['typical'], masses['additional'],
                 masses['thermal'] + masses['typical'] + masses['additional'],
             ])
-    return _heading("Mass Report") + table(
+    return _heading("Mass report") + table(
         ["#", 'Stack', 'Total', 'Thermal (t)', 'Typical (t)', 'Additional (t)', 'Total (t)'], rows)
 
 

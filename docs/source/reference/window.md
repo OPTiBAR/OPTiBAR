@@ -31,7 +31,7 @@ Loading a file, or failing to load one, clears the results. **Calculate** is ava
 
 ## Settings
 
-The left side holds the settings in three pages, **Basic**, **Special Lengths** and **Strips**, then the **Type of request** with the number of length types, see [Settings](settings.md), and **Calculate**.
+The left side holds the settings in three pages, **Basic**, **Special lengths** and **Strips**, then the **Type of request** with the number of length types, see [Settings](settings.md), and **Calculate**.
 Hover over the name of a setting for a short description.
 While a calculation runs, **Calculate** turns into **Stop**, and the right of the status bar shows its progress: **Running**, then **Finished**, **Stopped** or **Failed**.
 
@@ -54,7 +54,7 @@ The results stay readable; press **Calculate** to update them. The warning goes 
 | File | Open… | Ctrl+O |
 | File | Reload | F5 |
 | File | Exit | |
-| View | Dark Theme | |
-| Help | Documentation, Check for Updates…, About | |
+| View | Dark theme | |
+| Help | Documentation, Check for updates…, About | |
 
 **Alt** and the first letter of a menu, for example **Alt+F**, open it. In an open menu or dropdown list, the arrow keys move, **Enter** chooses and **Esc** closes.

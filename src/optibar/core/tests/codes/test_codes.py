@@ -111,7 +111,7 @@ class TestACI318:
         assert rebar.get_overlap_length() == 1.10 # 1.3 * 0.84 = 1.092
 
     def test_derived_lengths_minimum(self):
-        # an Ld typed on the Special Lengths page: the top Ld derived from it is at least 300 mm too
+        # an Ld typed on the Special lengths page: the top Ld derived from it is at least 300 mm too
         lengths = self.code.derived_lengths(8, 0.20)
         assert lengths == {"ld_top": 0.30, "overlap_bottom": 0.30, "overlap_top": 0.35} # 1.3*0.26 = 0.338
 

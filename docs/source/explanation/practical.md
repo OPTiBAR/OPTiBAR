@@ -48,7 +48,7 @@ The comment in the code (`Mesh._round_piece`) and the original design both say 5
 Bars longer than 12 m
 ---------------------
 
-Bars come in 12 m stock lengths, so a bar longer than 12 m is made of several pieces, which overlap by the overlap length $o$ of the bar, see [Special Lengths](../reference/detailing-rules.md#special-lengths).
+Bars come in 12 m stock lengths, so a bar longer than 12 m is made of several pieces, which overlap by the overlap length $o$ of the bar, see [Special lengths](../reference/detailing-rules.md#special-lengths).
 A bar of length $L > 12$ m needs
 
 $$

@@ -56,7 +56,7 @@ def test_load_with_driver_missing_links_the_download(monkeypatch, app):
 @requires_driver
 def test_load_file(loaded_app):
     app = loaded_app
-    assert 'File Parsed Successfully.' in app.log_text()
+    assert 'File parsed successfully.' in app.log_text()
     assert app.file_bar.status_var.get() == '✓ Loaded'
     assert app.request.status_var.get() == 'Ready'
     assert 'disabled' not in app.request.calculate_button.state()
@@ -97,7 +97,7 @@ def test_open_and_reload(app):
     app.root.event_generate('<<reload-file>>') # File > Reload and F5
     app.update()
     assert app.file_bar.status_var.get() == '✓ Loaded'
-    assert 'Mass Summary' not in app.log_text() # a reloaded file clears the results
+    assert 'Mass summary' not in app.log_text() # a reloaded file clears the results
     # cancelling the file dialog keeps the loaded file
     app.root.event_generate('<<open-file>>')
     app.update()
@@ -129,9 +129,9 @@ def test_calculation(loaded_app):
     assert app.request.get_button_label() == 'Stop'
     app.wait_until(lambda: app.request.get_button_label() == 'Calculate')
     log = app.log_text()
-    assert 'File Parsed Successfully.' in log # the input file stays at the top of the report
-    assert 'Mass Summary' in log
-    assert 'Cutting Plans' in log
+    assert 'File parsed successfully.' in log # the input file stays at the top of the report
+    assert 'Mass summary' in log
+    assert 'Cutting plans' in log
     files = app.results.files
     assert 'disabled' not in files.save_button.state()
     assert 'disabled' not in files.pdf_button.state()
@@ -149,7 +149,7 @@ def test_stale_results(loaded_app):
     stack = app.settings.calc_type.type_num_calc.stack_combo
     stack.set_value(stack.get_value() + 1)
     app.wait_until(lambda: app.results.stale_label.winfo_ismapped(), timeout=5)
-    assert 'Mass Summary' in app.log_text() # the old results stay readable
+    assert 'Mass summary' in app.log_text() # the old results stay readable
     stack.set_value(stack.get_value() - 1) # back to the settings of the results
     app.wait_until(lambda: not app.results.stale_label.winfo_ismapped(), timeout=5)
     stack.set_value(stack.get_value() + 1)
@@ -171,8 +171,8 @@ def test_save_calculation_results(loaded_app):
     assert saved['config']['diameter']['typical'] == 18
     assert 'summary' in saved['result']['data']
     summary = app.tmp_path.joinpath('result_summary.txt').read_text(encoding='utf-8')
-    assert 'Settings' in summary and 'Mass Summary' in summary and 'tonf_m.accdb' in summary
-    assert 'Cutting Plan, diameter' in summary
+    assert 'Settings' in summary and 'Mass summary' in summary and 'tonf_m.accdb' in summary
+    assert 'Cutting plan, diameter' in summary
     assert saved['result']['data']['cut'] # the plans are saved with the result
     assert app.errors() == []
 
@@ -245,7 +245,7 @@ def test_analysis(loaded_app):
     app.request.status_var.trace_add('write', lambda *args: progress.append(app.request.status_var.get()))
     run_analysis(app)
     assert any('of 4 combinations done' in status for status in progress)
-    assert 'Mass Report' in app.log_text()
+    assert 'Mass report' in app.log_text()
     files = app.results.files
     assert 'disabled' not in files.diagram_button.state()
     assert 'disabled' in files.pdf_button.state()
@@ -256,7 +256,7 @@ def test_analysis(loaded_app):
     path = app.tmp_path.joinpath('analysis.json')
     app.press(files, '<<save-button-pressed>>', path)
     assert len(json.loads(path.read_text(encoding='utf-8'))['result']) == 4
-    assert 'Mass Report' in app.tmp_path.joinpath('analysis_summary.txt').read_text(encoding='utf-8')
+    assert 'Mass report' in app.tmp_path.joinpath('analysis_summary.txt').read_text(encoding='utf-8')
     app.press(files, '<<export-button-pressed>>', app.tmp_path.joinpath('analysis.xlsx'))
     assert load_workbook(app.tmp_path.joinpath('analysis.xlsx'))['Analysis'].max_row == 5 # header and 4 combinations
     assert app.errors() == []
@@ -272,8 +272,8 @@ def test_stop(loaded_app):
     assert app.request.status_var.get() == 'Stopped'
     assert app.request.get_button_label() == 'Calculate'
     app.update(2)
-    assert 'Mass Summary' not in app.log_text()
-    assert 'File Parsed Successfully.' in app.log_text()
+    assert 'Mass summary' not in app.log_text()
+    assert 'File parsed successfully.' in app.log_text()
     assert 'disabled' in app.results.files.save_button.state()
 
 
@@ -332,8 +332,8 @@ def test_new_file_clears_results(loaded_app):
     app = loaded_app
     run_calculation(app)
     app.load()
-    assert 'Mass Summary' not in app.log_text()
-    assert 'File Parsed Successfully.' in app.log_text()
+    assert 'Mass summary' not in app.log_text()
+    assert 'File parsed successfully.' in app.log_text()
     assert 'disabled' in app.results.files.save_button.state()
 
 
@@ -352,11 +352,11 @@ def test_cutting_report_optimality():
     assert 'yes' in rows['25'] and 'no, ≥ 9' in rows['18'] and '–' in rows['14']
 
     headings = [text for _, text in cutting_report([proven, unproven, saved_before], overview=False, detailed=True)
-                if text.startswith('Cutting Plan, diameter')]
+                if text.startswith('Cutting plan, diameter')]
     assert headings == [
-        'Cutting Plan, diameter 25 (optimal)',
-        'Cutting Plan, diameter 18 (not proven optimal, at least 9 bars)',
-        'Cutting Plan, diameter 14',
+        'Cutting plan, diameter 25 (optimal)',
+        'Cutting plan, diameter 18 (not proven optimal, at least 9 bars)',
+        'Cutting plan, diameter 14',
     ]
 
 

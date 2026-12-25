@@ -116,7 +116,7 @@ def test_offers_newer_version(checker):
 
 def test_skipped_version_is_not_offered_at_startup(checker):
     checker.run(manual=False)
-    checker.press('Skip This Version')
+    checker.press('Skip this version')
     assert update.skipped_version() == '0.2.0'
     checker.run(manual=False)
     assert checker.dialog() is None
@@ -138,7 +138,7 @@ def test_startup_check_is_silent(checker):
 def test_manual_check_reports_up_to_date(checker):
     checker.result = Release('0.1.0', 'url')
     checker.run(manual=True)
-    assert checker.app.dialogs == [('showinfo', 'Check for Updates', 'OPTiBAR 0.1.0 is the latest version.')]
+    assert checker.app.dialogs == [('showinfo', 'Check for updates', 'OPTiBAR 0.1.0 is the latest version.')]
 
 
 def test_manual_check_reports_failure(checker):
@@ -153,7 +153,7 @@ def test_manual_check_without_releases(checker):
     checker.run(manual=False)
     assert checker.app.dialogs == []
     checker.run(manual=True)
-    assert checker.app.dialogs == [('showinfo', 'Check for Updates', 'No release of OPTiBAR has been published yet.')]
+    assert checker.app.dialogs == [('showinfo', 'Check for updates', 'No release of OPTiBAR has been published yet.')]
 
 
 def test_help_menu_runs_the_check(checker):

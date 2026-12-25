@@ -12,10 +12,9 @@ from optibar.gui.view.titlebar import TitleBar
 from optibar.gui.view.utils.common import Panes
 from optibar.gui.view.utils.dropdown import use_dropdowns
 from optibar.gui.view.utils.frame import main_monitor, window_frame
-from optibar.gui.view.utils.styles import enable_dpi_awareness, set_theme, system_theme
+from optibar.gui.view.utils.styles import GAP, enable_dpi_awareness, set_theme, system_theme
 from optibar.gui.setting import IMAGES_PATH
-
-GAP = 12 # px between the cards, and around them
+from optibar.gui.view.utils.spacing import px, set_space_scale
 
 
 class Root(tk.Tk):
@@ -31,6 +30,7 @@ class Root(tk.Tk):
         enable_dpi_awareness()
         # the name Linux desktops know the window by: packaging/linux/install.py gives it its icon
         tk.Tk.__init__(self, className='Optibar') # Tk would write OPTiBAR like this too
+        set_space_scale(self)
         theme = theme or system_theme()
         set_theme(self, theme)
         use_dropdowns(self)
@@ -51,7 +51,7 @@ class Root(tk.Tk):
             self.title_bar = TitleBar(self, self.menu, frame)
             self.title_bar.grid(row=0, column=0, sticky='ew')
         self.status_bar = StatusBar(self)
-        body = ttk.Frame(self, style='App.TFrame', padding=(GAP, GAP, GAP, GAP))
+        body = ttk.Frame(self, style='App.TFrame', padding=px(GAP, GAP, GAP, GAP))
         self.body = body
         self.file_bar = FileBar(body, self.status_bar)
         self.panes = Panes(body)
@@ -63,7 +63,7 @@ class Root(tk.Tk):
         # geometry
         body.grid(row=1, column=0, sticky='ewns')
         self.status_bar.grid(row=2, column=0, sticky='ew')
-        self.file_bar.grid(row=0, column=0, sticky='ew', pady=(0, GAP))
+        self.file_bar.grid(row=0, column=0, sticky='ew', pady=px(0, GAP))
         self.panes.grid(row=1, column=0, sticky='ewns')
         body.columnconfigure(0, weight=1)
         body.rowconfigure(1, weight=1)
@@ -84,11 +84,11 @@ class Root(tk.Tk):
         self.update_idletasks()
         left, top, screen_width, screen_height = main_monitor(self)
         # the report pane gets more room than the settings, for its wide tables
-        width = min(max(int(2.2 * self.settings.winfo_reqwidth()) + 60, 1200), int(screen_width * 0.92))
+        width = min(max(int(2.2 * self.settings.winfo_reqwidth()) + px(60), px(1200)), int(screen_width * 0.92))
         # the size that shows every label and field; the window doesn't get smaller, where the screen has the space
         needed_width, needed = self.winfo_reqwidth(), self.winfo_reqheight()
         width = min(max(width, needed_width), screen_width)
-        height = min(max(needed, 720), int(screen_height * 0.88))
+        height = min(max(needed, px(720)), int(screen_height * 0.88))
         x = left + (screen_width - width) // 2
         y = top + (screen_height - height) // 3
         self.geometry(f'{width}x{height}+{x}+{y}')

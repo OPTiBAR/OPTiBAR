@@ -1,8 +1,10 @@
 import tkinter as tk
 from tkinter import ttk
 from typing import Dict, List, NamedTuple, Tuple
-from optibar.gui.view.utils.common import LogWindow
+from optibar.gui.view.utils.common import LogWindow, card_body
 from optibar.gui.view.utils.styles import CARD_PADDING, palette
+from optibar.gui.view.utils.windowbar import add_window_bar, show_over
+from optibar.gui.view.utils.spacing import px
 
 from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
 from matplotlib.figure import Figure
@@ -23,7 +25,7 @@ class FileFrame(ttk.Frame):
 
         # geometry: the files of the result, then the drawings, then the diagram of an analysis
         for i, widget in enumerate((self.save_button, self.export_button, separator, self.pdf_button, self.dxf_button, self.diagram_button)):
-            widget.grid(row=0, column=i, padx=(0 if i == 0 else 8, 0), sticky='ns')
+            widget.grid(row=0, column=i, padx=px(0 if i == 0 else 8, 0), sticky='ns')
 
     def set_button_state(self, name: str, state: str):
         """toggles the state of a button
@@ -59,21 +61,21 @@ class SummaryCards(ttk.Frame):
     def show(self, stats: List[Stat]) -> None:
         self.clear()
         for i, stat in enumerate(stats):
-            card = ttk.Frame(self, style='Stat.TFrame', padding=(16, 14, 16, 14))
+            card = ttk.Frame(self, style='StatCard.TFrame', padding=px(16, 14, 16, 14))
             ttk.Label(card, text=stat.caption, style='StatCaption.TLabel').grid(row=0, column=0, sticky='w')
             # the unit follows the number, on its baseline
             value = ttk.Frame(card, style='Stat.TFrame')
             ttk.Label(value, text=stat.value, style='StatValue.TLabel').grid(row=0, column=0, sticky='sw')
-            ttk.Label(value, text=stat.unit, style='StatUnit.TLabel').grid(row=0, column=1, sticky='sw', padx=(4, 0), pady=(0, 7))
+            ttk.Label(value, text=stat.unit, style='StatUnit.TLabel').grid(row=0, column=1, sticky='sw', padx=px(4, 0), pady=px(0, 7))
             value.grid(row=1, column=0, sticky='w')
             note = ttk.Label(card, text=stat.note, style='StatNote.TLabel')
             note.grid(row=2, column=0, sticky='w')
             # narrow cards wrap their note instead of cutting it
-            card.bind('<Configure>', lambda e, note=note: note.configure(wraplength=max(60, e.width - 32)))
-            card.grid(row=0, column=i, sticky='nswe', padx=(0 if i == 0 else 12, 0))
+            card.bind('<Configure>', lambda e, note=note: note.configure(wraplength=max(60, e.width - px(32))))
+            card.grid(row=0, column=i, sticky='nswe', padx=px(0 if i == 0 else 12, 0))
             self.columnconfigure(i, weight=1, uniform='stat')
             self.cards.append(card)
-        self.grid_configure(pady=(0, 28)) # only with cards, an empty row takes no space
+        self.grid_configure(pady=px(0, 28)) # only with cards, an empty row takes no space
 
     def clear(self) -> None:
         for card in self.cards:
@@ -94,18 +96,19 @@ class Diagram():
     def __init__(self, root, series: Dict[str, Tuple[str, Dict[int, Dict[str, List]]]]) -> None:
         self.series = series
         window = tk.Toplevel(root, class_='Optibar') # like the main window, for its icon in Linux docks
-        window.title('Mass Diagram')
-        window.configure(background=palette()['card_bg'])
-        main = ttk.Frame(window, padding=(16, 12))
-        main.pack(side=tk.TOP, fill=tk.BOTH, expand=1)
+        bar = add_window_bar(window, 'Mass diagram')
+        if bar is not None:
+            bar.pack(side=tk.TOP, fill=tk.X)
+        body, main = card_body(window)
+        body.pack(side=tk.TOP, fill=tk.BOTH, expand=1)
 
         # which mass to plot
         self.kind_var = tk.StringVar(window, next(iter(series)))
         switch = ttk.Frame(main)
         for i, name in enumerate(series):
             ttk.Radiobutton(switch, text=name, value=name, variable=self.kind_var,
-                command=self._plot).grid(row=0, column=i, padx=(0, 20))
-        switch.pack(side=tk.TOP, anchor='w', pady=(0, 6))
+                command=self._plot).grid(row=0, column=i, padx=px(0, 20))
+        switch.pack(side=tk.TOP, anchor='w', pady=px(0, 6))
 
         fig = Figure(figsize=(7, 4.4), dpi=100, layout='constrained')
         self.font = {'family': ['Segoe UI', 'DejaVu Sans']}
@@ -129,6 +132,7 @@ class Diagram():
         canvas.get_tk_widget().pack(side=tk.TOP, fill=tk.BOTH, expand=1)
         self.canvas = canvas
         self._plot()
+        show_over(window, root)
 
     def _plot(self) -> None:
         title, mass_dict = self.series[self.kind_var.get()]
@@ -154,23 +158,23 @@ class ResultsPane(ttk.Frame):
     """the right pane, a card: the actions on the result, its main numbers, and the report of the input file and the results"""
     def __init__(self, parent):
         # the gray margin to the settings card; the card is inside it
-        ttk.Frame.__init__(self, parent, style='App.TFrame', padding=(6, 0, 0, 0))
-        card = ttk.Frame(self, style='Card.TFrame', padding=CARD_PADDING)
+        ttk.Frame.__init__(self, parent, style='App.TFrame', padding=px(6, 0, 0, 0))
+        card = ttk.Frame(self, style='Card.TFrame', padding=px(*CARD_PADDING))
 
         title = ttk.Label(card, text='Results', style='Section.TLabel')
         self.files = FileFrame(card)
         # shown when the settings changed after the calculation
         self.stale_label = ttk.Label(card, style='WarningBanner.TLabel', justify='left',
             text='⚠ The settings changed after this calculation. Press Calculate to update the results.')
-        card.bind('<Configure>', lambda e: self.stale_label.configure(wraplength=max(200, e.width - 70)))
+        card.bind('<Configure>', lambda e: self.stale_label.configure(wraplength=max(200, e.width - px(70))))
         self.summary = SummaryCards(card)
         self.log = LogWindow(card)
 
         # geometry
         card.grid(row=0, column=0, sticky='news')
-        title.grid(row=0, column=0, sticky='w', pady=(0, 14))
-        self.files.grid(row=1, column=0, sticky='w', pady=(0, 24))
-        self.stale_label.grid(row=2, column=0, sticky='we', pady=(0, 16))
+        title.grid(row=0, column=0, sticky='w', pady=px(0, 14))
+        self.files.grid(row=1, column=0, sticky='w', pady=px(0, 24))
+        self.stale_label.grid(row=2, column=0, sticky='we', pady=px(0, 16))
         self.stale_label.grid_remove()
         self.summary.grid(row=3, column=0, sticky='we')
         self.log.grid(row=4, column=0, sticky='news')

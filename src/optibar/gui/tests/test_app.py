@@ -1,5 +1,7 @@
 import json
 import pathlib
+import time
+import tkinter as tk
 import zipfile
 import ezdxf
 import pytest
@@ -7,6 +9,7 @@ from openpyxl import load_workbook
 from pypdf import PdfReader
 import optibar.gui.control.body.upload as upload_module
 from optibar.core.parser.parse import has_access_driver
+from optibar.gui.view.utils.common import LogWindow
 
 # not imported from conftest: core/tests/parser has a conftest too, and only one is importable by that name
 DATA_PATH = pathlib.Path(__file__).parents[2].joinpath('core', 'tests', 'parser', 'data_files')
@@ -378,3 +381,27 @@ def test_labels_take_their_colors_from_their_style(app):
         app.root.event_generate('<<toggle-theme>>')
         app.update(0.2)
         assert own_colors() == []
+
+
+def test_report_scrollbar_settles(app):
+    """the horizontal scrollbar can cover the only wide line, which made it come and go without end"""
+    window = tk.Toplevel(app.root)
+    log = LogWindow(window)
+    log.pack(fill='both', expand=True)
+    log.write_lines([('ROW', 'short')] * 5 + [('ROW', 'wide ' * 100)] + [('ROW', 'short')] * 20)
+    hidden = []
+    for scrollbar in log.winfo_children():
+        if scrollbar.winfo_class() == 'TScrollbar':
+            scrollbar.bind('<Unmap>', hidden.append)
+    for height in range(100, 260, 4):
+        window.geometry(f'300x{height}')
+        hidden.clear()
+        end = time.time() + 0.1
+        while time.time() < end: # not update(), which would never return
+            app.root.tk.dooneevent(tk._tkinter.DONT_WAIT)
+        assert len(hidden) <= 2, height
+    log.clear()
+    log.write_info('short')
+    window.geometry('300x200')
+    app.update(0.2)
+    assert not any(child.winfo_ismapped() for child in log.winfo_children() if child.winfo_class() == 'TScrollbar')

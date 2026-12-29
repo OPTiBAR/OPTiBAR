@@ -45,6 +45,7 @@ class LogWindow(ttk.Frame):
         text.grid(column = 0, row = 0, sticky = 'nwes')
         xscroll.grid(column = 0, row = 1, sticky = 'we', pady=px(4, 0))
         # only shown when needed
+        self._xscroll_width = None # of the text when the horizontal scrollbar was last needed
         self._autohide(xscroll, 'x')
         self._autohide(yscroll, 'y')
         yscroll.grid(column = 1, row = 0, sticky = 'ns', padx=px(4, 0))
@@ -64,10 +65,15 @@ class LogWindow(ttk.Frame):
 
     def _autohide(self, scrollbar: ttk.Scrollbar, axis: str) -> None:
         def set(first, last):
-            if float(first) <= 0 and float(last) >= 1:
-                scrollbar.grid_remove()
-            else:
+            width = self.text.winfo_width()
+            if float(first) > 0 or float(last) < 1:
+                if axis == 'x':
+                    self._xscroll_width = width
                 scrollbar.grid()
+            # Tk only counts the lines in view: when this scrollbar covers the only wide one, it seems not to be
+            # needed, and hiding it would show the line again, forever. So it stays until the text gets wider
+            elif axis == 'y' or self._xscroll_width is None or width > self._xscroll_width:
+                scrollbar.grid_remove()
             scrollbar.set(first, last)
         self.text[axis + 'scrollcommand'] = set
 
@@ -105,6 +111,7 @@ class LogWindow(ttk.Frame):
         self.text['state'] = 'normal'
         self.text.delete('1.0', 'end')
         self.text['state'] = 'disabled'
+        self._xscroll_width = None
     
     def write_success(self, data_str: str, indent:int=0) -> None:
         self._write(data_str, 'SUCCESS', indent)

@@ -24,9 +24,8 @@ def test_startup(app):
     for name in ('save', 'export', 'pdf', 'dxf', 'diagram'):
         assert 'disabled' in getattr(app.results.files, name + '_button').state()
     assert not app.results.stale_label.winfo_ismapped()
-    if has_access_driver():
-        assert app.file_bar.status_var.get() == 'No file loaded'
-        assert 'open the Access file exported from SAFE' in app.log_text()
+    assert app.file_bar.status_var.get() == 'No file loaded'
+    assert 'open the Access file exported from SAFE' in app.log_text()
 
 
 def test_startup_warns_when_driver_missing(monkeypatch, make_app):
@@ -56,7 +55,6 @@ def test_load_with_driver_missing_links_the_download(monkeypatch, app):
     assert app.dialogs == [('browser', url, '')]
 
 
-@requires_driver
 def test_load_file(loaded_app):
     app = loaded_app
     assert 'File parsed successfully.' in app.log_text()
@@ -74,7 +72,6 @@ def test_load_mdb(app):
     assert app.request.status_var.get() == 'Ready'
 
 
-@requires_driver
 def test_load_errors(loaded_app):
     app = loaded_app
     app.load(DATA_PATH.joinpath('missing_table', 'program_control.accdb'))
@@ -89,7 +86,6 @@ def test_load_errors(loaded_app):
     assert app.dialogs == []
 
 
-@requires_driver
 def test_open_and_reload(app):
     app.open_paths.append(SAMPLE_FILE)
     app.root.event_generate('<<open-file>>') # File > Open and Ctrl+O
@@ -124,7 +120,6 @@ def run_analysis(app):
     assert app.request.status_var.get() == 'Finished'
 
 
-@requires_driver
 def test_calculation(loaded_app):
     app = loaded_app
     app.request.event_generate('<<calc-pressed>>')
@@ -143,7 +138,6 @@ def test_calculation(loaded_app):
     assert app.dialogs == [] # no pop-ups after the calculation
 
 
-@requires_driver
 def test_stale_results(loaded_app):
     app = loaded_app
     run_calculation(app)
@@ -162,7 +156,6 @@ def test_stale_results(loaded_app):
     assert not app.results.stale_label.winfo_ismapped()
 
 
-@requires_driver
 def test_save_calculation_results(loaded_app):
     app = loaded_app
     run_calculation(app)
@@ -180,7 +173,6 @@ def test_save_calculation_results(loaded_app):
     assert app.errors() == []
 
 
-@requires_driver
 def test_export_calculation(loaded_app):
     """Export writes the tables of the result in the format of the extension"""
     app = loaded_app
@@ -200,7 +192,6 @@ def test_export_calculation(loaded_app):
     assert app.errors() == []
 
 
-@requires_driver
 def test_export_unknown_format(loaded_app):
     app = loaded_app
     run_calculation(app)
@@ -209,7 +200,6 @@ def test_export_unknown_format(loaded_app):
     assert app.dialogs[-1][0] == 'showerror'
 
 
-@requires_driver
 def test_save_pdf(loaded_app):
     app = loaded_app
     run_calculation(app)
@@ -220,7 +210,6 @@ def test_save_pdf(loaded_app):
     assert app.errors() == []
 
 
-@requires_driver
 def test_save_dxf(loaded_app):
     app = loaded_app
     run_calculation(app)
@@ -232,7 +221,6 @@ def test_save_dxf(loaded_app):
     assert app.errors() == []
 
 
-@requires_driver
 def test_save_cancelled(loaded_app):
     app = loaded_app
     run_calculation(app)
@@ -241,7 +229,6 @@ def test_save_cancelled(loaded_app):
     assert app.errors() == []
 
 
-@requires_driver
 def test_analysis(loaded_app):
     app = loaded_app
     progress = []
@@ -265,7 +252,6 @@ def test_analysis(loaded_app):
     assert app.errors() == []
 
 
-@requires_driver
 def test_stop(loaded_app):
     app = loaded_app
     app.request.event_generate('<<calc-pressed>>')
@@ -280,7 +266,6 @@ def test_stop(loaded_app):
     assert 'disabled' in app.results.files.save_button.state()
 
 
-@requires_driver
 def test_progress_bar(loaded_app):
     app = loaded_app
     progress = app.request.progress # shown = placed in the grid
@@ -305,7 +290,6 @@ def test_progress_bar(loaded_app):
     assert not progress.grid_info()
 
 
-@requires_driver
 def test_dark_theme(loaded_app):
     from optibar.gui.view.utils.styles import PALETTES
     app = loaded_app
@@ -330,7 +314,6 @@ def test_dark_theme(loaded_app):
     assert app.errors() == []
 
 
-@requires_driver
 def test_new_file_clears_results(loaded_app):
     app = loaded_app
     run_calculation(app)

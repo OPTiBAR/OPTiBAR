@@ -1,23 +1,17 @@
 """the parser reads SAFE's tables from any table source, not only from an Access file"""
-import json
-import pathlib
 import pytest
 from optibar.core.parser.parse import V16Parser, has_access_driver
 from optibar.core.parser.source import MemorySource, AccessSource
 from optibar.core.parser.errors import NoStripsError, TableMissingError
+from optibar.core.tests.parser.sample_tables import DATA_PATH, load_tables
 from test_parse import validate_foundation, grid_data
-
-DATA_PATH = pathlib.Path(__file__).parent.joinpath('data_files')
-# the tables of tonf_m.accdb, so these tests run without the Access ODBC driver
-TABLES_PATH = DATA_PATH.joinpath('tonf_m_tables.json')
 
 requires_driver = pytest.mark.skipif(not has_access_driver(), reason='Microsoft Access ODBC driver is not installed')
 
 
 @pytest.fixture
 def tables():
-    with open(TABLES_PATH, encoding='utf-8') as file:
-        return json.load(file)
+    return load_tables(DATA_PATH.joinpath('tonf_m.accdb'))
 
 
 class TestMemorySource():

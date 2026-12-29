@@ -5,7 +5,7 @@ from jsonschema import Draft7Validator
 from optibar.core.parser.parse import V16Parser, has_access_driver
 from optibar.core.parser.errors import TableMissingError, DriverMissingError
 
-pytestmark = pytest.mark.skipif(not has_access_driver(), reason='Microsoft Access ODBC driver is not installed')
+requires_driver = pytest.mark.skipif(not has_access_driver(), reason='Microsoft Access ODBC driver is not installed')
 
 DATA_PATH = pathlib.Path(__file__).parent.joinpath('data_files')
 SCHEMA_PATH = pathlib.Path(__file__).parent.parent.parent.joinpath('parser', 'schemas', 'input.json')
@@ -107,11 +107,17 @@ class Test_tonf_m():
         assert len(tonf_m_parser.get_steel_set()) == 1
 
 
+@requires_driver
 class TestMdb():
-    def test_same_as_accdb(self, tonf_m_mdb_parser, tonf_m_parser):
-        foundation = tonf_m_mdb_parser.get_foundation()
+    def test_same_as_accdb(self):
+        parsers = [V16Parser(str(DATA_PATH.joinpath(name))) for name in ('tonf_m.mdb', 'tonf_m.accdb')]
+        try:
+            foundation, accdb_foundation = (parser.get_foundation() for parser in parsers)
+        finally:
+            for parser in parsers:
+                parser.close()
         validate_foundation(foundation)
-        assert [s['name'] for s in foundation['strips']] == [s['name'] for s in tonf_m_parser.get_foundation()['strips']]
+        assert [s['name'] for s in foundation['strips']] == [s['name'] for s in accdb_foundation['strips']]
 
 
 class TestError():
@@ -127,17 +133,15 @@ class TestError():
 
 
 class TestMissingTable():
-    def test_miss_program_control(self):
-        parser = V16Parser(str(DATA_PATH.joinpath('missing_table', 'program_control.accdb')))
-        try:
-            with pytest.raises(TableMissingError) as tmerr:
-                parser.get_foundation()
-        finally:
-            parser.close()
+    def test_miss_program_control(self, open_parser):
+        parser = open_parser('missing_table', 'program_control.accdb')
+        with pytest.raises(TableMissingError) as tmerr:
+            parser.get_foundation()
         assert tmerr.value.table_name == 'Program Control'
         assert tmerr.value.message == 'Please select "MODEL DEFINITION" tables when exporting access file from CSI SAFE.'
 
 
+@requires_driver
 class TestPath():
     def test_relative_path(self, monkeypatch):
         """the access driver rejects relative paths, the parser must resolve them"""

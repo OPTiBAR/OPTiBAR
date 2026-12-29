@@ -137,7 +137,9 @@ uv run pytest src/optibar/core/tests -W error
 uv run pytest src/optibar/gui/tests
 ```
 
-The parser tests are skipped when the Microsoft Access ODBC driver is not installed.
+Without the Microsoft Access ODBC driver, the tests take the tables of the sample Access files from the JSON files next to them,
+and only the tests of reading Access files are skipped. After changing a sample file, write its JSON again with
+`uv run python -m optibar.core.tests.parser.sample_tables`.
 
 SAFE models that must not be published, such as those of customers, stay out of the repository. To test with them,
 set `OPTIBAR_MODELS` to their folder: every `.accdb` and `.mdb` file in it must load and detail with each design code,
@@ -146,6 +148,16 @@ or be refused with the message the app shows.
 ```bash
 OPTIBAR_MODELS="/path/to/models" uv run pytest src/optibar/core/tests/models -W error
 ```
+
+`src/optibar/core/tests/models/data_files` has such models as JSON, without the names of the customers and projects.
+They need no Access ODBC driver, and only run when you ask for them:
+
+```bash
+OPTIBAR_MODELS=src/optibar/core/tests/models/data_files uv run pytest src/optibar/core/tests/models
+```
+
+To add the models of a folder, run `uv run python -m optibar.core.tests.models.anonymize "C:/path/to/models"`, and check
+the names it prints before you commit.
 
 ## 📄 License
 

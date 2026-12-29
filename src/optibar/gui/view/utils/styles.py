@@ -104,7 +104,8 @@ def set_theme(root: tk.Misc, mode: str) -> None:
     root.option_add('*TLabel.background', '')
     if not getattr(root, '_label_colors_bound', False):
         # only widget options here: changing a style would send <<ThemeChanged>> again, forever
-        root.bind('<<ThemeChanged>>', lambda e: root.after_idle(_clear_label_colors, root), add='+')
+        # the window also gets the event of every widget in it; one is enough
+        root.bind('<<ThemeChanged>>', lambda e: root.after_idle(_clear_label_colors, root) if e.widget is root else None, add='+')
         root._label_colors_bound = True
     _scale_fonts(root)
     _replace_missing_fonts(root)

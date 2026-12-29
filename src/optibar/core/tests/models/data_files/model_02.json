@@ -1,0 +1,113 @@
+{
+"Program Control": {"columns": ["CurrUnits"], "rows": [
+["Tonf, m, C"]
+]},
+"Grid Lines": {"columns": ["AxisDir", "GridID", "Ordinate"], "rows": [
+["X","A",0.0],
+["X","B",3.7],
+["X","C",8.2],
+["X","D",13.2],
+["X","E",18.2],
+["X","F",23.2],
+["X","G",28.2],
+["X","H",30.2],
+["X","I",33.2],
+["X","J",38.2],
+["X","K",43.2],
+["X","L",48.2],
+["Y","8",0.0],
+["Y","7",6.2],
+["Y","6",11.2],
+["Y","5",16.2],
+["Y","4",21.2],
+["Y","3",24.1],
+["Y","2",27.5],
+["Y","1",30.0]
+]},
+"Object Geometry - Design Strips": {"columns": ["Strip", "GlobalX", "GlobalY", "WBLeft", "WBRight", "WALeft", "WARight"], "rows": [
+
+]},
+"Material Properties 03 - Concrete": {"columns": ["Material", "Fc"], "rows": [
+["C30",3059.14857666726],
+["MAT1",2549.29048055605],
+["MAT3",2804.21952861166]
+]},
+"Material Properties 04 - Rebar": {"columns": ["Material", "Fy"], "rows": [
+["CSA-G30.18Gr400",40788.6476888968],
+["MAT2",30591.4857666726]
+]},
+"Slab Design Overwrites 01 - Strip Based": {"columns": ["Strip", "RebarMat", "CoverType", "CoverTop", "CoverBot"], "rows": [
+
+]},
+"Design Preferences 02 - Rebar Cover - Slabs": {"columns": ["CoverTop", "CoverBot"], "rows": [
+[0.075,0.075]
+]},
+"Slab Properties 02 - Solid Slabs": {"columns": ["Slab", "Thickness", "MatProp"], "rows": [
+["Col_Stiff",0.15,"MAT3"],
+["S15-Memb",0.15,"MAT1"],
+["SLAB1",0.2,"C30"]
+]},
+"Slab Property Assignments": {"columns": ["Area", "SlabProp"], "rows": [
+["F68","S15-Memb"],
+["ColC1064","Col_Stiff"],
+["ColC1065","Col_Stiff"],
+["ColC1138","Col_Stiff"],
+["ColC1170","Col_Stiff"]
+]},
+"Object Geometry - Point Coordinates": {"columns": ["Point", "GlobalX", "GlobalY"], "rows": [
+["3",26.73767,28.77704],
+["6",30.2,27.5],
+["7",23.0,27.3],
+["8",23.4,27.3],
+["9",23.4,27.7],
+["10",23.0,27.7],
+["11",23.0,29.8],
+["12",23.4,29.8],
+["13",23.4,30.2],
+["14",23.0,30.2],
+["15",29.95,29.75],
+["16",30.45,29.75],
+["17",30.45,30.25],
+["18",29.95,30.25],
+["19",28.0,27.3],
+["20",28.4,27.3],
+["21",28.4,27.7],
+["22",28.0,27.7],
+["23",23.2,27.5],
+["24",23.2,30.0],
+["25",30.2,30.0],
+["26",28.2,27.5],
+["47",0.0,27.5],
+["48",48.2,27.5],
+["49",0.0,28.75],
+["50",48.2,28.75],
+["51",0.0,30.0],
+["52",48.2,30.0],
+["71",23.2,0.0],
+["72",25.7,0.0],
+["73",25.7,30.0],
+["74",28.2,0.0],
+["75",28.2,30.0],
+["76",29.2,0.0],
+["77",29.2,30.0],
+["78",30.2,0.0],
+["1064",23.2,27.5],
+["1065",23.2,30.0],
+["1138",30.2,30.0],
+["1170",28.2,27.5]
+]},
+"Load Assignments - Point Loads": {"columns": ["Point", "XDim", "YDim"], "rows": [
+["3",0.0,0.0],
+["3",0.0,0.0]
+]},
+"Object Geometry - Areas 01 - General": {"columns": ["Area", "NumPoints", "Point1", "Point2", "Point3", "Point4", "AreaType"], "rows": [
+["F68",4,"1064","6","1138","1065","Slab"],
+["ColC1064",4,"7","8","9","10","Slab"],
+["ColC1065",4,"11","12","13","14","Slab"],
+["ColC1138",4,"15","16","17","18","Slab"],
+["ColC1170",4,"19","20","21","22","Slab"]
+]},
+"Concrete Slab Design 01 - Flexural And Shear Data": {"columns": ["Strip", "Station", "ConcWidth", "FTopArea", "FBotArea", "FTopMoment", "FBotMoment", "VArea"], "rows": [
+
+]}
+}

@@ -1,11 +1,13 @@
 """SAFE models kept outside the repository, for example the models of customers, which must not be published.
 
 Set OPTIBAR_MODELS to a folder; every .accdb and .mdb file in it and its subfolders is loaded and detailed
-with the default settings, with each design code. A model either details without errors and warnings, with an
+with the default settings, with each design code. So is every .json file written by anonymize.py; the ones in
+data_files don't need the Access ODBC driver. A model either details without errors and warnings, with an
 output that follows the output schema, or is refused with a message the app shows (a missing table, no design
 strips, a material the code can't use). Without OPTIBAR_MODELS, the tests are skipped.
 
     OPTIBAR_MODELS="C:/path/to/models" uv run pytest src/optibar/core/tests/models -q -p no:cacheprovider
+    OPTIBAR_MODELS=src/optibar/core/tests/models/data_files uv run pytest src/optibar/core/tests/models -q
 """
 import copy
 import functools
@@ -18,9 +20,10 @@ from jsonschema import Draft7Validator
 
 from optibar.core.codes import CODES
 from optibar.core.parser.errors import NoStripsError, TableMissingError
-from optibar.core.parser.parse import V16Parser, has_access_driver
+from optibar.core.parser.parse import MemorySource, V16Parser, has_access_driver
 from optibar.core.run import run_calculation
 from optibar.core.tests.conftest import SCHEMA_PATH
+from optibar.core.tests.models.anonymize import load
 from optibar.core.tests.parser.test_parse import validate_foundation
 
 ENV = 'OPTIBAR_MODELS'
@@ -37,13 +40,12 @@ CONFIG = {
 def model_files():
     if FOLDER is None:
         return []
-    return sorted(p for p in FOLDER.rglob('*') if p.suffix.lower() in ('.accdb', '.mdb'))
+    return sorted(p for p in FOLDER.rglob('*') if p.suffix.lower() in ('.accdb', '.mdb', '.json'))
 
 
 MODELS = model_files()
 pytestmark = [
     pytest.mark.skipif(FOLDER is None, reason=f'{ENV} is not set'),
-    pytest.mark.skipif(not has_access_driver(), reason='Microsoft Access ODBC driver is not installed'),
     pytest.mark.filterwarnings('error'),
 ]
 
@@ -51,7 +53,13 @@ pytestmark = [
 @functools.lru_cache(maxsize=None)
 def foundation(path: pathlib.Path):
     """the parsed model, or the message it is refused with"""
-    parser = V16Parser(str(path))
+    if path.suffix.lower() == '.json':
+        source = MemorySource(load(path))
+    elif has_access_driver():
+        source = str(path)
+    else:
+        pytest.skip('Microsoft Access ODBC driver is not installed')
+    parser = V16Parser(source)
     try:
         return parser.get_foundation(), None
     except (TableMissingError, NoStripsError) as error:
@@ -72,7 +80,7 @@ def output_schema():
 
 
 def test_folder_has_models():
-    assert MODELS, f'no .accdb or .mdb files in {FOLDER}'
+    assert MODELS, f'no .accdb, .mdb or .json files in {FOLDER}'
 
 
 @pytest.mark.parametrize('path', MODELS, ids=model_id)

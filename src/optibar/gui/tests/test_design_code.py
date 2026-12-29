@@ -1,8 +1,5 @@
 import pytest
 from optibar.core.codes import get_code
-from optibar.core.parser.parse import has_access_driver
-
-requires_driver = pytest.mark.skipif(not has_access_driver(), reason='Microsoft Access ODBC driver is not installed')
 
 ACI_SIZES = get_code('ACI318').bar_sizes
 IS_SIZES = get_code('IS456').bar_sizes
@@ -46,7 +43,6 @@ def test_choose_code_without_file(app):
     assert app.errors() == []
 
 
-@requires_driver
 def test_special_lengths_follow_code(loaded_app):
     app = loaded_app
     special_length = app.settings.setting.advanced.special_length
@@ -67,7 +63,6 @@ def test_special_lengths_follow_code(loaded_app):
     assert app.errors() == []
 
 
-@requires_driver
 def test_code_the_model_can_not_use(loaded_app, monkeypatch):
     def too_weak(fck):
         raise ValueError('IS 456 needs at least M20 for reinforced concrete (fck = 15.0 MPa)')
@@ -84,7 +79,6 @@ def test_code_the_model_can_not_use(loaded_app, monkeypatch):
     assert app.settings.setting.advanced.special_length.get_values() == before
 
 
-@requires_driver
 def test_calculation_with_is456(loaded_app):
     app = loaded_app
     choose_code(app, 'IS 456:2000')
@@ -110,7 +104,6 @@ def test_choose_eurocode(app):
     assert app.errors() == []
 
 
-@requires_driver
 def test_calculation_with_eurocode(loaded_app):
     app = loaded_app
     choose_code(app, 'Eurocode 2')
@@ -124,7 +117,6 @@ def test_calculation_with_eurocode(loaded_app):
     assert app.errors() == []
 
 
-@requires_driver
 def test_code_values_of_special_lengths_are_not_sent(loaded_app):
     """special lengths that are still those of the code leave the code to the engine, so the longer Ld of
     closely spaced bars applies; lengths the user changed replace those of the code, with no longer Ld"""

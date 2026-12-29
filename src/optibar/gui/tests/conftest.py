@@ -11,11 +11,19 @@ import optibar.gui.view.utils.common as common_module
 from optibar.gui.view.root import Root
 from optibar.gui.control.controller import Controller
 from optibar.core.parser.parse import has_access_driver
+from optibar.core.tests.parser.sample_tables import json_source
 
 DATA_PATH = pathlib.Path(__file__).parents[2].joinpath('core', 'tests', 'parser', 'data_files')
 SAMPLE_FILE = DATA_PATH.joinpath('tonf_m.accdb')
 
-requires_driver = pytest.mark.skipif(not has_access_driver(), reason='Microsoft Access ODBC driver is not installed')
+
+@pytest.fixture(autouse=True)
+def sample_files_without_driver(monkeypatch):
+    """without the driver, the app gets the tables of the sample files from their JSON files"""
+    if not has_access_driver():
+        monkeypatch.setattr('optibar.core.parser.source.has_access_driver', lambda: True)
+        monkeypatch.setattr(upload_module, 'has_access_driver', lambda: True)
+        monkeypatch.setattr('optibar.core.parser.parse.AccessSource', json_source)
 
 
 class App():
@@ -125,7 +133,5 @@ def app(make_app) -> App:
 
 @pytest.fixture
 def loaded_app(app) -> App:
-    if not has_access_driver():
-        pytest.skip('Microsoft Access ODBC driver is not installed')
     app.load()
     return app

@@ -52,6 +52,7 @@ POPUP_RADIUS = RADIUS # of the lists of dropdown.py
 HIGHLIGHT_RADIUS = RADIUS # of a row in them, and of a title in the menu bar
 
 TILE = 256 # px of the part of an image that is repeated to fill a large box; opaque and not small, or drawing is slow
+ROW_TILE = 64 # px, the same for the height of buttons and fields: Tk blends every repeat of a transparent image on its own
 SMOOTH = 8 # the shapes are drawn this many times larger, then shrunk, for smooth edges
 
 
@@ -167,7 +168,7 @@ def _create_elements(root: tk.Misc, style: ttk.Style, colors: Dict[str, str], sc
         for inset, color in layers:
             start = inset * SMOOTH
             draw.rounded_rectangle((start, start, size - 1 - start, size - 1 - start), max(0, radius - inset) * SMOOTH, color)
-        return image(_shrink(picture))
+        return image(_widen(_shrink(picture), max(radius, corner)))
 
     def arrow(color: str, up: bool) -> tk.PhotoImage:
         width, height, margin = 9 * scale * SMOOTH, 4.5 * scale * SMOOTH, scale * SMOOTH
@@ -204,7 +205,9 @@ def _create_elements(root: tk.Misc, style: ttk.Style, colors: Dict[str, str], sc
                 points = [(0.27, 0.5), (0.73, 0.5)] if dash else [(0.25, 0.52), (0.43, 0.69), (0.76, 0.33)]
                 _stroke(draw, [(inset + x * size, inset + y * size) for x, y in points], sign, 0.1 * size)
         return image(_shrink(picture))
-    options = {'border': corner, 'padding': 0, 'sticky': 'nswe'}
+    # the images are larger than the least size of the widgets
+    least = 2 * corner + 10
+    options = {'border': corner, 'padding': 0, 'sticky': 'nswe', 'width': least, 'height': least}
     for name, fill, border in (('Button', 'button', 'border'), ('AccentButton', 'accent', None)):
         def button(state: str = '', **ring_options) -> tk.PhotoImage:
             color = colors[fill + state]
@@ -243,8 +246,9 @@ def _create_elements(root: tk.Misc, style: ttk.Style, colors: Dict[str, str], sc
             width=round((MARK_SIZE + MARK_SPACE) * scale), sticky='w')
 
     highlight = round(HIGHLIGHT_RADIUS * scale)
-    empty = image(Image.new('RGBA', (2 * highlight + 10, 2 * highlight + 10)))
-    options = {'border': highlight + 1, 'padding': 0, 'sticky': 'nswe'}
+    least = 2 * highlight + 10
+    empty = image(_widen(Image.new('RGBA', (least, least)), highlight + 1))
+    options = {'border': highlight + 1, 'padding': 0, 'sticky': 'nswe', 'width': least, 'height': least}
     hovered = box(colors['popup_hover'], colors['popup_hover'], radius=highlight)
     style.element_create('App.DropdownRow.border', 'image', empty, ('active', '!disabled', hovered), **options)
     hovered = box(colors['title_hover'], colors['title_hover'], radius=highlight)
@@ -313,6 +317,21 @@ def rounded_box(size: Tuple[int, int], radius: int, line: int, fill: str, border
         part = _shrink(circle).crop((right * radius, bottom * radius, (right + 1) * radius, (bottom + 1) * radius))
         picture.paste(part, (right * (width - radius), bottom * (height - radius)))
     return picture
+
+
+def _widen(picture: Image.Image, corner: int) -> Image.Image:
+    """the box with a larger middle, which is one color between its corners"""
+    width, height = picture.size
+    wide = picture.resize((TILE, height), Image.Resampling.NEAREST, (corner, 0, corner + 1, height))
+    row = Image.new('RGBA', (2 * corner + TILE, height))
+    row.paste(picture.crop((0, 0, corner, height)), (0, 0))
+    row.paste(wide, (corner, 0))
+    row.paste(picture.crop((width - corner, 0, width, height)), (corner + TILE, 0))
+    box = Image.new('RGBA', (row.width, 2 * corner + ROW_TILE))
+    box.paste(row.crop((0, 0, row.width, corner)), (0, 0))
+    box.paste(row.resize((row.width, ROW_TILE), Image.Resampling.NEAREST, (0, corner, row.width, corner + 1)), (0, corner))
+    box.paste(row.crop((0, height - corner, row.width, height)), (0, corner + ROW_TILE))
+    return box
 
 
 def _stroke(draw: ImageDraw.ImageDraw, points: List[Tuple[float, float]], color: str, width: float) -> None:

@@ -191,6 +191,63 @@ class TestSubpieces():
         piece_3.practical = Period(25.4,27)
         assert very_long_piece.get_subpieces() == [piece_1, piece_2, piece_3]
 
+class TestNextBar():
+    """the bar next to the shortest piece stays out of the bend of the shortest piece.
+    The bend length of the rebar is 0.3 m and its overlap length 1.3 m."""
+    @staticmethod
+    def get_bars(rebar, start, end, bend, shortest_piece_length=None):
+        piece = Piece(rebar, Period(start, end))
+        piece.required = Period(start, end)
+        piece.practical = Period(start, end)
+        piece.bend = Bend(*bend)
+        piece.shortest_piece_length = shortest_piece_length or piece.get_shortest_piece_length('required')
+        return piece.get_subpieces()
+
+    @staticmethod
+    def check(bars, expected):
+        assert [(bar.practical.start, bar.practical.end) for bar in bars] == [pytest.approx(period) for period in expected]
+        for bar in bars:
+            for period in (bar.theoretical, bar.required):
+                assert bar.practical.start - 1e-9 <= period.start <= period.end <= bar.practical.end + 1e-9
+
+    def test_two_bars_are_cut(self, rebar):
+        # 12 m would end at 12, in the bend, which starts at 11.9
+        self.check(self.get_bars(rebar, 0, 12.2, (.3, .3)), [(0, 11.9), (10.6, 12.2)])
+
+    def test_cut_to_the_step(self, rebar):
+        # 11.95 m fits, cut to 11.9 m
+        self.check(self.get_bars(rebar, 0, 12.25, (.3, .3)), [(0, 11.9), (10.55, 12.25)])
+
+    def test_long_enough_overlap_stays(self, rebar):
+        self.check(self.get_bars(rebar, 0, 12.2, (.3, .3), 3), [(0, 11.9), (9.2, 12.2)])
+
+    def test_three_bars_are_moved(self, rebar):
+        # the middle bar keeps its 12 m, with a longer overlap with the first one
+        self.check(self.get_bars(rebar, 0, 22.9, (.3, .3)), [(0, 12), (10.6, 22.6), (21.3, 22.9)])
+
+    def test_bent_at_the_start(self, rebar):
+        self.check(self.get_bars(rebar, 0, 22.9, (.3, 0)), [(0, 1.6), (.3, 12.3), (10.9, 22.9)])
+        self.check(self.get_bars(rebar, 0, 12.2, (.3, 0)), [(0, 1.6), (.3, 12.2)])
+
+    def test_no_change(self, rebar):
+        # the 12 m bar ends where the bend starts, or the piece has no bend
+        self.check(self.get_bars(rebar, 0, 12.3, (.3, .3)), [(0, 12), (10.7, 12.3)])
+        self.check(self.get_bars(rebar, 0, 12.2, (0, 0)), [(0, 12), (10.7, 12.2)])
+
+    @pytest.mark.parametrize('bend', [(0, 0), (.3, 0), (0, .3), (.3, .3)])
+    def test_every_length(self, rebar, bend):
+        for i in range(1201, 4600, 3):
+            length = i/100
+            bars = [bar for bar in self.get_bars(rebar, 0, length, bend)]
+            periods = [bar.practical for bar in bars]
+            assert periods[0].start == pytest.approx(0) and periods[-1].end == pytest.approx(length)
+            assert all(period.get_length() <= 12 + 1e-9 for period in periods)
+            for bar in bars:
+                assert bar.practical.start + bar.bend.start >= bend[0] - 2e-3
+                assert bar.practical.end - bar.bend.end <= length - bend[1] + 2e-3
+            for previous, following in zip(periods, periods[1:]):
+                assert previous.end - following.start >= 1.3 - 2e-3
+
 class TestRefresh():
     def test_refresh(self, short_piece):
         piece = short_piece

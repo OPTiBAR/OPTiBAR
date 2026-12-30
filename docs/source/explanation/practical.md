@@ -58,8 +58,14 @@ pieces, and its **net length**, the length of steel it uses, is $L + (n-1)\,o$.
 All the pieces are 12 m long except one, the **shortest piece**, with a length of $L + (n-1)\,o - (n-1) \times 12$.
 The shortest piece is at the bent end of the bar, or at the end side when the bar is not bent (`Piece.get_subpieces`).
 
-Rounding and the reduction of length types change only the length of the shortest piece; the 12 m pieces stay as they are.
+Rounding and the reduction of length types change only the length of the shortest piece; the 12 m pieces keep their length.
 When the shortest piece is made longer, its overlap with the next piece gets longer than $o$.
+
+The piece next to the shortest one has no bend at that side, so it must end before the bend of the shortest piece; otherwise it would pass the side of the strip.
+The shortest piece is therefore at least as long as $o$ plus its bend.
+If the bar has an unbent end with enough room, or is made of three pieces or more, the 12 m piece is moved back and stays 12 m long.
+Otherwise, as in a bar made of two pieces and bent at both ends, it is cut at the side cover, with its length rounded down to 10 cm.
+Such a length is not counted in the limits on the number of length types.
 
 Reducing the number of length types
 -----------------------------------
@@ -266,7 +272,7 @@ The pieces of each stack are placed from the longest to the shortest; each piece
     2. Longer: add it to the unbent end, up to the side of the strip and the end of the base piece. If the base piece is bent at that end and the piece reaches it, bend the piece there too.
 3. Piece bent at both ends:
     1. Shorter: take it off the end side.
-    2. Longer: leave it as it is; this should not happen.
+    2. Longer: leave it as it is; if it is made of several pieces, their overlap gets longer.
 
 When a piece is bent here, the end of its required length moves to the bent end.
 The cases with a bend at the end are the mirror images of those with a bend at the start: `_place_piece` solves the start, and the end is mirrored onto it.
@@ -275,5 +281,5 @@ The cases with a bend at the end are the mirror images of those with a bend at t
 ```{warning}
 In case 1.2.2.3, a piece is bent only to keep the number of length types down.
 This is an exception and should be checked on the drawing.
-In case 3.2, the original design asks for a warning, but the code keeps the length silently.
+In case 3.2, the original design asks for a warning for a bar of one piece, but the code keeps the length silently.
 ```

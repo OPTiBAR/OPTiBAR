@@ -279,9 +279,10 @@ class Mesh():
         It is rounded up to the length step. If it doesn't fit then, it is rounded up to the smaller steps,
         from large to small. Only if none of them fits it is rounded down, to the smallest step: the piece
         is then shorter than required, by as little as possible.
+        In a piece made of several bars, it is long enough to keep the bar next to it out of its bend.
         """
         tolerance = 1e-6 # of the floating point lengths
-        length = piece.get_shortest_piece_length("required")
+        length = piece.get_min_shortest_piece_length()
         upper_bound = piece.length_upper_bound + tolerance
         steps = [self.length_step] + [step for step in sorted(LENGTH_STEPS, reverse=True) if step < self.length_step]
         for step in steps:

@@ -111,5 +111,6 @@ def test_calculation(path, code, output_schema):
         raise
     out = json.loads(json.dumps(output))
     assert 'data' in out, out.get('errors')
+    assert len({piece['length'] for piece in out['data']['pieces']['additional']}) <= CONFIG['type_number']['total']
     errors = [f'{list(error.path)}: {error.message}' for error in Draft7Validator(output_schema).iter_errors(out)]
     assert errors == []

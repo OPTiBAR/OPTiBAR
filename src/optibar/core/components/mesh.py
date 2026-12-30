@@ -7,6 +7,7 @@ from .rebar import Rebar
 from optibar.core.optimization.required import DominationType, RequiredOptimization
 from .period import Period
 from .utilities import round_down, round_up
+import copy
 import math
 from typing import Union, Iterator
 from optibar.core.setting import LENGTH_STEP, LENGTH_STEPS, STANDARD_LENGTH, MIN_REBAR_GAP
@@ -653,6 +654,17 @@ class Mesh():
                 self._refresh()
             else:
                 break
+
+    def _copy(self, container: Container) -> Container:
+        # the diagram and the rebar don't change any more, so the copies share them
+        return copy.deepcopy(container, {id(shared): shared for shared in (self.diagram, self.additional_rebar)})
+
+    def copy_container(self) -> Container:
+        return self._copy(self.container)
+
+    def set_container(self, container: Container) -> None:
+        """sets a copy, so the given container can be used again"""
+        self.container = self._copy(container)
 
     def refresh(self) -> None:
         self._refresh()

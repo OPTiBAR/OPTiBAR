@@ -29,6 +29,7 @@ The lengths of the additional rebars are found with the following algorithm (`Me
 8. Merge the pieces that meet by their practical lengths. If any piece was merged, go to step 3.
 9. Reduce the number of length types of the whole foundation ({prf:ref}`total-algorithm`) and of every stack ([integer program](#stack-program)).
 10. Set the practical periods again from the reduced lengths and merge the pieces that meet. If any piece was merged, go to step 3 for all the strips and repeat step 9.
+11. Count the different lengths of the bars as they are cut. If there are more than **Total**, repeat from step 9 with the pieces of step 8 and one length type less (see [Limit on the cut lengths](#cut-lengths)).
 ```
 
 (rounding)=
@@ -65,7 +66,7 @@ The piece next to the shortest one has no bend at that side, so it must end befo
 The shortest piece is therefore at least as long as $o$ plus its bend.
 If the bar has an unbent end with enough room, or is made of three pieces or more, the 12 m piece is moved back and stays 12 m long.
 Otherwise, as in a bar made of two pieces and bent at both ends, it is cut at the side cover, with its length rounded down to 10 cm.
-Such a length is not counted in the limits on the number of length types.
+Such a length counts as one of the lengths of the foundation, see [Limit on the cut lengths](#cut-lengths).
 
 Reducing the number of length types
 -----------------------------------
@@ -210,6 +211,14 @@ $$
 4. If $len(P, n) = \infty$: stop with the error that $P$ is not feasible, and give the smallest $p$ with $len(p, n) < \infty$.
 5. Follow $ref$ from row $P$ of the last column to get the chosen lengths.
 ```
+
+(cut-lengths)=
+#### Limit on the cut lengths
+
+A bar that doesn't fit in the strip with its chosen length is cut when it is placed, which can add lengths to the $P$ chosen ones.
+The bars are therefore counted as they are cut, and if they have more different lengths than **Total**, the reduction starts again with $P-1$ lengths, and so on.
+If that becomes infeasible, larger numbers are tried too, as the bars don't always use all the chosen lengths.
+If no number keeps the bars within the limit, the calculation stops with the smallest number of lengths found.
 
 The smallest feasible number is shown in the report and saved as `min_feasible_num`, see [Outputs](../reference/outputs.md).
 

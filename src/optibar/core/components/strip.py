@@ -2,7 +2,7 @@ from __future__ import annotations
 from typing import Iterator, List
 from .period import Period
 from .mesh import Mesh, Section
-from .collections import Stack
+from .collections import Container, Stack
 from .diagram import Diagram
 from .rebar import Rebar, RebarType
 from .piece import Piece
@@ -125,6 +125,14 @@ class Strip():
             "top": self._top_mesh.get_stacks(),
             "bottom": self._bottom_mesh.get_stacks(),
         }
+
+    def copy_containers(self) -> tuple[Container, Container]:
+        """copies of the additional pieces of the top and the bottom, to start again from"""
+        return self._top_mesh.copy_container(), self._bottom_mesh.copy_container()
+
+    def set_containers(self, containers: tuple[Container, Container]) -> None:
+        self._top_mesh.set_container(containers[0])
+        self._bottom_mesh.set_container(containers[1])
 
     def refresh(self):
         self._top_mesh.refresh()

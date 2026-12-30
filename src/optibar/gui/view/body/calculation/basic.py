@@ -5,6 +5,7 @@ from optibar.gui.view.utils.common import IntCombo, IntEntry, ScrollFrame
 from optibar.gui.view.utils.styles import PAGE_PADDING
 from optibar.gui.view.utils.spacing import px
 from optibar.core.codes import CODES, DEFAULT_CODE, get_code
+from optibar.core.setting import LENGTH_STEP, LENGTH_STEPS
 from typing import Dict, Optional, Sequence, Tuple
 
 FIELD_SPACE = 20 # px between a label and its field
@@ -18,7 +19,7 @@ class Group(ttk.LabelFrame):
     """a group of settings, one per row: a label, its field, and its unit. The label and unit columns are
     as wide in every group, so the fields line up across the groups of a page."""
     # which one is the widest depends on the font
-    LONG_LABELS = ('Design code', 'Side cover', 'Min. length', 'Max. types')
+    LONG_LABELS = ('Design code', 'Side cover', 'Length step', 'Min. length', 'Max. types')
     LONGEST_UNIT = 'mm'
 
     def __init__(self, parent, title: str = ''):
@@ -128,15 +129,22 @@ class DesignCode(Group):
         self.var.set(get_code(name).title)
 
 
-class Cover(Group):
+class Lengths(Group):
+    """the side cover and the step of the rebar lengths"""
     def __init__(self, parent):
         super().__init__(parent)
-        self.entry = IntEntry(self, 20)
-        self.entry.set_value('5')
-        self.add_row('Side cover', self.entry, 'cm', 'side-cover')
+        self.cover_entry = IntEntry(self, 20)
+        self.cover_entry.set_value('5')
+        self.add_row('Side cover', self.cover_entry, 'cm', 'side-cover')
+        self.step_combo = IntCombo(self, [round(step * 100) for step in LENGTH_STEPS])
+        self.step_combo.set_value(round(LENGTH_STEP * 100))
+        self.add_row('Length step', self.step_combo, 'cm', 'length-step')
 
-    def get_value(self) -> float:
-        return self.entry.get_value()/100
+    def get_side_cover(self) -> float:
+        return self.cover_entry.get_value()/100
+
+    def get_length_step(self) -> float:
+        return self.step_combo.get_value()/100
 
 
 class Setting(ttk.Frame):
@@ -151,7 +159,7 @@ class Setting(ttk.Frame):
         left, top, right, bottom = PAGE_PADDING
         page.configure(padding=px(left, top, max(0, right - ScrollFrame.BAR_SPACE), bottom))
         self.code = DesignCode(page)
-        self.cover = Cover(page)
+        self.lengths = Lengths(page)
         self.typical = Typical(page)
         self.additional = Additional(page)
         self.shear = Shear(page)
@@ -160,7 +168,7 @@ class Setting(ttk.Frame):
         # geometry: two columns, to fit the settings pane. The line sets the whole foundation apart from the
         # rebars; the groups of rebars are equals, so only space separates them
         self._place_title(0, 'General', space=4)
-        self._place_row(1, self.code, self.cover)
+        self._place_row(1, self.code, self.lengths)
         ttk.Separator(page, orient=tk.HORIZONTAL).grid(row=2, column=0, columnspan=2, sticky='we', pady=px(*LINE_SPACE))
         self._place_title(3, 'Rebars', space=10) # more, as the titles of the groups follow
         self._place_row(4, self.typical, self.additional)
@@ -198,7 +206,8 @@ class Setting(ttk.Frame):
                 'additional': self.additional.min_length_var.get(),
                 'shear': self.shear.min_length_var.get(),
             },
-            'side_cover': self.cover.get_value(),
+            'side_cover': self.lengths.get_side_cover(),
+            'length_step': self.lengths.get_length_step(),
             'typical_arrangement': self.typical.get_arrangement(),
             'code': self.code.get_value(),
             # total and stack depend on the type of request, see CalcType

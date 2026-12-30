@@ -2,6 +2,7 @@
 from typing import Dict, List, Optional, Sequence, Tuple
 from optibar.core.optimization.cut import optimality_text, pattern_text
 from optibar.core.codes import DEFAULT_CODE, code_of_output, get_code
+from optibar.core.setting import LENGTH_STEP
 
 # each line is (tag, text), one line of text per item; the tags are styled by LogWindow:
 #   INFO, SUCCESS, WARNING, ERROR   plain messages
@@ -192,6 +193,7 @@ def settings_report(config: Dict) -> Report:
     rows = [
         ['Design code', get_code(config.get('code', DEFAULT_CODE)).title],
         ['Side cover (cm)', centimeters(config['side_cover'])],
+        ['Length step (cm)', centimeters(config.get('length_step', LENGTH_STEP))],
         ['Typical, Diameter (mm)', str(diameter['typical'])],
         ['Typical, Interval (cm)', centimeters(config['typical_arrangement']['value'])],
         ['Additional, Diameter (mm)', str(diameter['additional'])],

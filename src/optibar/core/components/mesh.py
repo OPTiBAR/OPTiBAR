@@ -9,7 +9,7 @@ from .period import Period
 from .utilities import round_down, round_up
 import math
 from typing import Union, Iterator
-from optibar.core.setting import ROUND_UNIT, STANDARD_LENGTH, MIN_REBAR_GAP
+from optibar.core.setting import LENGTH_STEP, LENGTH_STEPS, STANDARD_LENGTH, MIN_REBAR_GAP
 from optibar.core.codes import DesignCode, get_code
 import warnings
 import numpy as np
@@ -27,10 +27,14 @@ class Mesh():
         self.section = section
         self.typical_rebar_num = None
         self.side_cover = None
+        self.length_step = LENGTH_STEP
         self.code: DesignCode = get_code()
 
     def set_side_cover(self, side_cover: float) -> None:
         self.side_cover = side_cover
+
+    def set_length_step(self, length_step: float) -> None:
+        self.length_step = length_step
 
     def set_code(self, code: DesignCode) -> None:
         self.code = code
@@ -147,7 +151,6 @@ class Mesh():
         period = self._get_bounds()
         period.start -= self.typical_rebar.get_bend_length()
         period.end += self.typical_rebar.get_bend_length()
-        # period.end = period.start + round_down(period.end - period.start, ROUND_UNIT)
         piece = Piece(self.typical_rebar, period)
         piece.bend.start = self.typical_rebar.get_bend_length()
         piece.bend.end = self.typical_rebar.get_bend_length()
@@ -271,16 +274,22 @@ class Mesh():
             piece.refresh()
 
     def _round_piece(self, piece: Piece):
-        """the length of the smallest subpiece of each piece should be rounded to 5cm
-        first try to round up if not possible try to round down.
-        set the shortest_piece_length property of the piece.
+        """rounds the length of the smallest subpiece of the piece, and sets its shortest_piece_length.
+
+        It is rounded up to the length step. If it doesn't fit then, it is rounded up to the smaller steps,
+        from large to small. Only if none of them fits it is rounded down, to the smallest step: the piece
+        is then shorter than required, by as little as possible.
         """
+        tolerance = 1e-6 # of the floating point lengths
         length = piece.get_shortest_piece_length("required")
-        revised_length = None
-        if round_up(length, ROUND_UNIT) <= piece.length_upper_bound:
-            revised_length = round_up(length, ROUND_UNIT)
+        upper_bound = piece.length_upper_bound + tolerance
+        steps = [self.length_step] + [step for step in sorted(LENGTH_STEPS, reverse=True) if step < self.length_step]
+        for step in steps:
+            revised_length = round_up(length - tolerance, step)
+            if revised_length <= upper_bound:
+                break
         else:
-            revised_length = round_down(length, ROUND_UNIT)
+            revised_length = round_down(min(length + tolerance, upper_bound), steps[-1])
         piece.shortest_piece_length = revised_length
 
     def _round(self):
@@ -470,6 +479,36 @@ class Mesh():
         if takes_base_length:
             piece.shortest_piece_length = base_piece.shortest_piece_length
         piece.practical = frame(practical)
+        if not takes_base_length:
+            self._round_cut_piece(piece)
+
+    def _round_cut_piece(self, piece: Piece) -> None:
+        """rounds a piece down to the smallest length step if it was cut off when it was placed.
+
+        The reduction of the length types can give a piece a length that doesn't fit in the strip. It then
+        ends at the sides of the strip, with whatever length is left. The rest is taken off the unbent ends.
+        Pieces made of several bars keep their length, as their overlap takes up the difference.
+        """
+        tolerance = 1e-3 # the shortest piece length is found from lengths rounded to 1 mm
+        practical, required, theoretical = piece.practical, piece.required, piece.theoretical
+        length = practical.get_length()
+        if length > STANDARD_LENGTH + tolerance or length > piece.shortest_piece_length - tolerance:
+            return
+        if piece.bend.start > 0 and piece.bend.end > 0:
+            return
+        rest = length - round_down(length + tolerance, min(LENGTH_STEPS))
+        if rest < tolerance:
+            return
+        if piece.bend.start > 0:
+            start, end = practical.start, practical.end - rest
+        elif piece.bend.end > 0:
+            start, end = practical.start + rest, practical.end
+        else:
+            start, end = practical.start + rest/2, practical.end - rest/2
+        piece.practical = Period(start, end)
+        for period in (required, theoretical):
+            period.start = max(period.start, start)
+            period.end = min(period.end, end)
 
     def get_stacks(self) -> list[Stack]:
         """returns list if stacks based on their practical period

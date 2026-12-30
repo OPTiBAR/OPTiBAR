@@ -97,6 +97,7 @@ def prepare(saved: Dict) -> Tables:
 SETTING_NAMES = {
     'code': ('Design code', None),
     'side_cover': ('Side cover', 'm'),
+    'length_step': ('Length step', 'm'),
     'diameter.typical': ('Typical, Diameter', 'mm'),
     'typical_arrangement.value': ('Typical, Interval', 'm'),
     'diameter.additional': ('Additional, Diameter', 'mm'),

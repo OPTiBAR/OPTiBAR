@@ -146,10 +146,11 @@ class TestPrepare():
         """every setting of the app has a name, not the key of the config"""
         ranges = {'total': {'from': 10, 'to': 20}, 'stack': {'from': 2, 'to': 4}, 'shear': 4}
         for type_number in (CONFIG['type_number'], ranges):
-            config = dict(CONFIG, code='IS456', type_number=type_number)
+            config = dict(CONFIG, code='IS456', length_step=0.2, type_number=type_number)
             rows = {row[0]: row[1:] for row in prepare(saved_result('calculation', config, output))['Settings'].rows}
             assert not [name for name in rows if '_' in name or '.' in name.replace('Min. ', '').replace('Max. ', '')]
             assert rows['Design code'] == ['IS 456:2000', None]
+            assert rows['Length step'] == [0.2, 'm']
             assert rows['Shear, Max. types'] == [4, None]
         assert rows['Length types of the additional rebars, Total, To'] == [20, None]
 

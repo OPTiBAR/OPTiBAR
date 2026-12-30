@@ -156,6 +156,24 @@ def test_stale_results(loaded_app):
     assert not app.results.stale_label.winfo_ismapped()
 
 
+def test_length_step(loaded_app):
+    """the step chosen in the window reaches the engine, the saved settings and the summary"""
+    app = loaded_app
+    step = app.settings.setting.basic.lengths.step_combo
+    assert step.get_value() == 10
+    step.set_value(20)
+    run_calculation(app)
+    path = app.tmp_path.joinpath('result.json')
+    app.press(app.results.files, '<<save-button-pressed>>', path)
+    saved = json.loads(path.read_text(encoding='utf-8'))
+    assert saved['config']['length_step'] == 0.2
+    lengths = [piece['length'] for piece in saved['result']['data']['pieces']['additional']]
+    assert lengths and all(length / 0.2 == pytest.approx(round(length / 0.2)) for length in lengths)
+    summary = app.tmp_path.joinpath('result_summary.txt').read_text(encoding='utf-8')
+    assert any(line.split()[-1] == '20' for line in summary.splitlines() if 'Length step (cm)' in line)
+    assert app.errors() == []
+
+
 def test_save_calculation_results(loaded_app):
     app = loaded_app
     run_calculation(app)

@@ -37,12 +37,11 @@ Upper bound and rounding
 
 Each piece has an **upper bound** on its length: the 12 m stock length for a bar longer than 12 m, and otherwise the length of the strip less the side covers plus the bends of the piece, or 12 m if that is shorter.
 
-The length of a piece is rounded up to 10 cm.
-If the rounded length passes the upper bound, it is rounded down to 10 cm instead.
-
-```{warning}
-The comment in the code (`Mesh._round_piece`) and the original design both say 5 cm, but the code rounds to 10 cm (`ROUND_UNIT = 0.1` in `setting.py`).
-```
+The length of a piece is rounded up to a multiple of the **Length step**, 10 cm by default (see [Settings](../reference/settings.md)).
+If the rounded length passes the upper bound, the smaller steps (20 and 10 cm) are tried, from large to small, and the length is rounded up to the first one that fits.
+Only if none of them fits, the length is rounded down to 10 cm, the smallest step.
+So the lengths of some pieces that span the whole foundation are not multiples of the length step.
+The stirrups are not rounded to this step.
 
 (bars-longer-than-12-m)=
 Bars longer than 12 m
@@ -235,6 +234,7 @@ If there is no solution with $PSUB$ types, $PSUB$ is increased by one until ther
 
 ```{warning}
 The integer program doesn't use the upper bounds of the pieces (see [Rounding](#rounding)), so a piece can get a length longer than its upper bound.
+Such a piece is cut off at the sides of the strip when it is placed, and its length is then rounded down to 10 cm.
 ```
 
 Setting the practical periods

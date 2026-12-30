@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-30 02:44+0100\n"
+"POT-Creation-Date: 2026-12-30 02:48+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: fa\n"
@@ -399,53 +399,57 @@ msgid "Limit on the cut lengths"
 msgstr "محدودیت طول‌های بریده‌شده"
 
 #: ../../source/explanation/practical.md:218
-msgid "A bar that doesn't fit in the strip with its chosen length is cut when it is placed, which can add lengths to the $P$ chosen ones. The bars are therefore counted as they are cut, and if they have more different lengths than **Total**, the reduction starts again with $P-1$ lengths, and so on. If that becomes infeasible, larger numbers are tried too, as the bars don't always use all the chosen lengths. If no number keeps the bars within the limit, the calculation stops with the smallest number of lengths found."
-msgstr "میلگردی که با طول انتخاب‌شده در نوار جا نمی‌شود، هنگام قرارگیری بریده می‌شود و این می‌تواند طول‌هایی به $P$ طول انتخاب‌شده اضافه کند. بنابراین میلگردها به همان صورتی که بریده می‌شوند شمرده می‌شوند و اگر تعداد طول‌های متفاوت آن‌ها بیش از **Total** باشد، کاهش از نو با $P-1$ طول انجام می‌شود و به همین ترتیب ادامه می‌یابد. اگر این کار نشدنی شود، تعدادهای بزرگ‌تر هم امتحان می‌شوند، چون میلگردها همیشه از همهٔ طول‌های انتخاب‌شده استفاده نمی‌کنند. اگر با هیچ تعدادی میلگردها در محدوده نمانند، محاسبه با اعلام کمترین تعداد طول یافت‌شده متوقف می‌شود."
+msgid "The length of a 12 m piece that is cut in a bar bent at both ends (see [Bars longer than 12 m](#bars-longer-than-12-m)) is known before the lengths are chosen. It is always one of the $P$ chosen lengths, so other bars can use it too."
+msgstr "طول قطعهٔ 12 متری که در میلگردی با خم در هر دو سر بریده می‌شود ([میلگردهای بلندتر از 12 متر](#bars-longer-than-12-m) را ببینید) پیش از انتخاب طول‌ها معلوم است. این طول همیشه یکی از $P$ طول انتخاب‌شده است، پس میلگردهای دیگر هم می‌توانند از آن استفاده کنند."
 
-#: ../../source/explanation/practical.md:223
+#: ../../source/explanation/practical.md:221
+msgid "Other bars that don't fit in the strip with their chosen length are only cut when they are placed, which can add lengths to the chosen ones. The bars are therefore counted as they are cut, and if they have more different lengths than **Total**, the reduction starts again with $P-1$ lengths, and so on. If that becomes infeasible, larger numbers are tried too, as the bars don't always use all the chosen lengths. If no number keeps the bars within the limit, the calculation stops with the smallest number of lengths found."
+msgstr "میلگردهای دیگری که با طول انتخاب‌شده در نوار جا نمی‌شوند، تنها هنگام قرارگیری بریده می‌شوند و این می‌تواند طول‌هایی به طول‌های انتخاب‌شده اضافه کند. بنابراین میلگردها به همان صورتی که بریده می‌شوند شمرده می‌شوند و اگر تعداد طول‌های متفاوت آن‌ها بیش از **Total** باشد، کاهش از نو با $P-1$ طول انجام می‌شود و به همین ترتیب ادامه می‌یابد. اگر این کار نشدنی شود، تعدادهای بزرگ‌تر هم امتحان می‌شوند، چون میلگردها همیشه از همهٔ طول‌های انتخاب‌شده استفاده نمی‌کنند. اگر با هیچ تعدادی میلگردها در محدوده نمانند، محاسبه با اعلام کمترین تعداد طول یافت‌شده متوقف می‌شود."
+
+#: ../../source/explanation/practical.md:226
 msgid "The smallest feasible number is shown in the report and saved as `min_feasible_num`, see [Outputs](../reference/outputs.md)."
 msgstr "کوچک‌ترین عدد شدنی در گزارش نشان داده می‌شود و با نام `min_feasible_num` ذخیره می‌شود؛ [خروجی‌ها](../reference/outputs.md) را ببینید."
 
-#: ../../source/explanation/practical.md:226
+#: ../../source/explanation/practical.md:229
 msgid "Choosing the lengths of a stack"
 msgstr "انتخاب طول‌های یک دسته"
 
-#: ../../source/explanation/practical.md:228
+#: ../../source/explanation/practical.md:231
 msgid "This subproblem is solved for each stack on its own: out of the $P$ lengths of the foundation, $PSUB$ (**Stack**) are chosen. It is an integer program (`StackAlgorithm` in `stack.py`), solved with the HiGHS solver through Pyomo. In it, a length type of a stack is a pair of a length and a number of pieces: a 4 m bar and a 16 m bar made of a 12 m piece and a 4 m piece count as different types."
 msgstr "این زیرمسئله برای هر دسته جداگانه حل می‌شود: از میان $P$ طول فونداسیون، $PSUB$ طول (**Stack**) انتخاب می‌شود. این یک برنامهٔ عدد صحیح است (`StackAlgorithm` در `stack.py`) که با حل‌کنندهٔ HiGHS از طریق Pyomo حل می‌شود. در آن، یک نوع طول از یک دسته، جفتی از یک طول و یک تعداد قطعه است: میلگردی 4 متری و میلگردی 16 متری که از یک قطعهٔ 12 متری و یک قطعهٔ 4 متری ساخته شده است، دو نوع متفاوت به شمار می‌آیند."
 
-#: ../../source/explanation/practical.md:232
+#: ../../source/explanation/practical.md:235
 msgid "With the pieces $i$ of the stack, their shortest-piece lengths $LS_i$ and numbers of pieces $m_i$, and the lengths of the foundation $LO_j$:"
 msgstr "با قطعه‌های $i$ از دسته، طول کوتاه‌ترین قطعهٔ آن‌ها $LS_i$ و تعداد قطعه‌هایشان $m_i$، و طول‌های فونداسیون $LO_j$:"
 
-#: ../../source/explanation/practical.md:234
+#: ../../source/explanation/practical.md:237
 #, python-brace-format
 msgid "$x_{ij} \\in \\{0,1\\}$: piece $i$ gets length $LO_j$;"
 msgstr "$x_{ij} \\in \\{0,1\\}$: قطعهٔ $i$ طول $LO_j$ را می‌گیرد؛"
 
-#: ../../source/explanation/practical.md:235
+#: ../../source/explanation/practical.md:238
 #, python-brace-format
 msgid "$z_{mj} \\in \\{0,1\\}$: some piece made of $m$ pieces gets length $LO_j$;"
 msgstr "$z_{mj} \\in \\{0,1\\}$: قطعه‌ای که از $m$ قطعه ساخته شده است طول $LO_j$ را می‌گیرد؛"
 
-#: ../../source/explanation/practical.md:247
+#: ../../source/explanation/practical.md:250
 #, python-format
 msgid "The solver stops within 10% of the optimum. If there is no solution with $PSUB$ types, $PSUB$ is increased by one until there is; the stacks that needed more types than allowed are listed in the report as a warning (`excess_stack`)."
 msgstr "حل‌کننده در فاصلهٔ 10 درصد از مقدار بهینه متوقف می‌شود. اگر جوابی با $PSUB$ نوع وجود نداشته باشد، $PSUB$ یکی‌یکی افزایش می‌یابد تا جوابی پیدا شود؛ دسته‌هایی که به انواع بیشتری از حد مجاز نیاز داشتند در گزارش به‌صورت هشدار فهرست می‌شوند (`excess_stack`)."
 
-#: ../../source/explanation/practical.md:251
+#: ../../source/explanation/practical.md:254
 msgid "The integer program doesn't use the upper bounds of the pieces (see [Rounding](#rounding)), so a piece can get a length longer than its upper bound. Such a piece is cut off at the sides of the strip when it is placed, and its length is then rounded down to 10 cm."
 msgstr "برنامهٔ عدد صحیح کران‌های بالای قطعه‌ها را به کار نمی‌برد ([گرد کردن](#rounding) را ببینید)، پس یک قطعه می‌تواند طولی بلندتر از کران بالای خود بگیرد. چنین قطعه‌ای هنگام قرارگیری در لبه‌های نوار بریده می‌شود و سپس طول آن به پایین تا 10 سانتی‌متر گرد می‌شود."
 
-#: ../../source/explanation/practical.md:255
+#: ../../source/explanation/practical.md:258
 msgid "Setting the practical periods"
 msgstr "تعیین بازه‌های اجرایی"
 
-#: ../../source/explanation/practical.md:258
+#: ../../source/explanation/practical.md:261
 msgid "The rounded or reduced length tells how long a piece must be, but not where it starts and ends. The pieces of each stack are placed from the longest to the shortest; each piece is placed against the piece below it, its **base piece**, so the ends of the stack line up where possible (`Mesh._set_piece_practical`)."
 msgstr "طول گردشده یا کاهش‌یافته می‌گوید یک قطعه چقدر باید بلند باشد، اما نمی‌گوید از کجا شروع و به کجا ختم می‌شود. قطعه‌های هر دسته از بلندترین به کوتاه‌ترین قرار داده می‌شوند؛ هر قطعه در برابر قطعهٔ زیر خود، یعنی **قطعهٔ پایه**، قرار می‌گیرد تا انتهاهای دسته تا جای ممکن هم‌تراز شوند (`Mesh._set_piece_practical`)."
 
-#: ../../source/explanation/practical.md:291
+#: ../../source/explanation/practical.md:294
 msgid "In case 1.2.2.3, a piece is bent only to keep the number of length types down. This is an exception and should be checked on the drawing. In case 3.2, the original design asks for a warning for a bar of one piece, but the code keeps the length silently."
 msgstr "در حالت 1.2.2.3، قطعه فقط برای پایین نگه داشتن تعداد انواع طول خم می‌شود. این یک استثناست و باید روی نقشه بررسی شود. در حالت 3.2، طراحی اولیه برای میلگرد یک‌قطعه‌ای هشداری می‌خواهد، اما کد طول را بی‌صدا نگه می‌دارد."
 

@@ -215,7 +215,10 @@ $$
 (cut-lengths)=
 #### Limit on the cut lengths
 
-A bar that doesn't fit in the strip with its chosen length is cut when it is placed, which can add lengths to the $P$ chosen ones.
+The length of a 12 m piece that is cut in a bar bent at both ends (see [Bars longer than 12 m](#bars-longer-than-12-m)) is known before the lengths are chosen.
+It is always one of the $P$ chosen lengths, so other bars can use it too.
+
+Other bars that don't fit in the strip with their chosen length are only cut when they are placed, which can add lengths to the chosen ones.
 The bars are therefore counted as they are cut, and if they have more different lengths than **Total**, the reduction starts again with $P-1$ lengths, and so on.
 If that becomes infeasible, larger numbers are tried too, as the bars don't always use all the chosen lengths.
 If no number keeps the bars within the limit, the calculation stops with the smallest number of lengths found.

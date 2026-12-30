@@ -113,7 +113,9 @@ class Foundation():
             return stack_dict
         while True:
             is_unified = False
-            stack_excess_list = PracticalOptimization(get_pieces(), get_stacks(), total_num_of_types, stack_num_of_types).run()
+            fixed_lengths = {piece.get_cut_bar_length() for piece in get_pieces()} - {None}
+            stack_excess_list = PracticalOptimization(
+                get_pieces(), get_stacks(), total_num_of_types, stack_num_of_types, fixed_lengths).run()
             for strip in self._strips:
                 if strip.adjust_reduced_type_lengths():
                     is_unified = True

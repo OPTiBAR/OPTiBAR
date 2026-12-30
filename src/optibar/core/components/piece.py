@@ -109,6 +109,15 @@ class Piece():
                 bend = self.required.get_length() - next_length
         return max(length, self.rebar.get_overlap_length() + bend)
 
+    def get_cut_bar_length(self) -> float | None:
+        """returns the length of the bar next to the shortest piece if it is cut (see `_fit_next_bar`) and
+        the reduction of the length types can't change that, as the piece is bent at both ends; else None.
+        """
+        if self.bend.start == 0 or self.bend.end == 0 or self.get_num_of_pieces("practical") != 2:
+            return None
+        length = round(self.get_subpieces()[0].practical.get_length(), 3) # the shortest piece is at the end
+        return length if length < STANDARD_LENGTH else None
+
     def _fit_next_bar(self, pieces: list[Piece], shortest_piece_length: float) -> None:
         """keeps the bar next to the shortest piece out of the bend of the shortest piece.
 

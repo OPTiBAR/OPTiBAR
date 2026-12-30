@@ -238,4 +238,21 @@ class TestTotalAlgorithm():
         with pytest.raises(NotEnoughTypes, match="total") as excinfo:
             ta.get_selected_lengths(3)
         assert 4 == excinfo.value.min_feasible_type_num
-        
+
+
+class TestFixedLengths():
+    def test_always_selected(self, pieces_no_bound):
+        # the pieces are 1, 1, 2, 2, 2, 4, 4 and 6 m long
+        for number_of_types in range(2, 7):
+            for length in (3, 4, 11.9):
+                selected = TotalAlgorithm(pieces_no_bound, [length]).get_selected_lengths(number_of_types)
+                assert length in selected and len(selected) <= number_of_types
+
+    def test_other_pieces_use_it(self, pieces_no_bound):
+        # the longest piece gets 11.9 m instead of 12 m
+        assert sorted(TotalAlgorithm(pieces_no_bound, [11.9]).get_selected_lengths(2)) == [11.9, 12]
+
+    def test_too_many(self, pieces_no_bound):
+        with pytest.raises(NotEnoughTypes) as error:
+            TotalAlgorithm(pieces_no_bound, [3, 11.9]).get_selected_lengths(2)
+        assert error.value.min_feasible_type_num == 3

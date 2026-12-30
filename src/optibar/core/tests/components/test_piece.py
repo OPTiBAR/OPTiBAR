@@ -248,6 +248,19 @@ class TestNextBar():
             for previous, following in zip(periods, periods[1:]):
                 assert previous.end - following.start >= 1.3 - 2e-3
 
+    @pytest.mark.parametrize('length, bend, expected', [
+        (12.2, (.3, .3), 11.9),
+        (12.3, (.3, .3), None), # 12 m fits
+        (22.9, (.3, .3), None), # three bars: moved, not cut
+        (11, (.3, .3), None), (12.2, (.3, 0), None), (12.2, (0, .3), None), (12.2, (0, 0), None),
+    ])
+    def test_cut_bar_length(self, rebar, length, bend, expected):
+        piece = Piece(rebar, Period(0, length))
+        piece.required = Period(0, length)
+        piece.practical = Period(0, length)
+        piece.bend = Bend(*bend)
+        assert piece.get_cut_bar_length() == expected
+
 class TestRefresh():
     def test_refresh(self, short_piece):
         piece = short_piece

@@ -489,6 +489,41 @@ class TestSetPiecePractical():
         assert piece.practical == Period(0.05, 8.95)
             
 
+class TestBarNextToBend():
+    """the shortest piece is long enough to keep the 12 m bar next to it out of its bend (0.3 m, with 1.3 m of overlap)"""
+    @pytest.fixture
+    def mesh(self, mesh):
+        mesh._get_bounds = lambda: Period(.05, 14.1)
+        return mesh
+
+    @pytest.mark.parametrize('start, end, bend, expected', [
+        # there is room at the unbent end: the 12 m bar is moved back
+        (2.2, 14.4, Bend(0, .3), [(2.1, 14.1), (12.8, 14.4)]),
+        (-.25, 11.95, Bend(.3, 0), [(-.25, 1.35), (.05, 12.05)]),
+    ])
+    def test_room_to_move(self, mesh, piece_factory, start, end, bend, expected):
+        piece = piece_factory(start, end, None)
+        piece.bend = bend
+        mesh._set_piece_upper_bound(piece)
+        mesh._round_piece(piece)
+        assert piece.shortest_piece_length == pytest.approx(1.6)
+        mesh._set_piece_practical(piece)
+        assert [(bar.practical.start, bar.practical.end) for bar in piece.get_subpieces()] == [pytest.approx(period) for period in expected]
+
+    def test_no_room(self, mesh, piece_factory):
+        # bent at both ends, as in strip CSA1 of model_21
+        mesh._get_bounds = lambda: Period(.05, 11.6)
+        piece = piece_factory(-.25, 11.9, None)
+        piece.bend = Bend(.3, .3)
+        mesh._set_piece_upper_bound(piece)
+        mesh._round_piece(piece)
+        mesh._set_piece_practical(piece)
+        bars = [bar.practical for bar in piece.get_subpieces()]
+        assert [bar.get_length() for bar in bars] == pytest.approx([11.8, 1.7])
+        assert bars[0].end == pytest.approx(11.55)
+        assert bars[0].end - bars[1].start == pytest.approx(1.35)
+
+
 class TestCutPiece():
     """a piece that got a length that doesn't fit in the strip"""
     @pytest.fixture

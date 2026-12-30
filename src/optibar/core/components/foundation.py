@@ -93,7 +93,15 @@ class Foundation():
             shear_zones.append(strip.get_shear_zones())
         return shear_zones
 
-    def _set_length_type_num(self, total_num_of_types, stack_num_of_types):
+    def _reduce_length_types(self, total_num_of_types: int, stack_num_of_types: int) -> List[Dict]:
+        """reduces the length types of the foundation and of the stacks, and places the pieces.
+
+        Returns:
+            List[Dict]: the stacks that needed more types than the given number
+
+        Raises:
+            NotEnoughTypes: if the total number of types is not feasible
+        """
         def get_pieces():
             for strip in self._strips:
                 for piece in strip.get_additional_pieces():
@@ -105,29 +113,68 @@ class Foundation():
             return stack_dict
         while True:
             is_unified = False
-            eo = PracticalOptimization(get_pieces(), get_stacks(), total_num_of_types, stack_num_of_types)
-            try:
-                stack_excess_list = eo.run()
-                if len(stack_excess_list) > 0:
-                    self.warnings['excess_stack'] = stack_excess_list
-                # if len(excess_stack_type_dict.keys()) > 0:
-                #     self.warnings = "Number of length types of some stacks had to be more than the given number: \n" + \
-                #         '\n'.join([f"{strip_name}: {' '.join(map(str, excess_stack_type_dict[strip_name]))}"for strip_name in excess_stack_type_dict])
-            except NotEnoughTypes as e:
-                self.errors['total_type_num'] = {
-                    'num': total_num_of_types,
-                    'min_feasible_num': e.min_feasible_type_num
-                }
-                break
-
+            fixed_lengths = {piece.get_cut_bar_length() for piece in get_pieces()} - {None}
+            stack_excess_list = PracticalOptimization(
+                get_pieces(), get_stacks(), total_num_of_types, stack_num_of_types, fixed_lengths).run()
             for strip in self._strips:
                 if strip.adjust_reduced_type_lengths():
                     is_unified = True
-            if is_unified:
-                for strip in self._strips:
-                    strip.refresh()
-            else:
-                break
+            if not is_unified:
+                return stack_excess_list
+            for strip in self._strips:
+                strip.refresh()
+
+    def get_length_type_num(self) -> int:
+        """the number of different lengths of the additional bars, as they are cut"""
+        return len({
+            round(subpiece.practical.get_length(), 2)
+            for strip in self._strips for piece in strip.get_additional_pieces() for subpiece in piece.get_subpieces()
+        })
+
+    def _set_length_type_num(self, total_num_of_types: int, stack_num_of_types: int) -> None:
+        """reduces the length types until the bars have at most total_num_of_types different lengths.
+
+        A bar that doesn't fit in the strip with its chosen length is cut when it is placed, which can add
+        lengths to the chosen ones. The reduction is then repeated from the start with one type less.
+        If that is not feasible, more types are tried: the bars don't always use all the chosen lengths.
+        """
+        containers = [strip.copy_containers() for strip in self._strips]
+        min_feasible_num = float('inf')
+
+        def reduce(num_of_types: int) -> bool:
+            """returns whether the bars have at most the given number of lengths"""
+            nonlocal min_feasible_num
+            for strip, strip_containers in zip(self._strips, containers):
+                strip.set_containers(strip_containers)
+            stack_excess_list = self._reduce_length_types(num_of_types, stack_num_of_types)
+            length_type_num = self.get_length_type_num()
+            min_feasible_num = min(min_feasible_num, length_type_num)
+            if length_type_num > total_num_of_types:
+                return False
+            if len(stack_excess_list) > 0:
+                self.warnings['excess_stack'] = stack_excess_list
+            return True
+
+        num_of_types = total_num_of_types
+        try:
+            while num_of_types > 0:
+                if reduce(num_of_types):
+                    return
+                num_of_types -= 1
+            num_of_types = total_num_of_types + 1
+        except NotEnoughTypes as e:
+            num_of_types = max(e.min_feasible_type_num, total_num_of_types + 1)
+        while num_of_types <= min_feasible_num:
+            try:
+                if reduce(num_of_types):
+                    return
+                num_of_types += 1
+            except NotEnoughTypes as e: # merged pieces can need more types than before
+                num_of_types = max(e.min_feasible_type_num, num_of_types + 1)
+        self.errors['total_type_num'] = {
+            'num': total_num_of_types,
+            'min_feasible_num': min_feasible_num
+        }
 
     def get_additional_subpieces(self) -> Iterator[Piece]:
         strips = []

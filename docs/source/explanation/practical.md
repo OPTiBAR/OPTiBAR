@@ -29,6 +29,7 @@ The lengths of the additional rebars are found with the following algorithm (`Me
 8. Merge the pieces that meet by their practical lengths. If any piece was merged, go to step 3.
 9. Reduce the number of length types of the whole foundation ({prf:ref}`total-algorithm`) and of every stack ([integer program](#stack-program)).
 10. Set the practical periods again from the reduced lengths and merge the pieces that meet. If any piece was merged, go to step 3 for all the strips and repeat step 9.
+11. Count the different lengths of the bars as they are cut. If there are more than **Total**, repeat from step 9 with the pieces of step 8 and one length type less (see [Limit on the cut lengths](#cut-lengths)).
 ```
 
 (rounding)=
@@ -58,8 +59,14 @@ pieces, and its **net length**, the length of steel it uses, is $L + (n-1)\,o$.
 All the pieces are 12 m long except one, the **shortest piece**, with a length of $L + (n-1)\,o - (n-1) \times 12$.
 The shortest piece is at the bent end of the bar, or at the end side when the bar is not bent (`Piece.get_subpieces`).
 
-Rounding and the reduction of length types change only the length of the shortest piece; the 12 m pieces stay as they are.
+Rounding and the reduction of length types change only the length of the shortest piece; the 12 m pieces keep their length.
 When the shortest piece is made longer, its overlap with the next piece gets longer than $o$.
+
+The piece next to the shortest one has no bend at that side, so it must end before the bend of the shortest piece; otherwise it would pass the side of the strip.
+The shortest piece is therefore at least as long as $o$ plus its bend.
+If the bar has an unbent end with enough room, or is made of three pieces or more, the 12 m piece is moved back and stays 12 m long.
+Otherwise, as in a bar made of two pieces and bent at both ends, it is cut at the side cover, with its length rounded down to 10 cm.
+Such a length counts as one of the lengths of the foundation, see [Limit on the cut lengths](#cut-lengths).
 
 Reducing the number of length types
 -----------------------------------
@@ -205,6 +212,17 @@ $$
 5. Follow $ref$ from row $P$ of the last column to get the chosen lengths.
 ```
 
+(cut-lengths)=
+#### Limit on the cut lengths
+
+The length of a 12 m piece that is cut in a bar bent at both ends (see [Bars longer than 12 m](#bars-longer-than-12-m)) is known before the lengths are chosen.
+It is always one of the $P$ chosen lengths, so other bars can use it too.
+
+Other bars that don't fit in the strip with their chosen length are only cut when they are placed, which can add lengths to the chosen ones.
+The bars are therefore counted as they are cut, and if they have more different lengths than **Total**, the reduction starts again with $P-1$ lengths, and so on.
+If that becomes infeasible, larger numbers are tried too, as the bars don't always use all the chosen lengths.
+If no number keeps the bars within the limit, the calculation stops with the smallest number of lengths found.
+
 The smallest feasible number is shown in the report and saved as `min_feasible_num`, see [Outputs](../reference/outputs.md).
 
 (stack-program)=
@@ -266,7 +284,7 @@ The pieces of each stack are placed from the longest to the shortest; each piece
     2. Longer: add it to the unbent end, up to the side of the strip and the end of the base piece. If the base piece is bent at that end and the piece reaches it, bend the piece there too.
 3. Piece bent at both ends:
     1. Shorter: take it off the end side.
-    2. Longer: leave it as it is; this should not happen.
+    2. Longer: leave it as it is; if it is made of several pieces, their overlap gets longer.
 
 When a piece is bent here, the end of its required length moves to the bent end.
 The cases with a bend at the end are the mirror images of those with a bend at the start: `_place_piece` solves the start, and the end is mirrored onto it.
@@ -275,5 +293,5 @@ The cases with a bend at the end are the mirror images of those with a bend at t
 ```{warning}
 In case 1.2.2.3, a piece is bent only to keep the number of length types down.
 This is an exception and should be checked on the drawing.
-In case 3.2, the original design asks for a warning, but the code keeps the length silently.
+In case 3.2, the original design asks for a warning for a bar of one piece, but the code keeps the length silently.
 ```

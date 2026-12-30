@@ -7,6 +7,7 @@ from .rebar import Rebar
 from optibar.core.optimization.required import DominationType, RequiredOptimization
 from .period import Period
 from .utilities import round_down, round_up
+import copy
 import math
 from typing import Union, Iterator
 from optibar.core.setting import LENGTH_STEP, LENGTH_STEPS, STANDARD_LENGTH, MIN_REBAR_GAP
@@ -279,9 +280,10 @@ class Mesh():
         It is rounded up to the length step. If it doesn't fit then, it is rounded up to the smaller steps,
         from large to small. Only if none of them fits it is rounded down, to the smallest step: the piece
         is then shorter than required, by as little as possible.
+        In a piece made of several bars, it is long enough to keep the bar next to it out of its bend.
         """
         tolerance = 1e-6 # of the floating point lengths
-        length = piece.get_shortest_piece_length("required")
+        length = piece.get_min_shortest_piece_length()
         upper_bound = piece.length_upper_bound + tolerance
         steps = [self.length_step] + [step for step in sorted(LENGTH_STEPS, reverse=True) if step < self.length_step]
         for step in steps:
@@ -652,6 +654,17 @@ class Mesh():
                 self._refresh()
             else:
                 break
+
+    def _copy(self, container: Container) -> Container:
+        # the diagram and the rebar don't change any more, so the copies share them
+        return copy.deepcopy(container, {id(shared): shared for shared in (self.diagram, self.additional_rebar)})
+
+    def copy_container(self) -> Container:
+        return self._copy(self.container)
+
+    def set_container(self, container: Container) -> None:
+        """sets a copy, so the given container can be used again"""
+        self.container = self._copy(container)
 
     def refresh(self) -> None:
         self._refresh()

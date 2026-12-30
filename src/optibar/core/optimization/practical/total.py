@@ -5,9 +5,17 @@ from optibar.core.components.piece import Piece
 STANDARD_LENGTH = 12
 
 class TotalAlgorithm():
-    def __init__(self, pieces: List[Piece]):
+    def __init__(self, pieces: List[Piece], fixed_lengths: List[float] = ()):
+        """
+        Args:
+            pieces (List[Piece]): the pieces whose lengths are reduced
+            fixed_lengths (List[float]): lengths that are always selected, as some bars have them anyway
+        """
         self._container = None
-        input_dict = self._get_inputs(self._get_bunch_dict(pieces))
+        bunch_dict = self._get_bunch_dict(pieces)
+        for length in fixed_lengths:
+            bunch_dict.setdefault(length, Bunch(length)).fix()
+        input_dict = self._get_inputs(bunch_dict)
         self._lengths = input_dict["lengths"]
         self._run(**input_dict)
 
@@ -121,9 +129,15 @@ class Bunch():
         self._length = length
         self._pieces = []
         self._count = 0
+        self._is_fixed = False
     def add_piece(self, piece:Piece) -> NoReturn:
         self._pieces.append(piece)
         self._count += 1
+    def fix(self) -> NoReturn:
+        """makes the length selected: a bar of this length that can't be longer is added"""
+        if not self._is_fixed:
+            self._is_fixed = True
+            self._count += 1
     def get_length(self) -> float:
         return self._length
     def get_pieces(self) -> List[Piece]:
@@ -131,6 +145,8 @@ class Bunch():
     def get_count(self) -> int:
         return self._count
     def get_upper_bound(self) -> float:
+        if self._is_fixed:
+            return self._length
         return min(map(lambda piece: getattr(piece, "length_upper_bound"), self._pieces))
     def __str__(self) -> str:
         return (f"Bunch: [length: {self._length}, count: {self._count}]")

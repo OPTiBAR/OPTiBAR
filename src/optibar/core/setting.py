@@ -3,7 +3,8 @@
 
 MIN_COLUMN_DIM = .1
 
-ROUND_UNIT = .1
+LENGTH_STEP = .1 # m, the default step the piece lengths are rounded to
+LENGTH_STEPS = (.1, .2, 1) # m, the steps to choose from; the smaller ones are tried where the chosen one does not fit
 SIDE_COVER = .08
 STANDARD_LENGTH = 12
 MIN_REBAR_GAP = .025

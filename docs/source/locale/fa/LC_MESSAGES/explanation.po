@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-25 15:08+0100\n"
+"POT-Creation-Date: 2026-12-30 02:02+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: fa\n"
@@ -298,136 +298,132 @@ msgid "Each piece has an **upper bound** on its length: the 12 m stock length fo
 msgstr "هر قطعه یک **کران بالا** برای طولش دارد: طول 12 متری شاخه برای میلگرد بلندتر از 12 متر، و در غیر این صورت طول نوار منهای پوشش جانبی دو طرف به‌علاوهٔ خم‌های قطعه، یا 12 متر اگر کوتاه‌تر باشد."
 
 #: ../../source/explanation/practical.md:40
-msgid "The length of a piece is rounded up to 10 cm. If the rounded length passes the upper bound, it is rounded down to 10 cm instead."
-msgstr "طول یک قطعه به بالا تا 10 سانتی‌متر گرد می‌شود. اگر طول گردشده از کران بالا بگذرد، به‌جای آن به پایین تا 10 سانتی‌متر گرد می‌شود."
+msgid "The length of a piece is rounded up to a multiple of the **Length step**, 10 cm by default (see [Settings](../reference/settings.md)). If the rounded length passes the upper bound, the smaller steps (20 and 10 cm) are tried, from large to small, and the length is rounded up to the first one that fits. Only if none of them fits, the length is rounded down to 10 cm, the smallest step. So the lengths of some pieces that span the whole foundation are not multiples of the length step. The stirrups are not rounded to this step."
+msgstr "طول یک قطعه به بالا تا مضربی از **Length step** گرد می‌شود که پیش‌فرض آن 10 سانتی‌متر است ([تنظیمات](../reference/settings.md) را ببینید). اگر طول گردشده از کران بالا بگذرد، گام‌های کوچک‌تر (20 و 10 سانتی‌متر) به ترتیب از بزرگ به کوچک امتحان می‌شوند و طول به بالا تا نخستین گامی که جا می‌شود گرد می‌شود. تنها اگر هیچ‌کدام جا نشود، طول به پایین تا 10 سانتی‌متر، کوچک‌ترین گام، گرد می‌شود. بنابراین طول برخی از قطعه‌هایی که سراسر فونداسیون را می‌پوشانند مضربی از گام طول نیست. خاموت‌ها با این گام گرد نمی‌شوند."
 
-#: ../../source/explanation/practical.md:44
-msgid "The comment in the code (`Mesh._round_piece`) and the original design both say 5 cm, but the code rounds to 10 cm (`ROUND_UNIT = 0.1` in `setting.py`)."
-msgstr "توضیح داخل کد (`Mesh._round_piece`) و طراحی اولیه هر دو 5 سانتی‌متر را می‌گویند، اما کد تا 10 سانتی‌متر گرد می‌کند (`ROUND_UNIT = 0.1` در `setting.py`)."
-
-#: ../../source/explanation/practical.md:48
+#: ../../source/explanation/practical.md:47
 msgid "Bars longer than 12 m"
 msgstr "میلگردهای بلندتر از 12 متر"
 
-#: ../../source/explanation/practical.md:51
+#: ../../source/explanation/practical.md:50
 msgid "Bars come in 12 m stock lengths, so a bar longer than 12 m is made of several pieces, which overlap by the overlap length $o$ of the bar, see [Special lengths](../reference/detailing-rules.md#special-lengths). A bar of length $L > 12$ m needs"
 msgstr "میلگردها در شاخه‌های 12 متری عرضه می‌شوند، پس میلگردی بلندتر از 12 متر از چند قطعه ساخته می‌شود که به اندازهٔ طول وصلهٔ $o$ میلگرد روی هم می‌افتند؛ [طول‌های ویژه](../reference/detailing-rules.md#special-lengths) را ببینید. میلگردی به طول $L > 12$ متر به این تعداد"
 
-#: ../../source/explanation/practical.md:58
+#: ../../source/explanation/practical.md:57
 msgid "pieces, and its **net length**, the length of steel it uses, is $L + (n-1)\\,o$. All the pieces are 12 m long except one, the **shortest piece**, with a length of $L + (n-1)\\,o - (n-1) \\times 12$. The shortest piece is at the bent end of the bar, or at the end side when the bar is not bent (`Piece.get_subpieces`)."
 msgstr "قطعه نیاز دارد، و **طول خالص** آن، یعنی طول فولادی که مصرف می‌کند، $L + (n-1)\\,o$ است. همهٔ قطعه‌ها 12 متر طول دارند جز یکی، **کوتاه‌ترین قطعه**، با طول $L + (n-1)\\,o - (n-1) \\times 12$. کوتاه‌ترین قطعه در انتهای خم‌شدهٔ میلگرد است، یا اگر میلگرد خم نشده باشد در سمت انتهایی آن (`Piece.get_subpieces`)."
 
-#: ../../source/explanation/practical.md:62
+#: ../../source/explanation/practical.md:61
 msgid "Rounding and the reduction of length types change only the length of the shortest piece; the 12 m pieces stay as they are. When the shortest piece is made longer, its overlap with the next piece gets longer than $o$."
 msgstr "گرد کردن و کاهش انواع طول فقط طول کوتاه‌ترین قطعه را تغییر می‌دهند؛ قطعه‌های 12 متری همان‌طور که هستند می‌مانند. وقتی کوتاه‌ترین قطعه بلندتر شود، هم‌پوشانی آن با قطعهٔ بعدی بیش از $o$ می‌شود."
 
-#: ../../source/explanation/practical.md:65
+#: ../../source/explanation/practical.md:64
 msgid "Reducing the number of length types"
 msgstr "کاهش تعداد انواع طول"
 
-#: ../../source/explanation/practical.md:68
+#: ../../source/explanation/practical.md:67
 #: ../../source/explanation/required.md:39
 msgid "Problem definition"
 msgstr "تعریف مسئله"
 
-#: ../../source/explanation/practical.md:70
+#: ../../source/explanation/practical.md:69
 msgid "Pieces with lengths $L_1, \\ldots, L_n$ are needed, $N_1, \\ldots, N_n$ of each, written as $L = [L_1, \\ldots, L_n]$ and $N = [N_1, \\ldots, N_n]$, with $L_i < L_j$ for $i < j$ and $N_i \\neq 0$. We want fewer lengths, and the only change allowed is to supply a longer piece instead of a needed one. The task is to limit the lengths to $p < n$ with the least total length of the pieces."
 msgstr "قطعه‌هایی با طول‌های $L_1, \\ldots, L_n$ لازم‌اند، از هر کدام $N_1, \\ldots, N_n$ عدد، که به‌صورت $L = [L_1, \\ldots, L_n]$ و $N = [N_1, \\ldots, N_n]$ نوشته می‌شوند، با $L_i < L_j$ برای $i < j$ و $N_i \\neq 0$. طول‌های کمتری می‌خواهیم و تنها تغییر مجاز، دادن قطعه‌ای بلندتر به‌جای قطعهٔ لازم است. هدف محدود کردن طول‌ها به $p < n$ با کمترین طول کل قطعه‌هاست."
 
-#: ../../source/explanation/practical.md:74
+#: ../../source/explanation/practical.md:73
 msgid "Greedy algorithm"
 msgstr "الگوریتم حریصانه"
 
-#: ../../source/explanation/practical.md:76
+#: ../../source/explanation/practical.md:75
 msgid "A simple approach removes one length at each step: the length whose pieces are cheapest to lengthen to the next longer length."
 msgstr "یک روش ساده در هر گام یک طول را حذف می‌کند: طولی که بلند کردن قطعه‌هایش تا طول بلندتر بعدی کمترین هزینه را دارد."
 
-#: ../../source/explanation/practical.md:92
+#: ../../source/explanation/practical.md:91
 msgid "The greedy algorithm doesn't always find the best solution. For $L = [1,2,3,4]$ and $N = [5,4,7,1]$, limited to two lengths, it removes length 2 in the first step and length 1 in the second, which gives $N = [0,0,16,1]$ and a total length of 52. Keeping lengths 2 and 4 instead gives $N = [0,9,0,8]$ and a total length of 50."
 msgstr "الگوریتم حریصانه همیشه بهترین جواب را پیدا نمی‌کند. برای $L = [1,2,3,4]$ و $N = [5,4,7,1]$، با محدودیت دو طول، در گام اول طول 2 و در گام دوم طول 1 را حذف می‌کند که $N = [0,0,16,1]$ و طول کل 52 را به دست می‌دهد. نگه داشتن طول‌های 2 و 4 به‌جای آن $N = [0,9,0,8]$ و طول کل 50 را به دست می‌دهد."
 
-#: ../../source/explanation/practical.md:96
+#: ../../source/explanation/practical.md:95
 msgid "Two subproblems"
 msgstr "دو زیرمسئله"
 
-#: ../../source/explanation/practical.md:98
+#: ../../source/explanation/practical.md:97
 msgid "The problem is split into two subproblems: first, $P$ lengths are chosen for the whole foundation (**Total**), with dynamic programming in $O(n^3)$; then, for every stack, $PSUB$ of these $P$ lengths are chosen (**Stack**), with an integer program."
 msgstr "مسئله به دو زیرمسئله تقسیم می‌شود: ابتدا $P$ طول برای کل فونداسیون (**Total**) با برنامه‌ریزی پویا در $O(n^3)$ انتخاب می‌شود؛ سپس برای هر دسته، $PSUB$ طول از این $P$ طول (**Stack**) با یک برنامهٔ عدد صحیح انتخاب می‌شود."
 
-#: ../../source/explanation/practical.md:100
+#: ../../source/explanation/practical.md:99
 msgid "Choosing the lengths of the foundation"
 msgstr "انتخاب طول‌های فونداسیون"
 
-#: ../../source/explanation/practical.md:102
+#: ../../source/explanation/practical.md:101
 msgid "The best way to choose $p$ lengths out of $1, \\ldots, q$ is built from the best ways to choose $p-1$ lengths out of $1, \\ldots, q-1$, $1, \\ldots, q-2$, …, $1, \\ldots, p-1$. $len(p,q)$ is the least increase of the total length when $p$ lengths are chosen out of $1, \\ldots, q$:"
 msgstr "بهترین روش انتخاب $p$ طول از میان $1, \\ldots, q$ از بهترین روش‌های انتخاب $p-1$ طول از میان $1, \\ldots, q-1$، $1, \\ldots, q-2$، …، $1, \\ldots, p-1$ ساخته می‌شود. $len(p,q)$ کمترین افزایش طول کل است وقتی $p$ طول از میان $1, \\ldots, q$ انتخاب شود:"
 
-#: ../../source/explanation/practical.md:114
+#: ../../source/explanation/practical.md:113
 #, python-brace-format
 msgid "If the minimum is reached at $\\hat{i}$, the best way to choose $p$ lengths out of $1, \\ldots, q$ is to choose $q$, and $p-1$ lengths out of $1, \\ldots, \\hat{i}$; the lengths $\\hat{i}+1, \\ldots, q-1$ are not chosen. $ref(p,q)$ returns $\\hat{i}$:"
 msgstr "اگر کمینه در $\\hat{i}$ به دست آید، بهترین روش انتخاب $p$ طول از میان $1, \\ldots, q$ این است که $q$ انتخاب شود و $p-1$ طول از میان $1, \\ldots, \\hat{i}$؛ طول‌های $\\hat{i}+1, \\ldots, q-1$ انتخاب نمی‌شوند. $ref(p,q)$ مقدار $\\hat{i}$ را برمی‌گرداند:"
 
-#: ../../source/explanation/practical.md:126
+#: ../../source/explanation/practical.md:125
 msgid "As for the required lengths, the values are computed in a table, row by row from the top, and in every row from left to right. To choose $p$ of the $n$ lengths, read the cell in row $p$ of the last column, and follow $ref$ from there."
 msgstr "مانند طول‌های لازم، مقادیر در یک جدول محاسبه می‌شوند، ردیف به ردیف از بالا، و در هر ردیف از چپ به راست. برای انتخاب $p$ طول از $n$ طول، خانهٔ ردیف $p$ از ستون آخر را بخوانید و از آنجا $ref$ را دنبال کنید."
 
-#: ../../source/explanation/practical.md:129
+#: ../../source/explanation/practical.md:128
 msgid "**Example.** Let $L = [2,3,7,11,15]$ and $N = [1,5,3,10,4]$. Each cell holds the value of $len$ and of $ref$:"
 msgstr "**مثال.** فرض کنید $L = [2,3,7,11,15]$ و $N = [1,5,3,10,4]$. هر خانه مقدار $len$ و $ref$ را در خود دارد:"
 
-#: ../../source/explanation/practical.md:131
+#: ../../source/explanation/practical.md:130
 #: ../../source/explanation/required.md:153
 msgid "The table of the example"
 msgstr "جدول مثال"
 
-#: ../../source/explanation/practical.md:159
+#: ../../source/explanation/practical.md:158
 #, python-brace-format
 msgid "To choose 3 of the 5 lengths, read row 3 of the last column: the total length grows by 13, to $\\sum_{i} N_i L_i + 13$. The longest length is always chosen; the cell gives $ref = 4$, so length 4 is chosen next; row 2 of column 4 gives $ref = 2$, so length 2 is chosen. The chosen lengths are $[2,4,5]$, that is $[3, 11, 15]$."
 msgstr "برای انتخاب 3 طول از 5 طول، ردیف 3 از ستون آخر را بخوانید: طول کل 13 واحد افزایش می‌یابد و به $\\sum_{i} N_i L_i + 13$ می‌رسد. بلندترین طول همیشه انتخاب می‌شود؛ خانه $ref = 4$ را می‌دهد، پس طول 4 انتخاب بعدی است؛ ردیف 2 از ستون 4، $ref = 2$ را می‌دهد، پس طول 2 انتخاب می‌شود. طول‌های انتخاب‌شده $[2,4,5]$ هستند، یعنی $[3, 11, 15]$."
 
-#: ../../source/explanation/practical.md:163
+#: ../../source/explanation/practical.md:162
 msgid "Maximum length of a piece"
 msgstr "حداکثر طول یک قطعه"
 
-#: ../../source/explanation/practical.md:165
+#: ../../source/explanation/practical.md:164
 #, python-brace-format
 msgid "Each piece also has an upper bound on its length, $\\overline{L}_i$ (see [Rounding](#rounding)). Some solutions are now not possible; they get the value $\\infty$, and the two formulas become:"
 msgstr "هر قطعه همچنین یک کران بالا برای طولش دارد، $\\overline{L}_i$ ([گرد کردن](#rounding) را ببینید). برخی جواب‌ها اکنون ممکن نیستند؛ مقدار $\\infty$ می‌گیرند و دو رابطه چنین می‌شوند:"
 
-#: ../../source/explanation/practical.md:209
+#: ../../source/explanation/practical.md:208
 msgid "The smallest feasible number is shown in the report and saved as `min_feasible_num`, see [Outputs](../reference/outputs.md)."
 msgstr "کوچک‌ترین عدد شدنی در گزارش نشان داده می‌شود و با نام `min_feasible_num` ذخیره می‌شود؛ [خروجی‌ها](../reference/outputs.md) را ببینید."
 
-#: ../../source/explanation/practical.md:212
+#: ../../source/explanation/practical.md:211
 msgid "Choosing the lengths of a stack"
 msgstr "انتخاب طول‌های یک دسته"
 
-#: ../../source/explanation/practical.md:214
+#: ../../source/explanation/practical.md:213
 msgid "This subproblem is solved for each stack on its own: out of the $P$ lengths of the foundation, $PSUB$ (**Stack**) are chosen. It is an integer program (`StackAlgorithm` in `stack.py`), solved with the HiGHS solver through Pyomo. In it, a length type of a stack is a pair of a length and a number of pieces: a 4 m bar and a 16 m bar made of a 12 m piece and a 4 m piece count as different types."
 msgstr "این زیرمسئله برای هر دسته جداگانه حل می‌شود: از میان $P$ طول فونداسیون، $PSUB$ طول (**Stack**) انتخاب می‌شود. این یک برنامهٔ عدد صحیح است (`StackAlgorithm` در `stack.py`) که با حل‌کنندهٔ HiGHS از طریق Pyomo حل می‌شود. در آن، یک نوع طول از یک دسته، جفتی از یک طول و یک تعداد قطعه است: میلگردی 4 متری و میلگردی 16 متری که از یک قطعهٔ 12 متری و یک قطعهٔ 4 متری ساخته شده است، دو نوع متفاوت به شمار می‌آیند."
 
-#: ../../source/explanation/practical.md:218
+#: ../../source/explanation/practical.md:217
 msgid "With the pieces $i$ of the stack, their shortest-piece lengths $LS_i$ and numbers of pieces $m_i$, and the lengths of the foundation $LO_j$:"
 msgstr "با قطعه‌های $i$ از دسته، طول کوتاه‌ترین قطعهٔ آن‌ها $LS_i$ و تعداد قطعه‌هایشان $m_i$، و طول‌های فونداسیون $LO_j$:"
 
-#: ../../source/explanation/practical.md:220
+#: ../../source/explanation/practical.md:219
 #, python-brace-format
 msgid "$x_{ij} \\in \\{0,1\\}$: piece $i$ gets length $LO_j$;"
 msgstr "$x_{ij} \\in \\{0,1\\}$: قطعهٔ $i$ طول $LO_j$ را می‌گیرد؛"
 
-#: ../../source/explanation/practical.md:221
+#: ../../source/explanation/practical.md:220
 #, python-brace-format
 msgid "$z_{mj} \\in \\{0,1\\}$: some piece made of $m$ pieces gets length $LO_j$;"
 msgstr "$z_{mj} \\in \\{0,1\\}$: قطعه‌ای که از $m$ قطعه ساخته شده است طول $LO_j$ را می‌گیرد؛"
 
-#: ../../source/explanation/practical.md:233
+#: ../../source/explanation/practical.md:232
 #, python-format
 msgid "The solver stops within 10% of the optimum. If there is no solution with $PSUB$ types, $PSUB$ is increased by one until there is; the stacks that needed more types than allowed are listed in the report as a warning (`excess_stack`)."
 msgstr "حل‌کننده در فاصلهٔ 10 درصد از مقدار بهینه متوقف می‌شود. اگر جوابی با $PSUB$ نوع وجود نداشته باشد، $PSUB$ یکی‌یکی افزایش می‌یابد تا جوابی پیدا شود؛ دسته‌هایی که به انواع بیشتری از حد مجاز نیاز داشتند در گزارش به‌صورت هشدار فهرست می‌شوند (`excess_stack`)."
 
-#: ../../source/explanation/practical.md:237
-msgid "The integer program doesn't use the upper bounds of the pieces (see [Rounding](#rounding)), so a piece can get a length longer than its upper bound."
-msgstr "برنامهٔ عدد صحیح کران‌های بالای قطعه‌ها را به کار نمی‌برد ([گرد کردن](#rounding) را ببینید)، پس یک قطعه می‌تواند طولی بلندتر از کران بالای خود بگیرد."
+#: ../../source/explanation/practical.md:236
+msgid "The integer program doesn't use the upper bounds of the pieces (see [Rounding](#rounding)), so a piece can get a length longer than its upper bound. Such a piece is cut off at the sides of the strip when it is placed, and its length is then rounded down to 10 cm."
+msgstr "برنامهٔ عدد صحیح کران‌های بالای قطعه‌ها را به کار نمی‌برد ([گرد کردن](#rounding) را ببینید)، پس یک قطعه می‌تواند طولی بلندتر از کران بالای خود بگیرد. چنین قطعه‌ای هنگام قرارگیری در لبه‌های نوار بریده می‌شود و سپس طول آن به پایین تا 10 سانتی‌متر گرد می‌شود."
 
 #: ../../source/explanation/practical.md:240
 msgid "Setting the practical periods"

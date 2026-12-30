@@ -31,6 +31,10 @@ class Foundation():
         for strip in self._strips:
             strip.set_side_cover(side_cover)
 
+    def _set_length_step(self, length_step: float) -> None:
+        for strip in self._strips:
+            strip.set_length_step(length_step)
+
     def _set_typical_rebar(self, typical_rebar_type: RebarType, thermal_rebar_type: RebarType, typical_arrangement):
         general_method = {
             'method': typical_arrangement['method'],
@@ -260,6 +264,7 @@ class Foundation():
         for strip in self._strips:
             strip.set_code(config.code)
         self._set_side_cover(config.side_cover)
+        self._set_length_step(config.length_step)
         self._set_typical_rebar(config.typical_rebar_type, config.thermal_rebar_type, config.typical_arrangement)
         self._set_additional_rebar(config.additional_rebar_type, config.reinfordement_elimination)
         self._set_shear_rebar(config.shear_rebar_type, config.shear_elimination, config.shear_type_number)

@@ -1,6 +1,7 @@
 # configuration for each run of the algorithm
 from .rebar import RebarType
 from optibar.core.codes import DEFAULT_CODE, get_code
+from optibar.core.setting import LENGTH_STEP, LENGTH_STEPS
 class Config():
     """[summary]
     """
@@ -34,6 +35,10 @@ class Config():
             "exceptions": exceptions
         }
         self.side_cover = data_dict["side_cover"]
+        # the lengths of the pieces are multiples of this
+        self.length_step = data_dict.get("length_step", LENGTH_STEP)
+        if not min(LENGTH_STEPS) <= self.length_step <= max(LENGTH_STEPS):
+            raise ValueError(f"the length step has to be from {min(LENGTH_STEPS)} to {max(LENGTH_STEPS)} m, not {self.length_step}")
         # the detailing rules: "ACI318" (the default) or "IS456"
         self.code = get_code(data_dict.get("code", DEFAULT_CODE))
         if 'special_lengths' in data_dict:

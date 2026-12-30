@@ -80,6 +80,10 @@ class Strip():
         self._bottom_mesh.set_side_cover(side_cover)
         self._top_mesh.set_side_cover(side_cover)
 
+    def set_length_step(self, length_step: float) -> None:
+        self._bottom_mesh.set_length_step(length_step)
+        self._top_mesh.set_length_step(length_step)
+
     def set_code(self, code: DesignCode) -> None:
         self._bottom_mesh.set_code(code)
         self._top_mesh.set_code(code)

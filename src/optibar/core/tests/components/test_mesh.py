@@ -248,8 +248,28 @@ class TestRound():
         piece.required = Period(0,8.96)
         piece.length_upper_bound = 8.99
         mesh._round_piece(piece)
-        # 9.0 exceeds the bound, so it is rounded down to ROUND_UNIT (10 cm)
+        # 9.0 exceeds the bound, so it is rounded down to 10 cm
         assert piece.shortest_piece_length == 8.9
+
+    @pytest.mark.parametrize('step, length, upper_bound, expected', [
+        # rounded up to the step
+        (.1, 8.83, 9.2, 8.9), (.2, 8.83, 9.2, 9.0), (.25, 8.83, 9.2, 9.0), (1, 8.83, 9.2, 9.0),
+        # it doesn't fit: rounded up to the largest smaller step that does
+        (1, 8.33, 8.45, 8.4), (1, 8.21, 8.35, 8.3), (1, 8.83, 8.95, 8.9), (.2, 8.83, 8.95, 8.9), (1, 7.13, 7.95, 7.2),
+        # none fits: rounded down to the smallest step
+        (.1, 8.83, 8.84, 8.8), (.2, 8.83, 8.84, 8.8), (1, 8.88, 8.89, 8.8), (1, .85, .89, .8),
+        # longer than the bound: the bound is rounded down
+        (.1, 9.03, 8.99, 8.9), (1, 9.03, 8.99, 8.9),
+        # a multiple of the step stays as it is, also when it is the bound
+        (.1, 8.8, 8.8, 8.8), (.1, .3, .3, .3), (.2, 1.4, 1.4, 1.4), (1, 9, 9, 9),
+    ])
+    def test_length_step(self, mesh, rebar, step, length, upper_bound, expected):
+        piece = Piece(rebar, Period(.2, .5))
+        piece.required = Period(0, length)
+        piece.length_upper_bound = upper_bound
+        mesh.set_length_step(step)
+        mesh._round_piece(piece)
+        assert piece.shortest_piece_length == pytest.approx(expected)
 
 
 class TestUnifyPiece():
@@ -468,6 +488,53 @@ class TestSetPiecePractical():
         mesh._set_piece_practical(piece, base())
         assert piece.practical == Period(0.05, 8.95)
             
+
+class TestCutPiece():
+    """a piece that got a length that doesn't fit in the strip"""
+    @pytest.fixture
+    def mesh(self, mesh):
+        mesh._get_bounds = lambda: Period(0.05, 9.87) # 9.82 m, as in strip CSB2 of model_15
+        return mesh
+
+    @staticmethod
+    def check(piece, start, end):
+        assert (piece.practical.start, piece.practical.end) == pytest.approx((start, end))
+        assert piece.practical.start <= piece.required.start and piece.required.end <= piece.practical.end
+
+    def test_stack(self, mesh, piece_factory):
+        # the pieces get the length of the bent base piece, 10.5 m
+        base = piece_factory(-.3, 10.2, 10.5)
+        base.bend = Bend(.35, .35)
+        mesh._set_piece_practical(base)
+        self.check(base, -.3, 10.2)
+        for start, end in ((.06, 9.86), (.163, 9.726), (.433, 8.338)):
+            piece = piece_factory(start, end, 10.5)
+            mesh._set_piece_practical(piece, base)
+            self.check(piece, .06, 9.86) # 9.8 m, in the middle
+            assert piece.bend == Bend(0, 0)
+            base = piece
+
+    def test_required_longer(self, mesh, piece_factory):
+        piece = piece_factory(.05, 9.87, 10.5)
+        mesh._set_piece_practical(piece)
+        self.check(piece, .06, 9.86)
+
+    def test_bent_at_one_end(self, mesh, piece_factory):
+        # the bent end stays where it is
+        piece = piece_factory(-.3, 8, 10.5)
+        piece.bend = Bend(.35, 0)
+        mesh._set_piece_practical(piece)
+        self.check(piece, -.3, 9.8)
+        piece = piece_factory(2, 10.22, 10.5)
+        piece.bend = Bend(0, .35)
+        mesh._set_piece_practical(piece)
+        self.check(piece, .12, 10.22)
+
+    def test_fits(self, mesh, piece_factory):
+        piece = piece_factory(2, 6.2, 5.0)
+        mesh._set_piece_practical(piece)
+        self.check(piece, 1.6, 6.6)
+
 
 class TestTheoreticalToPractical():
     def test_theoretical_to_practical(self, mesh, rebar):

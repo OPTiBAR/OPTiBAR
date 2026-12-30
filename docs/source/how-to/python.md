@@ -21,6 +21,7 @@ config = {
     "diameter": {"typical": 18, "additional": 25, "thermal": 12, "shear": 14},  # mm
     "typical_arrangement": {"method": "INTERVAL", "value": 0.2},               # m
     "side_cover": 0.05,                                                          # m
+    "length_step": 0.1,                                                          # m; 0.1 when left out
     "elimination": {"additional": 0.2, "shear": 2.0},                           # m
     "type_number": {"total": 20, "stack": 2, "shear": 4},
     "code": "ACI318",  # or "IS456", "EC2"; ACI318 when left out

@@ -32,6 +32,7 @@ def test_config(config_with_exceptions):
     assert (config.total_type_number, config.stack_type_number, config.shear_type_number) == (20, 2, 4)
     assert (config.reinfordement_elimination, config.shear_elimination) == (0.2, 2.0)
     assert config.side_cover == 0.05
+    assert config.length_step == 0.1 # the default
     assert config.special_lengths is None
     assert config.typical_arrangement == {
         "method": "INTERVAL",
@@ -51,3 +52,14 @@ def test_config(config_with_exceptions):
 def test_no_exceptions(config_dict):
     config_dict = dict(config_dict, typical_arrangement={"method": "COUNT", "value": 10})
     assert Config(config_dict).typical_arrangement["exceptions"] == {}
+
+
+@pytest.mark.parametrize('step', [0.1, 0.2, 1])
+def test_length_step(config_dict, step):
+    assert Config(dict(config_dict, length_step=step)).length_step == step
+
+
+@pytest.mark.parametrize('step', [0, -0.1, 0.05, 1.1, 10, float('nan')])
+def test_length_step_out_of_range(config_dict, step):
+    with pytest.raises(ValueError, match='length step'):
+        Config(dict(config_dict, length_step=step))

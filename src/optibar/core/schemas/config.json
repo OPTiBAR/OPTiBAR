@@ -106,6 +106,12 @@
             "type": "number",
             "minimum": 0
         },
+        "length_step": {
+            "description": "the lengths of the longitudinal rebars are rounded up to multiples of this, in m. 0.1 when missing.",
+            "type": "number",
+            "minimum": 0.1,
+            "maximum": 1
+        },
         "code": {
             "description": "the design code whose detailing rules (Ld, laps, minimum steel, spacing) are applied. ACI318 when missing.",
             "type": "string",

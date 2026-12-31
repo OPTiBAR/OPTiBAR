@@ -106,6 +106,15 @@ DxfDrawing(output["data"]).save("foundation.dxf")
 
 There is no command line interface yet.
 
+## 💬 Community and support
+
+- **Questions and ideas**: write in the [discussions](https://github.com/OPTiBAR/OPTiBAR/discussions).
+- **Problems**: open an [issue](https://github.com/OPTiBAR/OPTiBAR/issues).
+- **New versions**: choose **Watch > Custom > Releases** at the top of this page.
+- **Your project**: show what you detailed with OPTiBAR in [Show and tell](https://github.com/OPTiBAR/OPTiBAR/discussions/categories/show-and-tell). It is public, so leave out what your customer doesn't want to share.
+
+Did OPTiBAR save you time? Give it a ⭐ and tell a colleague: that is how other engineers find it.
+
 ## 👥 Contributors
 
 - [**Sina Hajikazemi**](https://sinahkazemi.github.io)
@@ -113,14 +122,15 @@ There is no command line interface yet.
 
 ## 🤝 How to Contribute
 
-We welcome contributions! To get started:
+The most valuable contribution is what you learn by using OPTiBAR on real projects:
 
-1. **Select an issue** labeled **"easy to start"** from the [issues list](https://github.com/OPTiBAR/OPTiBAR/issues).
-2. **Fork** the repository and **clone** it to your machine.
-3. Create a new branch, make your changes, and **commit** them.
-4. **Push** your branch and open a **pull request**.
+- **Report bugs.** Open an [issue](https://github.com/OPTiBAR/OPTiBAR/issues/new) with the version of OPTiBAR, what you did, what you expected and what happened instead. A small model that shows the problem helps most, if you are allowed to share it.
+- **Suggest features.** Tell us in the [Ideas](https://github.com/OPTiBAR/OPTiBAR/discussions/categories/ideas) what you need and how it would help in your work.
+- **Share your solution, if you have one.** Describe it in the issue or the idea: the approach, a formula, a clause of the code or a sketch.
 
-Because OPTiBAR is also offered under a commercial license, we can only accept contributions whose authors agree that their changes may be distributed under both the AGPL-3.0 and the commercial license. We'll ask you to confirm this in your pull request.
+**We don't accept pull requests.** With AI tools, writing the code is no longer the hard part; knowing what is wrong or missing, and how it should work, is. So please describe the problem and your solution in words, and we will write the code. You are still free to change your own copy under the [license](#-license).
+
+## 🧪 Running the tests
 
 Run the tests as the CI does:
 

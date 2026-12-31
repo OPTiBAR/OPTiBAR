@@ -1,0 +1,7 @@
+{% extends "!page.html" %}
+
+{#- the title of the home page for the search engines (see conf.py). Only the title: the header on phones
+    keeps the short name -#}
+{% block htmltitle -%}
+{% if home_title %}<title>{{ home_title|striptags|e }}</title>{% else %}{{ super() }}{% endif %}
+{%- endblock %}

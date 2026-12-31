@@ -105,6 +105,8 @@ HOME_DESCRIPTIONS = {
     'en': 'OPTiBAR is free, open-source software that turns CSI SAFE design results of a concrete mat foundation '
           'into an optimized rebar detailing map, as DXF, PDF and Excel.',
 }
+# proves to Google Search Console that the site is ours: it checks again from time to time, so keep it
+GOOGLE_SITE_VERIFICATION = 'LkR7DCLwLsOEAiqRmvJxCeGeORDizwooXAMA3IwUL3w'
 DESCRIPTION_LENGTH = 160 # about what the search results show
 
 
@@ -137,6 +139,8 @@ def _add_page_metadata(app, pagename, templatename, context, doctree):
         context['home_title'] = HOME_TITLES.get(language, context['title'])
         description = HOME_DESCRIPTIONS.get(language, description)
     tags = []
+    if pagename == app.config.root_doc:
+        tags.append(f'<meta name="google-site-verification" content="{GOOGLE_SITE_VERIFICATION}">')
     if description:
         tags.append(f'<meta name="description" content="{escape(description)}">')
     page = _page_uri(app, pagename)

@@ -110,6 +110,7 @@ There is no command line interface yet.
 
 - **Questions and ideas**: write in the [discussions](https://github.com/OPTiBAR/OPTiBAR/discussions).
 - **Problems**: open an [issue](https://github.com/OPTiBAR/OPTiBAR/issues).
+- **What comes next**: see the [roadmap](https://github.com/OPTiBAR/OPTiBAR/issues/31).
 - **New versions**: choose **Watch > Custom > Releases** at the top of this page.
 - **Your project**: show what you detailed with OPTiBAR in [Show and tell](https://github.com/OPTiBAR/OPTiBAR/discussions/categories/show-and-tell). It is public, so leave out what your customer doesn't want to share.
 

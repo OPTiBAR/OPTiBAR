@@ -88,3 +88,18 @@ body[data-theme="dark"] .mermaid {
     font-weight: 600;
     color: var(--color-brand-primary);
 }
+
+/* the link to GitHub at the top of the page, the size and color of the light/dark button next to it */
+.github-link a {
+    display: flex;
+    color: var(--color-foreground-primary);
+}
+
+.github-link a:hover {
+    color: var(--color-brand-primary);
+}
+
+.github-link svg {
+    width: 1.25rem;
+    height: 1.25rem;
+}

@@ -57,6 +57,7 @@ html_theme_options = {
         "color-brand-content": "#f07a3a",
     },
 }
+html_context = {'github_url': 'https://github.com/OPTiBAR/OPTiBAR'} # for components/view-this-page.html
 html_sidebars = {
     "**": [
         "sidebar/brand.html",
@@ -133,7 +134,7 @@ def _add_page_metadata(app, pagename, templatename, context, doctree):
     language = app.config.language or 'en'
     description = _description(doctree)
     if pagename == app.config.root_doc:
-        context['docstitle'] = HOME_TITLES.get(language, context['title'])
+        context['home_title'] = HOME_TITLES.get(language, context['title'])
         description = HOME_DESCRIPTIONS.get(language, description)
     tags = []
     if description:

@@ -406,3 +406,16 @@ def test_report_scrollbar_settles(app):
     window.geometry('300x200')
     app.update(0.2)
     assert not any(child.winfo_ismapped() for child in log.winfo_children() if child.winfo_class() == 'TScrollbar')
+
+
+def test_help_menu_opens_the_pages(app):
+    help_menu = app.root.menu.help
+    for label, url in (
+        ('Documentation', 'https://optibar.github.io/OPTiBAR/'),
+        ('Questions and feedback…', 'https://github.com/OPTiBAR/OPTiBAR/discussions'),
+        ('Star OPTiBAR on GitHub', 'https://github.com/OPTiBAR/OPTiBAR'),
+    ):
+        help_menu.invoke(help_menu.index(label))
+        app.update()
+        assert app.dialogs.pop() == ('browser', url, '')
+    assert app.dialogs == []

@@ -12,6 +12,8 @@ class HelpMenu(tk.Menu):
     def __init__(self, parent, root):
         super().__init__(parent)
         self.add_command(label='Documentation', command=lambda: root.event_generate("<<open-doc>>"))
+        self.add_command(label='Questions and feedback…', command=lambda: root.event_generate("<<open-discussions>>"))
+        self.add_command(label='Star OPTiBAR on GitHub', command=lambda: root.event_generate("<<open-repo>>"))
         self.add_command(label='Check for updates…', command=lambda: root.event_generate("<<check-updates>>"))
         self.add_command(label='About', command=lambda: root.event_generate("<<about>>"))
 

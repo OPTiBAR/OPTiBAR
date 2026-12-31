@@ -55,6 +55,6 @@ The results stay readable; press **Calculate** to update them. The warning goes 
 | File | Reload | F5 |
 | File | Exit | |
 | View | Dark theme | |
-| Help | Documentation, Check for updates…, About | |
+| Help | Documentation, Questions and feedback…, Star OPTiBAR on GitHub, Check for updates…, About | |
 
 **Alt** and the first letter of a menu, for example **Alt+F**, open it. In an open menu or dropdown list, the arrow keys move, **Enter** chooses and **Esc** closes.

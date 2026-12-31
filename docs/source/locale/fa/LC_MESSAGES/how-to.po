@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-30 01:29+0100\n"
+"POT-Creation-Date: 2026-12-31 17:03+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: fa\n"
@@ -206,6 +206,54 @@ msgstr "برای بررسی فایل، آن را در OPTiBAR بارگذاری �
 #: ../../source/how-to/export-from-safe.md:22
 msgid "OPTiBAR is tested with files from SAFE 2016 (v16). SAFE v20 and later export different tables, see [SAFE input](../reference/safe-input.md#safe-versions)."
 msgstr "OPTiBAR با فایل‌های SAFE 2016 (v16) آزموده شده است. SAFE v20 و نسخه‌های بعدی جدول‌های متفاوتی خروجی می‌دهند؛ [ورودی SAFE](../reference/safe-input.md#safe-versions) را ببینید."
+
+#: ../../source/how-to/get-help.md:1
+msgid "Get help and give feedback"
+msgstr "دریافت کمک و ارسال بازخورد"
+
+#: ../../source/how-to/get-help.md:4
+msgid "OPTiBAR doesn't collect usage data, and your models stay on your computer: the app only asks GitHub at startup whether a newer version is out. So your messages are the only way we learn what works and what doesn't."
+msgstr "OPTiBAR دادهٔ استفاده جمع‌آوری نمی‌کند و مدل‌های شما روی رایانهٔ خودتان می‌ماند: برنامه فقط هنگام شروع از GitHub می‌پرسد که آیا نسخهٔ جدیدتری منتشر شده است. بنابراین تنها از راه پیام‌های شما می‌فهمیم چه چیزی خوب کار می‌کند و چه چیزی نه."
+
+#: ../../source/how-to/get-help.md:6
+msgid "**Ask a question** in the [Q&A](https://github.com/OPTiBAR/OPTiBAR/discussions/categories/q-a)."
+msgstr "**پرسیدن سؤال** در بخش [Q&A](https://github.com/OPTiBAR/OPTiBAR/discussions/categories/q-a)."
+
+#: ../../source/how-to/get-help.md:7
+msgid "**Suggest an improvement** in the [Ideas](https://github.com/OPTiBAR/OPTiBAR/discussions/categories/ideas)."
+msgstr "**پیشنهاد بهبود** در بخش [Ideas](https://github.com/OPTiBAR/OPTiBAR/discussions/categories/ideas)."
+
+#: ../../source/how-to/get-help.md:8
+msgid "**Report a problem** as an [issue](https://github.com/OPTiBAR/OPTiBAR/issues/new). Write the version of OPTiBAR (**Help > About**), what you did, and the message you saw."
+msgstr "**گزارش مشکل** به‌صورت یک [issue](https://github.com/OPTiBAR/OPTiBAR/issues/new). نسخهٔ OPTiBAR (**Help > About**)، کاری که انجام دادید و پیامی را که دیدید بنویسید."
+
+#: ../../source/how-to/get-help.md:9
+msgid "**Show your project** in [Show and tell](https://github.com/OPTiBAR/OPTiBAR/discussions/categories/show-and-tell)."
+msgstr "**معرفی پروژهٔ شما** در بخش [Show and tell](https://github.com/OPTiBAR/OPTiBAR/discussions/categories/show-and-tell)."
+
+#: ../../source/how-to/get-help.md:11
+msgid "You need a free GitHub account to write there. In the app, **Help > Questions and feedback…** opens the discussions."
+msgstr "برای نوشتن در آنجا به یک حساب رایگان GitHub نیاز دارید. در برنامه، **Help > Questions and feedback…** صفحهٔ گفتگوها را باز می‌کند."
+
+#: ../../source/how-to/get-help.md:14
+msgid "Everything you post there is public. Don't attach the model or the drawings of a customer without their permission."
+msgstr "هرچه آنجا منتشر کنید برای همه قابل مشاهده است. مدل یا نقشه‌های کارفرما را بدون اجازهٔ او پیوست نکنید."
+
+#: ../../source/how-to/get-help.md:17
+msgid "Hear about new versions"
+msgstr "باخبر شدن از نسخه‌های جدید"
+
+#: ../../source/how-to/get-help.md:19
+msgid "On the [GitHub page](https://github.com/OPTiBAR/OPTiBAR), choose **Watch > Custom > Releases**. GitHub then tells you about every new version."
+msgstr "در [صفحهٔ GitHub](https://github.com/OPTiBAR/OPTiBAR)، گزینهٔ **Watch > Custom > Releases** را انتخاب کنید. از آن پس GitHub هر نسخهٔ جدید را به شما خبر می‌دهد."
+
+#: ../../source/how-to/get-help.md:21
+msgid "Support OPTiBAR"
+msgstr "حمایت از OPTiBAR"
+
+#: ../../source/how-to/get-help.md:23
+msgid "If OPTiBAR saved you time, give it a star on [GitHub](https://github.com/OPTiBAR/OPTiBAR) and tell a colleague about it: that is how other engineers find it."
+msgstr "اگر OPTiBAR در وقت شما صرفه‌جویی کرد، در [GitHub](https://github.com/OPTiBAR/OPTiBAR) به آن ستاره بدهید و آن را به یک همکار معرفی کنید: مهندسان دیگر از همین راه با آن آشنا می‌شوند."
 
 #: ../../source/how-to/index.rst:2
 msgid "How-to guides"

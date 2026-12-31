@@ -4,8 +4,10 @@
 # https://www.sphinx-doc.org/en/master/usage/configuration.html
 
 import gettext
+from html import escape
 from pathlib import Path
 
+from docutils import nodes
 from sphinx import locale as sphinx_locale
 
 # -- Project information -----------------------------------------------------
@@ -92,6 +94,73 @@ def _link_prefix(target: str, current: str) -> str:
     return up + ('' if target == 'en' else target + '/')
 
 
+# -- Search engines ----------------------------------------------------------
+# Every page gets a description, its canonical address and links to its translations, and the English
+# build writes a sitemap.xml of all the languages, to submit in Google Search Console.
+
+# the title and description of the home page in the search results, by language
+HOME_TITLES = {'en': 'OPTiBAR: open-source rebar detailing for CSI SAFE mat foundations'}
+HOME_DESCRIPTIONS = {
+    'en': 'OPTiBAR is free, open-source software that turns CSI SAFE design results of a concrete mat foundation '
+          'into an optimized rebar detailing map, as DXF, PDF and Excel.',
+}
+DESCRIPTION_LENGTH = 160 # about what the search results show
+
+
+def _site_url(language: str) -> str:
+    return ENGLISH_DOCS + _link_prefix(language, 'en')
+
+
+def _page_uri(app, pagename: str) -> str:
+    # the home page is linked as the folder, not as its index.html
+    return '' if pagename == app.config.root_doc else app.builder.get_target_uri(pagename)
+
+
+def _description(doctree) -> str:
+    """the first paragraph of the text of a page, cut at a word"""
+    for paragraph in doctree.findall(nodes.paragraph):
+        if isinstance(paragraph.parent, nodes.section):
+            text = ' '.join(paragraph.astext().split())
+            if len(text) > DESCRIPTION_LENGTH:
+                text = text[:DESCRIPTION_LENGTH].rsplit(' ', 1)[0] + '…'
+            return text
+    return ''
+
+
+def _add_page_metadata(app, pagename, templatename, context, doctree):
+    if doctree is None: # the search page and the index
+        return
+    language = app.config.language or 'en'
+    description = _description(doctree)
+    if pagename == app.config.root_doc:
+        context['docstitle'] = HOME_TITLES.get(language, context['title'])
+        description = HOME_DESCRIPTIONS.get(language, description)
+    tags = []
+    if description:
+        tags.append(f'<meta name="description" content="{escape(description)}">')
+    page = _page_uri(app, pagename)
+    context['pageurl'] = _site_url(language) + page # the canonical address
+    languages = [lang['code'] for lang in app.config.html_context['languages']]
+    if len(languages) > 1:
+        tags += [f'<link rel="alternate" hreflang="{code}" href="{_site_url(code)}{page}">' for code in languages]
+        tags.append(f'<link rel="alternate" hreflang="x-default" href="{ENGLISH_DOCS}{page}">')
+    context['metatags'] = context.get('metatags', '') + '\n' + '\n'.join(tags) + '\n'
+
+
+def _write_sitemap(app, exception):
+    if exception or app.builder.name != 'html' or (app.config.language or 'en') != 'en':
+        return
+    urls = [
+        _site_url(lang['code']) + _page_uri(app, page)
+        for lang in app.config.html_context['languages'] for page in sorted(app.env.found_docs)
+    ]
+    Path(app.outdir, 'sitemap.xml').write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + ''.join(f'  <url><loc>{escape(url)}</loc></url>\n' for url in urls) + '</urlset>\n',
+        encoding='utf-8',
+    )
+
+
 def setup(app):
     # the language is known only after the command line overrides (-D language=fa) are applied
     def configure_language(app):
@@ -114,3 +183,5 @@ def setup(app):
             app.add_js_file('rtl.js')
             app.add_css_file('rtl.css')
     app.connect('builder-inited', configure_language)
+    app.connect('html-page-context', _add_page_metadata)
+    app.connect('build-finished', _write_sitemap)

@@ -11,14 +11,6 @@
   </picture>
 </p>
 
-<p align="center">
-  🚧 **UNDER CONSTRUCTION** 🚧  
-  _This project is actively being developed—APIs and features may change._
-</p>
-
-
-
-
 [📚 Read the full documentation](https://optibar.github.io/OPTiBAR/)  
 
 OPTiBAR turns the design results of a concrete mat foundation in **CSI SAFE** into a rebar detailing map. It places the typical, additional and shear rebars, then reduces the number of different bar lengths with an optimization that keeps the extra steel as small as possible, so the drawing stays practical to cut, place and check.

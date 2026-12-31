@@ -12,3 +12,4 @@ Steps for specific tasks, for when you already know what you want to do.
    adjust-detailing
    save-results
    python
+   get-help

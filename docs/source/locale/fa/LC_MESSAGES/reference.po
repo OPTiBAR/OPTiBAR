@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-30 01:40+0100\n"
+"POT-Creation-Date: 2026-12-31 17:01+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: fa\n"
@@ -1385,8 +1385,8 @@ msgid "Help"
 msgstr "Help"
 
 #: ../../source/reference/window.md:52
-msgid "Documentation, Check for updates…, About"
-msgstr "Documentation, Check for updates…, About"
+msgid "Documentation, Questions and feedback…, Star OPTiBAR on GitHub, Check for updates…, About"
+msgstr "Documentation, Questions and feedback…, Star OPTiBAR on GitHub, Check for updates…, About"
 
 #: ../../source/reference/window.md:60
 msgid "**Alt** and the first letter of a menu, for example **Alt+F**, open it. In an open menu or dropdown list, the arrow keys move, **Enter** chooses and **Esc** closes."

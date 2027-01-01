@@ -298,6 +298,24 @@ class TestEngine:
         output = run_calculation(data, {**CONFIG, 'special_lengths': special}, cutting=False)
         assert 'ld_spacing' not in output.get('warnings', {})
 
+    def test_bars_lap_by_the_special_overlap(self):
+        with open(DATA_PATH) as f:
+            data = json.load(f)
+        D = list(get_code("ACI318").bar_sizes)
+        overlaps = {'top': 1.5, 'bottom': 2.5} # far from 1.3 Ld = 1.0 m of the 16 mm typical bars
+        special = {'diameters': D, 'ld': {level: [0.05 * d for d in D] for level in overlaps},
+                   'overlap': {level: [overlap] * len(D) for level, overlap in overlaps.items()},
+                   'bend': {'B90': [0.0137 * d for d in D], 'B135': [0.011 * d for d in D]}}
+        output = run_calculation(data, {**CONFIG, 'special_lengths': special}, cutting=False)
+        for level, overlap in overlaps.items():
+            laps = [bar['stations'][1] - following['stations'][0]
+                    for strip in output['data']['strips']
+                    for bars in [sorted(strip['mesh']['typical'][level], key=lambda bar: bar['stations'][0])]
+                    for bar, following in zip(bars, bars[1:])]
+            assert laps
+            # the laps are only longer by the rounding of the bar lengths
+            assert all(overlap - 1e-6 <= lap < overlap + 0.2 for lap in laps), laps
+
     @staticmethod
     def rebar_25(output):
         return next(r for r in output['data']['technical_spec']['rebars'] if r['diameter'] == 25)

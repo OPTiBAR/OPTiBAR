@@ -10,6 +10,7 @@ from pypdf import PdfReader
 import optibar.gui.control.body.upload as upload_module
 from optibar.core.parser.parse import has_access_driver
 from optibar.gui.view.utils.common import LogWindow
+from optibar.gui.view.utils.styles import set_theme
 
 # not imported from conftest: core/tests/parser has a conftest too, and only one is importable by that name
 DATA_PATH = pathlib.Path(__file__).parents[2].joinpath('core', 'tests', 'parser', 'data_files')
@@ -26,6 +27,21 @@ def test_startup(app):
     assert not app.results.stale_label.winfo_ismapped()
     assert app.file_bar.status_var.get() == 'No file loaded'
     assert 'open the Access file exported from SAFE' in app.log_text()
+
+
+def test_window_opens_after_a_failed_one(monkeypatch, make_app):
+    windows = []
+    def fail_once(root, mode):
+        windows.append(root)
+        if len(windows) == 1:
+            raise tk.TclError('no theme')
+        set_theme(root, mode)
+    monkeypatch.setattr('optibar.gui.view.root.set_theme', fail_once)
+    with pytest.warns(UserWarning, match='no theme'): # Tcl can fail by itself too, so at any attempt
+        app = make_app()
+    assert windows[-1] is app.root
+    with pytest.raises(tk.TclError): # the failed window is closed
+        windows[0].winfo_exists()
 
 
 def test_startup_warns_when_driver_missing(monkeypatch, make_app):

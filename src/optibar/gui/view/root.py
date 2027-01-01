@@ -40,7 +40,7 @@ class Root(tk.Tk):
         # title and icon
         self.option_add('*tearOff', False)
         self.title("OPTiBAR")
-        self.iconphoto(True, tk.PhotoImage(file=IMAGES_PATH.joinpath('logo.png')))
+        self.iconphoto(True, tk.PhotoImage(master=self, file=IMAGES_PATH.joinpath('logo.png')))
 
         # widgets
         frame = window_frame(self)

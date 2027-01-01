@@ -1,6 +1,8 @@
+import os
 import pathlib
 import time
 import tkinter as tk
+import warnings
 import pytest
 
 import optibar.gui.control.body.upload as upload_module
@@ -52,15 +54,28 @@ class App():
 
     @staticmethod
     def _create_root() -> Root:
-        # on Windows, Tcl sometimes can't read its own library files (init.tcl, tk.tcl) for a
-        # moment, likely while a virus scanner holds them; creating a window per test hits this
+        # on Windows, Tcl sometimes can't read its own library files (init.tcl, tk.tcl) when pytest replaces the
+        # output handles of the process; pyproject.toml turns that off, this is for runs with another --capture
+        errors = []
         for attempt in range(5):
+            root = Root.__new__(Root) # kept apart from __init__, to have the window when that fails
             try:
-                return Root(theme='light') # the tests expect the light theme first, whatever Windows uses
+                root.__init__(theme='light') # the tests expect the light theme first, whatever Windows uses
             except tk.TclError as e:
-                error = e
+                errors.append(str(e))
+                # a half-made window would stay the default one of tkinter, so the next ones would fail too, and
+                # keep its images, until Windows has no more room for them and Tk ends the process
+                if root.tk is not None: # None: Tcl itself didn't start
+                    root.destroy()
                 time.sleep(0.5 * (attempt + 1))
-        pytest.skip(f'Tk could not start: {error}')
+            else:
+                if errors:
+                    warnings.warn(f'the window opened at attempt {attempt + 1}, after: {errors}')
+                return root
+        message = f'the window could not open: {errors}'
+        if os.environ.get('CI'): # there, skipped tests would go unnoticed
+            pytest.fail(message)
+        pytest.skip(message)
 
     @property
     def request(self):

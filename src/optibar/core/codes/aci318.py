@@ -1,14 +1,33 @@
-"""ACI 318-19 (SI units, ACI 318M-19); the clause numbers are the same in ACI 318-25."""
-import math
-from typing import Dict
+"""ACI 318-19; the clause numbers are the same in ACI 318-25.
 
+In metric units, the expressions are those of the SI edition (ACI 318M-19), in imperial units those of the
+inch-pound edition, whose coefficients are not rounded to MPa: Ld is about 2% longer.
+"""
+import math
+from typing import Dict, Tuple
+
+from optibar.core import units
 from optibar.core.components.utilities import round_up
-from optibar.core.setting import REBAR_LD_ROUND_UNIT
 from .base import DesignCode, LEVELS, to_mpa
 
-MIN_LD = 0.30 # m, 25.4.2.1(b)
-MIN_LAP = 0.30 # m, table 25.5.2.1
-GRADE_TOLERANCE = 0.5 # MPa, so that a grade converted from other units still counts as that grade
+GRADE_TOLERANCE = 2 # MPa, so that a grade converted from other units still counts as that grade: Grade 80 is 551.6 MPa
+
+
+PSI_ROOT = math.sqrt(1000 / 6.894757) # sqrt(psi) per sqrt(MPa), for the coefficients of the inch-pound edition
+
+
+def min_length() -> float:
+    """the minimum in m of Ld (25.4.2.1(b)) and of laps (table 25.5.2.1): 300 mm, or 12 in"""
+    return units.FOOT if units.current() is units.IMPERIAL else 0.30
+
+
+def ld_coefficients(diameter: float) -> Tuple[float, float]:
+    """the numbers that divide fy/sqrt(f'c) in MPa in table 25.4.2.3, for a bar up to No. 19 (#6) or a larger
+    one: with enough clear spacing and cover, and in other cases"""
+    is_small = diameter < 20
+    if units.current() is units.IMPERIAL:
+        return (25 / PSI_ROOT, 50 / 3 / PSI_ROOT) if is_small else (20 / PSI_ROOT, 40 / 3 / PSI_ROOT)
+    return (2.1, 1.4) if is_small else (1.7, 1.1)
 
 
 def grade_factor(fy_mpa: float) -> float:
@@ -30,8 +49,8 @@ class ACI318(DesignCode):
 
     def basic_ld(self, fc: float, fy: float, diameter: int) -> float:
         # table 25.4.2.3, clear spacing >= db and cover >= db: fy*psi_g*db/(2.1*sqrt(fc')) up to No. 19,
-        # /(1.7*sqrt(fc')) above; psi_e = lambda = 1
-        coefficient = 2.1 if diameter < 20 else 1.7
+        # /(1.7*sqrt(fc')) above; 25 and 20 in psi; psi_e = lambda = 1
+        coefficient, _ = ld_coefficients(diameter)
         fy_mpa = to_mpa(fy)
         return (diameter/1000) * (fy_mpa * grade_factor(fy_mpa) / (math.sqrt(to_mpa(fc)) * coefficient))
 
@@ -42,26 +61,28 @@ class ACI318(DesignCode):
         ld = self.basic_ld(fc, fy, diameter) * spacing_factor
         if level == "top":
             ld *= self.top_bar_factor
-        return round_up(max(ld, MIN_LD), REBAR_LD_ROUND_UNIT)
+        return round_up(max(ld, min_length()), units.current().ld_step)
 
     def ld_spacing_factor(self, diameter: int, clear_spacing: float, clear_cover: float) -> float:
         # table 25.4.2.3: the short expressions need a clear cover of at least db and a clear spacing of at
         # least 2db (or db with the Code minimum stirrups throughout Ld, which a mat doesn't have);
-        # other cases divide by 1.4 instead of 2.1 up to No. 19, by 1.1 instead of 1.7 above
+        # other cases divide by 1.4 instead of 2.1 up to No. 19, by 1.1 instead of 1.7 above (in psi 50/3
+        # instead of 25, and 40/3 instead of 20)
         db = diameter / 1000
         if clear_spacing >= 2 * db and clear_cover >= db:
             return 1.0
-        return 2.1 / 1.4 if diameter < 20 else 1.7 / 1.1
+        enough, other = ld_coefficients(diameter)
+        return enough / other
 
     def derived_lengths(self, diameter: int, ld_bottom: float) -> Dict[str, float]:
         lengths = super().derived_lengths(diameter, ld_bottom)
-        lengths["ld_top"] = max(lengths["ld_top"], MIN_LD)
+        lengths["ld_top"] = max(lengths["ld_top"], min_length())
         return lengths
 
     def basic_overlap(self, ld: float, diameter: int) -> float:
         # class B splice (table 25.5.2.1); ld here already has the 300 mm minimum of 25.4.2.1(b), which
         # the code leaves out of laps, so the lap is slightly conservative where that minimum governs
-        return max(1.3 * ld, MIN_LAP)
+        return max(1.3 * ld, min_length())
 
     def min_ratio(self, fc: float, fy: float, thickness: float, effective_depth: float) -> float:
         return 0.0018 # mat foundations 13.3.4.4 -> 8.6.1.1
@@ -73,7 +94,8 @@ class ACI318(DesignCode):
         return "0.0018"
 
     def max_gap(self, thickness: float, effective_depth: float) -> float:
-        return 0.35 # practice value; 8.7.2.2 allows min(2h, 450 mm) at critical sections
+        # 8.7.2.2: 2h and 450 mm (18 in) at critical sections; 3h elsewhere, which is not used
+        return min(2 * thickness, 18 * units.INCH if units.current() is units.IMPERIAL else 0.45)
 
     def max_shear_interval(self, thickness: float, effective_depth: float) -> float:
         return effective_depth / 2 # table 8.7.6.3

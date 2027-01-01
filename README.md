@@ -21,6 +21,7 @@ OPTiBAR turns the design results of a concrete mat foundation in **CSI SAFE** in
 - **Computes the rebar detailing** of every design strip: theoretical lengths from the required steel, required lengths from the code (development length and effective depth), and practical lengths rounded and reduced to the number of length types you allow.
 - **Analyses scenarios**: compares the rebar mass for a range of allowed length types, so you can pick a good trade-off.
 - **Produces drawings and reports**: a DXF detailing map (opens in AutoCAD, AutoCAD LT, BricsCAD and free viewers), a PDF sketch, the results as JSON with a readable summary, and the tables of the results as an Excel workbook, CSV files or JSON.
+- **Metric or imperial**: details in meters with metric bars, or in feet and inches with US bar sizes.
 - **Works offline** through a desktop app, or from Python.
 
 ## ❌ What It Doesn't Do

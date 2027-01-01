@@ -92,9 +92,11 @@ class Diagram():
 
     Args:
         series: by name, the title and the masses to plot: {stack: {'total_num': [...], 'mass': [...]}}
+        unit: of the masses
     """
-    def __init__(self, root, series: Dict[str, Tuple[str, Dict[int, Dict[str, List]]]]) -> None:
+    def __init__(self, root, series: Dict[str, Tuple[str, Dict[int, Dict[str, List]]]], unit: str = 't') -> None:
         self.series = series
+        self.unit = unit
         window = tk.Toplevel(root, class_='Optibar') # like the main window, for its icon in Linux docks
         bar = add_window_bar(window, 'Mass diagram')
         if bar is not None:
@@ -144,7 +146,7 @@ class Diagram():
                 marker='o', markersize=4, linewidth=2)
         sub.set_title(title, loc='left', color=self.colors['text_fg'], fontsize=12, fontweight='bold', fontdict=self.font, pad=28)
         sub.set_xlabel('Number of length types', color=self.colors['muted'], fontdict=self.font)
-        sub.set_ylabel('Mass (t)', color=self.colors['muted'], fontdict=self.font)
+        sub.set_ylabel(f'Mass ({self.unit})', color=self.colors['muted'], fontdict=self.font)
         # above the plot, so it never covers a line
         legend = sub.legend(loc='lower left', bbox_to_anchor=(0, 1.0), ncols=len(mass_dict), frameon=False,
             borderaxespad=0.2, prop=self.font)

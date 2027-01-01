@@ -7,6 +7,7 @@ from shapely.geometry import Polygon, MultiPolygon
 from shapely.ops import unary_union
 from optibar.core.setting import STEEL_DENSITY
 from optibar.core.components.config import Config
+from optibar.core.units import current
 import math
 
 class Output():
@@ -124,7 +125,7 @@ class Output():
                     "bottom": Rebar.calc_overlap_length(material["fc"], material["fy"], rebar_type, "bottom")
                 }
             }
-        return [ get_dict(RebarType(diameter)) for diameter in self._config.code.bar_sizes]
+        return [ get_dict(RebarType(diameter)) for diameter in self._config.bar_sizes]
 
     # technical_spec
     def _get_length_type(self) -> Dict:
@@ -144,6 +145,8 @@ class Output():
                 "name": self._config.code.name,
                 "title": self._config.code.title,
             },
+            "units": self._config.units.name,
+            "stock_length": self._config.stock_length,
         }
 
     # pieces
@@ -154,7 +157,7 @@ class Output():
             for piece_dict in (strip_dict["top"], strip_dict["bottom"]):
                 number = piece_dict["number"]
                 for subpiece in piece_dict["subpieces"]:
-                    length = round(subpiece.practical.get_length(),2)
+                    length = current().round_length(subpiece.practical.get_length())
                     diameter = subpiece.rebar.get_diameter_mm()
                     no_side = 0
                     one_side = 0
@@ -206,7 +209,7 @@ class Output():
             for row in strip["top"]+strip["bottom"]:
                 for subpiece in row:
                     diameter = subpiece.rebar.rebar_type.value
-                    length = round(subpiece.practical.get_length(),2)
+                    length = current().round_length(subpiece.practical.get_length())
                     no_side = 0
                     one_side = 0
                     two_side = 0
@@ -245,7 +248,7 @@ class Output():
         for shear_zone in self._shear_piece_list:
             rebar = shear_zone["rebar"]
             number = shear_zone["number"]
-            length = round(shear_zone["length"],2)
+            length = current().round_length(shear_zone["length"])
             new_dict = {
                 "diameter": rebar.rebar_type.value,
                 "number": 0,

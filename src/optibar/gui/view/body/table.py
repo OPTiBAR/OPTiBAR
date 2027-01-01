@@ -1,11 +1,12 @@
 import tkinter as tk
 from tkinter import ttk
 from typing import List
-from optibar.gui.view.utils.common import IntCombo
+from optibar.gui.view.utils.common import BarCombo, nearest_size
 from optibar.gui.view.utils.messages import showerror
 from optibar.gui.view.utils.styles import palette
 from optibar.gui.view.utils.spacing import px
 from optibar.core.codes import get_code
+from optibar.core.units import METRIC, UnitSystem
 
 
 class Excel(ttk.Frame):
@@ -60,7 +61,8 @@ class Excel(ttk.Frame):
         self.number_label = ttk.Label(form, text='Number', anchor='w')
         self.diameter_label = ttk.Label(form, text='Ø', anchor='w')
         self.number_entry = ttk.Entry(form, width=6,  textvariable=self.number_var)
-        self.diameter_combo = IntCombo(form, get_code().bar_sizes)
+        self.units = METRIC
+        self.diameter_combo = BarCombo(form, get_code().bar_sizes)
         self.diameter_combo.configure(width=5)
         self.diameter_combo.set_value(20)
         self.set_button = ttk.Button(form, text='Set', command=self.on_enter, style='Accent.TButton')
@@ -77,7 +79,8 @@ class Excel(ttk.Frame):
         self.number_entry.grid(row=0, column=1, sticky='w', padx=px(0, 16))
         self.diameter_label.grid(row=0, column=2, sticky='w', padx=px(0, 8))
         self.diameter_combo.grid(row=0, column=3, sticky='w')
-        ttk.Label(form, text='mm', style='Unit.TLabel').grid(row=0, column=4, sticky='w', padx=px(6, 0))
+        self.diameter_unit = ttk.Label(form, text='mm', style='Unit.TLabel')
+        self.diameter_unit.grid(row=0, column=4, sticky='w', padx=px(6, 0))
         self.delete_button.grid(row=0, column=6, sticky='e', padx=px(0, 8))
         self.set_button.grid(row=0, column=7, sticky='e')
         form.columnconfigure(5, weight=1)
@@ -88,12 +91,21 @@ class Excel(ttk.Frame):
     def _apply_colors(self, *args) -> None:
         self.tree.tag_configure('oddrow', background=palette()['stripe'])
 
-    def set_bar_sizes(self, bar_sizes) -> None:
-        """offers the given diameters only"""
-        self.diameter_combo.set_values(bar_sizes)
-        value = self.diameter_combo.get_value()
-        if value not in bar_sizes:
-            self.diameter_combo.set_value(min(bar_sizes, key=lambda size: (abs(size - value), -size)))
+    def set_bar_sizes(self, bar_sizes, units: UnitSystem = METRIC) -> None:
+        """offers the given sizes only. In other units, the rebars already set get the nearest size."""
+        self.diameter_combo.set_sizes(bar_sizes, units)
+        if units is self.units:
+            return
+        self.units = units
+        name, unit = units.bar_column
+        self.diameter_unit.configure(text=unit or '')
+        self.tree.heading('diameter', text=f'Ø ({unit})' if unit else name, anchor='e')
+        for row in self.tree.get_children():
+            strip_name, level = self.tree.item(row, 'values')[:2]
+            value = self.value_dict.get((strip_name, level))
+            if value is not None:
+                value['diameter'] = nearest_size(value['diameter'], bar_sizes)
+                self.tree.set(row, 'diameter', units.bar(value['diameter']))
 
     def set_labels(self, labels: List[str]):
         labels = sorted(labels)
@@ -132,6 +144,7 @@ class Excel(ttk.Frame):
 
     def _set_values(self, number, diameter):
         tree = self.tree
+        size = '' if diameter == '' else self.units.bar(diameter)
         strip_name = self.selected_strip_name_var.get()
         level = self.selected_level_var.get()
         if (strip_name in self.labels):
@@ -144,9 +157,9 @@ class Excel(ttk.Frame):
                 if (strip_name == values[0] and level == values[1]):
                     tree.delete(row)
                     if i%2 == 0 :
-                        inserted_id = tree.insert("", i, values=(strip_name, level, number, diameter),tags = ('oddrow',))
+                        inserted_id = tree.insert("", i, values=(strip_name, level, number, size),tags = ('oddrow',))
                     else:
-                        inserted_id = tree.insert("", i, values=(strip_name, level, number, diameter))
+                        inserted_id = tree.insert("", i, values=(strip_name, level, number, size))
 
                     tree.focus(inserted_id)
                     tree.selection_set(inserted_id)

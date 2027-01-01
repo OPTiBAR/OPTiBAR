@@ -8,6 +8,7 @@ from optibar.core.components.foundation import Foundation
 from optibar.core.components.config import Config
 from optibar.core.components.rebar import Rebar
 from optibar.core.codes import DEFAULT_CODE, get_code
+from optibar.core.units import set_current
 from optibar.core.optimization.cut import cutting_plans
 
 
@@ -26,9 +27,10 @@ def run_calculation(parsed_data: Dict, config_data: Dict, cutting: bool = True) 
         foundation.run(Config(config_data))
         output = Output(foundation).get_output()
     finally:
-        # the code and the special lengths of the run are class state of Rebar; don't leave them behind
+        # the code, the special lengths and the units of the run are global state; don't leave them behind
         Rebar.code = get_code(DEFAULT_CODE)
         Rebar.special_lengths = None
+        set_current()
     if cutting and 'data' in output:
         output['data']['cut'] = cutting_plans(output['data'])
     return output

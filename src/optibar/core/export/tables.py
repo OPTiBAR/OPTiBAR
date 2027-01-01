@@ -6,7 +6,8 @@ right after a calculation, or later from a results file.
 
 Values are numbers, strings, booleans or None (an empty cell), never formatted text, so a spreadsheet
 can sum and sort them. Units are in the columns, not in the values. Lengths are in m, masses of piece
-lists in kg and of summaries in t, as in the drawing and the report.
+lists in kg and of summaries in t, as in the drawing and the report; for a result in imperial units in
+decimal ft (covers, overlaps and spacings in inches), lb and US tons, with the bar sizes as #3 to #11.
 """
 from __future__ import annotations
 import math
@@ -16,6 +17,7 @@ from typing import Any, Dict, Iterable, List, Optional
 from optibar.core.optimization.cut import LABEL_PREFIX, WASTE_LABEL, pattern_text
 from optibar.core.setting import STEEL_DENSITY
 from optibar.core.codes import code_of_output, get_code
+from optibar.core.units import METRIC, UnitSystem, get_units, units_of_config, units_of_output
 
 SHAPES = {'no_side': 'straight', 'one_side': 'bent at one end', 'two_side': 'bent at both ends'}
 REBAR_TYPES = (('typical', 'Typical Rebars'), ('thermal', 'Thermal Rebars'), ('additional', 'Additional Rebars'))
@@ -80,45 +82,50 @@ def prepare(saved: Dict) -> Tables:
         'Input file': saved.get('input_file'),
         'Type': saved['calc_type'],
     }
-    tables = [_settings(saved.get('config') or {})]
-    result = saved['result']
+    config, result = saved.get('config') or {}, saved['result']
+    units = units_of_config(config)
+    if saved['calc_type'] != 'analysis' and 'data' in result:
+        units = units_of_output(result['data'])
+    tables = [_settings(config, units)]
     if saved['calc_type'] == 'analysis':
-        tables.append(_analysis(result, saved.get('config') or {}))
+        tables.append(_analysis(result, config, units))
     elif 'errors' in result:
         tables.append(_errors(result['errors']))
     else:
-        tables += _calculation(result['data'], result.get('warnings', {}))
+        tables += _calculation(result['data'], result.get('warnings', {}), units)
     return Tables(meta, tables)
 
 
 # --- settings ---------------------------------------------------------------------------------
 
-# the settings as the window names them, in its order, with their units; the keys are those of the config
+# the settings as the window names them, in its order, with what they measure; the keys are those of the config
 SETTING_NAMES = {
     'code': ('Design code', None),
-    'side_cover': ('Side cover', 'm'),
-    'length_step': ('Length step', 'm'),
-    'diameter.typical': ('Typical, Diameter', 'mm'),
-    'typical_arrangement.value': ('Typical, Interval', 'm'),
-    'diameter.additional': ('Additional, Diameter', 'mm'),
-    'elimination.additional': ('Additional, Min. length', 'm'),
-    'diameter.shear': ('Shear, Diameter', 'mm'),
-    'elimination.shear': ('Shear, Min. length', 'm'),
+    'units': ('Units', None),
+    'side_cover': ('Side cover', 'section'),
+    'length_step': ('Length step', 'section'),
+    'stock_length': ('Stock length', 'length'),
+    'diameter.typical': ('Typical, Diameter', 'bar'),
+    'typical_arrangement.value': ('Typical, Interval', 'section'),
+    'diameter.additional': ('Additional, Diameter', 'bar'),
+    'elimination.additional': ('Additional, Min. length', 'length'),
+    'diameter.shear': ('Shear, Diameter', 'bar'),
+    'elimination.shear': ('Shear, Min. length', 'length'),
     'type_number.shear': ('Shear, Max. types', None),
-    'diameter.thermal': ('Thermal, Diameter', 'mm'),
+    'diameter.thermal': ('Thermal, Diameter', 'bar'),
     'type_number.total': ('Length types of the additional rebars, Total', None),
     'type_number.total.from': ('Length types of the additional rebars, Total, From', None),
     'type_number.total.to': ('Length types of the additional rebars, Total, To', None),
     'type_number.stack': ('Length types of the additional rebars, Stack', None),
     'type_number.stack.from': ('Length types of the additional rebars, Stack, From', None),
     'type_number.stack.to': ('Length types of the additional rebars, Stack, To', None),
-    'special_lengths.diameters': ('Special lengths, Diameters', 'mm'),
-    'special_lengths.ld.bottom': ('Special lengths, Ld, Bottom', 'm'),
-    'special_lengths.ld.top': ('Special lengths, Ld, Top', 'm'),
-    'special_lengths.overlap.bottom': ('Special lengths, Overlap, Bottom', 'm'),
-    'special_lengths.overlap.top': ('Special lengths, Overlap, Top', 'm'),
-    'special_lengths.bend.B90': ('Special lengths, Bend, 90°', 'm'),
-    'special_lengths.bend.B135': ('Special lengths, Bend, 135°', 'm'),
+    'special_lengths.diameters': ('Special lengths, Diameters', 'bar'),
+    'special_lengths.ld.bottom': ('Special lengths, Ld, Bottom', 'section'),
+    'special_lengths.ld.top': ('Special lengths, Ld, Top', 'section'),
+    'special_lengths.overlap.bottom': ('Special lengths, Overlap, Bottom', 'section'),
+    'special_lengths.overlap.top': ('Special lengths, Overlap, Top', 'section'),
+    'special_lengths.bend.B90': ('Special lengths, Bend, 90°', 'section'),
+    'special_lengths.bend.B135': ('Special lengths, Bend, 135°', 'section'),
 }
 
 
@@ -128,14 +135,27 @@ def _flatten(config: Dict, prefix: str = '') -> Iterable[tuple]:
         if isinstance(value, dict):
             yield from _flatten(value, name + '.')
         elif isinstance(value, (list, tuple)):
-            yield name, ', '.join(map(str, value))
+            yield name, list(value)
         elif value is None or isinstance(value, (int, float, str, bool)):
             yield name, value
         else:
             yield name, str(value)
 
 
-def _settings(config: Dict) -> Table:
+def _setting(value: Any, quantity: Optional[str], units: UnitSystem) -> List[Any]:
+    """the value of a setting in its unit, and the unit"""
+    convert, unit = {
+        None: (lambda v: v, None),
+        'bar': (units.bar_value, units.bar_column[1]),
+        'length': (units.length.of, units.length.name),
+        'section': (units.table_section.of, units.table_section.name),
+    }[quantity]
+    if isinstance(value, list):
+        return [', '.join(str(convert(v)) for v in value), unit]
+    return [convert(value), unit]
+
+
+def _settings(config: Dict, units: UnitSystem) -> Table:
     table = Table('Settings', columns('Setting', 'Value', 'Unit'))
     typical = dict(config.get('typical_arrangement') or {})
     exceptions = typical.pop('exceptions', None) or [] # the typical rebars of single strips
@@ -144,114 +164,117 @@ def _settings(config: Dict) -> Table:
     settings = dict(_flatten({**config, 'typical_arrangement': typical}))
     if 'code' in settings:
         settings['code'] = get_code(settings['code']).title
-    for key, (name, unit) in SETTING_NAMES.items():
+    if 'units' in settings:
+        settings['units'] = get_units(settings['units']).title
+    for key, (name, quantity) in SETTING_NAMES.items():
         if key in settings:
-            table.rows.append([name, settings.pop(key), unit])
+            table.rows.append([name, *_setting(settings.pop(key), quantity, units)])
     # a setting the window doesn't have keeps its key
-    table.rows += [[key, value, None] for key, value in settings.items()]
+    table.rows += [[key, *_setting(value, None, units)] for key, value in settings.items()]
     for item in exceptions:
         strip = f"Strips, {item['strip_name']} {item['level']}"
         is_interval = item['method'] == 'INTERVAL'
-        table.rows.append([f"{strip}, {'Interval' if is_interval else 'Number'}", item['value'], 'm' if is_interval else None])
-        table.rows.append([f'{strip}, Diameter', item['diameter'], 'mm'])
+        table.rows.append([f"{strip}, {'Interval' if is_interval else 'Number'}", *_setting(item['value'], 'section' if is_interval else None, units)])
+        table.rows.append([f'{strip}, Diameter', *_setting(item['diameter'], 'bar', units)])
     return table
 
 
 # --- computation ------------------------------------------------------------------------------
 
-def _calculation(data: Dict, warnings: Dict) -> List[Table]:
+def _calculation(data: Dict, warnings: Dict, units: UnitSystem) -> List[Table]:
     return [
-        _mass_summary(data['summary']),
-        *(_piece_list(title, data['pieces'].get(kind, []), LABEL_PREFIX[kind]) for kind, title in REBAR_TYPES),
-        _shear_piece_list(data['pieces'].get('shear', [])),
-        _shear_types(data.get('shear_types', [])),
-        _cutting_plans(data.get('cut', [])),
-        _cutting_patterns(data.get('cut', [])),
-        _bars(data['strips']),
-        _shear_zones(data['strips']),
-        _specifications(data['technical_spec'], data['summary']),
-        _rebar_specifications(data['technical_spec']['rebars']),
-        _warnings(warnings, data['technical_spec']),
+        _mass_summary(data['summary'], units),
+        *(_piece_list(title, data['pieces'].get(kind, []), LABEL_PREFIX[kind], units) for kind, title in REBAR_TYPES),
+        _shear_piece_list(data['pieces'].get('shear', []), units),
+        _shear_types(data.get('shear_types', []), units),
+        _cutting_plans(data.get('cut', []), units),
+        _cutting_patterns(data.get('cut', []), units),
+        _bars(data['strips'], units),
+        _shear_zones(data['strips'], units),
+        _specifications(data['technical_spec'], data['summary'], units),
+        _rebar_specifications(data['technical_spec']['rebars'], units),
+        _warnings(warnings, data['technical_spec'], units),
     ]
 
 
-def _mass_summary(summary: Dict) -> Table:
+def _mass_summary(summary: Dict, units: UnitSystem) -> Table:
     rebar = summary['rebar']
-    table = Table('Mass Summary', columns('Type', ('Top', 't'), ('Bottom', 't'), ('Total', 't')))
+    masses = lambda *tons: [units.mass.of(value) for value in tons]
+    table = Table('Mass Summary', columns('Type', ('Top', units.mass.name), ('Bottom', units.mass.name), ('Total', units.mass.name)))
     for kind in ('typical', 'thermal', 'additional'):
         top, bottom = float(rebar[kind]['top']), float(rebar[kind]['bottom'])
-        table.rows.append([kind.capitalize(), top, bottom, round(top + bottom, 3)])
-    table.rows.append(['Shear', None, None, float(rebar['shear'])])
-    top = sum(row[1] for row in table.rows[:3])
-    bottom = sum(row[2] for row in table.rows[:3])
-    table.rows.append(['Total', round(top, 3), round(bottom, 3), round(top + bottom + float(rebar['shear']), 3)])
+        table.rows.append([kind.capitalize(), *masses(top, bottom, round(top + bottom, 3))])
+    table.rows.append(['Shear', None, None, *masses(float(rebar['shear']))])
+    top, bottom = (sum(float(rebar[kind][level]) for kind in ('typical', 'thermal', 'additional')) for level in ('top', 'bottom'))
+    table.rows.append(['Total', *masses(round(top, 3), round(bottom, 3), round(top + bottom + float(rebar['shear']), 3))])
     return table
 
 
-def _piece_list(title: str, pieces: List[Dict], prefix: str) -> Table:
+def _piece_list(title: str, pieces: List[Dict], prefix: str, units: UnitSystem) -> Table:
     """one row per piece and bend shape, numbered like the piece lists of the drawing (T1, A3, ...)"""
-    table = Table(title, columns('Position', ('Diameter', 'mm'), 'Shape', 'Number', ('Length', 'm'), ('Weight', 'kg')))
+    table = Table(title, columns('Position', units.bar_column, 'Shape', 'Number', ('Length', units.length.name), ('Weight', units.piece_mass.name)))
     for piece in pieces:
         for shape in SHAPES:
             number = piece['bend'][shape]
             if number:
                 position = f'{prefix}{len(table.rows) + 1}'
-                weight = round(bar_mass_kg(piece['diameter'], piece['length'], number), 1)
-                table.rows.append([position, piece['diameter'], SHAPES[shape], number, piece['length'], weight])
+                weight = units.piece_mass.of(bar_mass_kg(piece['diameter'], piece['length'], number), 1)
+                table.rows.append([position, units.bar_value(piece['diameter']), SHAPES[shape], number, units.length.of(piece['length']), weight])
     return table
 
 
-def _shear_piece_list(pieces: List[Dict]) -> Table:
-    table = Table('Shear Rebars', columns('Position', ('Diameter', 'mm'), 'Number', ('Length', 'm'), ('Weight', 'kg')))
+def _shear_piece_list(pieces: List[Dict], units: UnitSystem) -> Table:
+    table = Table('Shear Rebars', columns('Position', units.bar_column, 'Number', ('Length', units.length.name), ('Weight', units.piece_mass.name)))
     for row, piece in enumerate(pieces, start=1):
-        weight = round(bar_mass_kg(piece['diameter'], piece['length'], piece['number']), 1)
-        table.rows.append([f"{LABEL_PREFIX['shear']}{row}", piece['diameter'], piece['number'], piece['length'], weight])
+        weight = units.piece_mass.of(bar_mass_kg(piece['diameter'], piece['length'], piece['number']), 1)
+        table.rows.append([f"{LABEL_PREFIX['shear']}{row}", units.bar_value(piece['diameter']), piece['number'], units.length.of(piece['length']), weight])
     return table
 
 
-def _shear_types(shear_types: List[Dict]) -> Table:
-    table = Table('Shear Types', columns('Type', ('Diameter', 'mm'), 'Legs', ('Spacing', 'm')))
+def _shear_types(shear_types: List[Dict], units: UnitSystem) -> Table:
+    table = Table('Shear Types', columns('Type', units.bar_column, 'Legs', ('Spacing', units.table_section.name)))
     for shear_type in shear_types:
-        table.rows.append([int(shear_type['id']), shear_type['diameter'], shear_type['number'], shear_type['interval']])
+        table.rows.append([int(shear_type['id']), units.bar_value(shear_type['diameter']), shear_type['number'], units.table_section.of(shear_type['interval'])])
     return table
 
 
-def _cutting_plans(plans: List[Dict]) -> Table:
+def _cutting_plans(plans: List[Dict], units: UnitSystem) -> Table:
     table = Table('Cutting Plans', columns(
-        ('Diameter', 'mm'), ('Stock length', 'm'), 'Bars', 'Optimal', 'Lower bound', ('Waste', 'm'), ('Waste share', '%'), 'Patterns'))
+        units.bar_column, ('Stock length', units.length.name), 'Bars', 'Optimal', 'Lower bound', ('Waste', units.length.name), ('Waste share', '%'), 'Patterns'))
     for plan in plans:
         table.rows.append([
-            plan['diameter'], plan['stock_length'], plan['bars'], plan.get('optimal'), plan.get('lower_bound'),
-            round(float(plan['waste']), 2), round(100 * plan['waste_ratio'], 1), len(plan['patterns']),
+            units.bar_value(plan['diameter']), units.length.of(plan['stock_length']), plan['bars'], plan.get('optimal'), plan.get('lower_bound'),
+            units.length.of(float(plan['waste']), 2), round(100 * plan['waste_ratio'], 1), len(plan['patterns']),
         ])
     return table
 
 
-def _cutting_patterns(plans: List[Dict]) -> Table:
+def _cutting_patterns(plans: List[Dict], units: UnitSystem) -> Table:
     """one row per pattern; the pieces are grouped, with their position in the piece lists"""
     table = Table('Cutting Patterns', columns(
-        ('Diameter', 'mm'), 'Pattern', 'Bars', 'Pieces', ('Used', 'm'), ('Waste', 'm')))
+        units.bar_column, 'Pattern', 'Bars', 'Pieces', ('Used', units.length.name), ('Waste', units.length.name)))
     for plan in plans:
         for number, pattern in enumerate(plan['patterns'], start=1):
             used = sum(p['length'] for p in pattern['pieces'] if p['label'] != [WASTE_LABEL])
-            table.rows.append([plan['diameter'], number, pattern['number'], pattern_text(pattern), round(used, 2), pattern['waste']])
+            table.rows.append([units.bar_value(plan['diameter']), number, pattern['number'], pattern_text(pattern, units), units.length.of(used, 2), units.length.of(pattern['waste'])])
     return table
 
 
-def _bars(strips: List[Dict]) -> Table:
+def _bars(strips: List[Dict], units: UnitSystem) -> Table:
     """every bar along every strip: typical rebars, and additional ones by row; a bar longer than the
     stock length is spliced from several pieces, one row each"""
     table = Table('Bars', columns(
-        'Strip', 'Level', 'Kind', 'Row', 'Piece', 'Number', ('Diameter', 'mm'),
-        ('Start', 'm'), ('End', 'm'), ('Length', 'm'), ('Bend at start', 'm'), ('Bend at end', 'm'), 'Spliced'))
+        'Strip', 'Level', 'Kind', 'Row', 'Piece', 'Number', units.bar_column,
+        ('Start', units.length.name), ('End', units.length.name), ('Length', units.length.name), ('Bend at start', units.table_section.name), ('Bend at end', units.table_section.name), 'Spliced'))
 
     def add(strip, level, kind, row, piece, bunch, spliced):
         if bunch['number'] == 0:
             return
         start, end = bunch['stations']
         table.rows.append([
-            strip['name'], level, kind, row, piece, bunch['number'], bunch['diameter'],
-            round(start, 3), round(end, 3), round(end - start, 3), bunch['bends'][0], bunch['bends'][1], spliced,
+            strip['name'], level, kind, row, piece, bunch['number'], units.bar_value(bunch['diameter']),
+            units.length.of(start, 3), units.length.of(end, 3), units.length.of(end - start, 3),
+            units.table_section.of(bunch['bends'][0]), units.table_section.of(bunch['bends'][1]), spliced,
         ])
 
     for strip in strips:
@@ -266,63 +289,66 @@ def _bars(strips: List[Dict]) -> Table:
     return table
 
 
-def _shear_zones(strips: List[Dict]) -> Table:
-    table = Table('Shear Zones', columns('Strip', 'Type', ('Start', 'm'), ('End', 'm'), ('Length', 'm')))
+def _shear_zones(strips: List[Dict], units: UnitSystem) -> Table:
+    table = Table('Shear Zones', columns('Strip', 'Type', ('Start', units.length.name), ('End', units.length.name), ('Length', units.length.name)))
     for strip in strips:
         for zone in strip['shear_zones']:
             start, end = zone['period']
-            table.rows.append([strip['name'], int(zone['id']), round(start, 3), round(end, 3), round(end - start, 3)])
+            table.rows.append([strip['name'], int(zone['id']), units.length.of(start, 3), units.length.of(end, 3), units.length.of(end - start, 3)])
     return table
 
 
-def _specifications(spec: Dict, summary: Dict) -> Table:
+def _specifications(spec: Dict, summary: Dict, units: UnitSystem) -> Table:
     """materials, covers, numbers of length types and the concrete volume"""
     table = Table('Specifications', columns('Item', 'Value', 'Unit'))
     material, covers = spec['material'], spec['covers']
     code = code_of_output(spec)
     table.rows += [
         ['Design code', code.title, None],
-        [f"Concrete strength {code.concrete_strength_symbol}", round(material['fc'] / 10, 1), 'kg/cm²'],
-        ['Steel yield strength fy', round(material['fy'] / 10, 1), 'kg/cm²'],
-        ['Side cover', covers['side'], 'm'],
-        ['Top cover', covers['top'], 'm'],
-        ['Bottom cover', covers['bottom'], 'm'],
+        [f"Concrete strength {code.concrete_strength_symbol}", units.stress.of(material['fc']), units.stress.name],
+        ['Steel yield strength fy', units.stress.of(material['fy']), units.stress.name],
+        ['Side cover', units.table_section.of(covers['side']), units.table_section.name],
+        ['Top cover', units.table_section.of(covers['top']), units.table_section.name],
+        ['Bottom cover', units.table_section.of(covers['bottom']), units.table_section.name],
         ['Length types per stack', spec['length_type']['stack'], None],
         ['Length types in total', spec['length_type']['total'], None],
-        ['Concrete volume', summary['concrete'], 'm³'],
+        ['Concrete volume', units.volume.of(summary['concrete']), units.volume.name],
     ]
     return table
 
 
-def _rebar_specifications(rebars: List[Dict]) -> Table:
+def _rebar_specifications(rebars: List[Dict], units: UnitSystem) -> Table:
     table = Table('Rebar Specifications', columns(
-        ('Diameter', 'mm'), ('Bend 90°', 'm'), ('Bend 135°', 'm'), ('Ld top', 'm'), ('Ld bottom', 'm'),
-        ('Overlap top', 'm'), ('Overlap bottom', 'm')))
+        units.bar_column, ('Bend 90°', units.table_section.name), ('Bend 135°', units.table_section.name), ('Ld top', units.table_section.name), ('Ld bottom', units.table_section.name),
+        ('Overlap top', units.table_section.name), ('Overlap bottom', units.table_section.name)))
+    section = units.table_section.of
     for rebar in rebars:
         table.rows.append([
-            rebar['diameter'], rebar['bend']['B90'], rebar['bend']['B135'], rebar['Ld']['top'], rebar['Ld']['bottom'],
-            rebar['overlap']['top'], rebar['overlap']['bottom'],
+            units.bar_value(rebar['diameter']), section(rebar['bend']['B90']), section(rebar['bend']['B135']),
+            section(rebar['Ld']['top']), section(rebar['Ld']['bottom']),
+            section(rebar['overlap']['top']), section(rebar['overlap']['bottom']),
         ])
     return table
 
 
-# warning key: (name, value and limit keys of its detail, unit)
+# warning key: (name, value and limit keys of its detail, unit; None for a length)
 WARNINGS = {
-    'min_gap': ('Min gap', 'gap', 'min_gap', 'm'),
-    'max_gap': ('Max gap', 'gap', 'max_gap', 'm'),
+    'min_gap': ('Min gap', 'gap', 'min_gap', None),
+    'max_gap': ('Max spacing, centre to centre', 'gap', 'max_gap', None),
     'min_ratio': ('Ratio ({})', 'num', 'min_num', 'bars'), # {}: the minimum steel of the design code
-    'ld_spacing': ('Longer Ld, close spacing or small cover', 'gap', 'min_gap', 'm'),
+    'ld_spacing': ('Longer Ld, close spacing or small cover', 'gap', 'min_gap', None),
 }
 
 
-def _warnings(warnings: Dict, spec: Dict) -> Table:
+def _warnings(warnings: Dict, spec: Dict, units: UnitSystem = METRIC) -> Table:
     """the warnings of the report: value against the limit; for an excess stack, the length types used"""
     table = Table('Warnings', columns('Warning', 'Strip', 'Level', 'Value', 'Limit', 'Unit'))
     min_ratio = code_of_output(spec).min_ratio_label(spec['material']['fc'], spec['material']['fy'])
     for key, (name, value, limit, unit) in WARNINGS.items():
         name = name.format(min_ratio)
+        convert = units.table_section.of if unit is None else (lambda v: v)
         for w in warnings.get(key, []):
-            table.rows.append([name, w['strip_name'], w['level'], w['detail'][value], w['detail'][limit], unit])
+            table.rows.append([name, w['strip_name'], w['level'], convert(w['detail'][value]), convert(w['detail'][limit]), unit or units.table_section.name])
     for w in warnings.get('excess_stack', []):
         table.rows.append(['Excess stack number', w['strip_name'], w['level'], ', '.join(map(str, w['excess_list'])), None, 'length types'])
     return table
@@ -337,11 +363,11 @@ def _errors(errors: Dict) -> Table:
 
 # --- analysis ---------------------------------------------------------------------------------
 
-def _analysis(results: List[Dict], config: Dict) -> Table:
+def _analysis(results: List[Dict], config: Dict, units: UnitSystem) -> Table:
     """the masses of every combination of stack and total; empty for a combination that isn't feasible.
     The total mass leaves out the shear rebars, as the report and the diagram of the app do."""
     table = Table('Analysis', columns(
-        'Stack', 'Total', 'Feasible', ('Typical', 't'), ('Thermal', 't'), ('Additional', 't'), ('Total mass', 't'), ('Shear', 't')))
+        'Stack', 'Total', 'Feasible', ('Typical', units.mass.name), ('Thermal', units.mass.name), ('Additional', units.mass.name), ('Total mass', units.mass.name), ('Shear', units.mass.name)))
     type_number = config.get('type_number', {})
     pairs = None
     if isinstance(type_number.get('stack'), dict) and isinstance(type_number.get('total'), dict):
@@ -355,7 +381,8 @@ def _analysis(results: List[Dict], config: Dict) -> Table:
             length_type = data['technical_spec']['length_type']
             rebar = data['summary']['rebar']
             masses = [round(float(rebar[k]['top']) + float(rebar[k]['bottom']), 3) for k in ('typical', 'thermal', 'additional')]
-            table.rows.append([length_type['stack'], length_type['total'], True, *masses, round(sum(masses), 3), float(rebar['shear'])])
+            table.rows.append([length_type['stack'], length_type['total'], True,
+                               *(units.mass.of(mass) for mass in (*masses, round(sum(masses), 3), float(rebar['shear'])))])
         elif pairs:
             table.rows.append([*pairs[i], False, None, None, None, None, None])
     return table

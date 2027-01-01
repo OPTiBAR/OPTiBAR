@@ -23,12 +23,13 @@ is the best plan found, not proven.
 from __future__ import annotations
 import math
 from collections import defaultdict
-from typing import Dict, List, Tuple
+from typing import Dict, List, Optional, Tuple
 
 import pyomo.environ as pyo
 from pyomo.opt import TerminationCondition
 
 from optibar.core.setting import STANDARD_LENGTH
+from optibar.core.units import METRIC, UnitSystem, units_of_output
 
 SOLVER = 'appsi_highs'
 TIME_LIMIT = 20 # seconds for the arc-flow model; stopped by it, the best plan found is used, not proven optimal
@@ -253,13 +254,17 @@ def _piece_demand(pieces: Dict[str, List[Dict]]) -> Dict[float, Dict[float, Dict
     return demand
 
 
-def cutting_plans(data: Dict, stock_length: float = STANDARD_LENGTH) -> List[Dict]:
+def cutting_plans(data: Dict, stock_length: Optional[float] = None) -> List[Dict]:
     """the cutting plan of every diameter for the "data" part of the engine output.
 
     Each plan lists its patterns, most used first. A pattern is a bar cut into pieces, the last
     piece being the waste (label "w") when there is any. "optimal" says whether no plan uses fewer
     bars, and "lower_bound" is the fewest bars any plan could use: the bars of the plan when optimal.
+    Without a stock length, it is the one of the output.
     """
+    digits = units_of_output(data).waste_digits
+    if stock_length is None:
+        stock_length = data.get('technical_spec', {}).get('stock_length', STANDARD_LENGTH)
     plans = []
     for diameter, by_length in sorted(_piece_demand(data['pieces']).items()):
         lengths = sorted(by_length, reverse=True)
@@ -271,13 +276,13 @@ def cutting_plans(data: Dict, stock_length: float = STANDARD_LENGTH) -> List[Dic
             pieces = []
             for length, count in zip(lengths, pattern):
                 pieces += [{'label': by_length[length]['labels'], 'length': length}] * count
-            waste = round(stock_length - sum(piece['length'] for piece in pieces), 2)
+            waste = round(stock_length - sum(piece['length'] for piece in pieces), digits)
             if waste > 0:
                 pieces.append({'label': [WASTE_LABEL], 'length': waste})
             patterns.append({'number': number, 'pieces': pieces, 'waste': max(waste, 0)})
         patterns.sort(key=lambda p: (-p['number'], p['waste']))
         bars = sum(p['number'] for p in patterns)
-        waste = round(sum(p['number'] * p['waste'] for p in patterns), 2)
+        waste = round(sum(p['number'] * p['waste'] for p in patterns), digits)
         plans.append({
             'diameter': diameter,
             'stock_length': stock_length,
@@ -299,7 +304,7 @@ def optimality_text(plan: Dict) -> str:
     return 'optimal' if plan['optimal'] else f"not proven optimal, at least {plan['lower_bound']} bars"
 
 
-def pattern_text(pattern: Dict) -> str:
+def pattern_text(pattern: Dict, units: UnitSystem = METRIC) -> str:
     """pieces of one bar, identical neighbours grouped: 3 x 1.4 (S2) + 7 x 1.11 (S1)"""
     groups = []
     for piece in pattern['pieces']:
@@ -310,4 +315,4 @@ def pattern_text(pattern: Dict) -> str:
             groups[-1][1] += 1
         else:
             groups.append([key, 1])
-    return ' + '.join(f"{count} x {length:g} ({labels})" if count > 1 else f"{length:g} ({labels})" for (length, labels), count in groups)
+    return ' + '.join((f"{count} x " if count > 1 else '') + f"{units.length_text(length)} ({labels})" for (length, labels), count in groups)

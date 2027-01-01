@@ -118,7 +118,8 @@ class TestACI318:
     def test_rules(self):
         assert self.code.min_ratio(30 * MPA, 400 * MPA, 1.0, 0.9) == 0.0018
         assert self.code.thermal_min_ratio(30 * MPA, 400 * MPA, 1.0, 0.9) == 0.0009
-        assert self.code.max_gap(1.0, 0.9) == 0.35
+        assert self.code.max_gap(1.0, 0.9) == 0.45 # 8.7.2.2
+        assert self.code.max_gap(0.2, 0.15) == pytest.approx(0.40) # 2h
         assert self.code.max_shear_interval(thickness=1.0, effective_depth=0.9) == 0.45 # d/2, table 8.7.6.3
 
     def test_rebar_uses_code(self):

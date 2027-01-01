@@ -48,7 +48,7 @@ class Rebar():
         self._ld_length = Rebar.code.ld(self.fc, self.fy, self.rebar_type.value, self.level, self.spacing_factor)
 
     def get_area(self) -> float:
-        diameter: int = self.rebar_type.value
+        diameter: float = self.rebar_type.value
         return (math.pi * (diameter ** 2))/(4 * 1e6)
 
     def get_ld(self) -> float:
@@ -60,7 +60,7 @@ class Rebar():
     def get_bend_length(self, degree: float = 90) -> float:
         return Rebar.calc_bend_legth(self.rebar_type, degree)
 
-    def get_diameter_mm(self) -> int:
+    def get_diameter_mm(self) -> float:
         return self.rebar_type.value
 
     @override
@@ -84,3 +84,13 @@ class RebarType(Enum):
     T32 = 32
     T36 = 36
     T40 = 40
+    # US bars, see optibar.core.units
+    N3 = 9.525
+    N4 = 12.7
+    N5 = 15.875
+    N6 = 19.05
+    N7 = 22.225
+    N8 = 25.4
+    N9 = 28.6512
+    N10 = 32.258
+    N11 = 35.814

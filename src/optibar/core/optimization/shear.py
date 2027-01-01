@@ -1,7 +1,6 @@
 from optibar.core.components.shear import ShearZone, ShearType
 from optibar.core.components.rebar import Rebar
-import math
-from optibar.core.setting import MIN_SHEAR_INTERVAL
+from optibar.core.units import current
 
 class ShearOptimization():
     def __init__(self, rebar: Rebar, max_interval: float, shear_zones: list[ShearZone], number_of_types: int) -> None:
@@ -122,11 +121,11 @@ class ShearOptimization():
         for density in selected_densities:
             j = 1
             while True:
-                if (j * rebar.get_area()/density) < MIN_SHEAR_INTERVAL:
+                if (j * rebar.get_area()/density) < current().min_shear_interval:
                     j += 1
                 else:
-                    # round down to cm
-                    interval = min(math.floor(100 * j * rebar.get_area()/density)/100, max_interval)
+                    # rounded down, to cm or half inches
+                    interval = current().shear_interval(j * rebar.get_area(), density, max_interval)
                     new_shear_type = ShearType(rebar, interval, j, i)
                     if not any([new_shear_type == shear_type for shear_type in shear_types]):
                         shear_types.append(new_shear_type)

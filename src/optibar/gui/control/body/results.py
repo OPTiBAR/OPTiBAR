@@ -11,7 +11,8 @@ from optibar.gui.setting import VERSION
 from optibar.core.sketch.sketch import Sketch
 from optibar.core.sketch.dxf import DxfDrawing
 from optibar.core.export import FORMATS, export
-from .report import calc_report, analysis_report, diagram_data, settings_report, cutting_report, calc_summary, analysis_summary
+from .report import calc_report, analysis_report, diagram_data, settings_report, cutting_report, calc_summary, analysis_summary, units_of_results
+from optibar.core.units import units_of_output
 
 
 class Result():
@@ -47,7 +48,7 @@ class Result():
         Diagram(self.root, {
             'Total': ('Total mass', masses(('additional', 'typical', 'thermal'))),
             'Additional': ('Additional rebar mass', masses(('additional',))),
-        })
+        }, unit=units_of_results(self.result_data['data']['result_data']).mass.name)
 
     def result_data_changed(self, *args):
         if self.result_data['is_available'].get() == False:
@@ -146,8 +147,8 @@ class Result():
         report = (settings_report(data['config']) if data.get('config') else []) + self._report()
         if data['calc_type'] == 'calculation' and 'data' in data['result_data']:
             # the overview is in the report above; the file also gets every pattern
-            plans = data['result_data']['data'].get('cut', [])
-            report += cutting_report(plans, overview=False, detailed=True)
+            output = data['result_data']['data']
+            report += cutting_report(output.get('cut', []), overview=False, detailed=True, units=units_of_output(output))
         for tag, text in report:
             text = text.rstrip() # table cells are padded for the striped rows of the log
             lines.append(f'{tag}: {text}' if tag in ('WARNING', 'ERROR') else text)

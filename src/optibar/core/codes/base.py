@@ -4,19 +4,18 @@ The required steel areas come from SAFE, which designs them with its own code se
 OPTiBAR only needs the detailing rules: anchorage (Ld), laps, bends, minimum steel and
 the limits of the bar and stirrup spacing.
 
-Units follow the engine: fc and fy in tonf/m^2, bar diameters in mm, lengths in m.
+Units follow the engine: fc and fy in tonf/m^2, bar diameters in mm, lengths in m. The lengths are
+rounded up to the steps of the units of the run, see optibar.core.units.
 """
 from __future__ import annotations
 from abc import ABC, abstractmethod
 from typing import Dict, Tuple
 
+from optibar.core import units
 from optibar.core.components.utilities import round_up
 from optibar.core.setting import (
     REBAR_90_BEND_COEFFICIENT,
     REBAR_135_BEND_COEFFICIENT,
-    REBAR_BEND_ROUND_UNIT,
-    REBAR_LD_ROUND_UNIT,
-    REBAR_OVERLAP_ROUND_UNIT,
 )
 
 LEVELS = ("top", "bottom")
@@ -48,7 +47,7 @@ class DesignCode(ABC):
         ld = self.basic_ld(fc, fy, diameter) * spacing_factor
         if level == "top":
             ld *= self.top_bar_factor
-        return round_up(ld, REBAR_LD_ROUND_UNIT)
+        return round_up(ld, units.current().ld_step)
 
     def ld_spacing_factor(self, diameter: int, clear_spacing: float, clear_cover: float) -> float:
         """multiplies Ld of bars with the given clear spacing and clear cover in m; 1 unless the code
@@ -63,7 +62,7 @@ class DesignCode(ABC):
 
     def overlap(self, ld: float, diameter: int) -> float:
         """tension lap length in m, rounded up"""
-        return round_up(self.basic_overlap(ld, diameter), REBAR_OVERLAP_ROUND_UNIT)
+        return round_up(self.basic_overlap(ld, diameter), units.current().overlap_step)
 
     # bend
 
@@ -71,9 +70,9 @@ class DesignCode(ABC):
         """the length in m of the bent leg; 90 for the bars of the mesh, 135 for the stirrups.
         These are detailing practice values shared by all codes."""
         if degree == 90:
-            return round_up((diameter/1000) * REBAR_90_BEND_COEFFICIENT, REBAR_BEND_ROUND_UNIT)
+            return round_up((diameter/1000) * REBAR_90_BEND_COEFFICIENT, units.current().bend_step)
         elif degree == 135:
-            return round_up((diameter/1000) * REBAR_135_BEND_COEFFICIENT, REBAR_BEND_ROUND_UNIT)
+            return round_up((diameter/1000) * REBAR_135_BEND_COEFFICIENT, units.current().bend_step)
         else:
             raise ValueError("degree should be 90 or 135")
 
@@ -82,7 +81,7 @@ class DesignCode(ABC):
         (the "Automatic" option of the special lengths)"""
         ld_top = self.top_bar_factor * ld_bottom
         return {
-            "ld_top": round_up(ld_top, REBAR_LD_ROUND_UNIT),
+            "ld_top": round_up(ld_top, units.current().ld_step),
             "overlap_bottom": self.overlap(ld_bottom, diameter),
             "overlap_top": self.overlap(ld_top, diameter),
         }
@@ -106,7 +105,7 @@ class DesignCode(ABC):
 
     @abstractmethod
     def max_gap(self, thickness: float, effective_depth: float) -> float:
-        """maximum distance in m between the bars of a layer"""
+        """maximum spacing in m of the bars of a layer, centre to centre"""
 
     @abstractmethod
     def max_shear_interval(self, thickness: float, effective_depth: float) -> float:

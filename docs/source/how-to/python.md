@@ -40,6 +40,25 @@ The settings are those of the app, in meters; see [Settings](../reference/settin
 The diameters must be bar sizes of the design code, otherwise `run_calculation` raises `ValueError`.
 The output has the structure of the `result` key of the results file, see [Outputs](../reference/outputs.md#results-file).
 
+To detail in imperial units, add `"units": "imperial"`.
+The values of `config` stay in meters and mm, so the diameters are those of the US bars; `optibar.core.units` has them, and the length of an inch and a foot:
+
+```python
+from optibar.core.units import FOOT, IMPERIAL, INCH
+
+size = {IMPERIAL.bar(diameter): diameter for diameter in IMPERIAL.bar_sizes}  # {"#3": 9.525, ...}
+config = {
+    "units": "imperial",
+    "diameter": {"typical": size["#6"], "additional": size["#8"], "thermal": size["#4"], "shear": size["#4"]},
+    "typical_arrangement": {"method": "INTERVAL", "value": 8 * INCH},
+    "side_cover": 3 * INCH,
+    "length_step": 6 * INCH,   # 3, 6 or 12 inches; 3 when left out
+    "stock_length": 60 * FOOT, # 40 or 60 feet; 40 when left out
+    "elimination": {"additional": 0.5 * FOOT, "shear": 6 * FOOT},
+    "type_number": {"total": 20, "stack": 2, "shear": 4},
+}
+```
+
 ## Read the tables from somewhere else
 
 `V16Parser` takes the path of an Access file, or a table source that returns SAFE's tables.

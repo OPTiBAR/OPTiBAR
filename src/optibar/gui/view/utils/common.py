@@ -3,6 +3,7 @@ import tkinter as tk
 import webbrowser
 from tkinter import ttk
 from typing import List, Optional, Sequence, Tuple
+from optibar.core.units import METRIC, UnitSystem
 from optibar.gui.view.utils.styles import CARD_PADDING, GAP, mono_font, palette, report_font
 from optibar.gui.view.utils.windowbar import add_window_bar, show_over
 from optibar.gui.view.utils.spacing import px
@@ -402,6 +403,36 @@ class IntCombo(ttk.Combobox):
     
     def set_value(self, value: int) -> None:
         return self.int_var.set(value)
+
+class BarCombo(ttk.Combobox):
+    """a bar size, shown as the units name it (25, or #8); its value is the diameter in mm"""
+    def __init__(self, parent, sizes: Sequence[float], units: UnitSystem = METRIC):
+        super().__init__(parent, width=10)
+        self.text_var = tk.StringVar()
+        self['textvariable'] = self.text_var
+        self.state(["readonly"])
+        self.set_sizes(sizes, units)
+
+    def set_sizes(self, sizes: Sequence[float], units: UnitSystem = METRIC) -> None:
+        """offers the given sizes only; a chosen size that isn't one of them becomes the nearest one"""
+        value = self.get_value() if self.text_var.get() else None
+        self._sizes = {units.bar(size): size for size in sizes}
+        self._units = units
+        self['values'] = list(self._sizes)
+        if value is not None:
+            self.set_value(nearest_size(value, sizes))
+
+    def get_value(self) -> float:
+        return self._sizes[self.text_var.get()]
+
+    def set_value(self, value: float) -> None:
+        self.text_var.set(self._units.bar(value))
+
+
+def nearest_size(diameter: float, sizes: Sequence[float]) -> float:
+    """the nearest bar size, the larger one on a tie"""
+    return min(sizes, key=lambda size: (abs(size - diameter), -size))
+
 
 class IntEntry(ttk.Entry):
     def __init__(self, parent, upper_bound:float = float('inf')):

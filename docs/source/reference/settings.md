@@ -16,7 +16,7 @@ The **Basic** page has the **General** settings, and those of each type of **Reb
 | Side cover | Distance from the side of the foundation to the ends of the longitudinal rebars. | cm | 5 | up to 20 |
 | Length step | The lengths of the longitudinal rebars are rounded up to multiples of this, see [Rounding](../explanation/practical.md#rounding). | cm | 10 | 10, 20, 100 |
 | Stock length | Length of the bars the pieces are cut from; longer rebars are spliced from several pieces. | m | 12 | 12 |
-| Typical, Diameter | Diameter of the typical rebars. | mm | 18 | the bar sizes of the design code: 8, 10, 12, 14, 16, 18, 20, 22, 25, 28, 32 for ACI 318; 8, 10, 12, 16, 20, 25, 28, 32, 36, 40 for IS 456; 8, 10, 12, 14, 16, 20, 25, 28, 32, 40 for Eurocode 2. A diameter the newly chosen code doesn't have becomes the nearest one. |
+| Typical, Diameter | Diameter of the typical rebars. | mm | 18 | the bar sizes of the design code, see [Design codes](detailing-rules.md#design-codes). A diameter the newly chosen code doesn't have becomes the nearest one. |
 | Typical, Interval | Spacing of the typical rebars; a strip gets its width divided by the interval, rounded up. | cm | 20 | up to 100 |
 | Additional, Diameter | Diameter of the additional rebars. | mm | 25 | as above |
 | Additional, Min. length | Additional rebars with a theoretical length shorter than this are left out. | m | 0.2 | 0 to 2, in steps of 0.1 |

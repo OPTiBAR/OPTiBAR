@@ -4,6 +4,7 @@
 # https://www.sphinx-doc.org/en/master/usage/configuration.html
 
 import gettext
+import sys
 from html import escape
 from pathlib import Path
 
@@ -20,7 +21,10 @@ author = 'Sina Hajikazemi, Amir Salar'
 # -- General configuration ---------------------------------------------------
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#general-configuration
 
+sys.path.insert(0, str(Path(__file__).parent / '_ext'))
+
 extensions = [
+    "design_codes", # of _ext/: the menu that shows the rules of one design code
     "myst_parser",
     "sphinxcontrib.mermaid",
     "sphinx_proof",
@@ -63,6 +67,7 @@ html_sidebars = {
         "sidebar/brand.html",
         "sidebar/search.html",
         "sidebar/languages.html", # the language menu, see below
+        "sidebar/design-codes.html", # see _ext/design_codes.py
         "sidebar/scroll-start.html",
         "sidebar/navigation.html",
         "sidebar/ethical-ads.html",

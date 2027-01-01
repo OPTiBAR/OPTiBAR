@@ -47,13 +47,21 @@ Each piece is extended according to two rules:
 
 The rule that gives the longer bar **governs** the end of the bar. At the side of the foundation, only the second rule decides whether a bar is bent, see [Bars at the sides of the strip](#bars-at-the-sides).
 
-```{warning}
+````{warning}
+```{design-code} aci318
 In ACI 318, the second rule is clause 7.7.3.4, and for foundations also 13.2.8.2: the force of the bars at every section is developed on both sides of it.
-In Eurocode 2, it is 9.2.1.3 with 9.3.1.1 (4), see below. The clause of IS 456 for the second rule is not documented yet.
-For the first rule, see also the warning in [Detailing Rules](../reference/detailing-rules.md#additional-rebars).
 ```
 
-For Eurocode 2, the second rule is stricter, see [Eurocode 2](#required-ec2) below.
+```{design-code} is456
+The clause of IS 456 for the second rule is not documented yet.
+```
+
+```{design-code} ec2
+In Eurocode 2, the second rule is 9.2.1.3 with 9.3.1.1 (4). It is stricter, see [Eurocode 2](#required-ec2) below.
+```
+
+For the first rule, see also the warning in [Detailing Rules](../reference/detailing-rules.md#additional-rebars).
+````
 
 The second rule is based on the theoretical end of the shorter bar.
 Suppose a stack has three bars of different lengths: bar 3 is extended from the end of bar 2, and bar 2 from the end of bar 1.
@@ -175,6 +183,9 @@ A piece that belongs to two stacks gets the longer of the two required ends.
 (required-ec2)=
 Eurocode 2
 ----------
+
+```{design-code} ec2
+```
 
 In Eurocode 2, the force of the bars has to cover the moment diagram at every section, after the diagram is shifted outwards by $a_l = d$ (9.2.1.3, 9.3.1.1 (4), figure 9.2).
 The force of a bar grows linearly over $L_d$: it is zero at the end of the bar, and full from $L_d$ before the end on.

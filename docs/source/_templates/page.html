@@ -5,3 +5,32 @@
 {% block htmltitle -%}
 {% if home_title %}<title>{{ home_title|striptags|e }}</title>{% else %}{{ super() }}{% endif %}
 {%- endblock %}
+
+{#- the chosen design code, set before the page is drawn so the other codes don't flash up. The address can choose
+    it too, as in ?code=ec2. The rest is in design-codes.js -#}
+{% block extrahead -%}
+{{ super() }}
+<script>
+  (function () {
+    var codes = {{ design_codes|map(attribute='name')|list|tojson }}, code = new URLSearchParams(location.search).get('code');
+    try { if (code === null) code = localStorage.getItem('design-code'); } catch (e) {}
+    if (codes.includes(code)) document.documentElement.dataset.designCode = code;
+  })();
+</script>
+<style>
+  {%- for code in design_codes %}
+  html[data-design-code="{{ code.name }}"] .code-only:not(.code-{{ code.name }}){{ "," if not loop.last }}
+  {%- endfor %} { display: none; }
+</style>
+{%- endblock %}
+
+{% block content -%}
+{% if has_design_codes -%}
+{#- shown while a code is chosen; the script fills in its name -#}
+<template id="design-code-notice">
+  <div class="design-code-notice" role="status"><span>{{ design_code_texts.notice }}</span>
+    <button type="button">{{ design_code_texts.show_all }}</button></div>
+</template>
+{%- endif %}
+{{ super() }}
+{%- endblock %}

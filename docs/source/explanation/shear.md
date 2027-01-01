@@ -49,7 +49,7 @@ The largest density is always selected, so every zone gets a type.
 ```{prf:algorithm} Shear type of a density
 :label: shear-type-alg
 
-**Inputs** A density $\rho$, the area $A_b$ of the shear rebar, the minimum spacing $s_{min} = 15$ cm, and the maximum spacing $s_{max} = h_{min}/2$, half the smallest thickness of the foundation
+**Inputs** A density $\rho$, the area $A_b$ of the shear rebar, the minimum spacing $s_{min} = 15$ cm, and the maximum spacing $s_{max}$ of the design code, see [Design codes](../reference/detailing-rules.md#design-codes)
 
 **Output** The number of legs $n$ and the spacing $s$ of a shear type
 

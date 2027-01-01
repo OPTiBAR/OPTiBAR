@@ -34,6 +34,30 @@ The renders of the DXF drawing and the analysis plot, and the screenshots of the
 
 The other diagrams are drawn by hand in SVG.
 
+## Design codes
+
+The **Design code** menu under the language menu shows the rules of one design code only. The choice is kept in the
+browser for every page; `?code=ec2` at the end of an address sets it too. Without JavaScript, all codes are shown.
+
+Mark the text that is only for some of the codes (`aci318`, `is456`, `ec2`):
+
+````md
+```{design-code} aci318
+One or more paragraphs for ACI 318 only. Several codes: `{design-code} aci318 ec2`.
+```
+
+### Eurocode 2
+
+```{design-code} ec2
+```
+
+Without content, right after a heading, it is for the whole section.
+````
+
+The columns of a table headed by the name of a code (`ACI 318`, `IS 456:2000`, `Eurocode 2`) are found on their own.
+Keep the name of the code in the text, as all codes are shown by default. To add a code, add it to `CODES` in
+`docs/source/_ext/design_codes.py`.
+
 ## Translations
 
 The docs are written in English only. Every other language is a set of translated strings, kept in the repository and

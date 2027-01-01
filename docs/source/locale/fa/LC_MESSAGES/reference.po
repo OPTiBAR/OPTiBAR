@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-31 17:01+0100\n"
+"POT-Creation-Date: 2027-01-02 00:20+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: fa\n"
@@ -24,416 +24,599 @@ msgid "Detailing Rules"
 msgstr "قواعد جزئیات‌سازی"
 
 #: ../../source/reference/detailing-rules.md:4
-msgid "This page lists the rules OPTiBAR follows when it places the longitudinal rebars of a strip: which bars go in, how many, and how far they run. Every strip has a top and a bottom level, and each level is detailed on its own. The values that differ between design codes, such as the minimum steel, the spacing limits and the development length, are given for each code in [Design codes](#design-codes)."
-msgstr "این صفحه قواعدی را فهرست می‌کند که OPTiBAR هنگام قرار دادن میلگردهای طولی یک نوار رعایت می‌کند: کدام میلگردها قرار می‌گیرند، چه تعداد، و تا کجا ادامه دارند. هر نوار یک تراز بالا و یک تراز پایین دارد و آرماتوربندی هر تراز جداگانه انجام می‌شود. مقادیری که بین آیین‌نامه‌های طراحی متفاوت‌اند، مانند حداقل فولاد، محدودیت‌های فاصله و طول مهاری، برای هر آیین‌نامه در [آیین‌نامه‌های طراحی](#design-codes) آمده‌اند."
+msgid "This page lists the rules OPTiBAR follows when it places the longitudinal rebars of a strip: which bars go in, how many, and how far they run. Every strip has a top and a bottom level, and each level is detailed on its own. The values that differ between design codes, such as the minimum steel, the spacing limits and the development length, are given for each code in [Design codes](#design-codes). To see the rules of one code only, choose it in the **Design code** menu of the sidebar."
+msgstr "این صفحه قواعدی را فهرست می‌کند که OPTiBAR هنگام قرار دادن میلگردهای طولی یک نوار رعایت می‌کند: کدام میلگردها قرار می‌گیرند، چه تعداد، و تا کجا ادامه دارند. هر نوار یک تراز بالا و یک تراز پایین دارد و آرماتوربندی هر تراز جداگانه انجام می‌شود. مقادیری که بین آیین‌نامه‌های طراحی متفاوت‌اند، مانند حداقل فولاد، محدودیت‌های فاصله و طول مهاری، برای هر آیین‌نامه در [آیین‌نامه‌های طراحی](#design-codes) آمده‌اند. برای دیدن قواعد فقط یک آیین‌نامه، آن را در منوی **آیین‌نامه** در نوار کناری انتخاب کنید."
 
-#: ../../source/reference/detailing-rules.md:9
+#: ../../source/reference/detailing-rules.md:10
 msgid "The code clauses behind several rules on this page are not documented yet. Where a rule has no reference, check it against the design code of your project."
 msgstr "بندهای آیین‌نامه‌ای پشت چند قاعده در این صفحه هنوز مستند نشده‌اند. جایی که قاعده‌ای مرجع ندارد، آن را با آیین‌نامهٔ طراحی پروژهٔ خود بررسی کنید."
 
-#: ../../source/reference/detailing-rules.md:13
+#: ../../source/reference/detailing-rules.md:14
 msgid "Thermal and typical rebars"
 msgstr "میلگردهای حرارتی و میلگردهای سراسری"
 
-#: ../../source/reference/detailing-rules.md:16
+#: ../../source/reference/detailing-rules.md:17
 msgid "A level of a strip that needs no flexural steel, where SAFE's required steel area is zero along the whole strip, gets **thermal** rebars. Any other level gets **typical** rebars. This is why the cross strips of a mat often get thermal rebars: their moments are small. A cross strip with a large moment gets typical rebars instead."
 msgstr "ترازی از یک نوار که به فولاد خمشی نیاز ندارد، یعنی جایی که سطح مقطع فولاد لازم SAFE در تمام طول نوار صفر است، میلگردهای **حرارتی** می‌گیرد. هر تراز دیگر میلگردهای **سراسری** می‌گیرد. به همین دلیل نوارهای عرضی یک فونداسیون گسترده اغلب میلگرد حرارتی می‌گیرند: لنگرهای آن‌ها کوچک است. نوار عرضی‌ای که لنگر بزرگی دارد به‌جای آن میلگرد سراسری می‌گیرد."
 
-#: ../../source/reference/detailing-rules.md:22
+#: ../../source/reference/detailing-rules.md:23
 msgid "To use thermal rebars in a strip that carries a large moment, leave the strip out of the SAFE model and add its rebars to the drawing by hand."
 msgstr "برای به کار بردن میلگرد حرارتی در نواری که لنگر بزرگی دارد، آن نوار را از مدل SAFE حذف کنید و میلگردهای آن را دستی به نقشه بیفزایید."
 
-#: ../../source/reference/detailing-rules.md:26
+#: ../../source/reference/detailing-rules.md:27
 msgid "Thermal rebars"
 msgstr "میلگردهای حرارتی"
 
-#: ../../source/reference/detailing-rules.md:28
+#: ../../source/reference/detailing-rules.md:29
 #, python-brace-format
 msgid "The thermal rebars have the minimum steel ratio $\\rho_{min}$ of the gross section, half in the top and half in the bottom: each level gets at least $\\rho_{min}\\,b\\,h/2$, rounded up to whole bars. Bars are added until their spacing is not more than the maximum spacing of the design code. There are at least two bars, one at each side, unless the strip is too narrow for two."
 msgstr "میلگردهای حرارتی نسبت حداقل فولاد $\\rho_{min}$ از مقطع کل را دارند، نیمی در بالا و نیمی در پایین: هر تراز دست‌کم $\\rho_{min}\\,b\\,h/2$ می‌گیرد که به تعداد صحیح میلگرد رو به بالا گرد می‌شود. میلگرد اضافه می‌شود تا فاصلهٔ میلگردها از حداکثر فاصلهٔ مجاز آیین‌نامهٔ طراحی بیشتر نباشد. دست‌کم دو میلگرد وجود دارد، یکی در هر سمت، مگر آنکه نوار برای دو میلگرد بیش از حد باریک باشد."
 
-#: ../../source/reference/detailing-rules.md:32
-#, python-brace-format
-msgid "The 35 cm spacing limit of ACI 318 is a fixed value in OPTiBAR, not derived from the code. ACI 318-19 designs mat foundations as two-way slabs (13.3.4.1), whose bars may be spaced up to $\\min(2h,\\ 45\\ \\text{cm})$ at critical sections and $\\min(3h,\\ 45\\ \\text{cm})$ elsewhere (8.7.2.2). For any mat thicker than 17.5 cm, 35 cm is the stricter limit."
-msgstr "محدودیت فاصلهٔ 35 سانتی‌متری ACI 318 در OPTiBAR مقداری ثابت است و از آیین‌نامه استخراج نشده است. ACI 318-19 فونداسیون‌های گسترده را به‌صورت دال‌های دوطرفه طراحی می‌کند (13.3.4.1) که فاصلهٔ میلگردهای آن‌ها می‌تواند در مقاطع بحرانی تا $\\min(2h,\\ 45\\ \\text{cm})$ و در جاهای دیگر تا $\\min(3h,\\ 45\\ \\text{cm})$ باشد (8.7.2.2). برای هر فونداسیون گسترده با ضخامت بیش از 17.5 سانتی‌متر، 35 سانتی‌متر محدودیت سخت‌گیرانه‌تر است."
+#: ../../source/reference/detailing-rules.md:33
+msgid "The spacing is measured from centre to centre."
+msgstr "فاصله از مرکز تا مرکز میلگردها اندازه‌گیری می‌شود."
 
-#: ../../source/reference/detailing-rules.md:38
+#: ../../source/reference/detailing-rules.md:36
+#, python-brace-format
+msgid "ACI 318-19 designs mat foundations as two-way slabs (13.3.4.1), whose bars may be spaced up to $\\min(2h,\\ 45\\ \\text{cm})$ at critical sections and $\\min(3h,\\ 45\\ \\text{cm})$ elsewhere (8.7.2.2). OPTiBAR uses the first limit everywhere."
+msgstr "ACI 318-19 فونداسیون‌های گسترده را به‌صورت دال‌های دوطرفه طراحی می‌کند (13.3.4.1) که فاصلهٔ میلگردهای آن‌ها می‌تواند در مقاطع بحرانی تا $\\min(2h,\\ 45\\ \\text{cm})$ و در جاهای دیگر تا $\\min(3h,\\ 45\\ \\text{cm})$ باشد (8.7.2.2). OPTiBAR محدودیت اول را همه‌جا به کار می‌برد."
+
+#: ../../source/reference/detailing-rules.md:41
 msgid "Typical rebars"
 msgstr "میلگردهای سراسری"
 
-#: ../../source/reference/detailing-rules.md:40
+#: ../../source/reference/detailing-rules.md:43
 msgid "The typical rebars ensure the minimum flexural steel in every level that needs flexural steel. Their number comes from the **Typical Arrangement** setting:"
 msgstr "میلگردهای سراسری حداقل فولاد خمشی را در هر ترازی که به فولاد خمشی نیاز دارد تأمین می‌کنند. تعداد آن‌ها از تنظیم **Typical Arrangement** به دست می‌آید:"
 
-#: ../../source/reference/detailing-rules.md:43
+#: ../../source/reference/detailing-rules.md:46
 msgid "**Interval**: the strip width divided by the interval, rounded up. A strip 1.10 m wide with an interval of 20 cm gets 6 bars."
 msgstr "**Interval** (فاصله): عرض نوار تقسیم بر فاصله، گرد شده به بالا. نواری به عرض 1.10 متر با فاصلهٔ 20 سانتی‌متر 6 میلگرد می‌گیرد."
 
-#: ../../source/reference/detailing-rules.md:44
+#: ../../source/reference/detailing-rules.md:47
 msgid "**Number**, per strip and level on the **Strips** page: the given number of bars."
 msgstr "**Number** (تعداد)، برای هر نوار و تراز در صفحهٔ **Strips**: تعداد داده‌شده از میلگردها."
 
-#: ../../source/reference/detailing-rules.md:46
+#: ../../source/reference/detailing-rules.md:49
 msgid "The number is not raised to the minimum: you may place less than the minimum steel. In that case, and when the spacing is out of range, OPTiBAR places the bars and adds a warning to the report:"
 msgstr "این تعداد تا حداقل بالا برده نمی‌شود: می‌توانید کمتر از حداقل فولاد قرار دهید. در این حالت، و وقتی فاصله خارج از محدوده باشد، OPTiBAR میلگردها را قرار می‌دهد و هشداری به گزارش می‌افزاید:"
 
-#: ../../source/reference/detailing-rules.md:49
+#: ../../source/reference/detailing-rules.md:52
 #, python-brace-format
 msgid "the typical rebars are less than the minimum steel ratio, $A_s < \\rho_{min}\\,b\\,h$;"
 msgstr "میلگردهای سراسری کمتر از حداقل نسبت فولاد هستند، $A_s < \\rho_{min}\\,b\\,h$؛"
 
-#: ../../source/reference/detailing-rules.md:50
-msgid "the clear spacing of the bars, typical and additional together, is more than the maximum spacing where the required steel is smallest;"
-msgstr "فاصلهٔ آزاد میلگردها، سراسری و تقویتی با هم، در جایی که فولاد لازم کمترین است بیش از حداکثر فاصلهٔ مجاز است؛"
+#: ../../source/reference/detailing-rules.md:53
+msgid "the spacing of the bars, typical and additional together and from centre to centre, is more than the maximum spacing where the required steel is smallest;"
+msgstr "فاصلهٔ مرکز تا مرکز میلگردها، سراسری و تقویتی با هم، در جایی که فولاد لازم کمترین است بیش از حداکثر فاصلهٔ مجاز است؛"
 
-#: ../../source/reference/detailing-rules.md:51
+#: ../../source/reference/detailing-rules.md:54
 msgid "the clear spacing is less than 2.5 cm, or less than the bar diameter, where the required steel is largest;"
 msgstr "فاصلهٔ آزاد در جایی که فولاد لازم بیشترین است کمتر از 2.5 سانتی‌متر یا کمتر از قطر میلگرد است؛"
 
-#: ../../source/reference/detailing-rules.md:52
+#: ../../source/reference/detailing-rules.md:56
 msgid "for ACI 318, the clear spacing is less than $2\\,d_b$ or the clear cover less than $d_b$, so the level uses a longer $L_d$, see [ACI 318](#aci-318)."
 msgstr "برای ACI 318، فاصلهٔ آزاد کمتر از $2\\,d_b$ یا پوشش آزاد کمتر از $d_b$ است، و در نتیجه آن تراز از $L_d$ بلندتری استفاده می‌کند؛ [ACI 318](#aci-318) را ببینید."
 
-#: ../../source/reference/detailing-rules.md:54
-msgid "The values and clauses of the minimum ratio and the spacing limits of each code are given in [Design codes](#design-codes). The 35 cm maximum spacing of ACI 318 has no clause, see [Thermal rebars](#thermal-rebars)."
-msgstr "مقادیر و بندهای حداقل نسبت و محدودیت‌های فاصلهٔ هر آیین‌نامه در [آیین‌نامه‌های طراحی](#design-codes) آمده‌اند. حداکثر فاصلهٔ 35 سانتی‌متری ACI 318 بندی در آیین‌نامه ندارد؛ [میلگردهای حرارتی](#thermal-rebars) را ببینید."
+#: ../../source/reference/detailing-rules.md:59
+msgid "The values and clauses of the minimum ratio and the spacing limits of each code are given in [Design codes](#design-codes)."
+msgstr "مقادیر و بندهای حداقل نسبت و محدودیت‌های فاصلهٔ هر آیین‌نامه در [آیین‌نامه‌های طراحی](#design-codes) آمده‌اند."
 
-#: ../../source/reference/detailing-rules.md:58
+#: ../../source/reference/detailing-rules.md:62
 msgid "Known bug: the strip width that sets the number of typical rebars is the median of the widths SAFE gives at the stations of the strip. Where a strip runs outside the foundation, SAFE gives a width of zero there, so a strip that lies outside the foundation for more than half of its stations gets no typical rebars, without a warning, and its piece lists have rows of zero pieces. Check the typical rebars of such strips, or set their number on the **Strips** page."
 msgstr "اشکال شناخته‌شده: عرض نوار که تعداد میلگردهای سراسری را تعیین می‌کند، میانهٔ عرض‌هایی است که SAFE در ایستگاه‌های نوار می‌دهد. جایی که نوار از فونداسیون بیرون می‌رود، SAFE عرض آن را صفر می‌دهد؛ بنابراین نواری که در بیش از نیمی از ایستگاه‌هایش بیرون از فونداسیون است، بدون هیچ هشداری میلگرد سراسری نمی‌گیرد و فهرست قطعات آن ردیف‌هایی با صفر قطعه دارد. میلگردهای سراسری این نوارها را بررسی کنید، یا تعداد آن‌ها را در صفحهٔ **Strips** تعیین کنید."
 
-#: ../../source/reference/detailing-rules.md:63
+#: ../../source/reference/detailing-rules.md:67
 msgid "Additional rebars"
 msgstr "میلگردهای تقویتی"
 
-#: ../../source/reference/detailing-rules.md:66
+#: ../../source/reference/detailing-rules.md:70
 msgid "Where the required steel is more than the typical rebars provide, the rest is covered by **additional** rebars. SAFE only gives the required steel area, so OPTiBAR first places bars to cover the diagram, which gives their **theoretical** lengths, see [Theoretical Length](../explanation/theoretical.md). Additional rebars with a theoretical length shorter than **Additional, Min. length** are left out."
 msgstr "جایی که فولاد لازم بیش از مقداری است که میلگردهای سراسری تأمین می‌کنند، باقی آن با میلگردهای **تقویتی** پوشش داده می‌شود. SAFE فقط سطح مقطع فولاد لازم را می‌دهد، پس OPTiBAR ابتدا میلگردهایی برای پوشش نمودار قرار می‌دهد که **طول‌های تئوری** آن‌ها را به دست می‌دهد؛ [طول تئوری](../explanation/theoretical.md) را ببینید. میلگردهای تقویتی با طول تئوری کوتاه‌تر از **Additional, Min. length** حذف می‌شوند."
 
-#: ../../source/reference/detailing-rules.md:70
+#: ../../source/reference/detailing-rules.md:74
 msgid "Then every bar is extended to its **required** length, so that both conditions below hold at each end:"
 msgstr "سپس هر میلگرد تا **طول لازم** خود امتداد داده می‌شود، طوری که هر دو شرط زیر در هر انتها برقرار باشند:"
 
-#: ../../source/reference/detailing-rules.md:72
-msgid "The bar runs past the end of its theoretical length by at least the extension $e$ of the design code: the larger of the effective depth $d$ and $12\\,d_b$, or $d$ for Eurocode 2."
-msgstr "میلگرد دست‌کم به اندازهٔ امتداد $e$ آیین‌نامه از انتهای طول تئوری خود فراتر می‌رود: بزرگ‌ترِ عمق مؤثر $d$ و $12\\,d_b$، یا $d$ برای Eurocode 2."
+#: ../../source/reference/detailing-rules.md:76
+msgid "The bar runs past the end of its theoretical length by at least the extension $e$ of the design code."
+msgstr "میلگرد دست‌کم به اندازهٔ امتداد $e$ آیین‌نامه از انتهای طول تئوری خود فراتر می‌رود."
 
-#: ../../source/reference/detailing-rules.md:73
-msgid "The bar runs at least $L_d$ past the point where it is needed at full strength: the peak of the diagram for the shortest bar of a stack, and the theoretical end of the next shorter bar for the others. For Eurocode 2, this point is moved outwards by $a_l = d$ first."
-msgstr "میلگرد دست‌کم به اندازهٔ $L_d$ از نقطه‌ای که در آن با تمام مقاومت خود لازم است فراتر می‌رود: برای کوتاه‌ترین میلگرد هر دسته، اوج نمودار، و برای بقیه، انتهای تئوری میلگرد کوتاه‌تر بعدی. برای Eurocode 2، این نقطه ابتدا به اندازهٔ $a_l = d$ به سمت بیرون جابه‌جا می‌شود."
-
-#: ../../source/reference/detailing-rules.md:79
-msgid "Extending a bar can let the next bar of the stack be shorter, so OPTiBAR chooses the extensions of a whole stack together, with the least total length; see [Required Length](../explanation/required.md)."
-msgstr "امتداد دادن یک میلگرد می‌تواند اجازه دهد میلگرد بعدی دسته کوتاه‌تر باشد، پس OPTiBAR امتدادهای کل یک دسته را با هم و با کمترین طول کل انتخاب می‌کند؛ [طول لازم](../explanation/required.md) را ببینید."
-
-#: ../../source/reference/detailing-rules.md:82
-msgid "For ACI 318, the extension $e$ is an assumption of OPTiBAR: it is the rule of **one-way** slabs (7.7.3.3), while mat foundations are designed as **two-way** slabs (13.3.4.1). It is used as the safe choice, as it is never shorter than $d$. For two-way slabs, ACI 318 gives minimum bar extensions from the face of the support instead (8.7.4.1.3, figure 8.7.4.1.3): fractions of the clear span and, for at least half of the top bars of a column strip, not less than $5\\,d$. The $5\\,d$ is meant for thick slabs such as mats, where the bars have to cross possible punching shear cracks (R8.7.4.1.3). OPTiBAR does not check these minimums, and they can be longer than its bars: check them yourself."
-msgstr "برای ACI 318، امتداد $e$ فرض OPTiBAR است: این قاعدهٔ دال‌های **یک‌طرفه** است (7.7.3.3)، در حالی که فونداسیون‌های گسترده به‌صورت دال **دوطرفه** طراحی می‌شوند (13.3.4.1). این قاعده به‌عنوان انتخاب ایمن به کار می‌رود، چون هرگز کوتاه‌تر از $d$ نیست. برای دال‌های دوطرفه، ACI 318 به‌جای آن حداقل امتداد میلگردها را از بر تکیه‌گاه تعیین می‌کند (8.7.4.1.3، شکل 8.7.4.1.3): کسری از دهانهٔ آزاد و، برای دست‌کم نیمی از میلگردهای بالای نوار ستونی، نه کمتر از $5\\,d$. مقدار $5\\,d$ برای دال‌های ضخیم مانند فونداسیون‌های گسترده است، که در آن‌ها میلگردها باید ترک‌های احتمالی برش پانچ را قطع کنند (R8.7.4.1.3). OPTiBAR این حداقل‌ها را بررسی نمی‌کند و ممکن است از میلگردهای آن بلندتر باشند: خودتان آن‌ها را بررسی کنید."
+#: ../../source/reference/detailing-rules.md:77
+msgid "The bar runs at least $L_d$ past the point where it is needed at full strength: the peak of the diagram for the shortest bar of a stack, and the theoretical end of the next shorter bar for the others."
+msgstr "میلگرد دست‌کم به اندازهٔ $L_d$ از نقطه‌ای که در آن با تمام مقاومت خود لازم است فراتر می‌رود: برای کوتاه‌ترین میلگرد هر دسته، اوج نمودار، و برای بقیه، انتهای تئوری میلگرد کوتاه‌تر بعدی."
 
 #: ../../source/reference/detailing-rules.md:88
-msgid "At last, the required lengths are rounded, unified and reduced to the numbers of length types you allow, which gives the **practical** lengths, see [Practical Length](../explanation/practical.md). All the steps run without user input; the settings only set the limits."
-msgstr "در پایان، طول‌های لازم گرد، یکسان‌سازی و به تعداد انواع طولی که اجازه می‌دهید کاهش داده می‌شوند، که **طول‌های اجرایی** را به دست می‌دهد؛ [طول اجرایی](../explanation/practical.md) را ببینید. همهٔ گام‌ها بدون ورودی کاربر اجرا می‌شوند؛ تنظیمات فقط حدود را تعیین می‌کنند."
+msgid "with the extension $e$ and the shift $a_l$ of the design code, where $d$ is the effective depth:"
+msgstr "با امتداد $e$ و جابه‌جایی $a_l$ آیین‌نامهٔ طراحی، که در آن $d$ عمق مؤثر است:"
 
-#: ../../source/reference/detailing-rules.md:91
-msgid "Bars that reach the side of the foundation, less the side cover, are bent if $L_d$ doesn't fit before the side. If only their extension $e$ passes the side, they are cut there without a bend."
-msgstr "میلگردهایی که به لبهٔ فونداسیون، منهای پوشش جانبی، می‌رسند اگر $L_d$ پیش از لبه جا نشود خم می‌شوند. اگر فقط امتداد $e$ آن‌ها از لبه بگذرد، همان‌جا بدون خم بریده می‌شوند."
-
-#: ../../source/reference/detailing-rules.md:94
-msgid "Columns"
-msgstr "ستون‌ها"
-
-#: ../../source/reference/detailing-rules.md:97
-msgid "OPTiBAR reads the column sizes from the **Load Size** of the point loads in SAFE; point loads without a load size, or smaller than 5 cm, are not columns."
-msgstr "OPTiBAR اندازهٔ ستون‌ها را از **Load Size** بارهای نقطه‌ای در SAFE می‌خواند؛ بارهای نقطه‌ای بدون اندازهٔ بار، یا کوچک‌تر از 5 سانتی‌متر، ستون نیستند."
-
-#: ../../source/reference/detailing-rules.md:99
-msgid "Between the faces of a column, the required steel diagram is replaced by a straight line between its values at the two faces. So the steel needed under the column is the steel needed at its faces, and the peak of SAFE's diagram inside the column is not used. The same is done for the factored moment diagram, see [Resistant Moment](../explanation/moment.md)."
-msgstr "بین دو بر یک ستون، نمودار فولاد لازم با یک خط راست بین مقادیر آن در دو بر جایگزین می‌شود. بنابراین فولاد لازم زیر ستون همان فولاد لازم در برهای آن است و قلهٔ نمودار SAFE درون ستون به کار نمی‌رود. همین کار برای نمودار لنگر ضریب‌دار انجام می‌شود؛ [لنگر مقاوم](../explanation/moment.md) را ببینید."
-
-#: ../../source/reference/detailing-rules.md:103
-msgid "ACI 318 permits the factored moment of a shallow foundation to be taken at the face of a column or pedestal (13.2.7.1, table 13.2.7.1); bars are developed from the same sections (13.2.8.3). For a column on a steel base plate, the critical section is halfway between the column face and the edge of the plate, which OPTiBAR does not model."
-msgstr "ACI 318 اجازه می‌دهد لنگر ضریب‌دار یک فونداسیون سطحی در بَر ستون یا پدستال گرفته شود (13.2.7.1، جدول 13.2.7.1)؛ مهار میلگردها نیز از همان مقاطع محاسبه می‌شود (13.2.8.3). برای ستونی روی صفحهٔ ستون فولادی، مقطع بحرانی در میانهٔ فاصلهٔ بَر ستون و لبهٔ صفحه است، که OPTiBAR آن را مدل نمی‌کند."
-
-#: ../../source/reference/detailing-rules.md:107
-#: ../../source/reference/settings.md:30
-msgid "Special lengths"
-msgstr "طول‌های ویژه"
-
-#: ../../source/reference/detailing-rules.md:110
-msgid "The development length $L_d$ and the overlap length are calculated from the concrete and steel of the SAFE model with the expressions of the design code, see [Design codes](#design-codes). $L_d$ is rounded up to 1 cm and the overlap length to 5 cm. The bend length is $13.7\\,d_b$ for 90° hooks and $11\\,d_b$ for the 135° hooks of shear rebars, rounded up to 5 cm, for every code. $13.7\\,d_b$ is about the developed length of the 90° standard hook of ACI 318 (25.3.1): a $12\\,d_b$ straight extension after a bend with an inside diameter of $6\\,d_b$."
-msgstr "طول مهاری $L_d$ و طول وصله از روی بتن و فولاد مدل SAFE با روابط آیین‌نامهٔ طراحی محاسبه می‌شوند؛ [آیین‌نامه‌های طراحی](#design-codes) را ببینید. $L_d$ به 1 سانتی‌متر و طول وصله به 5 سانتی‌متر رو به بالا گرد می‌شوند. طول خم برای قلاب‌های 90° برابر $13.7\\,d_b$ و برای قلاب‌های 135° میلگردهای برشی برابر $11\\,d_b$ است، که در همهٔ آیین‌نامه‌ها به 5 سانتی‌متر رو به بالا گرد می‌شود. $13.7\\,d_b$ تقریباً طول بازشدهٔ قلاب استاندارد 90° در ACI 318 (25.3.1) است: یک امتداد مستقیم $12\\,d_b$ پس از خمی با قطر داخلی $6\\,d_b$."
-
-#: ../../source/reference/detailing-rules.md:115
-msgid "All of them can be changed on the **Special lengths** page, for example when shear rebars call for longer lengths; see [Adjust the detailing of a project](../how-to/adjust-detailing.md). As long as the page holds the calculated values, OPTiBAR applies the design code itself; once a value is changed, the whole table is used as it is. The drawing lists the overlap lengths used in its tables."
-msgstr "همهٔ آن‌ها را می‌توان در صفحهٔ **Special lengths** تغییر داد، مثلاً وقتی میلگردهای برشی طول‌های بلندتری لازم دارند؛ [تنظیم جزئیات آرماتوربندی یک پروژه](../how-to/adjust-detailing.md) را ببینید. تا وقتی صفحه مقادیر محاسبه‌شده را در خود دارد، OPTiBAR خودِ آیین‌نامهٔ طراحی را اعمال می‌کند؛ به محض تغییر یک مقدار، کل جدول همان‌طور که هست به کار می‌رود. نقشه طول‌های وصلهٔ به‌کاررفته را در جدول‌هایش فهرست می‌کند."
-
-#: ../../source/reference/detailing-rules.md:120
-msgid "Design codes"
-msgstr "آیین‌نامه‌های طراحی"
-
-#: ../../source/reference/detailing-rules.md:123
-msgid "SAFE designs the required steel areas with its own design code setting; OPTiBAR reads those areas and applies the detailing rules of the code chosen in the **Design code** setting. Choose the same code as in SAFE."
-msgstr "SAFE سطح مقطع‌های فولاد لازم را با تنظیم آیین‌نامهٔ طراحی خودش طراحی می‌کند؛ OPTiBAR این سطح مقطع‌ها را می‌خواند و قواعد جزئیات‌سازی آیین‌نامه‌ای را اعمال می‌کند که در تنظیم **Design code** انتخاب شده است. همان آیین‌نامه‌ای را انتخاب کنید که در SAFE به کار رفته است."
-
-#: ../../source/reference/detailing-rules.md:126
-msgid "Rule"
-msgstr "قاعده"
-
-#: ../../source/reference/detailing-rules.md:126
-#: ../../source/reference/detailing-rules.md:140
+#: ../../source/reference/detailing-rules.md:90
+#: ../../source/reference/detailing-rules.md:122
+#: ../../source/reference/detailing-rules.md:206
+#: ../../source/reference/detailing-rules.md:222
 #: ../../source/reference/settings.md:14
 msgid "ACI 318"
 msgstr "ACI 318"
 
-#: ../../source/reference/detailing-rules.md:126
+#: ../../source/reference/detailing-rules.md:90
+#: ../../source/reference/detailing-rules.md:122
+#: ../../source/reference/detailing-rules.md:206
 msgid "IS 456:2000"
 msgstr "IS 456:2000"
 
-#: ../../source/reference/detailing-rules.md:126
-#: ../../source/reference/detailing-rules.md:198
+#: ../../source/reference/detailing-rules.md:90
+#: ../../source/reference/detailing-rules.md:122
+#: ../../source/reference/detailing-rules.md:206
+#: ../../source/reference/detailing-rules.md:290
 msgid "Eurocode 2"
 msgstr "Eurocode 2"
 
-#: ../../source/reference/detailing-rules.md:126
+#: ../../source/reference/detailing-rules.md:90
+msgid "Extension $e$"
+msgstr "امتداد $e$"
+
+#: ../../source/reference/detailing-rules.md:92
+msgid "Shift $a_l$"
+msgstr "جابه‌جایی $a_l$"
+
+#: ../../source/reference/detailing-rules.md:96
+msgid "Eurocode 2 measures $L_d$ from the moment diagram shifted outwards by $a_l$, and the bars run further where the diagram is curved, see [Eurocode 2](#eurocode-2)."
+msgstr "Eurocode 2 طول $L_d$ را از نمودار لنگری اندازه می‌گیرد که به اندازهٔ $a_l$ به سمت بیرون جابه‌جا شده است، و میلگردها در جاهایی که نمودار خمیده است بلندتر می‌شوند؛ [Eurocode 2](#eurocode-2) را ببینید."
+
+#: ../../source/reference/detailing-rules.md:99
+msgid "Extending a bar can let the next bar of the stack be shorter, so OPTiBAR chooses the extensions of a whole stack together, with the least total length; see [Required Length](../explanation/required.md)."
+msgstr "امتداد دادن یک میلگرد می‌تواند اجازه دهد میلگرد بعدی دسته کوتاه‌تر باشد، پس OPTiBAR امتدادهای کل یک دسته را با هم و با کمترین طول کل انتخاب می‌کند؛ [طول لازم](../explanation/required.md) را ببینید."
+
+#: ../../source/reference/detailing-rules.md:103
+msgid "For ACI 318, the extension $e$ is an assumption of OPTiBAR: it is the rule of **one-way** slabs (7.7.3.3), while mat foundations are designed as **two-way** slabs (13.3.4.1). It is used as the safe choice, as it is never shorter than $d$. For two-way slabs, ACI 318 gives minimum bar extensions from the face of the support instead (8.7.4.1.3, figure 8.7.4.1.3): fractions of the clear span and, for at least half of the top bars of a column strip, not less than $5\\,d$. The $5\\,d$ is meant for thick slabs such as mats, where the bars have to cross possible punching shear cracks (R8.7.4.1.3). OPTiBAR does not check these minimums, and they can be longer than its bars: check them yourself."
+msgstr "برای ACI 318، امتداد $e$ فرض OPTiBAR است: این قاعدهٔ دال‌های **یک‌طرفه** است (7.7.3.3)، در حالی که فونداسیون‌های گسترده به‌صورت دال **دوطرفه** طراحی می‌شوند (13.3.4.1). این قاعده به‌عنوان انتخاب ایمن به کار می‌رود، چون هرگز کوتاه‌تر از $d$ نیست. برای دال‌های دوطرفه، ACI 318 به‌جای آن حداقل امتداد میلگردها را از بر تکیه‌گاه تعیین می‌کند (8.7.4.1.3، شکل 8.7.4.1.3): کسری از دهانهٔ آزاد و، برای دست‌کم نیمی از میلگردهای بالای نوار ستونی، نه کمتر از $5\\,d$. مقدار $5\\,d$ برای دال‌های ضخیم مانند فونداسیون‌های گسترده است، که در آن‌ها میلگردها باید ترک‌های احتمالی برش پانچ را قطع کنند (R8.7.4.1.3). OPTiBAR این حداقل‌ها را بررسی نمی‌کند و ممکن است از میلگردهای آن بلندتر باشند: خودتان آن‌ها را بررسی کنید."
+
+#: ../../source/reference/detailing-rules.md:111
+msgid "At last, the required lengths are rounded, unified and reduced to the numbers of length types you allow, which gives the **practical** lengths, see [Practical Length](../explanation/practical.md). All the steps run without user input; the settings only set the limits."
+msgstr "در پایان، طول‌های لازم گرد، یکسان‌سازی و به تعداد انواع طولی که اجازه می‌دهید کاهش داده می‌شوند، که **طول‌های اجرایی** را به دست می‌دهد؛ [طول اجرایی](../explanation/practical.md) را ببینید. همهٔ گام‌ها بدون ورودی کاربر اجرا می‌شوند؛ تنظیمات فقط حدود را تعیین می‌کنند."
+
+#: ../../source/reference/detailing-rules.md:115
+msgid "Bars at the side of the foundation"
+msgstr "میلگردها در لبهٔ فونداسیون"
+
+#: ../../source/reference/detailing-rules.md:117
+msgid "Bars that reach the side of the foundation, less the side cover, are bent if $L_d$ doesn't fit before the side. If only their extension $e$ passes the side, they are cut there without a bend."
+msgstr "میلگردهایی که به لبهٔ فونداسیون، منهای پوشش جانبی، می‌رسند اگر $L_d$ پیش از لبه جا نشود خم می‌شوند. اگر فقط امتداد $e$ آن‌ها از لبه بگذرد، همان‌جا بدون خم بریده می‌شوند."
+
+#: ../../source/reference/detailing-rules.md:120
+msgid "A bend shortens the length a bar needs before the side, but doesn't replace it. Measured from the point where the bar is needed at full strength to the outside of the bend, this length is:"
+msgstr "خم طولی را که میلگرد پیش از لبه لازم دارد کوتاه‌تر می‌کند، اما جای آن را نمی‌گیرد. این طول، از نقطه‌ای که میلگرد در آن با مقاومت کامل لازم است تا بیرون خم، چنین است:"
+
+#: ../../source/reference/detailing-rules.md:122
+msgid "Length needed with a 90° bend"
+msgstr "طول لازم با خم 90 درجه"
+
+#: ../../source/reference/detailing-rules.md:122
+#, python-brace-format
+msgid "$L_{dh}$ of a standard hook (25.4.3.1)"
+msgstr "$L_{dh}$ قلاب استاندارد (25.4.3.1)"
+
+#: ../../source/reference/detailing-rules.md:124
+msgid "$0.7\\,L_d$ if the clear spacing is more than $6\\,d_b$, otherwise $L_d$ (8.4.4, table 8.2)"
+msgstr "$0.7\\,L_d$ اگر فاصلهٔ آزاد بیشتر از $6\\,d_b$ باشد، وگرنه $L_d$ (8.4.4، جدول 8.2)"
+
+#: ../../source/reference/detailing-rules.md:127
+#, python-brace-format
+msgid "For ACI 318, $L_{dh}$ is 1.6 times longer for bars closer than $6\\,d_b$, as OPTiBAR assumes no ties around the hooks."
+msgstr "برای ACI 318، $L_{dh}$ برای میلگردهای نزدیک‌تر از $6\\,d_b$ به هم 1.6 برابر بلندتر است، چون OPTiBAR فرض می‌کند خاموتی دور قلاب‌ها نیست."
+
+#: ../../source/reference/detailing-rules.md:131
+msgid "For Eurocode 2, the length is measured in the shifted diagram."
+msgstr "برای Eurocode 2، این طول در نمودار جابه‌جاشده اندازه گرفته می‌شود."
+
+#: ../../source/reference/detailing-rules.md:134
+msgid "OPTiBAR bends the bars and adds two warnings to the report, for each strip and level:"
+msgstr "OPTiBAR میلگردها را خم می‌کند و برای هر نوار و تراز دو هشدار به گزارش می‌افزاید:"
+
+#: ../../source/reference/detailing-rules.md:136
+msgid "**Bars too short at the side, even with a bend**: the number of bar ends, the shortest length before the bend and the needed one. Smaller bars need less length."
+msgstr "**Bars too short at the side, even with a bend**: تعداد انتهاهای میلگرد، کوتاه‌ترین طول پیش از خم و طول لازم. میلگردهای نازک‌تر طول کمتری لازم دارند."
+
+#: ../../source/reference/detailing-rules.md:139
+msgid "For ACI 318 and Eurocode 2, so do bars further apart."
+msgstr "برای ACI 318 و Eurocode 2، میلگردهای دورتر از هم نیز طول کمتری لازم دارند."
+
+#: ../../source/reference/detailing-rules.md:141
+msgid "**Bars needed at full strength at the end of the strip**, within 5 cm of the side: no bend can anchor them. Check in SAFE whether the strip ends inside the foundation, where the bars could run on, or whether a wall or a load brings a moment to the edge."
+msgstr "**Bars needed at full strength at the end of the strip**، در 5 سانتی‌متری لبه: هیچ خمی نمی‌تواند آن‌ها را مهار کند. در SAFE بررسی کنید که آیا نوار درون فونداسیون تمام می‌شود، جایی که میلگردها می‌توانند ادامه یابند، یا دیوار یا باری لنگر به لبه می‌آورد."
+
+#: ../../source/reference/detailing-rules.md:143
+msgid "The typical rebars are bent at both sides, and their anchorage there is not checked."
+msgstr "میلگردهای سراسری در هر دو لبه خم می‌شوند و مهار آن‌ها در آنجا بررسی نمی‌شود."
+
+#: ../../source/reference/detailing-rules.md:146
+msgid "Columns"
+msgstr "ستون‌ها"
+
+#: ../../source/reference/detailing-rules.md:149
+msgid "OPTiBAR reads the column sizes from the **Load Size** of the point loads in SAFE; point loads without a load size, or smaller than 5 cm, are not columns."
+msgstr "OPTiBAR اندازهٔ ستون‌ها را از **Load Size** بارهای نقطه‌ای در SAFE می‌خواند؛ بارهای نقطه‌ای بدون اندازهٔ بار، یا کوچک‌تر از 5 سانتی‌متر، ستون نیستند."
+
+#: ../../source/reference/detailing-rules.md:151
+msgid "Between the faces of a column, the required steel diagram is replaced by a straight line between its values at the two faces. So the steel needed under the column is the steel needed at its faces, and the peak of SAFE's diagram inside the column is not used. The same is done for the factored moment diagram, see [Resistant Moment](../explanation/moment.md)."
+msgstr "بین دو بر یک ستون، نمودار فولاد لازم با یک خط راست بین مقادیر آن در دو بر جایگزین می‌شود. بنابراین فولاد لازم زیر ستون همان فولاد لازم در برهای آن است و قلهٔ نمودار SAFE درون ستون به کار نمی‌رود. همین کار برای نمودار لنگر ضریب‌دار انجام می‌شود؛ [لنگر مقاوم](../explanation/moment.md) را ببینید."
+
+#: ../../source/reference/detailing-rules.md:156
+msgid "ACI 318 permits the factored moment of a shallow foundation to be taken at the face of a column or pedestal (13.2.7.1, table 13.2.7.1); bars are developed from the same sections (13.2.8.3). For a column on a steel base plate, the critical section is halfway between the column face and the edge of the plate, which OPTiBAR does not model."
+msgstr "ACI 318 اجازه می‌دهد لنگر ضریب‌دار یک فونداسیون سطحی در بَر ستون یا پدستال گرفته شود (13.2.7.1، جدول 13.2.7.1)؛ مهار میلگردها نیز از همان مقاطع محاسبه می‌شود (13.2.8.3). برای ستونی روی صفحهٔ ستون فولادی، مقطع بحرانی در میانهٔ فاصلهٔ بَر ستون و لبهٔ صفحه است، که OPTiBAR آن را مدل نمی‌کند."
+
+#: ../../source/reference/detailing-rules.md:161
+#: ../../source/reference/settings.md:36 ../../source/reference/settings.md:51
+msgid "Special lengths"
+msgstr "طول‌های ویژه"
+
+#: ../../source/reference/detailing-rules.md:164
+msgid "The development length $L_d$ and the overlap length are calculated from the concrete and steel of the SAFE model with the expressions of the design code, see [Design codes](#design-codes). $L_d$ is rounded up to 1 cm and the overlap length to 5 cm. The bend length is $13.7\\,d_b$ for 90° hooks and $11\\,d_b$ for the 135° hooks of shear rebars, rounded up to 5 cm, for every code. $13.7\\,d_b$ is about the developed length of the 90° standard hook of ACI 318 (25.3.1): a $12\\,d_b$ straight extension after a bend with an inside diameter of $6\\,d_b$."
+msgstr "طول مهاری $L_d$ و طول وصله از روی بتن و فولاد مدل SAFE با روابط آیین‌نامهٔ طراحی محاسبه می‌شوند؛ [آیین‌نامه‌های طراحی](#design-codes) را ببینید. $L_d$ به 1 سانتی‌متر و طول وصله به 5 سانتی‌متر رو به بالا گرد می‌شوند. طول خم برای قلاب‌های 90° برابر $13.7\\,d_b$ و برای قلاب‌های 135° میلگردهای برشی برابر $11\\,d_b$ است، که در همهٔ آیین‌نامه‌ها به 5 سانتی‌متر رو به بالا گرد می‌شود. $13.7\\,d_b$ تقریباً طول بازشدهٔ قلاب استاندارد 90° در ACI 318 (25.3.1) است: یک امتداد مستقیم $12\\,d_b$ پس از خمی با قطر داخلی $6\\,d_b$."
+
+#: ../../source/reference/detailing-rules.md:169
+msgid "All of them can be changed on the **Special lengths** page, for example when shear rebars call for longer lengths; see [Adjust the detailing of a project](../how-to/adjust-detailing.md). As long as the page holds the calculated values, OPTiBAR applies the design code itself; once a value is changed, the whole table is used as it is. The drawing lists the overlap lengths used in its tables."
+msgstr "همهٔ آن‌ها را می‌توان در صفحهٔ **Special lengths** تغییر داد، مثلاً وقتی میلگردهای برشی طول‌های بلندتری لازم دارند؛ [تنظیم جزئیات آرماتوربندی یک پروژه](../how-to/adjust-detailing.md) را ببینید. تا وقتی صفحه مقادیر محاسبه‌شده را در خود دارد، OPTiBAR خودِ آیین‌نامهٔ طراحی را اعمال می‌کند؛ به محض تغییر یک مقدار، کل جدول همان‌طور که هست به کار می‌رود. نقشه طول‌های وصلهٔ به‌کاررفته را در جدول‌هایش فهرست می‌کند."
+
+#: ../../source/reference/detailing-rules.md:174
+msgid "Rounding in imperial units"
+msgstr "گرد کردن در واحدهای امپریال"
+
+#: ../../source/reference/detailing-rules.md:177
+msgid "With **Units** set to **Imperial (US)**, see [Settings](settings.md#imperial-units), the lengths are rounded to inches instead of centimeters:"
+msgstr "وقتی **Units** روی **Imperial (US)** باشد، [تنظیمات](settings.md#imperial-units) را ببینید، طول‌ها به‌جای سانتی‌متر به اینچ گرد می‌شوند:"
+
+#: ../../source/reference/detailing-rules.md:179
+msgid "Length"
+msgstr "طول"
+
+#: ../../source/reference/detailing-rules.md:179
+#: ../../source/reference/settings.md:15
+msgid "Metric"
+msgstr "متریک"
+
+#: ../../source/reference/detailing-rules.md:179
+msgid "Imperial"
+msgstr "امپریال"
+
+#: ../../source/reference/detailing-rules.md:179
+msgid "Additional rebars, smallest length step"
+msgstr "میلگردهای تقویتی، کوچک‌ترین گام طول"
+
+#: ../../source/reference/detailing-rules.md:179
+msgid "10 cm"
+msgstr "10 سانتی‌متر"
+
+#: ../../source/reference/detailing-rules.md:179
+msgid "3 in"
+msgstr "3 اینچ"
+
+#: ../../source/reference/detailing-rules.md:179
+msgid "$L_d$, rounded up"
+msgstr "$L_d$، گرد شده رو به بالا"
+
+#: ../../source/reference/detailing-rules.md:182
+msgid "1 cm"
+msgstr "1 سانتی‌متر"
+
+#: ../../source/reference/detailing-rules.md:182
+msgid "1 in"
+msgstr "1 اینچ"
+
+#: ../../source/reference/detailing-rules.md:182
+msgid "Overlap and bend lengths, rounded up"
+msgstr "طول وصله و خم، گرد شده رو به بالا"
+
+#: ../../source/reference/detailing-rules.md:182
+msgid "5 cm"
+msgstr "5 سانتی‌متر"
+
+#: ../../source/reference/detailing-rules.md:182
+msgid "Shear rebars, length rounded up and spacing rounded down"
+msgstr "میلگردهای برشی، طول گرد شده رو به بالا و فاصله گرد شده رو به پایین"
+
+#: ../../source/reference/detailing-rules.md:182
+msgid "1/2 in"
+msgstr "1/2 اینچ"
+
+#: ../../source/reference/detailing-rules.md:182
+msgid "Smallest spacing of the shear rebars"
+msgstr "کمترین فاصلهٔ میلگردهای برشی"
+
+#: ../../source/reference/detailing-rules.md:182
+msgid "15 cm"
+msgstr "15 سانتی‌متر"
+
+#: ../../source/reference/detailing-rules.md:182
+msgid "6 in"
+msgstr "6 اینچ"
+
+#: ../../source/reference/detailing-rules.md:182
+msgid "Clear spacing below which there is a warning"
+msgstr "فاصلهٔ آزادی که کمتر از آن هشدار داده می‌شود"
+
+#: ../../source/reference/detailing-rules.md:182
+msgid "2.5 cm"
+msgstr "2.5 سانتی‌متر"
+
+#: ../../source/reference/detailing-rules.md:182
+#: ../../source/reference/settings.md:17 ../../source/reference/settings.md:36
+msgid "Stock length"
+msgstr "طول شاخه"
+
+#: ../../source/reference/detailing-rules.md:182
+msgid "12 m"
+msgstr "12 متر"
+
+#: ../../source/reference/detailing-rules.md:182
+msgid "40 or 60 ft"
+msgstr "40 یا 60 فوت"
+
+#: ../../source/reference/detailing-rules.md:189
+msgid "The bars are the US sizes #3 to #11, with the nominal diameters of ASTM A615."
+msgstr "میلگردها اندازه‌های آمریکایی #3 تا #11 هستند، با قطرهای اسمی ASTM A615."
+
+#: ../../source/reference/detailing-rules.md:192
+msgid "ACI 318 has its limits in round inches: at least 12 in instead of 30 cm for $L_d$ and laps, and at most 18 in instead of 45 cm between the bars."
+msgstr "محدودیت‌های ACI 318 اعداد صحیح اینچی‌اند: دست‌کم 12 اینچ به‌جای 30 سانتی‌متر برای $L_d$ و وصله‌ها، و حداکثر 18 اینچ به‌جای 45 سانتی‌متر بین میلگردها."
+
+#: ../../source/reference/detailing-rules.md:196
+msgid "IS 456 and Eurocode 2 have no imperial edition, so their limits are the metric ones."
+msgstr "IS 456 و Eurocode 2 نسخهٔ امپریال ندارند، پس محدودیت‌های آن‌ها همان مقادیر متریک است."
+
+#: ../../source/reference/detailing-rules.md:200
+msgid "Design codes"
+msgstr "آیین‌نامه‌های طراحی"
+
+#: ../../source/reference/detailing-rules.md:203
+msgid "SAFE designs the required steel areas with its own design code setting; OPTiBAR reads those areas and applies the detailing rules of the code chosen in the **Design code** setting. Choose the same code as in SAFE."
+msgstr "SAFE سطح مقطع‌های فولاد لازم را با تنظیم آیین‌نامهٔ طراحی خودش طراحی می‌کند؛ OPTiBAR این سطح مقطع‌ها را می‌خواند و قواعد جزئیات‌سازی آیین‌نامه‌ای را اعمال می‌کند که در تنظیم **Design code** انتخاب شده است. همان آیین‌نامه‌ای را انتخاب کنید که در SAFE به کار رفته است."
+
+#: ../../source/reference/detailing-rules.md:206
+msgid "Rule"
+msgstr "قاعده"
+
+#: ../../source/reference/detailing-rules.md:206
 msgid "Concrete strength read from SAFE"
 msgstr "مقاومت بتن، خوانده‌شده از SAFE"
 
-#: ../../source/reference/detailing-rules.md:126
+#: ../../source/reference/detailing-rules.md:206
 msgid "$f'_c$, cylinder strength"
 msgstr "$f'_c$، مقاومت استوانه‌ای"
 
-#: ../../source/reference/detailing-rules.md:128
+#: ../../source/reference/detailing-rules.md:208
 #, python-brace-format
 msgid "$f_{ck}$, cube strength; at least M20"
 msgstr "$f_{ck}$، مقاومت مکعبی؛ دست‌کم M20"
 
-#: ../../source/reference/detailing-rules.md:128
+#: ../../source/reference/detailing-rules.md:208
 #, python-brace-format
 msgid "$f_{ck}$, cylinder strength; C12/15 to C90/105"
 msgstr "$f_{ck}$، مقاومت استوانه‌ای؛ C12/15 تا C90/105"
 
-#: ../../source/reference/detailing-rules.md:128
+#: ../../source/reference/detailing-rules.md:208
 msgid "Development length $L_d$"
 msgstr "طول مهاری $L_d$"
 
-#: ../../source/reference/detailing-rules.md:129
+#: ../../source/reference/detailing-rules.md:209
 msgid "see [ACI 318](#aci-318)"
 msgstr "به [ACI 318](#aci-318) مراجعه کنید"
 
-#: ../../source/reference/detailing-rules.md:129
+#: ../../source/reference/detailing-rules.md:209
 msgid "see [IS 456](#is-456)"
 msgstr "به [IS 456](#is-456) مراجعه کنید"
 
-#: ../../source/reference/detailing-rules.md:129
+#: ../../source/reference/detailing-rules.md:209
 msgid "see [Eurocode 2](#eurocode-2)"
 msgstr "به [Eurocode 2](#eurocode-2) مراجعه کنید"
 
-#: ../../source/reference/detailing-rules.md:129
+#: ../../source/reference/detailing-rules.md:209
 msgid "Top bars"
 msgstr "میلگردهای بالا"
 
-#: ../../source/reference/detailing-rules.md:129
+#: ../../source/reference/detailing-rules.md:209
 msgid "$L_d$ times $\\psi_t = 1.3$"
 msgstr "$L_d$ ضرب در $\\psi_t = 1.3$"
 
-#: ../../source/reference/detailing-rules.md:130
+#: ../../source/reference/detailing-rules.md:210
 msgid "same $L_d$ as bottom bars"
 msgstr "همان $L_d$ میلگردهای پایین"
 
-#: ../../source/reference/detailing-rules.md:130
+#: ../../source/reference/detailing-rules.md:210
 msgid "$L_d$ divided by $\\eta_1 = 0.7$"
 msgstr "$L_d$ تقسیم بر $\\eta_1 = 0.7$"
 
-#: ../../source/reference/detailing-rules.md:130
+#: ../../source/reference/detailing-rules.md:210
 msgid "Overlap length"
 msgstr "طول وصله"
 
-#: ../../source/reference/detailing-rules.md:130
+#: ../../source/reference/detailing-rules.md:210
 #, python-brace-format
 msgid "$\\max(1.3\\,L_d,\\ 30\\ \\text{cm})$, Class B splice (25.5.2.1)"
 msgstr "$\\max(1.3\\,L_d,\\ 30\\ \\text{cm})$، وصلهٔ رده B (25.5.2.1)"
 
-#: ../../source/reference/detailing-rules.md:147
+#: ../../source/reference/detailing-rules.md:211
 msgid "Extension past the theoretical end"
 msgstr "امتداد پس از انتهای تئوری"
 
-#: ../../source/reference/detailing-rules.md:147
+#: ../../source/reference/detailing-rules.md:211
 msgid "$\\max(d,\\ 12\\,d_b)$ (7.7.3.3, for one-way slabs)"
 msgstr "$\\max(d,\\ 12\\,d_b)$ (7.7.3.3، برای دال‌های یک‌طرفه)"
 
-#: ../../source/reference/detailing-rules.md:147
-msgid "$\\max(d,\\ 12\\,d_b)$ (26.2.3.1)"
-msgstr "$\\max(d,\\ 12\\,d_b)$ (26.2.3.1)"
+#: ../../source/reference/detailing-rules.md:212
+msgid "Shift $a_l$ of the moment diagram before $L_d$ is measured"
+msgstr "جابه‌جایی $a_l$ نمودار لنگر پیش از اندازه‌گیری $L_d$"
 
-#: ../../source/reference/detailing-rules.md:147
-msgid "$d$ (9.3.1.1, 6.2.2)"
-msgstr "$d$ (9.3.1.1، 6.2.2)"
-
-#: ../../source/reference/detailing-rules.md:131
+#: ../../source/reference/detailing-rules.md:213
 #, python-brace-format
 msgid "Minimum steel ratio $\\rho_{min}$"
 msgstr "حداقل نسبت فولاد $\\rho_{min}$"
 
-#: ../../source/reference/detailing-rules.md:132
+#: ../../source/reference/detailing-rules.md:214
 msgid "0.0018 of $b\\,h$ (13.3.4.4, 8.6.1.1)"
 msgstr "0.0018 از $b\\,h$ (13.3.4.4، 8.6.1.1)"
 
-#: ../../source/reference/detailing-rules.md:132
+#: ../../source/reference/detailing-rules.md:214
 msgid "0.0012, or 0.0015 for mild steel (26.5.2.1)"
 msgstr "0.0012، یا 0.0015 برای فولاد نرم (26.5.2.1)"
 
-#: ../../source/reference/detailing-rules.md:132
+#: ../../source/reference/detailing-rules.md:214
 #, python-brace-format
 msgid "$\\max(0.26\\,f_{ctm}/f_{yk},\\ 0.0013)$ of $b\\,d$ (9.2.1.1)"
 msgstr "$\\max(0.26\\,f_{ctm}/f_{yk},\\ 0.0013)$ از $b\\,d$ (9.2.1.1)"
 
-#: ../../source/reference/detailing-rules.md:132
-msgid "Maximum clear spacing of the bars"
-msgstr "حداکثر فاصلهٔ آزاد میلگردها"
+#: ../../source/reference/detailing-rules.md:214
+msgid "Maximum spacing of the bars, centre to centre"
+msgstr "حداکثر فاصلهٔ میلگردها، مرکز تا مرکز"
 
-#: ../../source/reference/detailing-rules.md:132
-msgid "35 cm, no clause, see [Thermal rebars](#thermal-rebars)"
-msgstr "35 cm، بدون بند آیین‌نامه‌ای، به [میلگردهای حرارتی](#thermal-rebars) مراجعه کنید"
-
-#: ../../source/reference/detailing-rules.md:133
+#: ../../source/reference/detailing-rules.md:215
 msgid "Maximum spacing of the shear rebars"
 msgstr "حداکثر فاصلهٔ میلگردهای برشی"
 
-#: ../../source/reference/detailing-rules.md:133
+#: ../../source/reference/detailing-rules.md:215
 msgid "$d/2$ (table 8.7.6.3)"
 msgstr "$d/2$ (جدول 8.7.6.3)"
 
-#: ../../source/reference/detailing-rules.md:134
+#: ../../source/reference/detailing-rules.md:216
 msgid "Bar sizes (mm)"
 msgstr "قطر میلگردها (mm)"
 
-#: ../../source/reference/detailing-rules.md:137
+#: ../../source/reference/detailing-rules.md:219
 msgid "Here $h$ is the thinnest foundation thickness and $d$ the effective depth: of the level for the bar extension and spacing, the smallest of the foundation for the shear rebars."
 msgstr "در اینجا $h$ کمترین ضخامت فونداسیون و $d$ عمق مؤثر است: برای امتداد و فاصلهٔ میلگردها، عمق مؤثر همان تراز، و برای میلگردهای برشی، کمترین عمق مؤثر فونداسیون."
 
-#: ../../source/reference/detailing-rules.md:142
+#: ../../source/reference/detailing-rules.md:227
 msgid "The clause numbers are those of ACI 318-19; they are the same in ACI 318-25. A mat foundation is designed and detailed as a two-way slab (13.3.4.1), with the development and splices of chapter 25 (13.2.8.1). An exception is how far the additional rebars extend past their theoretical end: OPTiBAR uses the rule of one-way slabs (7.7.3.3), see the warning in [Additional rebars](#additional-rebars)."
 msgstr "شماره‌های بند مربوط به ACI 318-19 است و در ACI 318-25 نیز همین‌ها هستند. فونداسیون گسترده به‌صورت دال دوطرفه طراحی و آرماتوربندی می‌شود (13.3.4.1)، با مهار و وصله‌های فصل 25 (13.2.8.1). یک استثنا مقدار امتداد میلگردهای تقویتی پس از انتهای تئوری آن‌هاست: OPTiBAR از قاعدهٔ دال‌های یک‌طرفه (7.7.3.3) استفاده می‌کند؛ هشدار [میلگردهای تقویتی](#additional-rebars) را ببینید."
 
-#: ../../source/reference/detailing-rules.md:145
+#: ../../source/reference/detailing-rules.md:231
 msgid "The development length of deformed bars in tension (25.4.2.1, 25.4.2.3), with $\\psi_e = \\lambda = 1$:"
 msgstr "طول مهاری میلگردهای آجدار در کشش (25.4.2.1، 25.4.2.3)، با $\\psi_e = \\lambda = 1$:"
 
-#: ../../source/reference/detailing-rules.md:151
+#: ../../source/reference/detailing-rules.md:237
 msgid "$d_b < 20$ mm"
 msgstr "$d_b < 20$ mm"
 
-#: ../../source/reference/detailing-rules.md:151
+#: ../../source/reference/detailing-rules.md:237
 msgid "$d_b \\geq 20$ mm"
 msgstr "$d_b \\geq 20$ mm"
 
-#: ../../source/reference/detailing-rules.md:151
+#: ../../source/reference/detailing-rules.md:237
 msgid "Clear spacing at least $2\\,d_b$ and clear cover at least $d_b$"
 msgstr "فاصلهٔ آزاد دست‌کم $2\\,d_b$ و پوشش آزاد دست‌کم $d_b$"
 
-#: ../../source/reference/detailing-rules.md:153
+#: ../../source/reference/detailing-rules.md:239
 msgid "Other cases"
 msgstr "سایر حالت‌ها"
 
-#: ../../source/reference/detailing-rules.md:156
-msgid "with $f_y$ and $f'_c$ in MPa and the factors of table 25.4.2.5:"
-msgstr "با $f_y$ و $f'_c$ بر حسب MPa و ضرایب جدول 25.4.2.5:"
+#: ../../source/reference/detailing-rules.md:242
+msgid "with $f_y$ and $f'_c$ in MPa and the factors of table 25.4.2.5 below."
+msgstr "با $f_y$ و $f'_c$ بر حسب MPa و ضرایب جدول 25.4.2.5 در ادامه."
 
-#: ../../source/reference/detailing-rules.md:158
+#: ../../source/reference/detailing-rules.md:244
+#, python-format
+msgid "In imperial units, $C$ is that of the inch-pound edition, for $f_y$ and $f'_c$ in psi: 25 and 20, and in other cases 50/3 and 40/3, for bars up to #6 and larger ones. These are not rounded like the values above, so $L_d$ is about 2% longer."
+msgstr "در واحدهای امپریال، $C$ مقدار نسخهٔ اینچ-پوند است، برای $f_y$ و $f'_c$ بر حسب psi: 25 و 20، و در حالت‌های دیگر 50/3 و 40/3، به‌ترتیب برای میلگردهای تا #6 و بزرگ‌تر. این‌ها مانند مقادیر بالا گرد نشده‌اند، پس $L_d$ حدود 2% بلندتر است."
+
+#: ../../source/reference/detailing-rules.md:247
 msgid "$\\psi_t = 1.3$ for top bars, which have more than 300 mm of fresh concrete below them, and $1.0$ for bottom bars;"
 msgstr "$\\psi_t = 1.3$ برای میلگردهای بالا، که بیش از 300 mm بتن تازه زیرشان قرار دارد، و $1.0$ برای میلگردهای پایین؛"
 
-#: ../../source/reference/detailing-rules.md:159
+#: ../../source/reference/detailing-rules.md:248
 msgid "$\\psi_g = 1.0$ up to Grade 420, $1.15$ for Grade 550 and $1.3$ for Grade 690. A yield strength between two grades takes the higher grade, so $f_y = 500$ MPa gets $1.15$."
 msgstr "$\\psi_g = 1.0$ تا Grade 420، $1.15$ برای Grade 550 و $1.3$ برای Grade 690. مقاومت تسلیمی که بین دو رده باشد، ردهٔ بالاتر را می‌گیرد؛ بنابراین $f_y = 500$ MPa ضریب $1.15$ را می‌گیرد."
 
-#: ../../source/reference/detailing-rules.md:161
+#: ../../source/reference/detailing-rules.md:250
 msgid "OPTiBAR takes the clear spacing of each strip and level where the required steel is largest, with the typical rebars and the additional rebars there, and the clear cover from the cover of SAFE, which is to the centre of the bars. A mat has no stirrups throughout $L_d$, so the shorter case of table 25.4.2.3 for a clear spacing of $d_b$ with minimum stirrups is not used. The longer $L_d$ applies to all the rebars of that level, and their overlaps, and the report lists those levels under **Longer Ld**. The drawing table of special lengths gives the $L_d$ of the first case."
 msgstr "OPTiBAR فاصلهٔ آزاد هر نوار و تراز را در جایی می‌گیرد که فولاد لازم بیشترین مقدار را دارد، با میلگردهای سراسری و میلگردهای تقویتی موجود در آنجا، و پوشش آزاد را از پوشش SAFE به دست می‌آورد که تا مرکز میلگردها اندازه‌گیری می‌شود. فونداسیون گسترده در سراسر $L_d$ خاموت ندارد، بنابراین حالت کوتاه‌تر جدول 25.4.2.3 برای فاصلهٔ آزاد $d_b$ با حداقل خاموت به کار نمی‌رود. $L_d$ بلندتر برای همهٔ میلگردهای آن تراز و وصله‌هایشان اعمال می‌شود و گزارش، آن ترازها را زیر **Longer Ld** فهرست می‌کند. جدول طول‌های ویژه در نقشه، $L_d$ حالت اول را نشان می‌دهد."
 
-#: ../../source/reference/detailing-rules.md:166
+#: ../../source/reference/detailing-rules.md:255
 #, python-brace-format
 msgid "The overlap length is $\\max(1.3\\,L_d,\\ 300\\ \\text{mm})$, a Class B splice (table 25.5.2.1). ACI 318 computes it from $L_d$ without its 300 mm minimum; OPTiBAR uses $L_d$ with the minimum, which makes the overlap a few centimetres longer for small bars in strong concrete."
 msgstr "طول وصله برابر $\\max(1.3\\,L_d,\\ 300\\ \\text{mm})$ است، یعنی وصلهٔ رده B (جدول 25.5.2.1). ACI 318 آن را از $L_d$ بدون حداقل 300 mm آن محاسبه می‌کند؛ OPTiBAR از $L_d$ همراه با این حداقل استفاده می‌کند که طول وصله را برای میلگردهای کوچک در بتن پرمقاومت چند سانتی‌متر بلندتر می‌کند."
 
-#: ../../source/reference/detailing-rules.md:169
+#: ../../source/reference/detailing-rules.md:258
 msgid "Once a value on the **Special lengths** page is changed, OPTiBAR uses the lengths of the page as they are, whatever the spacing."
 msgstr "وقتی مقداری در صفحهٔ **Special lengths** تغییر کند، OPTiBAR طول‌های آن صفحه را همان‌طور که هستند به کار می‌برد، فارغ از فاصلهٔ میلگردها."
 
-#: ../../source/reference/detailing-rules.md:171
+#: ../../source/reference/detailing-rules.md:260
 msgid "The shear rebars are spaced at most $d/2$ (table 8.7.6.3)."
 msgstr "فاصلهٔ میلگردهای برشی حداکثر $d/2$ است (جدول 8.7.6.3)."
 
-#: ../../source/reference/detailing-rules.md:174
+#: ../../source/reference/detailing-rules.md:263
 msgid "IS 456"
 msgstr "IS 456"
 
-#: ../../source/reference/detailing-rules.md:176
+#: ../../source/reference/detailing-rules.md:268
 msgid "The development length of bars in tension (26.2.1):"
 msgstr "طول مهاری میلگردها در کشش (26.2.1):"
 
-#: ../../source/reference/detailing-rules.md:182
+#: ../../source/reference/detailing-rules.md:274
 #, python-brace-format, python-format
 msgid "with $f_y$ in MPa and the design bond stress $\\tau_{bd}$ of the concrete grade, increased by 60% for deformed bars ($f_y > 300$ MPa):"
 msgstr "با $f_y$ بر حسب MPa و تنش پیوستگی طراحی $\\tau_{bd}$ ردهٔ بتن، که برای میلگردهای آجدار ($f_y > 300$ MPa) به میزان 60% افزایش می‌یابد:"
 
-#: ../../source/reference/detailing-rules.md:184
+#: ../../source/reference/detailing-rules.md:276
 msgid "Grade"
 msgstr "رده"
 
-#: ../../source/reference/detailing-rules.md:184
+#: ../../source/reference/detailing-rules.md:276
 msgid "M20"
 msgstr "M20"
 
-#: ../../source/reference/detailing-rules.md:184
+#: ../../source/reference/detailing-rules.md:276
 msgid "M25"
 msgstr "M25"
 
-#: ../../source/reference/detailing-rules.md:184
+#: ../../source/reference/detailing-rules.md:276
 msgid "M30"
 msgstr "M30"
 
-#: ../../source/reference/detailing-rules.md:184
+#: ../../source/reference/detailing-rules.md:276
 msgid "M35"
 msgstr "M35"
 
-#: ../../source/reference/detailing-rules.md:184
+#: ../../source/reference/detailing-rules.md:276
 msgid "M40 and above"
 msgstr "M40 و بالاتر"
 
-#: ../../source/reference/detailing-rules.md:184
+#: ../../source/reference/detailing-rules.md:276
 #, python-brace-format
 msgid "$\\tau_{bd}$ (MPa)"
 msgstr "$\\tau_{bd}$ (MPa)"
 
-#: ../../source/reference/detailing-rules.md:188
+#: ../../source/reference/detailing-rules.md:280
 msgid "A grade between two columns takes the lower one. For Fe 415 and M25, $L_d = 40.3\\,d_b$."
 msgstr "رده‌ای که بین دو ستون باشد، ستون پایین‌تر را می‌گیرد. برای Fe 415 و M25، $L_d = 40.3\\,d_b$."
 
-#: ../../source/reference/detailing-rules.md:192
+#: ../../source/reference/detailing-rules.md:284
 msgid "IS 456 gives the length of standard bends as anchorage values, not as the length of the bent leg, so OPTiBAR uses the same bend lengths for every code. The thermal rebars get half of the minimum steel in each level, as for ACI 318. Change the lengths on the **Special lengths** page if your project needs other values."
 msgstr "IS 456 طول خم‌های استاندارد را به‌صورت مقدار مهاری می‌دهد، نه به‌صورت طول ساق خم‌شده؛ از این رو OPTiBAR برای همهٔ آیین‌نامه‌ها از طول‌های خم یکسان استفاده می‌کند. میلگردهای حرارتی، مانند ACI 318، نصف حداقل فولاد را در هر تراز می‌گیرند. اگر پروژهٔ شما به مقادیر دیگری نیاز دارد، طول‌ها را در صفحهٔ **Special lengths** تغییر دهید."
 
-#: ../../source/reference/detailing-rules.md:200
+#: ../../source/reference/detailing-rules.md:295
 #, python-brace-format
 msgid "EN 1992-1-1:2004 with the recommended values, without a National Annex: $\\gamma_c = 1.5$, $\\gamma_s = 1.15$, $\\alpha_{ct} = 1.0$. The design anchorage length of a straight bar in tension, with $\\alpha_1 \\ldots \\alpha_5 = 1$ (8.4.3, 8.4.4):"
 msgstr "EN 1992-1-1:2004 با مقادیر توصیه‌شده و بدون پیوست ملی: $\\gamma_c = 1.5$، $\\gamma_s = 1.15$، $\\alpha_{ct} = 1.0$. طول مهاری طراحی یک میلگرد مستقیم در کشش، با $\\alpha_1 \\ldots \\alpha_5 = 1$ (8.4.3، 8.4.4):"
 
-#: ../../source/reference/detailing-rules.md:208
+#: ../../source/reference/detailing-rules.md:303
 msgid "with the bond strength of ribbed bars (8.4.2)"
 msgstr "با مقاومت پیوستگی میلگردهای آجدار (8.4.2)"
 
-#: ../../source/reference/detailing-rules.md:215
+#: ../../source/reference/detailing-rules.md:310
 #, python-brace-format
 msgid "where $f_{ctm}$ follows table 3.1, limited to that of C60/75, and $\\eta_2 = 1$ for bars up to 32 mm, $(132 - d_b)/100$ above. $\\eta_1 = 1$ for the bottom bars and $0.7$ for the top bars: the top bars of a foundation thicker than 250 mm are in poor bond conditions (figure 8.2). For C30/37 and $f_{yk} = 500$ MPa, $L_d = 35.7\\,d_b$ for bottom bars and $51.1\\,d_b$ for top bars."
 msgstr "که در آن $f_{ctm}$ از جدول 3.1 به دست می‌آید و به مقدار آن برای C60/75 محدود می‌شود، و $\\eta_2 = 1$ برای میلگردهای تا 32 میلی‌متر و $(132 - d_b)/100$ برای میلگردهای بزرگ‌تر است. $\\eta_1 = 1$ برای میلگردهای پایین و $0.7$ برای میلگردهای بالا است: میلگردهای بالای فونداسیونی که ضخامت آن بیش از 250 میلی‌متر باشد در شرایط پیوستگی نامناسب قرار دارند (شکل 8.2). برای C30/37 و $f_{yk} = 500$ MPa، برای میلگردهای پایین $L_d = 35.7\\,d_b$ و برای میلگردهای بالا $51.1\\,d_b$ است."
 
-#: ../../source/reference/detailing-rules.md:219
+#: ../../source/reference/detailing-rules.md:314
 #, python-brace-format
 msgid "The overlap length takes $\\alpha_6 = 1.5$, all bars lapped in one section (table 8.3). The spacing limits are those of slabs: $\\min(2h,\\ 25\\ \\text{cm})$ for the bars, and $0.75\\,d$ between successive series of shear rebars. The limit for the bars is that of areas of maximum moment or with concentrated loads; OPTiBAR uses it everywhere, although $\\min(3h,\\ 40\\ \\text{cm})$ is allowed elsewhere (9.3.1.1 (3))."
 msgstr "طول وصله با $\\alpha_6 = 1.5$ محاسبه می‌شود، با فرض وصلهٔ همهٔ میلگردها در یک مقطع (جدول 8.3). محدودیت‌های فاصله همان محدودیت‌های دال‌ها هستند: $\\min(2h,\\ 25\\ \\text{cm})$ برای میلگردها، و $0.75\\,d$ بین ردیف‌های متوالی میلگردهای برشی. محدودیت میلگردها مربوط به نواحی لنگر حداکثر یا بار متمرکز است؛ OPTiBAR آن را همه‌جا به کار می‌برد، هرچند در جاهای دیگر $\\min(3h,\\ 40\\ \\text{cm})$ مجاز است (9.3.1.1 (3))."
 
-#: ../../source/reference/detailing-rules.md:223
+#: ../../source/reference/detailing-rules.md:318
+msgid "The force of the bars has to cover the moment diagram, shifted outwards by $a_l = d$, at every section (9.2.1.3, 9.3.1.1 (4), figure 9.2). Within $L_d$ of its end, a bar has only a part of its force, which grows linearly from zero at the end; the code allows to count this part (9.2.1.3 (3)). OPTiBAR counts it, and makes the additional bars longer where the diagram needs more, which happens where the diagram is curved. At the sides of the foundation this may not be possible, see [Bars at the side of the foundation](#bars-at-the-side)."
+msgstr "نیروی میلگردها باید در هر مقطع، نمودار لنگرِ جابه‌جاشده به اندازهٔ $a_l = d$ به سمت بیرون را بپوشاند (9.2.1.3، 9.3.1.1 (4)، شکل 9.2). میلگرد در فاصلهٔ $L_d$ از انتهای خود فقط بخشی از نیرویش را دارد که از صفر در انتها به‌صورت خطی افزایش می‌یابد؛ آیین‌نامه اجازه می‌دهد این بخش به حساب آید (9.2.1.3 (3)). OPTiBAR آن را به حساب می‌آورد و میلگردهای تقویتی را جایی که نمودار نیروی بیشتری لازم دارد بلندتر می‌کند؛ این حالت در جاهای خمیدهٔ نمودار رخ می‌دهد. در لبه‌های فونداسیون ممکن است این کار شدنی نباشد؛ [میلگردها در لبهٔ فونداسیون](#bars-at-the-side) را ببینید."
+
+#: ../../source/reference/detailing-rules.md:324
 msgid "OPTiBAR uses $\\alpha_1 \\ldots \\alpha_5 = 1$, $\\eta_1 = 0.7$ for all top bars and $\\alpha_6 = 1.5$, which is on the safe side. For a thin foundation, staggered laps or a National Annex with other values, change the lengths on the **Special lengths** page."
 msgstr "OPTiBAR از $\\alpha_1 \\ldots \\alpha_5 = 1$، $\\eta_1 = 0.7$ برای همهٔ میلگردهای بالا و $\\alpha_6 = 1.5$ استفاده می‌کند که در جهت اطمینان است. برای فونداسیون کم‌ضخامت، وصله‌های غیرهم‌محل (یک‌درمیان) یا پیوست ملی با مقادیر دیگر، طول‌ها را در صفحهٔ **Special lengths** تغییر دهید."
 
@@ -582,226 +765,250 @@ msgid "**PDF drawing** saves an A4 sketch: one page per strip with its top and b
 msgstr "**PDF drawing** یک کروکی A4 ذخیره می‌کند: برای هر نوار یک صفحه با میلگردهای تقویتی بالا و پایین آن، و سپس خلاصهٔ وزن، مشخصات فنی، فهرست قطعات و نقشه‌های برش. این کروکی برای بررسی سریع است؛ نقشهٔ آرماتوربندی همان فایل DXF است."
 
 #: ../../source/reference/outputs.md:59
+msgid "Results in imperial units"
+msgstr "نتایج در واحدهای امپریال"
+
+#: ../../source/reference/outputs.md:61
+msgid "With **Units** set to **Imperial (US)**, see [Settings](settings.md#imperial-units):"
+msgstr "وقتی **Units** روی **Imperial (US)** باشد، [تنظیمات](settings.md#imperial-units) را ببینید:"
+
+#: ../../source/reference/outputs.md:63
+msgid "The **DXF drawing** is in inches instead of meters, with architectural units. Bars are labelled like `4-#8 x 15'-9\"`, shear rebars like `2-#4 @ 6\"`. Weights are in lb, the concrete in yd³, strengths in psi and moments in kip-ft."
+msgstr "**نقشهٔ DXF** به‌جای متر بر حسب اینچ است، با واحدهای معماری. برچسب میلگردها مانند `4-#8 x 15'-9\"` و برچسب میلگردهای برشی مانند `2-#4 @ 6\"` است. وزن‌ها بر حسب lb، بتن بر حسب yd³، مقاومت‌ها بر حسب psi و لنگرها بر حسب kip-ft هستند."
+
+#: ../../source/reference/outputs.md:64
+msgid "The **PDF drawing** and the report write bar lengths in feet and inches, and masses in US tons (2000 lb)."
+msgstr "**نقشهٔ PDF** و گزارش، طول میلگردها را به فوت و اینچ، و جرم‌ها را به تن آمریکایی (2000 lb) می‌نویسند."
+
+#: ../../source/reference/outputs.md:65
+msgid "The **exported tables** have numbers, so they can be summed: lengths in decimal feet, covers, spacings, bends and overlaps in inches, weights in lb and masses in US tons. The bar size is a text, for example `#8`."
+msgstr "**جدول‌های خروجی** عدد دارند تا بتوان آن‌ها را جمع زد: طول‌ها به فوت اعشاری، پوشش‌ها، فاصله‌ها، خم‌ها و وصله‌ها به اینچ، وزن‌ها به lb و جرم‌ها به تن آمریکایی. اندازهٔ میلگرد متن است، برای مثال `#8`."
+
+#: ../../source/reference/outputs.md:66
+msgid "The **results file** stays in meters, tons and mm, so programs that read it don't need to convert. `technical_spec` says which units were chosen (`units`: `metric` or `imperial`) and the stock length (`stock_length`, in m)."
+msgstr "**فایل نتایج** همچنان بر حسب متر، تن و میلی‌متر است، پس برنامه‌هایی که آن را می‌خوانند نیازی به تبدیل ندارند. `technical_spec` نشان می‌دهد کدام واحدها انتخاب شده‌اند (`units`: `metric` یا `imperial`) و طول شاخه چقدر است (`stock_length`، بر حسب متر)."
+
+#: ../../source/reference/outputs.md:69
 msgid "Results file and summary"
 msgstr "فایل نتایج و خلاصه"
 
-#: ../../source/reference/outputs.md:61
+#: ../../source/reference/outputs.md:71
 msgid "**Save** writes two files, for example `foundation_calculation.json` and `foundation_calculation_summary.txt`."
 msgstr "**Save** دو فایل می‌نویسد، مثلاً `foundation_calculation.json` و `foundation_calculation_summary.txt`."
 
-#: ../../source/reference/outputs.md:63
+#: ../../source/reference/outputs.md:73
 msgid "The **summary** is the text of the Report box, headed by the input file and the main settings, and ends with every pattern of the cutting plans. It is meant for reading and for attaching to a report."
 msgstr "**خلاصه** همان متن کادر Report است، با فایل ورودی و تنظیمات اصلی در ابتدا، و با همهٔ الگوهای نقشه‌های برش در پایان. این خلاصه برای خواندن و پیوست کردن به گزارش است."
 
-#: ../../source/reference/outputs.md:65
+#: ../../source/reference/outputs.md:75
 msgid "The **JSON file** holds everything needed to reproduce or post-process the result:"
 msgstr "**فایل JSON** همهٔ آنچه برای بازتولید یا پردازش بعدی نتیجه لازم است را در خود دارد:"
 
-#: ../../source/reference/outputs.md:67 ../../source/reference/outputs.md:81
+#: ../../source/reference/outputs.md:77 ../../source/reference/outputs.md:91
 #: ../../source/reference/window.md:52
 msgid "Key"
 msgstr "کلید"
 
-#: ../../source/reference/outputs.md:67 ../../source/reference/outputs.md:81
-#: ../../source/reference/outputs.md:107
+#: ../../source/reference/outputs.md:77 ../../source/reference/outputs.md:91
+#: ../../source/reference/outputs.md:117
 msgid "Content"
 msgstr "محتوا"
 
-#: ../../source/reference/outputs.md:69
+#: ../../source/reference/outputs.md:79
 msgid "The OPTiBAR version that produced the result."
 msgstr "نسخهٔ OPTiBAR که نتیجه را تولید کرده است."
 
-#: ../../source/reference/outputs.md:70
+#: ../../source/reference/outputs.md:80
 msgid "Date and time of saving."
 msgstr "تاریخ و زمان ذخیره."
 
-#: ../../source/reference/outputs.md:71
+#: ../../source/reference/outputs.md:81
 msgid "The SAFE database the project was loaded from."
 msgstr "پایگاه دادهٔ SAFE که پروژه از آن بارگذاری شده است."
 
-#: ../../source/reference/outputs.md:72
+#: ../../source/reference/outputs.md:82
 msgid "`calculation` for a computation, `analysis` for an analysis."
 msgstr "`calculation` برای یک محاسبه، `analysis` برای یک تحلیل."
 
-#: ../../source/reference/outputs.md:73
+#: ../../source/reference/outputs.md:83
 msgid "The settings of the calculation."
 msgstr "تنظیمات محاسبه."
 
-#: ../../source/reference/outputs.md:74
+#: ../../source/reference/outputs.md:84
 msgid "The engine output, see below."
 msgstr "خروجی موتور محاسبه؛ پایین‌تر را ببینید."
 
-#: ../../source/reference/outputs.md:76
+#: ../../source/reference/outputs.md:86
 msgid "For a computation, `result` has a `data` key with the detailed foundation, and `warnings` when there are any. When the number of length types is too small to be feasible, `result` has an `errors` key with `min_feasible_num`, the smallest total number of length types that works."
 msgstr "برای یک محاسبه، `result` یک کلید `data` با جزئیات فونداسیون دارد، و `warnings` وقتی هشداری وجود داشته باشد. وقتی تعداد انواع طول برای شدنی بودن خیلی کم باشد، `result` یک کلید `errors` با `min_feasible_num` دارد، یعنی کوچک‌ترین تعداد کل انواع طول که کار می‌کند."
 
-#: ../../source/reference/outputs.md:79
+#: ../../source/reference/outputs.md:89
 msgid "The main parts of `result[\"data\"]` are:"
 msgstr "بخش‌های اصلی `result[\"data\"]` عبارت‌اند از:"
 
-#: ../../source/reference/outputs.md:83
+#: ../../source/reference/outputs.md:93
 msgid "Rebar mass in tons by type and level, and the concrete volume in m³."
 msgstr "وزن میلگرد بر حسب تن به تفکیک نوع و تراز، و حجم بتن بر حسب m³."
 
-#: ../../source/reference/outputs.md:84
+#: ../../source/reference/outputs.md:94
 msgid "The piece list of the typical, thermal, additional and shear rebars: diameter, length, number and bends."
 msgstr "فهرست قطعات میلگردهای سراسری، حرارتی و تقویتی و میلگردهای برشی: قطر، طول، تعداد و خم‌ها."
 
-#: ../../source/reference/outputs.md:85
+#: ../../source/reference/outputs.md:95
 msgid "Per strip: geometry, the bars of every row with their practical stations and bends, shear zones, and the moment diagrams."
 msgstr "برای هر نوار: هندسه، میلگردهای هر ردیف با ایستگاه‌های اجرایی و خم‌هایشان، ناحیه‌های برشی و نمودارهای لنگر."
 
-#: ../../source/reference/outputs.md:86
+#: ../../source/reference/outputs.md:96
 msgid "Materials, covers, the special lengths per diameter, and the numbers of length types used."
 msgstr "مصالح، پوشش‌ها، طول‌های ویژه برای هر قطر، و تعداد انواع طول به‌کاررفته."
 
-#: ../../source/reference/outputs.md:87 ../../source/reference/outputs.md:112
+#: ../../source/reference/outputs.md:97 ../../source/reference/outputs.md:122
 msgid "The shear arrangements: diameter, number of legs and spacing."
 msgstr "آرایش‌های برشی: قطر، تعداد شاخه‌ها و فاصله."
 
-#: ../../source/reference/outputs.md:88
+#: ../../source/reference/outputs.md:98
 msgid "The foundation outline, openings, columns and grid lines."
 msgstr "مرز فونداسیون، بازشوها، ستون‌ها و محورها."
 
-#: ../../source/reference/outputs.md:89
+#: ../../source/reference/outputs.md:99
 msgid "The cutting plan of every diameter: stock length, number of bars, waste, whether the plan is proven optimal (`optimal`) and the fewest bars any plan could use (`lower_bound`), and the patterns with their pieces."
 msgstr "نقشهٔ برش هر قطر: طول شاخه، تعداد شاخه‌ها، پرت، اینکه آیا نقشه بهینهٔ اثبات‌شده است (`optimal`) و کمترین تعداد شاخه‌ای که هر نقشه‌ای ممکن است به کار ببرد (`lower_bound`)، و الگوها با قطعه‌هایشان."
 
-#: ../../source/reference/outputs.md:91
+#: ../../source/reference/outputs.md:101
 #, python-brace-format
 msgid "For an analysis, `result` is a list with the `data` part of every combination, or `{}` where a combination isn't feasible."
 msgstr "برای یک تحلیل، `result` فهرستی از بخش `data` هر ترکیب است، یا `{}` برای ترکیبی که شدنی نیست."
 
-#: ../../source/reference/outputs.md:94
+#: ../../source/reference/outputs.md:104
 msgid "Exported tables"
 msgstr "جدول‌های خروجی"
 
-#: ../../source/reference/outputs.md:96
+#: ../../source/reference/outputs.md:106
 msgid "**Export tables…** saves the results as tables, for a spreadsheet or another program. The file type sets the format:"
 msgstr "**Export tables…** نتایج را به صورت جدول ذخیره می‌کند، برای یک صفحه‌گسترده یا برنامه‌ای دیگر. نوع فایل، قالب را تعیین می‌کند:"
 
-#: ../../source/reference/outputs.md:98
+#: ../../source/reference/outputs.md:108
 msgid "**Excel workbook** (`.xlsx`): a sheet per table, with the headers frozen and filters on. It also opens in Google Sheets and LibreOffice Calc."
 msgstr "**Excel workbook** (`.xlsx`): یک برگه برای هر جدول، با سطر عنوان ثابت و فیلترهای فعال. در Google Sheets و LibreOffice Calc هم باز می‌شود."
 
-#: ../../source/reference/outputs.md:99
+#: ../../source/reference/outputs.md:109
 msgid "**CSV files** (`.zip`): a zip with a CSV file per table, numbered in the order below, for example `02_mass_summary.csv`. The files are UTF-8, so Excel shows Ø and ³ correctly."
 msgstr "**CSV files** (`.zip`): یک فایل zip با یک فایل CSV برای هر جدول، شماره‌گذاری‌شده به ترتیب زیر، مثلاً `02_mass_summary.csv`. فایل‌ها UTF-8 هستند، پس Excel نویسه‌های Ø و ³ را درست نشان می‌دهد."
 
-#: ../../source/reference/outputs.md:100
+#: ../../source/reference/outputs.md:110
 msgid "**JSON tables** (`.json`): `meta`, and `tables` with the columns of every table, each with its name and unit, and the rows as objects keyed by column name. Unlike the results file, it holds the tables, not the engine output."
 msgstr "**JSON tables** (`.json`): `meta`، و `tables` با ستون‌های هر جدول، هر کدام با نام و واحدش، و سطرها به صورت شیءهایی با کلید نام ستون. برخلاف فایل نتایج، این فایل جدول‌ها را نگه می‌دارد، نه خروجی موتور محاسبه را."
 
-#: ../../source/reference/outputs.md:102
+#: ../../source/reference/outputs.md:112
 msgid "The values are numbers, not text, so they can be summed and sorted; the units are in the column headers, for example `Length (m)`. An empty cell means the value doesn't apply, for example the top mass of the shear rebars. The first sheet, or `00_about.csv`, says which OPTiBAR version made the file, when, from which input file, and whether it is a computation or an analysis."
 msgstr "مقادیر عدد هستند نه متن، پس می‌توان آن‌ها را جمع زد و مرتب کرد؛ واحدها در عنوان ستون‌ها آمده‌اند، مثلاً `Length (m)`. خانهٔ خالی یعنی آن مقدار کاربرد ندارد، مثلاً وزن بالای میلگردهای برشی. برگهٔ اول، یا `00_about.csv`، می‌گوید فایل را کدام نسخهٔ OPTiBAR، چه زمانی و از کدام فایل ورودی ساخته است، و اینکه یک محاسبه است یا یک تحلیل."
 
-#: ../../source/reference/outputs.md:105
+#: ../../source/reference/outputs.md:115
 msgid "For a computation, the tables are:"
 msgstr "برای یک محاسبه، جدول‌ها عبارت‌اند از:"
 
-#: ../../source/reference/outputs.md:107 ../../source/reference/safe-input.md:9
+#: ../../source/reference/outputs.md:117 ../../source/reference/safe-input.md:9
 msgid "Table"
 msgstr "جدول"
 
-#: ../../source/reference/outputs.md:107 ../../source/reference/settings.md:1
+#: ../../source/reference/outputs.md:117 ../../source/reference/settings.md:1
 #: ../../source/reference/window.md:32
 msgid "Settings"
 msgstr "تنظیمات"
 
-#: ../../source/reference/outputs.md:107
+#: ../../source/reference/outputs.md:117
 msgid "Every setting of the calculation, by its name in the window, with its unit."
 msgstr "همهٔ تنظیمات محاسبه، با نامشان در پنجره و واحدشان."
 
-#: ../../source/reference/outputs.md:107
+#: ../../source/reference/outputs.md:117
 msgid "Mass Summary"
 msgstr "Mass Summary (خلاصهٔ وزن)"
 
-#: ../../source/reference/outputs.md:107
+#: ../../source/reference/outputs.md:117
 msgid "Rebar mass in t by type, top and bottom, and the total."
 msgstr "وزن میلگرد بر حسب t به تفکیک نوع، بالا و پایین، و مجموع."
 
-#: ../../source/reference/outputs.md:107
+#: ../../source/reference/outputs.md:117
 msgid "Typical Rebars, Thermal Rebars, Additional Rebars"
 msgstr "Typical Rebars, Thermal Rebars, Additional Rebars (میلگردهای سراسری، میلگردهای حرارتی، میلگردهای تقویتی)"
 
-#: ../../source/reference/outputs.md:107
+#: ../../source/reference/outputs.md:117
 msgid "The piece lists: position (`T1`, `A3`, ...), diameter, shape (straight, or bent at one or both ends), number, length and weight in kg. The positions are those of the drawing and the cutting plans."
 msgstr "فهرست‌های قطعات: موقعیت (`T1`، `A3`، ...)، قطر، شکل (صاف، یا خم‌شده در یک یا هر دو سر)، تعداد، طول و وزن بر حسب kg. موقعیت‌ها همان موقعیت‌های نقشه و نقشه‌های برش هستند."
 
-#: ../../source/reference/outputs.md:111
+#: ../../source/reference/outputs.md:121
 msgid "Shear Rebars"
 msgstr "Shear Rebars (میلگردهای برشی)"
 
-#: ../../source/reference/outputs.md:111
+#: ../../source/reference/outputs.md:121
 msgid "The piece list of the stirrups: position (`S1`, ...), diameter, number, length and weight."
 msgstr "فهرست قطعات خاموت‌ها: موقعیت (`S1`، ...)، قطر، تعداد، طول و وزن."
 
-#: ../../source/reference/outputs.md:112
+#: ../../source/reference/outputs.md:122
 msgid "Shear Types"
 msgstr "Shear Types (انواع برشی)"
 
-#: ../../source/reference/outputs.md:112
+#: ../../source/reference/outputs.md:122
 msgid "Cutting Plans"
 msgstr "Cutting Plans (نقشه‌های برش)"
 
-#: ../../source/reference/outputs.md:112
+#: ../../source/reference/outputs.md:122
 msgid "Per diameter: stock length, number of bars, whether the plan is proven optimal, the fewest bars any plan could use, waste and number of patterns."
 msgstr "برای هر قطر: طول شاخه، تعداد شاخه‌ها، اینکه آیا نقشه بهینهٔ اثبات‌شده است، کمترین تعداد شاخه‌ای که هر نقشه‌ای ممکن است به کار ببرد، پرت و تعداد الگوها."
 
-#: ../../source/reference/outputs.md:112
+#: ../../source/reference/outputs.md:122
 msgid "Cutting Patterns"
 msgstr "Cutting Patterns (الگوهای برش)"
 
-#: ../../source/reference/outputs.md:112
+#: ../../source/reference/outputs.md:122
 msgid "Every pattern: the number of bars to cut that way, its pieces with their positions, the used length and the waste."
 msgstr "هر الگو: تعداد شاخه‌هایی که باید به این شکل بریده شوند، قطعه‌هایش با موقعیتشان، طول استفاده‌شده و پرت."
 
-#: ../../source/reference/outputs.md:112
+#: ../../source/reference/outputs.md:122
 msgid "Bars"
 msgstr "Bars (میلگردها)"
 
-#: ../../source/reference/outputs.md:112
+#: ../../source/reference/outputs.md:122
 msgid "Every bar along every strip: strip, level, typical or additional, row, number, diameter, start and end along the strip, length, bends, and whether it is spliced from several pieces (one row each)."
 msgstr "تک‌تک میلگردهای هر نوار: نوار، تراز، سراسری یا تقویتی، ردیف، تعداد، قطر، ابتدا و انتها در امتداد نوار، طول، خم‌ها، و اینکه آیا از چند قطعه وصله شده است (هر قطعه در یک سطر)."
 
-#: ../../source/reference/outputs.md:112
+#: ../../source/reference/outputs.md:122
 msgid "Shear Zones"
 msgstr "Shear Zones (ناحیه‌های برشی)"
 
-#: ../../source/reference/outputs.md:112
+#: ../../source/reference/outputs.md:122
 msgid "Every shear zone: strip, shear type, start, end and length."
 msgstr "هر ناحیهٔ برشی: نوار، نوع برشی، ابتدا، انتها و طول."
 
-#: ../../source/reference/outputs.md:112
+#: ../../source/reference/outputs.md:122
 msgid "Specifications"
 msgstr "Specifications (مشخصات)"
 
-#: ../../source/reference/outputs.md:112
+#: ../../source/reference/outputs.md:122
 msgid "Concrete and steel strength, covers, the numbers of length types and the concrete volume."
 msgstr "مقاومت بتن و فولاد، پوشش‌ها، تعداد انواع طول و حجم بتن."
 
-#: ../../source/reference/outputs.md:112
+#: ../../source/reference/outputs.md:122
 msgid "Rebar Specifications"
 msgstr "Rebar Specifications (مشخصات میلگردها)"
 
-#: ../../source/reference/outputs.md:112
+#: ../../source/reference/outputs.md:122
 msgid "Per diameter: bend lengths, development lengths and overlap lengths, top and bottom."
 msgstr "برای هر قطر: طول خم‌ها، طول‌های مهاری و طول‌های وصله، بالا و پایین."
 
-#: ../../source/reference/outputs.md:112
+#: ../../source/reference/outputs.md:122
 msgid "Warnings"
 msgstr "Warnings (هشدارها)"
 
-#: ../../source/reference/outputs.md:112
+#: ../../source/reference/outputs.md:122
 msgid "The warnings of the report: warning, strip, level, the value and its limit."
 msgstr "هشدارهای گزارش: هشدار، نوار، تراز، مقدار و حد آن."
 
-#: ../../source/reference/outputs.md:122
+#: ../../source/reference/outputs.md:132
 msgid "When the number of length types is too small to be feasible, the file has **Settings** and **Errors**, with the smallest total number of length types that works."
 msgstr "وقتی تعداد انواع طول برای شدنی بودن خیلی کم باشد، فایل **Settings** و **Errors** را دارد، با کوچک‌ترین تعداد کل انواع طول که کار می‌کند."
 
-#: ../../source/reference/outputs.md:124
+#: ../../source/reference/outputs.md:134
 msgid "For an analysis, the file has **Settings** and **Analysis**: a row per combination of Stack and Total with the mass of the typical, thermal and additional rebars, their total, and the shear rebars. A combination that isn't feasible has no masses."
 msgstr "برای یک تحلیل، فایل **Settings** و **Analysis** را دارد: یک سطر برای هر ترکیب Stack (دسته) و Total با وزن میلگردهای سراسری، میلگردهای حرارتی و میلگردهای تقویتی، مجموع آن‌ها، و میلگردهای برشی. ترکیبی که شدنی نیست وزنی ندارد."
 
@@ -953,26 +1160,27 @@ msgstr "Basic"
 msgid "The **Basic** page has the **General** settings, and those of each type of **Rebars** in a group of its own."
 msgstr "صفحهٔ **Basic** تنظیمات **General** (عمومی) را دارد، و تنظیمات هر نوع از میلگردها (**Rebars**) را در گروهی جداگانه."
 
-#: ../../source/reference/settings.md:12 ../../source/reference/settings.md:30
-#: ../../source/reference/settings.md:48
+#: ../../source/reference/settings.md:12 ../../source/reference/settings.md:36
+#: ../../source/reference/settings.md:51 ../../source/reference/settings.md:69
 msgid "Setting"
 msgstr "تنظیم"
 
-#: ../../source/reference/settings.md:12 ../../source/reference/settings.md:30
-#: ../../source/reference/settings.md:41 ../../source/reference/settings.md:48
+#: ../../source/reference/settings.md:12 ../../source/reference/settings.md:51
+#: ../../source/reference/settings.md:62 ../../source/reference/settings.md:69
 #: ../../source/reference/window.md:11 ../../source/reference/window.md:19
 msgid "Meaning"
 msgstr "معنا"
 
-#: ../../source/reference/settings.md:12
+#: ../../source/reference/settings.md:12 ../../source/reference/settings.md:36
 msgid "Unit"
 msgstr "واحد"
 
-#: ../../source/reference/settings.md:12 ../../source/reference/settings.md:48
+#: ../../source/reference/settings.md:12 ../../source/reference/settings.md:69
 msgid "Default"
 msgstr "پیش‌فرض"
 
-#: ../../source/reference/settings.md:12 ../../source/reference/settings.md:48
+#: ../../source/reference/settings.md:12 ../../source/reference/settings.md:36
+#: ../../source/reference/settings.md:69
 msgid "Values"
 msgstr "مقادیر"
 
@@ -989,214 +1197,283 @@ msgid "ACI 318, IS 456:2000, Eurocode 2"
 msgstr "ACI 318، IS 456:2000، Eurocode 2"
 
 #: ../../source/reference/settings.md:14
+msgid "Units"
+msgstr "Units (واحدها)"
+
+#: ../../source/reference/settings.md:14
+msgid "The units of the settings and the results: Metric, or Imperial (US); see [Imperial units](#imperial-units)."
+msgstr "واحدهای تنظیمات و نتایج: Metric (متریک) یا Imperial (US) (امپریال)؛ [واحدهای امپریال](#imperial-units) را ببینید."
+
+#: ../../source/reference/settings.md:15
+msgid "Metric, Imperial (US)"
+msgstr "Metric، Imperial (US)"
+
+#: ../../source/reference/settings.md:15 ../../source/reference/settings.md:36
 msgid "Side cover"
 msgstr "Side cover (پوشش جانبی)"
 
-#: ../../source/reference/settings.md:14
+#: ../../source/reference/settings.md:15
 msgid "Distance from the side of the foundation to the ends of the longitudinal rebars."
 msgstr "فاصله از لبهٔ فونداسیون تا انتهای میلگردهای طولی."
 
-#: ../../source/reference/settings.md:14 ../../source/reference/settings.md:16
+#: ../../source/reference/settings.md:15 ../../source/reference/settings.md:17
+#: ../../source/reference/settings.md:19
 msgid "cm"
 msgstr "cm"
 
-#: ../../source/reference/settings.md:14
+#: ../../source/reference/settings.md:15
 msgid "up to 20"
 msgstr "تا 20"
 
-#: ../../source/reference/settings.md:14
+#: ../../source/reference/settings.md:15 ../../source/reference/settings.md:36
 msgid "Length step"
 msgstr "Length step (گام طول)"
 
-#: ../../source/reference/settings.md:14
+#: ../../source/reference/settings.md:15
 msgid "The lengths of the longitudinal rebars are rounded up to multiples of this, see [Rounding](../explanation/practical.md#rounding)."
 msgstr "طول میلگردهای طولی به بالا تا مضربی از این مقدار گرد می‌شود؛ [گرد کردن](../explanation/practical.md#rounding) را ببینید."
 
-#: ../../source/reference/settings.md:16
-msgid "Typical, Diameter"
-msgstr "Typical, Diameter (قطر میلگرد سراسری)"
+#: ../../source/reference/settings.md:17
+msgid "Length of the bars the pieces are cut from; longer rebars are spliced from several pieces."
+msgstr "طول شاخه‌هایی که قطعه‌ها از آن‌ها بریده می‌شوند؛ میلگردهای بلندتر از وصلهٔ چند قطعه ساخته می‌شوند."
 
-#: ../../source/reference/settings.md:16
-msgid "Diameter of the typical rebars."
-msgstr "قطر میلگردهای سراسری."
-
-#: ../../source/reference/settings.md:16
-msgid "mm"
-msgstr "mm"
-
-#: ../../source/reference/settings.md:16
-msgid "the bar sizes of the design code: 8, 10, 12, 14, 16, 18, 20, 22, 25, 28, 32 for ACI 318; 8, 10, 12, 16, 20, 25, 28, 32, 36, 40 for IS 456; 8, 10, 12, 14, 16, 20, 25, 28, 32, 40 for Eurocode 2. A diameter the newly chosen code doesn't have becomes the nearest one."
-msgstr "قطرهای میلگرد آیین‌نامهٔ طراحی: 8، 10، 12، 14، 16، 18، 20، 22، 25، 28، 32 برای ACI 318؛ 8، 10، 12، 16، 20، 25، 28، 32، 36، 40 برای IS 456؛ 8، 10، 12، 14، 16، 20، 25، 28، 32، 40 برای Eurocode 2. قطری که در آیین‌نامهٔ تازه انتخاب‌شده وجود ندارد به نزدیک‌ترین قطر تبدیل می‌شود."
-
-#: ../../source/reference/settings.md:16
-msgid "Typical, Interval"
-msgstr "Typical, Interval (فاصلهٔ میلگردهای سراسری)"
-
-#: ../../source/reference/settings.md:16
-msgid "Spacing of the typical rebars; a strip gets its width divided by the interval, rounded up."
-msgstr "فاصلهٔ میلگردهای سراسری؛ هر نوار به تعداد عرض خود تقسیم بر این فاصله، گرد شده به بالا، میلگرد می‌گیرد."
-
-#: ../../source/reference/settings.md:16
-msgid "up to 100"
-msgstr "تا 100"
-
-#: ../../source/reference/settings.md:16
-msgid "Additional, Diameter"
-msgstr "Additional, Diameter (قطر میلگرد تقویتی)"
-
-#: ../../source/reference/settings.md:16
-msgid "Diameter of the additional rebars."
-msgstr "قطر میلگردهای تقویتی."
-
-#: ../../source/reference/settings.md:16
-msgid "as above"
-msgstr "مانند بالا"
-
-#: ../../source/reference/settings.md:16
-msgid "Additional, Min. length"
-msgstr "Additional, Min. length (حداقل طول میلگرد تقویتی)"
-
-#: ../../source/reference/settings.md:16
-msgid "Additional rebars with a theoretical length shorter than this are left out."
-msgstr "میلگردهای تقویتی با طول تئوری کوتاه‌تر از این مقدار حذف می‌شوند."
-
-#: ../../source/reference/settings.md:16
+#: ../../source/reference/settings.md:17 ../../source/reference/settings.md:19
 msgid "m"
 msgstr "m"
 
-#: ../../source/reference/settings.md:16
+#: ../../source/reference/settings.md:17
+msgid "Typical, Diameter"
+msgstr "Typical, Diameter (قطر میلگرد سراسری)"
+
+#: ../../source/reference/settings.md:17
+msgid "Diameter of the typical rebars."
+msgstr "قطر میلگردهای سراسری."
+
+#: ../../source/reference/settings.md:17 ../../source/reference/settings.md:19
+msgid "mm"
+msgstr "mm"
+
+#: ../../source/reference/settings.md:17
+msgid "the bar sizes of the design code, see [Design codes](detailing-rules.md#design-codes). A diameter the newly chosen code doesn't have becomes the nearest one."
+msgstr "اندازه‌های میلگرد آیین‌نامهٔ طراحی؛ [آیین‌نامه‌های طراحی](detailing-rules.md#design-codes) را ببینید. قطری که آیین‌نامهٔ تازه‌انتخاب‌شده ندارد به نزدیک‌ترین قطر تبدیل می‌شود."
+
+#: ../../source/reference/settings.md:19 ../../source/reference/settings.md:36
+msgid "Typical, Interval"
+msgstr "Typical, Interval (فاصلهٔ میلگردهای سراسری)"
+
+#: ../../source/reference/settings.md:19
+msgid "Spacing of the typical rebars; a strip gets its width divided by the interval, rounded up."
+msgstr "فاصلهٔ میلگردهای سراسری؛ هر نوار به تعداد عرض خود تقسیم بر این فاصله، گرد شده به بالا، میلگرد می‌گیرد."
+
+#: ../../source/reference/settings.md:19
+msgid "up to 100"
+msgstr "تا 100"
+
+#: ../../source/reference/settings.md:19
+msgid "Additional, Diameter"
+msgstr "Additional, Diameter (قطر میلگرد تقویتی)"
+
+#: ../../source/reference/settings.md:19
+msgid "Diameter of the additional rebars."
+msgstr "قطر میلگردهای تقویتی."
+
+#: ../../source/reference/settings.md:19
+msgid "as above"
+msgstr "مانند بالا"
+
+#: ../../source/reference/settings.md:19 ../../source/reference/settings.md:36
+msgid "Additional, Min. length"
+msgstr "Additional, Min. length (حداقل طول میلگرد تقویتی)"
+
+#: ../../source/reference/settings.md:19
+msgid "Additional rebars with a theoretical length shorter than this are left out."
+msgstr "میلگردهای تقویتی با طول تئوری کوتاه‌تر از این مقدار حذف می‌شوند."
+
+#: ../../source/reference/settings.md:19
 msgid "0 to 2, in steps of 0.1"
 msgstr "0 تا 2، با گام 0.1"
 
-#: ../../source/reference/settings.md:16
+#: ../../source/reference/settings.md:19
 msgid "Shear, Diameter"
 msgstr "Shear, Diameter (قطر میلگرد برشی)"
 
-#: ../../source/reference/settings.md:16
+#: ../../source/reference/settings.md:19
 msgid "Diameter of the shear rebars."
 msgstr "قطر میلگردهای برشی."
 
-#: ../../source/reference/settings.md:16
+#: ../../source/reference/settings.md:19 ../../source/reference/settings.md:36
 msgid "Shear, Min. length"
 msgstr "Shear, Min. length (حداقل طول ناحیهٔ برشی)"
 
-#: ../../source/reference/settings.md:16
+#: ../../source/reference/settings.md:19
 msgid "Parts of a strip that need shear rebars and are shorter than this get none."
 msgstr "بخش‌هایی از نوار که به میلگرد برشی نیاز دارند و کوتاه‌تر از این مقدارند، میلگرد برشی نمی‌گیرند."
 
-#: ../../source/reference/settings.md:16
+#: ../../source/reference/settings.md:19
 msgid "0 to 5, in steps of 0.5"
 msgstr "0 تا 5، با گام 0.5"
 
-#: ../../source/reference/settings.md:16
+#: ../../source/reference/settings.md:19
 msgid "Shear, Max. types"
 msgstr "Shear, Max. types (حداکثر تعداد انواع برشی)"
 
-#: ../../source/reference/settings.md:16
+#: ../../source/reference/settings.md:19
 msgid "Maximum number of different shear rebar arrangements in the foundation."
 msgstr "حداکثر تعداد آرایش‌های مختلف میلگرد برشی در فونداسیون."
 
-#: ../../source/reference/settings.md:16 ../../source/reference/settings.md:48
+#: ../../source/reference/settings.md:19 ../../source/reference/settings.md:69
 msgid "1 to 5"
 msgstr "1 تا 5"
 
-#: ../../source/reference/settings.md:16
+#: ../../source/reference/settings.md:19
 msgid "Thermal, Diameter"
 msgstr "Thermal, Diameter (قطر میلگرد حرارتی)"
 
-#: ../../source/reference/settings.md:16
+#: ../../source/reference/settings.md:19
 msgid "Diameter of the thermal rebars."
 msgstr "قطر میلگردهای حرارتی."
 
-#: ../../source/reference/settings.md:26
+#: ../../source/reference/settings.md:28
 msgid "The covers of the top and bottom faces are read from the SAFE model."
 msgstr "پوشش‌های وجه بالا و پایین از مدل SAFE خوانده می‌شوند."
 
-#: ../../source/reference/settings.md:28
+#: ../../source/reference/settings.md:31
+msgid "Imperial units"
+msgstr "واحدهای امپریال"
+
+#: ../../source/reference/settings.md:33
+msgid "With **Units** set to **Imperial (US)**, the foundation is detailed in inches and feet, whatever the units of the SAFE model are. Switching converts the settings to the nearest value of the other units, and calculates the **Special lengths** again."
+msgstr "وقتی **Units** روی **Imperial (US)** باشد، جزئیات‌سازی فونداسیون به اینچ و فوت انجام می‌شود، واحدهای مدل SAFE هر چه باشند. با تغییر واحد، تنظیمات به نزدیک‌ترین مقدار در واحدهای دیگر تبدیل و **Special lengths** دوباره محاسبه می‌شوند."
+
+#: ../../source/reference/settings.md:36
+msgid "in"
+msgstr "in"
+
+#: ../../source/reference/settings.md:36
+msgid "up to 8"
+msgstr "تا 8"
+
+#: ../../source/reference/settings.md:36
+msgid "3, 6, 12; 3 by default"
+msgstr "3، 6، 12؛ پیش‌فرض 3"
+
+#: ../../source/reference/settings.md:36
+msgid "ft"
+msgstr "ft"
+
+#: ../../source/reference/settings.md:36
+msgid "40, 60; 40 by default"
+msgstr "40، 60؛ پیش‌فرض 40"
+
+#: ../../source/reference/settings.md:36
+msgid "Diameters"
+msgstr "قطرها"
+
+#: ../../source/reference/settings.md:36
+msgid "the US bar sizes #3 to #11, for every design code"
+msgstr "اندازه‌های آمریکایی میلگرد #3 تا #11، برای همهٔ آیین‌نامه‌های طراحی"
+
+#: ../../source/reference/settings.md:36
+msgid "up to 40"
+msgstr "تا 40"
+
+#: ../../source/reference/settings.md:36
+msgid "0 to 6, in steps of 0.5"
+msgstr "0 تا 6، با گام 0.5"
+
+#: ../../source/reference/settings.md:36
+msgid "0 to 16, in steps of 1"
+msgstr "0 تا 16، با گام 1"
+
+#: ../../source/reference/settings.md:47
+msgid "What the lengths are rounded to is in [Rounding in imperial units](detailing-rules.md#imperial-rounding), and how the results are written in [Results in imperial units](outputs.md#imperial-results)."
+msgstr "اینکه طول‌ها به چه مقداری گرد می‌شوند در [گرد کردن در واحدهای امپریال](detailing-rules.md#imperial-rounding) آمده است، و شیوهٔ نوشتن نتایج در [نتایج در واحدهای امپریال](outputs.md#imperial-results)."
+
+#: ../../source/reference/settings.md:49
 msgid "Special lengths and Strips"
 msgstr "Special lengths و Strips"
 
-#: ../../source/reference/settings.md:30
+#: ../../source/reference/settings.md:51
 msgid "The development length (Ld, top and bottom), overlap length (top and bottom) and bend lengths (90° and 135°) of each bar diameter, in cm. Calculated from the materials of the SAFE model when the file is loaded, see [Special lengths](detailing-rules.md#special-lengths). Values left as calculated let the engine apply the design code itself; changed values replace it."
 msgstr "طول مهاری (Ld، بالا و پایین)، طول وصله (بالا و پایین) و طول‌های خم (90 و 135 درجه) هر قطر میلگرد، بر حسب سانتی‌متر. این مقادیر هنگام بارگذاری فایل از مصالح مدل SAFE محاسبه می‌شوند؛ [طول‌های ویژه](detailing-rules.md#special-lengths) را ببینید. اگر مقادیر همان مقادیر محاسبه‌شده بمانند، موتور محاسبه خودش آیین‌نامهٔ طراحی را اعمال می‌کند؛ مقادیر تغییر داده‌شده جایگزین آن می‌شوند."
 
-#: ../../source/reference/settings.md:32
+#: ../../source/reference/settings.md:53
 msgid "Special lengths, Automatic"
 msgstr "Special lengths, Automatic"
 
-#: ../../source/reference/settings.md:32
+#: ../../source/reference/settings.md:53
 msgid "When checked, the top Ld and the overlaps follow from the bottom Ld."
 msgstr "وقتی فعال باشد، Ld بالا و طول‌های وصله از Ld پایین به دست می‌آیند."
 
-#: ../../source/reference/settings.md:32
+#: ../../source/reference/settings.md:53
 msgid "Special lengths, Reset to code values"
 msgstr "Special lengths, Reset to code values"
 
-#: ../../source/reference/settings.md:32
+#: ../../source/reference/settings.md:53
 msgid "Restores the calculated values."
 msgstr "مقادیر محاسبه‌شده را بازمی‌گرداند."
 
-#: ../../source/reference/settings.md:32
+#: ../../source/reference/settings.md:53
 msgid "Strips"
 msgstr "Strips"
 
-#: ../../source/reference/settings.md:32
+#: ../../source/reference/settings.md:53
 msgid "The number and diameter of the typical rebars of single strips and levels, instead of the interval. **Set** applies them, **Clear** removes them."
 msgstr "تعداد و قطر میلگردهای سراسری نوارها و ترازهای جداگانه، به‌جای فاصله. **Set** آن‌ها را اعمال می‌کند و **Clear** آن‌ها را حذف می‌کند."
 
-#: ../../source/reference/settings.md:37
+#: ../../source/reference/settings.md:58
 msgid "Type of request"
 msgstr "Type of request (نوع درخواست)"
 
-#: ../../source/reference/settings.md:39
+#: ../../source/reference/settings.md:60
 msgid "Below the pages, the same for all of them."
 msgstr "زیر صفحه‌ها قرار دارد و برای همهٔ آن‌ها یکسان است."
 
-#: ../../source/reference/settings.md:41
+#: ../../source/reference/settings.md:62
 msgid "Value"
 msgstr "مقدار"
 
-#: ../../source/reference/settings.md:41
+#: ../../source/reference/settings.md:62
 msgid "Computation"
 msgstr "Computation"
 
-#: ../../source/reference/settings.md:41
+#: ../../source/reference/settings.md:62
 msgid "Details the foundation once, with the settings above."
 msgstr "آرماتوربندی فونداسیون را یک بار، با تنظیمات بالا، انجام می‌دهد."
 
-#: ../../source/reference/settings.md:41
+#: ../../source/reference/settings.md:62
 msgid "Analysis"
 msgstr "Analysis"
 
-#: ../../source/reference/settings.md:41
+#: ../../source/reference/settings.md:62
 msgid "Repeats the detailing for a range of Total and Stack, and compares the rebar mass of each combination."
 msgstr "آرماتوربندی را برای بازه‌ای از Total و Stack (دسته) تکرار می‌کند و وزن میلگرد هر ترکیب را مقایسه می‌کند."
 
-#: ../../source/reference/settings.md:46
+#: ../../source/reference/settings.md:67
 msgid "The **Number of length types of the additional rebars** depends on the type of request:"
 msgstr "**Number of length types of the additional rebars** (تعداد انواع طول میلگردهای تقویتی) به نوع درخواست بستگی دارد:"
 
-#: ../../source/reference/settings.md:48
+#: ../../source/reference/settings.md:69
 msgid "Total"
 msgstr "Total (کل)"
 
-#: ../../source/reference/settings.md:48
+#: ../../source/reference/settings.md:69
 msgid "Maximum number of different lengths of additional rebars in the whole foundation."
 msgstr "حداکثر تعداد طول‌های مختلف میلگردهای تقویتی در کل فونداسیون."
 
-#: ../../source/reference/settings.md:48
+#: ../../source/reference/settings.md:69
 msgid "10 to 40"
 msgstr "10 تا 40"
 
-#: ../../source/reference/settings.md:48
+#: ../../source/reference/settings.md:69
 msgid "Stack"
 msgstr "Stack (دسته)"
 
-#: ../../source/reference/settings.md:48
+#: ../../source/reference/settings.md:69
 msgid "Maximum number of different lengths of additional rebars in one stack."
 msgstr "حداکثر تعداد طول‌های مختلف میلگردهای تقویتی در یک دسته."
 
-#: ../../source/reference/settings.md:53
+#: ../../source/reference/settings.md:74
 msgid "For an **Analysis**, Total and Stack are ranges: Total from 10 to 20 by default, spanning at most 10; Stack from 2 to 4, spanning at most 2."
 msgstr "برای یک **Analysis**، مقادیر Total و Stack (دسته) بازه هستند: Total به‌طور پیش‌فرض از 10 تا 20، با گسترهٔ حداکثر 10؛ Stack از 2 تا 4، با گسترهٔ حداکثر 2."
 
@@ -1407,67 +1684,3 @@ msgstr "Documentation, Questions and feedback…, Star OPTiBAR on GitHub, Check 
 #: ../../source/reference/window.md:60
 msgid "**Alt** and the first letter of a menu, for example **Alt+F**, open it. In an open menu or dropdown list, the arrow keys move, **Enter** chooses and **Esc** closes."
 msgstr "کلید **Alt** همراه با حرف اول یک منو، مثلاً **Alt+F**، آن را باز می‌کند. در منو یا فهرست بازشده، کلیدهای جهت‌دار جابه‌جا می‌شوند، **Enter** انتخاب می‌کند و **Esc** می‌بندد."
-
-#: ../../source/reference/detailing-rules.md:91
-msgid "Bars at the side of the foundation"
-msgstr "میلگردها در لبهٔ فونداسیون"
-
-#: ../../source/reference/detailing-rules.md:91
-msgid "A bend shortens the length a bar needs before the side, but doesn't replace it. Measured from the point where the bar is needed at full strength (for Eurocode 2, in the shifted diagram) to the outside of the bend, this length is:"
-msgstr "خم طولی را که میلگرد پیش از لبه لازم دارد کوتاه‌تر می‌کند، اما جای آن را نمی‌گیرد. این طول، از نقطه‌ای که میلگرد در آن با مقاومت کامل لازم است (برای Eurocode 2، در نمودار جابه‌جاشده) تا بیرون خم، چنین است:"
-
-#: ../../source/reference/detailing-rules.md:91
-msgid "Length needed with a 90° bend"
-msgstr "طول لازم با خم 90 درجه"
-
-#: ../../source/reference/detailing-rules.md:91
-msgid "$L_{dh}$ of a standard hook (25.4.3.1)"
-msgstr "$L_{dh}$ قلاب استاندارد (25.4.3.1)"
-
-#: ../../source/reference/detailing-rules.md:91
-msgid "$L_d - 8\\,d_b$ (26.2.2.1)"
-msgstr "$L_d - 8\\,d_b$ (26.2.2.1)"
-
-#: ../../source/reference/detailing-rules.md:91
-msgid "$0.7\\,L_d$ if the clear spacing is more than $6\\,d_b$, otherwise $L_d$ (8.4.4, table 8.2)"
-msgstr "$0.7\\,L_d$ اگر فاصلهٔ آزاد بیشتر از $6\\,d_b$ باشد، وگرنه $L_d$ (8.4.4، جدول 8.2)"
-
-#: ../../source/reference/detailing-rules.md:91
-msgid "For ACI 318, $L_{dh}$ is 1.6 times longer for bars closer than $6\\,d_b$, as OPTiBAR assumes no ties around the hooks."
-msgstr "برای ACI 318، $L_{dh}$ برای میلگردهای نزدیک‌تر از $6\\,d_b$ به هم 1.6 برابر بلندتر است، چون OPTiBAR فرض می‌کند خاموتی دور قلاب‌ها نیست."
-
-#: ../../source/reference/detailing-rules.md:91
-msgid "OPTiBAR bends the bars and adds two warnings to the report, for each strip and level:"
-msgstr "OPTiBAR میلگردها را خم می‌کند و برای هر نوار و تراز دو هشدار به گزارش می‌افزاید:"
-
-#: ../../source/reference/detailing-rules.md:91
-msgid "**Bars too short at the side, even with a bend**: the number of bar ends, the shortest length before the bend and the needed one. Smaller bars need less length and, for ACI 318 and Eurocode 2, so do bars further apart."
-msgstr "**Bars too short at the side, even with a bend**: تعداد انتهاهای میلگرد، کوتاه‌ترین طول پیش از خم و طول لازم. میلگردهای نازک‌تر طول کمتری لازم دارند و، برای ACI 318 و Eurocode 2، میلگردهای دورتر از هم نیز."
-
-#: ../../source/reference/detailing-rules.md:91
-msgid "**Bars needed at full strength at the end of the strip**, within 5 cm of the side: no bend can anchor them. Check in SAFE whether the strip ends inside the foundation, where the bars could run on, or whether a wall or a load brings a moment to the edge."
-msgstr "**Bars needed at full strength at the end of the strip**، در 5 سانتی‌متری لبه: هیچ خمی نمی‌تواند آن‌ها را مهار کند. در SAFE بررسی کنید که آیا نوار درون فونداسیون تمام می‌شود، جایی که میلگردها می‌توانند ادامه یابند، یا دیوار یا باری لنگر به لبه می‌آورد."
-
-#: ../../source/reference/detailing-rules.md:91
-msgid "The typical rebars are bent at both sides, and their anchorage there is not checked."
-msgstr "میلگردهای سراسری در هر دو لبه خم می‌شوند و مهار آن‌ها در آنجا بررسی نمی‌شود."
-
-#: ../../source/reference/detailing-rules.md
-msgid "where $a_l = 0$ for ACI 318 and IS 456. For Eurocode 2, the bars run further where the diagram is curved, see [Eurocode 2](#eurocode-2)."
-msgstr "که در آن $a_l = 0$ برای ACI 318 و IS 456 است. برای Eurocode 2، میلگردها در جاهایی که نمودار خمیده است بلندتر می‌شوند؛ [Eurocode 2](#eurocode-2) را ببینید."
-
-#: ../../source/reference/detailing-rules.md
-msgid "$\\min(2h,\\ 25\\ \\text{cm})$ (9.3.1.1)"
-msgstr "$\\min(2h,\\ 25\\ \\text{cm})$ (9.3.1.1)"
-
-#: ../../source/reference/detailing-rules.md
-msgid "Shift $a_l$ of the moment diagram before $L_d$ is measured"
-msgstr "جابه‌جایی $a_l$ نمودار لنگر پیش از اندازه‌گیری $L_d$"
-
-#: ../../source/reference/detailing-rules.md
-msgid "$d$ (9.2.1.3, 9.3.1.1)"
-msgstr "$d$ (9.2.1.3، 9.3.1.1)"
-
-#: ../../source/reference/detailing-rules.md
-msgid "The force of the bars has to cover the moment diagram, shifted outwards by $a_l = d$, at every section (9.2.1.3, 9.3.1.1 (4), figure 9.2). Within $L_d$ of its end, a bar has only a part of its force, which grows linearly from zero at the end; the code allows to count this part (9.2.1.3 (3)). OPTiBAR counts it, and makes the additional bars longer where the diagram needs more, which happens where the diagram is curved. At the sides of the foundation this may not be possible, see [Bars at the side of the foundation](#bars-at-the-side)."
-msgstr "نیروی میلگردها باید در هر مقطع، نمودار لنگرِ جابه‌جاشده به اندازهٔ $a_l = d$ به سمت بیرون را بپوشاند (9.2.1.3، 9.3.1.1 (4)، شکل 9.2). میلگرد در فاصلهٔ $L_d$ از انتهای خود فقط بخشی از نیرویش را دارد که از صفر در انتها به‌صورت خطی افزایش می‌یابد؛ آیین‌نامه اجازه می‌دهد این بخش به حساب آید (9.2.1.3 (3)). OPTiBAR آن را به حساب می‌آورد و میلگردهای تقویتی را جایی که نمودار نیروی بیشتری لازم دارد بلندتر می‌کند؛ این حالت در جاهای خمیدهٔ نمودار رخ می‌دهد. در لبه‌های فونداسیون ممکن است این کار شدنی نباشد؛ [میلگردها در لبهٔ فونداسیون](#bars-at-the-side) را ببینید."

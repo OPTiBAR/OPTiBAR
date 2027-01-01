@@ -4,7 +4,7 @@ from .diagram import Diagram
 from .collections import Container, Stack
 from .piece import Piece, Bend
 from .rebar import Rebar
-from optibar.core.optimization.required import DominationType, RequiredOptimization
+from optibar.core.optimization.required import RequiredOptimization
 from .period import Period
 from .utilities import round_down, round_up
 import copy
@@ -14,6 +14,9 @@ from optibar.core.units import current, stock_length
 from optibar.core.codes import DesignCode, get_code
 import warnings
 import numpy as np
+
+LENGTH_TOLERANCE = 1e-3 # m
+FULL_STRENGTH_AT_SIDE = 0.05 # m; a bar needed at full strength closer to the side is counted as needed at the side
 
 class Section():
     def __init__(self, width, thickness, effective_thickness):
@@ -190,17 +193,16 @@ class Mesh():
         for stack in self.container.get_stacks("theoretical"):
             RequiredOptimization(stack, d_length=extension, ld_length=self.additional_rebar.get_ld())
 
-    def _bend(self) -> None:
-        """if theoretical length has exceeded the bounds it should be bended
-        if required length has exceeded the bounds, if domination is Ld it should be bended
-        if domination is d it should be cut.
+    def _bend_piece(self, piece: Piece, above: Bend = None) -> None:
+        """bends or cuts the ends of a piece that pass the sides, less the side cover. An end is bent if
+        - the theoretical end passes the side,
+        - or Ld doesn't fit between the section where the bar is needed at full strength and the side,
+        - or the piece above it in the stack is bent there.
+        If only the extension past the theoretical end passes the side, the bar is cut there.
         """
-        for piece in self.container.get_pieces():
-            self._bend_piece(piece)
-
-    def _bend_piece(self, piece: Piece) -> None:
         bend_length = piece.rebar.get_bend_length()
         bounds = self._get_bounds()
+        above = above or Bend()
         # theoretical exceed
         if piece.theoretical.start < bounds.start:
             piece.bend.start = bend_length
@@ -212,48 +214,58 @@ class Mesh():
             piece.required.end = piece.theoretical.end
         # required exceed
         if piece.required.start < bounds.start and piece.bend.start == 0:
-            if piece.domination.start == DominationType.D:
-                piece.required.start = bounds.start
-            else: # piece.domination.start == Domination.LD
+            if self._room_at_side(piece, "start") < piece.rebar.get_ld() - LENGTH_TOLERANCE or above.start > 0:
                 piece.bend.start = bend_length
                 piece.required.start = bounds.start - bend_length
+            else:
+                piece.required.start = bounds.start
         if piece.required.end > bounds.end and piece.bend.end == 0:
-            if piece.domination.end == DominationType.D:
-                piece.required.end = bounds.end
-            else: # piece.domination.end == Domination.LD
+            if self._room_at_side(piece, "end") < piece.rebar.get_ld() - LENGTH_TOLERANCE or above.end > 0:
                 piece.bend.end = bend_length
                 piece.required.end = bounds.end + bend_length
+            else:
+                piece.required.end = bounds.end
 
-    def _bend_stack_base(self):
+    def _room_at_side(self, piece: Piece, side: str) -> float:
+        """the length in m between the section where the bar is needed at full strength and the side, less
+        the side cover"""
         bounds = self._get_bounds()
-        stacks = self.container.get_stacks("theoretical")
-        for stack in stacks:
-            pieces = stack.get_pieces()
-            for i,piece in enumerate(pieces):
-                bend_length = piece.rebar.get_bend_length()
-                # theoretical exceed
-                if piece.theoretical.start < bounds.start:
-                    piece.bend.start = bend_length
-                    piece.theoretical.start = bounds.start - bend_length
-                    piece.required.start = piece.theoretical.start
-                if piece.theoretical.end > bounds.end:
-                    piece.bend.end = bend_length
-                    piece.theoretical.end = bounds.end + bend_length
-                    piece.required.end = piece.theoretical.end
-                # required exceed
-                if (piece.required.start < bounds.start and piece.bend.start == 0):
-                    if piece.domination.start == DominationType.LD or (i > 0 and pieces[i-1].bend.start > 0):
-                        piece.bend.start = bend_length
-                        piece.required.start = bounds.start - bend_length
-                    else:
-                        piece.required.start = bounds.start
+        if side == "start":
+            return max(piece.full_strength.start - bounds.start, 0)
+        return max(bounds.end - piece.full_strength.end, 0)
 
-                if (piece.required.end > bounds.end and piece.bend.end == 0):
-                    if piece.domination.end == DominationType.LD or (i > 0 and pieces[i-1].bend.end > 0):
-                        piece.bend.end = bend_length
-                        piece.required.end = bounds.end + bend_length
-                    else:
-                        piece.required.end = bounds.end
+    def _bend_stack_base(self) -> None:
+        for stack in self.container.get_stacks("theoretical"):
+            above = None
+            for piece in stack.get_pieces():
+                self._bend_piece(piece, above)
+                above = piece.bend
+
+    def _get_short_bends(self) -> tuple[list[float], float]:
+        """the ends of the additional bars that are too short even with a bend: the room of each one, and the
+        length they need, in m"""
+        rooms = [self._room_at_side(piece, side) for piece in self.container.get_pieces() for side in ("start", "end")]
+        rebar = self.additional_rebar
+        ld = rebar.get_ld()
+        needed = self.code.bent_anchorage(ld, rebar.fc, rebar.fy, rebar.get_diameter_mm(), max(self.clear_spacing, 0))
+        return [room for room in rooms if room < min(ld, needed) - LENGTH_TOLERANCE], needed
+
+    def get_bend_anchorage_warning(self) -> dict | None:
+        """the bent bars without enough length before the bend, with the worst one"""
+        rooms, needed = self._get_short_bends()
+        rooms = [room for room in rooms if room >= FULL_STRENGTH_AT_SIDE]
+        if not rooms:
+            return None
+        return {
+            'ends': len(rooms),
+            'length': current().clean(min(rooms)),
+            'min_length': current().clean(needed),
+        }
+
+    def get_side_strength_warning(self) -> dict | None:
+        """the bars needed at full strength at the side itself, which no bend can anchor"""
+        ends = sum(room < FULL_STRENGTH_AT_SIDE for room in self._get_short_bends()[0])
+        return {'ends': ends} if ends > 0 else None
 
     def _set_upper_bound(self) -> None:
         """sets the upper bound property for all the pieces

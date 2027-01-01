@@ -86,6 +86,13 @@ class DesignCode(ABC):
             "overlap_top": self.overlap(ld_top, diameter),
         }
 
+    # bends at the sides
+
+    @abstractmethod
+    def bent_anchorage(self, ld: float, fc: float, fy: float, diameter: int, clear_spacing: float) -> float:
+        """the length in m a bar needs from the section where it has its full strength to the outside of a
+        standard 90 degree bend, instead of Ld; clear_spacing is that of the bars, in m"""
+
     # extension
 
     @abstractmethod

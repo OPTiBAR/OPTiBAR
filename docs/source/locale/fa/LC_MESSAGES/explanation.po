@@ -487,8 +487,8 @@ msgid "The required end of every bar is at least $L_d$ past the theoretical end 
 msgstr "انتهای لازم هر میلگرد دست‌کم $L_d$ فراتر از انتهای تئوری میلگرد کوتاه‌تر بعدی است؛ برای کوتاه‌ترین میلگرد، دست‌کم $L_d$ فراتر از پایه."
 
 #: ../../source/explanation/required.md:48
-msgid "The rule that gives the longer bar **governs** the end of the bar; OPTiBAR records which one it is ($d$ or $L_d$), as it decides how a bar is treated at the side of the foundation, see [Bars at the sides of the strip](#bars-at-the-sides)."
-msgstr "قاعده‌ای که میلگرد بلندتری به دست می‌دهد بر انتهای میلگرد **حاکم** است؛ OPTiBAR ثبت می‌کند که کدام است ($d$ یا $L_d$)، چون این تعیین می‌کند با میلگرد در لبهٔ فونداسیون چگونه رفتار شود؛ [میلگردها در لبه‌های نوار](#bars-at-the-sides) را ببینید."
+msgid "The rule that gives the longer bar **governs** the end of the bar. At the side of the foundation, only the second rule decides whether a bar is bent, see [Bars at the sides of the strip](#bars-at-the-sides)."
+msgstr "قاعده‌ای که میلگرد بلندتری به دست می‌دهد بر انتهای میلگرد **حاکم** است. در لبهٔ فونداسیون، فقط قاعدهٔ دوم تعیین می‌کند که میلگرد خم شود یا نه؛ [میلگردها در لبه‌های نوار](#bars-at-the-sides) را ببینید."
 
 #: ../../source/explanation/required.md:51
 msgid "In ACI 318, the second rule is clause 7.7.3.4, and for foundations also 13.2.8.2: the force of the bars at every section is developed on both sides of it. The clauses of IS 456 and Eurocode 2 for the second rule are not documented yet. For the first rule, see also the warning in [Detailing Rules](../reference/detailing-rules.md#additional-rebars)."
@@ -718,3 +718,6 @@ msgstr "ردیف اول بلندترین میلگردها را در پایین �
 msgid "A piece ends at the first of two consecutive zero stations, so a single zero station between two positive parts does not split the piece; {prf:ref}`reduce-as` keeps a single zero station where the diagram crosses zero and removes the ones in between."
 msgstr "یک قطعه در نخستینِ دو ایستگاه صفر متوالی پایان می‌یابد، پس یک ایستگاه صفر تنها بین دو بخش مثبت قطعه را تقسیم نمی‌کند؛ {prf:ref}`reduce-as` یک ایستگاه صفر را در جایی که نمودار از صفر می‌گذرد نگه می‌دارد و ایستگاه‌های میان آن را حذف می‌کند."
 
+#: ../../source/explanation/required.md:190
+msgid "If only the extension of the first rule passes the side, the bar is cut there: the force of the bar is already developed. A bend doesn't always make up for the missing $L_d$; OPTiBAR reports the bars that stay too short, see [Additional rebars](../reference/detailing-rules.md#bars-at-the-side)."
+msgstr "اگر فقط امتداد قاعدهٔ اول از لبه بگذرد، میلگرد همان‌جا بریده می‌شود: نیروی میلگرد پیش از آن مهار شده است. خم همیشه کمبود $L_d$ را جبران نمی‌کند؛ OPTiBAR میلگردهایی را که کوتاه می‌مانند گزارش می‌کند؛ [میلگردهای تقویتی](../reference/detailing-rules.md#bars-at-the-side) را ببینید."

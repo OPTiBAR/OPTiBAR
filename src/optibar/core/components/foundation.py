@@ -1,5 +1,5 @@
 from __future__ import annotations
-from typing import Dict, List
+from typing import Callable, Dict, List
 from .config import Config
 from .shear import ShearType, ShearZone
 from typing import Iterator
@@ -266,16 +266,19 @@ class Foundation():
         self._set_max_gap_warning()
         self._set_min_gap_warning()
         self._set_min_ratio_warning()
-        self._set_ld_spacing_warning()
+        self._set_level_warning('ld_spacing', Strip.get_ld_spacing_warning)
+        self._set_level_warning('bend_anchorage', Strip.get_bend_anchorage_warning)
+        self._set_level_warning('side_strength', Strip.get_side_strength_warning)
 
-    def _set_ld_spacing_warning(self) -> None:
+    def _set_level_warning(self, key: str, get_details: Callable[[Strip], Dict]) -> None:
+        """sets a warning with one entry for each level of a strip that has a detail"""
         output = []
         for strip in self._strips:
-            for level, detail in strip.get_ld_spacing_warning().items():
+            for level, detail in get_details(strip).items():
                 if detail is not None:
                     output.append({'strip_name': strip.name, 'level': level, 'detail': detail})
         if output:
-            self.warnings['ld_spacing'] = output
+            self.warnings[key] = output
 
     def get_shear_piece_list(self):
         piece_list = []

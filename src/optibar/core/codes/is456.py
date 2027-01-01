@@ -8,6 +8,7 @@ from .base import DesignCode, to_mpa
 DESIGN_BOND_STRESS = ((40, 1.9), (35, 1.7), (30, 1.5), (25, 1.4), (20, 1.2))
 DEFORMED_BAR_FACTOR = 1.6 # tau_bd increases by 60% for deformed bars (IS 1786)
 PLAIN_BAR_MAX_FY = 300 # MPa; bars with a lower fy are taken as mild steel (Fe 250, IS 432)
+BEND_ANCHORAGE_DIAMETERS = 8 # 26.2.2.1 (b): 4 phi for each 45 degrees of a bend
 MIN_LAP_DIAMETERS = 30 # 26.2.5.1 (c): lap in flexural tension >= max(Ld, 30 phi)
 
 
@@ -41,6 +42,9 @@ class IS456(DesignCode):
 
     def basic_overlap(self, ld: float, diameter: int) -> float:
         return max(ld, MIN_LAP_DIAMETERS * diameter/1000)
+
+    def bent_anchorage(self, ld: float, fc: float, fy: float, diameter: int, clear_spacing: float) -> float:
+        return max(ld - BEND_ANCHORAGE_DIAMETERS * diameter/1000, 0)
 
     def extension(self, diameter: int, effective_depth: float) -> float:
         return max(effective_depth, 12 * diameter/1000) # 26.2.3.1

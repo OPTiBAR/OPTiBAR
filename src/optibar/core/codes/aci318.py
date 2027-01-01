@@ -13,7 +13,8 @@ from .base import DesignCode, LEVELS, to_mpa
 GRADE_TOLERANCE = 2 # MPa, so that a grade converted from other units still counts as that grade: Grade 80 is 551.6 MPa
 
 
-PSI_ROOT = math.sqrt(1000 / 6.894757) # sqrt(psi) per sqrt(MPa), for the coefficients of the inch-pound edition
+KSI = 6.894757 # MPa
+PSI_ROOT = math.sqrt(1000 / KSI) # sqrt(psi) per sqrt(MPa), for the coefficients of the inch-pound edition
 
 
 def min_length() -> float:
@@ -83,6 +84,20 @@ class ACI318(DesignCode):
         # class B splice (table 25.5.2.1); ld here already has the 300 mm minimum of 25.4.2.1(b), which
         # the code leaves out of laps, so the lap is slightly conservative where that minimum governs
         return max(1.3 * ld, min_length())
+
+    def bent_anchorage(self, ld: float, fc: float, fy: float, diameter: int, clear_spacing: float) -> float:
+        # Ldh of a standard hook, 25.4.3.1: fy*psi_r*psi_c*db^1.5/(23*sqrt(fc')) in mm and MPa, or 55 in
+        # inches and psi. psi_e = lambda = 1, and psi_o = 1 as the side cover of the bars of a mat is large
+        db = diameter / 1000
+        fc_mpa, fy_mpa = to_mpa(fc), to_mpa(fy)
+        psi_r = 1.0 if clear_spacing + db >= 6 * db - 1e-9 else 1.6 # no ties around the hooks
+        is_imperial = units.current() is units.IMPERIAL
+        psi_c = min(fc_mpa / (15 * KSI if is_imperial else 105) + 0.6, 1.0)
+        if is_imperial:
+            length = fy_mpa * psi_r * psi_c / (55 / PSI_ROOT * math.sqrt(fc_mpa)) * (db / units.INCH) ** 1.5 * units.INCH
+            return min(max(length, 8 * db, 6 * units.INCH), ld)
+        length = fy_mpa * psi_r * psi_c / (23 * math.sqrt(fc_mpa)) * diameter ** 1.5 / 1000
+        return min(max(length, 8 * db, 0.150), ld)
 
     def extension(self, diameter: int, effective_depth: float) -> float:
         # 7.7.3.3, for one-way slabs. The bars of two-way slabs (13.3.4.1) have minimum extensions as

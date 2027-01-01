@@ -45,7 +45,7 @@ Each piece is extended according to two rules:
 1. The bar runs past its theoretical end by at least $d$: the effective depth, or $12\,d_b$ if the design code asks for it and it is longer, see [Design codes](../reference/detailing-rules.md#design-codes).
 2. The required end of every bar is at least $L_d$ past the theoretical end of the next shorter bar; for the shortest bar, at least $L_d$ past the base.
 
-The rule that gives the longer bar **governs** the end of the bar; OPTiBAR records which one it is ($d$ or $L_d$), as it decides how a bar is treated at the side of the foundation, see [Bars at the sides of the strip](#bars-at-the-sides).
+The rule that gives the longer bar **governs** the end of the bar. At the side of the foundation, only the second rule decides whether a bar is bent, see [Bars at the sides of the strip](#bars-at-the-sides).
 
 ```{warning}
 In ACI 318, the second rule is clause 7.7.3.4, and for foundations also 13.2.8.2: the force of the bars at every section is developed on both sides of it.
@@ -180,16 +180,19 @@ Bars that pass the side are bent or cut (`Mesh._bend_stack_base`), with a bend o
 ```{prf:algorithm} Bending the bars at the sides of the strip
 :label: bend-pieces
 
-**Inputs** The stacks of the strip, each from top to bottom, with their theoretical and required periods and the governing rule of each end
+**Inputs** The stacks of the strip, each from top to bottom, with their theoretical and required periods, and the stations between which each piece is needed at full strength: the base, or the theoretical end of the next shorter bars
 
 **Output** The bends and the corrected periods of the pieces
 
 1. For each $stack$, and each $piece$ of it, from top to bottom, and each $side \in \{start, end\}$:
     1. If the theoretical $side$ of the piece passes the side of the strip: bend it; the theoretical and required $side$ are at the side of the strip plus the bend.
     2. Else, if the required $side$ passes the side of the strip:
-        1. If $L_d$ governs that end, or the piece above it in the stack is bent on that side: bend it, and its required $side$ is at the side of the strip plus the bend.
-        2. Else ($d$ governs): cut it at the side of the strip.
+        1. If $L_d$ past the full strength station passes the side too, or the piece above it in the stack is bent on that side: bend it, and its required $side$ is at the side of the strip plus the bend.
+        2. Else (only the extension passes the side): cut it at the side of the strip.
 ```
+
+If only the extension of the first rule passes the side, the bar is cut there: the force of the bar is already developed.
+A bend doesn't always make up for the missing $L_d$; OPTiBAR reports the bars that stay too short, see [Additional rebars](../reference/detailing-rules.md#bars-at-the-side).
 
 Merging bars of a row
 ---------------------

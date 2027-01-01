@@ -142,6 +142,11 @@ class TestRequiredOptimization():
             ]
         )
 
+    def test_full_strength(self, stack):
+        # the first group from the base, the second from the end of the first
+        RequiredOptimization(stack=stack, d_length=0.3, ld_length=1.4)
+        assert [piece.full_strength for piece in stack.get_pieces()] == [Period(0, 0), Period(-2, 1), Period(-2, 1)]
+
 
     
         

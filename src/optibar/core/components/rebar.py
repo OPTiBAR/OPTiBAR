@@ -55,6 +55,8 @@ class Rebar():
         return self._ld_length
 
     def get_overlap_length(self) -> float:
+        if Rebar.special_lengths is not None and self.level is not None:
+            return Rebar.calc_overlap_length(self.fc, self.fy, self.rebar_type, self.level)
         return Rebar.code.overlap(self._ld_length, self.rebar_type.value)
 
     def get_bend_length(self, degree: float = 90) -> float:

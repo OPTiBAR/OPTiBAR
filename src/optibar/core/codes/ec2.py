@@ -64,6 +64,12 @@ class EC2(DesignCode):
         # 8.7.3: l0 = alpha_6 * lbd >= l0,min
         return max(LAP_FACTOR * ld, 15 * diameter/1000, 0.200)
 
+    def bent_anchorage(self, ld: float, fc: float, fy: float, diameter: int, clear_spacing: float) -> float:
+        # 8.4.4, table 8.2: alpha_1 = 0.7 for bends with c_d > 3 phi, or else 1. c_d is half of the clear
+        # spacing (figure 8.3 b); the side cover only matters for the outermost bars
+        alpha_1 = 0.7 if clear_spacing / 2 > 3 * diameter/1000 else 1.0
+        return min(max(alpha_1 * ld, 10 * diameter/1000, 0.100), ld)
+
     def extension(self, diameter: int, effective_depth: float) -> float:
         return effective_depth # the shift of the moment diagram, a_l = d without shear reinforcement (6.2.2 (5), 9.3.1.1 (4))
 

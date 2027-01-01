@@ -36,6 +36,18 @@ def test_thermal_rebars(code, thickness, limit):
     assert mesh.get_max_gap_warning() is None
 
 
+@pytest.mark.parametrize('code', ['ACI318', 'IS456', 'EC2'])
+@pytest.mark.parametrize('width, num', [(0.3, 2), (0.15, 2), (0.12, 1), (0.08, 1)])
+def test_narrow_strip(code, width, num):
+    """one bar has enough steel, but there are two if they fit next to each other"""
+    mesh = thermal_mesh(code, width, 0.3)
+    assert mesh.code.thermal_min_ratio(FC, FY, 0.3, 0.25) * width * 0.3 < mesh.typical_rebar.get_area()
+    assert mesh.typical_rebar_num == num
+    mesh.set_additional_rebar(mesh.additional_rebar, 0.2)
+    assert mesh.get_max_gap_warning() is None
+    assert mesh.get_min_gap_warning()['error_type'] is None
+
+
 def test_warning():
     mesh = thermal_mesh('ACI318', 1.9, 0.3)
     mesh.typical_rebar_num = 5 # clear 43.5 cm, 44.7 cm from centre to centre

@@ -49,8 +49,8 @@ msgstr "میلگردهای حرارتی"
 
 #: ../../source/reference/detailing-rules.md:28
 #, python-brace-format
-msgid "The thermal rebars have the minimum steel ratio $\\rho_{min}$ of the gross section, half in the top and half in the bottom: each level gets at least $\\rho_{min}\\,b\\,h/2$, rounded up to whole bars. Bars are added until the clear spacing is less than the maximum spacing of the design code."
-msgstr "میلگردهای حرارتی نسبت حداقل فولاد $\\rho_{min}$ از مقطع کل را دارند، نیمی در بالا و نیمی در پایین: هر تراز دست‌کم $\\rho_{min}\\,b\\,h/2$ می‌گیرد که به تعداد صحیح میلگرد رو به بالا گرد می‌شود. میلگرد اضافه می‌شود تا فاصلهٔ آزاد کمتر از حداکثر فاصلهٔ مجاز آیین‌نامهٔ طراحی شود."
+msgid "The thermal rebars have the minimum steel ratio $\\rho_{min}$ of the gross section, half in the top and half in the bottom: each level gets at least $\\rho_{min}\\,b\\,h/2$, rounded up to whole bars. Bars are added until their spacing is not more than the maximum spacing of the design code. There are at least two bars, one at each side, unless the strip is too narrow for two."
+msgstr "میلگردهای حرارتی نسبت حداقل فولاد $\\rho_{min}$ از مقطع کل را دارند، نیمی در بالا و نیمی در پایین: هر تراز دست‌کم $\\rho_{min}\\,b\\,h/2$ می‌گیرد که به تعداد صحیح میلگرد رو به بالا گرد می‌شود. میلگرد اضافه می‌شود تا فاصلهٔ میلگردها از حداکثر فاصلهٔ مجاز آیین‌نامهٔ طراحی بیشتر نباشد. دست‌کم دو میلگرد وجود دارد، یکی در هر سمت، مگر آنکه نوار برای دو میلگرد بیش از حد باریک باشد."
 
 #: ../../source/reference/detailing-rules.md:32
 #, python-brace-format

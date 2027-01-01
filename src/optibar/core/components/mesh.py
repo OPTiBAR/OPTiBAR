@@ -10,7 +10,7 @@ from .utilities import round_down, round_up
 import copy
 import math
 from typing import Union, Iterator
-from optibar.core.setting import LENGTH_STEP, LENGTH_STEPS, STANDARD_LENGTH, MIN_REBAR_GAP
+from optibar.core.units import current, stock_length
 from optibar.core.codes import DesignCode, get_code
 import warnings
 import numpy as np
@@ -28,7 +28,7 @@ class Mesh():
         self.section = section
         self.typical_rebar_num = None
         self.side_cover = None
-        self.length_step = LENGTH_STEP
+        self.length_step = current().default_length_step
         self.code: DesignCode = get_code()
 
     def set_side_cover(self, side_cover: float) -> None:
@@ -76,7 +76,7 @@ class Mesh():
                 amount = self.typical_rebar_num * self.typical_rebar.get_area()
                 self.diagram.insert_typical(amount)
             elif arrangement["method"] == "INTERVAL":
-                interval_num = math.ceil((round(self.section.width,2))/arrangement["value"])
+                interval_num = current().interval_num(self.section.width, arrangement["value"])
                 self.typical_rebar_num = interval_num
                 amount = self.typical_rebar_num * self.typical_rebar.get_area()
                 self.diagram.insert_typical(amount)
@@ -141,9 +141,9 @@ class Mesh():
         if not lengthened:
             return None
         return {
-            'gap': round(max(self.clear_spacing, 0), 3),
+            'gap': current().clean(max(self.clear_spacing, 0)),
             'min_gap': 2 * max(rebar.get_diameter_mm() for rebar in lengthened) / 1000, # 2 db
-            'cover': round(self.clear_cover, 3),
+            'cover': current().clean(self.clear_cover),
             'diameters': [rebar.get_diameter_mm() for rebar in lengthened],
             'ld': [rebar.get_ld() for rebar in lengthened],
         }
@@ -263,10 +263,10 @@ class Mesh():
         """sets the length_upper_bound property
         """
         if piece.get_num_of_pieces("required") > 1:
-            piece.length_upper_bound = STANDARD_LENGTH
+            piece.length_upper_bound = stock_length()
         else:
             piece_upper_bound = self._get_bounds().get_length() + piece.bend.start + piece.bend.end
-            piece.length_upper_bound = min(piece_upper_bound, STANDARD_LENGTH)
+            piece.length_upper_bound = min(piece_upper_bound, stock_length())
 
     def _refresh(self) -> None:
         """refreshes all the pieces to their initial status
@@ -285,7 +285,7 @@ class Mesh():
         tolerance = 1e-6 # of the floating point lengths
         length = piece.get_min_shortest_piece_length()
         upper_bound = piece.length_upper_bound + tolerance
-        steps = [self.length_step] + [step for step in sorted(LENGTH_STEPS, reverse=True) if step < self.length_step]
+        steps = [self.length_step] + [step for step in sorted(current().length_steps, reverse=True) if step < self.length_step]
         for step in steps:
             revised_length = round_up(length - tolerance, step)
             if revised_length <= upper_bound:
@@ -494,11 +494,11 @@ class Mesh():
         tolerance = 1e-3 # the shortest piece length is found from lengths rounded to 1 mm
         practical, required, theoretical = piece.practical, piece.required, piece.theoretical
         length = practical.get_length()
-        if length > STANDARD_LENGTH + tolerance or length > piece.shortest_piece_length - tolerance:
+        if length > stock_length() + tolerance or length > piece.shortest_piece_length - tolerance:
             return
         if piece.bend.start > 0 and piece.bend.end > 0:
             return
-        rest = length - round_down(length + tolerance, min(LENGTH_STEPS))
+        rest = length - round_down(length + tolerance, min(current().length_steps))
         if rest < tolerance:
             return
         if piece.bend.start > 0:
@@ -713,7 +713,7 @@ class Mesh():
             return float('-inf')
 
     def get_max_gap_warning(self):
-        max_gap = round(self._get_max_gap(), 3)
+        max_gap = current().clean(self._get_max_gap())
         limit = self.code.max_gap(self.section.thickness, self.section.effective_thickness)
         if max_gap > limit:
             return {
@@ -724,11 +724,11 @@ class Mesh():
             return None
 
     def get_min_gap_warning(self):
-        min_gap = round(self._get_min_gap(),3) # in mm
-        output = {'gap': round(min_gap,3)}
-        if min_gap < MIN_REBAR_GAP:
+        min_gap = current().clean(self._get_min_gap())
+        output = {'gap': min_gap}
+        if min_gap < current().min_rebar_gap:
             output['error_type'] = 'MIN_GAP'
-            output['min_gap'] = MIN_REBAR_GAP
+            output['min_gap'] = current().min_rebar_gap
         elif min_gap < min(self.typical_rebar.get_diameter_mm() /1000, self.additional_rebar.get_diameter_mm() /1000):
             output['error_type'] = 'REBAR_DIAMETER'
             output['min_gap'] = min(self.typical_rebar.get_diameter_mm() /1000, self.additional_rebar.get_diameter_mm() /1000)

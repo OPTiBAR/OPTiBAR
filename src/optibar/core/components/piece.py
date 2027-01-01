@@ -4,7 +4,7 @@ from .period import Period
 from .rebar import Rebar
 from .utilities import round_down, round_up
 import math
-from optibar.core.setting import LENGTH_STEPS, STANDARD_LENGTH
+from optibar.core.units import current, stock_length
 
 TOLERANCE = 1e-3 # the lengths of the bars are found from lengths rounded to 1 mm
 
@@ -57,38 +57,38 @@ class Piece():
         Returns:
             float: net length of the rebars
         """
-        length = round(length,3)
-        if length <= STANDARD_LENGTH:
+        length = current().clean(length)
+        if length <= stock_length():
             return length
         else:
-            num_of_pieces = math.ceil(round((length - overlap_length)/(STANDARD_LENGTH - overlap_length),3))
+            num_of_pieces = math.ceil(round((length - overlap_length)/(stock_length() - overlap_length),3))
             return ((num_of_pieces - 1) * overlap_length) + length
 
     @staticmethod
     def get_shortest_piece_net_length(length: float, overlap_length: float) -> float:
-        length = round(length,3)
-        if length <= STANDARD_LENGTH:
+        length = current().clean(length)
+        if length <= stock_length():
             return length
         else:
-            num_of_pieces = math.ceil(round((length - overlap_length)/(STANDARD_LENGTH - overlap_length),3))
+            num_of_pieces = math.ceil(round((length - overlap_length)/(stock_length() - overlap_length),3))
             net_length = Piece.get_net_length(length, overlap_length)
-            return net_length - ((num_of_pieces - 1) * STANDARD_LENGTH)
+            return net_length - ((num_of_pieces - 1) * stock_length())
 
     def get_shortest_piece_length(self, by:str) -> float:
         """returns the shortest piece length based on required period.
         Returns:
             float: the length.
         """
-        length = round(getattr(self,by).get_length(),3)
+        length = current().clean(getattr(self,by).get_length())
         return Piece.get_shortest_piece_net_length(length, self.rebar.get_overlap_length())
 
     def get_num_of_pieces(self, by: str) -> int:
-        length = round(getattr(self, by).get_length(),3)
-        if length <= STANDARD_LENGTH:
+        length = current().clean(getattr(self, by).get_length())
+        if length <= stock_length():
             return 1
         else:
             overlap_length = self.rebar.get_overlap_length()
-            num_of_pieces = math.ceil(round((length - overlap_length)/(STANDARD_LENGTH - overlap_length),3))
+            num_of_pieces = math.ceil(round((length - overlap_length)/(stock_length() - overlap_length),3))
             return num_of_pieces
 
     def get_min_shortest_piece_length(self) -> float:
@@ -100,12 +100,12 @@ class Piece():
         if num_of_pieces == 1:
             return length
         bend = self.bend.end if self.bend.end > 0 else self.bend.start
-        next_length = STANDARD_LENGTH
+        next_length = stock_length()
         if num_of_pieces == 2 and self.bend.start > 0 and self.bend.end > 0:
             # there is no room to move the next bar, so it may have to be cut
             straight = self.required.get_length() - bend
-            if straight < STANDARD_LENGTH - TOLERANCE:
-                next_length = round_down(straight + TOLERANCE, min(LENGTH_STEPS))
+            if straight < stock_length() - TOLERANCE:
+                next_length = round_down(straight + TOLERANCE, min(current().length_steps))
                 bend = self.required.get_length() - next_length
         return max(length, self.rebar.get_overlap_length() + bend)
 
@@ -115,8 +115,8 @@ class Piece():
         """
         if self.bend.start == 0 or self.bend.end == 0 or self.get_num_of_pieces("practical") != 2:
             return None
-        length = round(self.get_subpieces()[0].practical.get_length(), 3) # the shortest piece is at the end
-        return length if length < STANDARD_LENGTH else None
+        length = current().clean(self.get_subpieces()[0].practical.get_length()) # the shortest piece is at the end
+        return length if length < stock_length() else None
 
     def _fit_next_bar(self, pieces: list[Piece], shortest_piece_length: float) -> None:
         """keeps the bar next to the shortest piece out of the bend of the shortest piece.
@@ -138,7 +138,7 @@ class Piece():
             excess = (self.practical.start + self.bend.start) - following.practical.start
         if excess <= TOLERANCE:
             return
-        step = min(LENGTH_STEPS)
+        step = min(current().length_steps)
         start, end = following.practical.start, following.practical.end
         if len(pieces) > 2:
             start, end = (start - excess, end - excess) if at_end else (start + excess, end + excess)
@@ -173,7 +173,7 @@ class Piece():
         Returns:
             List[Piece]: list of pieces
         """
-        if round(self.practical.get_length(),3) <= STANDARD_LENGTH:
+        if current().clean(self.practical.get_length()) <= stock_length():
             return [self]
         else: # multiple pieces
             short_piece_side = None
@@ -214,7 +214,7 @@ class Piece():
                 # middle pieces
                 for i in range(self.get_num_of_pieces(by="practical")-2):
                     start = end - self.rebar.get_overlap_length()
-                    end = start + STANDARD_LENGTH
+                    end = start + stock_length()
                     theoretical = Period(start,end)
                     piece = Piece(rebar=self.rebar, theoretical=theoretical)
                     piece.required = theoretical
@@ -223,7 +223,7 @@ class Piece():
 
                 # build end piece
                 start = end - self.rebar.get_overlap_length()
-                end = start + STANDARD_LENGTH
+                end = start + stock_length()
                 theoretical = Period(start,self.theoretical.end)
                 piece = Piece(self.rebar, theoretical)
                 piece.required = Period(start,self.required.end)
@@ -233,7 +233,7 @@ class Piece():
 
             else: # short_piece_side == "end"
                 # start piece
-                end = self.practical.start + STANDARD_LENGTH
+                end = self.practical.start + stock_length()
                 theoretical = Period(self.theoretical.start, end)
                 piece = Piece(self.rebar, theoretical)
                 piece.required = Period(self.required.start, end)
@@ -245,7 +245,7 @@ class Piece():
                 Piece.get_num_of_pieces
                 for i in range(self.get_num_of_pieces(by="practical")-2):
                     start = end - self.rebar.get_overlap_length()
-                    end = start + STANDARD_LENGTH
+                    end = start + stock_length()
                     theoretical = Period(start,end)
                     piece = Piece(rebar=self.rebar, theoretical=theoretical)
                     piece.required = theoretical

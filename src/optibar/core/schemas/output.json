@@ -14,8 +14,8 @@
                 "properties": {
                     "diameter": {
                         "description": "diameter in mm.",
-                        "type": "integer",
-                        "enum": [ 8, 10, 12, 14, 16, 18, 20, 22, 25, 28, 32, 36, 40 ]
+                        "type": "number",
+                        "enum": [ 8, 10, 12, 14, 16, 18, 20, 22, 25, 28, 32, 36, 40, 9.525, 12.7, 15.875, 19.05, 22.225, 25.4, 28.6512, 32.258, 35.814 ]
                     },
                     "length": {
                         "description": "length of the piece in meter. ",
@@ -94,8 +94,8 @@
                     },
                     "diameter": {
                         "description": "diameter in mm",
-                        "type": "integer",
-                        "enum": [ 8, 10, 12, 14, 16, 18, 20, 22, 25, 28, 32, 36, 40 ]
+                        "type": "number",
+                        "enum": [ 8, 10, 12, 14, 16, 18, 20, 22, 25, 28, 32, 36, 40, 9.525, 12.7, 15.875, 19.05, 22.225, 25.4, 28.6512, 32.258, 35.814 ]
                     }
                 },
                 "required": [ "number", "stations", "bends", "diameter" ]
@@ -303,8 +303,8 @@
                                 "properties": {
                                     "diameter" : {
                                         "description": "diameter in mm",
-                                        "type": "integer",
-                                        "enum": [ 8, 10, 12, 14, 16, 18, 20, 22, 25, 28, 32, 36, 40 ]
+                                        "type": "number",
+                                        "enum": [ 8, 10, 12, 14, 16, 18, 20, 22, 25, 28, 32, 36, 40, 9.525, 12.7, 15.875, 19.05, 22.225, 25.4, 28.6512, 32.258, 35.814 ]
                                     },
                                     "bend": {
                                         "type": "object",
@@ -381,9 +381,19 @@
                                 }
                             },
                             "required": ["name", "title"]
+                        },
+                        "units": {
+                            "description": "the units of the detailing, the drawings and the tables. The values of this file are in m, tonf and mm either way.",
+                            "type": "string",
+                            "enum": ["metric", "imperial"]
+                        },
+                        "stock_length": {
+                            "description": "length in m of the bars the pieces are cut from.",
+                            "type": "number",
+                            "exclusiveMinimum": 0
                         }
                     },
-                    "required": [ "material", "covers", "rebars" , "length_type", "code"]
+                    "required": [ "material", "covers", "rebars" , "length_type", "code", "units", "stock_length"]
                 },
                 "pieces": {
                     "description": "this property is for list of pieces.",
@@ -396,8 +406,8 @@
                                 "properties": {
                                     "diameter": {
                                         "description": "diameter in mm.",
-                                        "type": "integer",
-                                        "enum": [ 8, 10, 12, 14, 16, 18, 20, 22, 25, 28, 32, 36, 40 ]
+                                        "type": "number",
+                                        "enum": [ 8, 10, 12, 14, 16, 18, 20, 22, 25, 28, 32, 36, 40, 9.525, 12.7, 15.875, 19.05, 22.225, 25.4, 28.6512, 32.258, 35.814 ]
                                     },
                                     "length": {
                                         "description": "length of the piece in meter. ",
@@ -433,8 +443,8 @@
                         "properties": {
                             "diameter": {
                                 "description": "diameter in mm.",
-                                "type": "integer",
-                                "enum": [ 8, 10, 12, 14, 16, 18, 20, 22, 25, 28, 32, 36, 40 ]
+                                "type": "number",
+                                "enum": [ 8, 10, 12, 14, 16, 18, 20, 22, 25, 28, 32, 36, 40, 9.525, 12.7, 15.875, 19.05, 22.225, 25.4, 28.6512, 32.258, 35.814 ]
                             },
                             "stock_length": {
                                 "description": "length of the stock bars in meter.",
@@ -594,8 +604,8 @@
                             },
                             "diameter": {
                                 "description": "the diameter of the rebar in mm.",
-                                "type": "integer",
-                                "enum": [ 8, 10, 12, 14, 16, 18, 20, 22, 25, 28, 32, 36, 40 ]
+                                "type": "number",
+                                "enum": [ 8, 10, 12, 14, 16, 18, 20, 22, 25, 28, 32, 36, 40, 9.525, 12.7, 15.875, 19.05, 22.225, 25.4, 28.6512, 32.258, 35.814 ]
                             }
                         },
                         "required": ["id", "interval", "number", "diameter"]
@@ -1028,7 +1038,7 @@
                                     "gap": {"type": "number", "minimum": 0},
                                     "min_gap": {"type": "number", "minimum": 0},
                                     "cover": {"type": "number"},
-                                    "diameters": {"type": "array", "items": {"type": "integer"}},
+                                    "diameters": {"type": "array", "items": {"type": "number"}},
                                     "ld": {"type": "array", "items": {"type": "number", "minimum": 0}}
                                 },
                                 "required": ["gap", "min_gap", "cover", "diameters", "ld"]

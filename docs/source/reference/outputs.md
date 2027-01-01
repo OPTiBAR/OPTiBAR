@@ -55,6 +55,16 @@ The line under each sheet gives the number of bars, whether the plan is proven o
 
 **PDF drawing** saves an A4 sketch: one page per strip with its top and bottom additional rebars, followed by the mass summary, the technical specifications, the piece lists and the cutting plans. It is meant for a quick check, the DXF is the detailing map.
 
+(imperial-results)=
+## Results in imperial units
+
+With **Units** set to **Imperial (US)**, see [Settings](settings.md#imperial-units):
+
+- The **DXF drawing** is in inches instead of meters, with architectural units. Bars are labelled like `4-#8 x 15'-9"`, shear rebars like `2-#4 @ 6"`. Weights are in lb, the concrete in yd³, strengths in psi and moments in kip-ft.
+- The **PDF drawing** and the report write bar lengths in feet and inches, and masses in US tons (2000 lb).
+- The **exported tables** have numbers, so they can be summed: lengths in decimal feet, covers, spacings, bends and overlaps in inches, weights in lb and masses in US tons. The bar size is a text, for example `#8`.
+- The **results file** stays in meters, tons and mm, so programs that read it don't need to convert. `technical_spec` says which units were chosen (`units`: `metric` or `imperial`) and the stock length (`stock_length`, in m).
+
 (results-file)=
 ## Results file and summary
 

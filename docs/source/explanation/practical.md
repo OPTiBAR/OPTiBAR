@@ -36,6 +36,8 @@ The lengths of the additional rebars are found with the following algorithm (`Me
 Upper bound and rounding
 ------------------------
 
+This page uses the metric values; in imperial units the steps are 3, 6 and 12 in and the stock length is 40 or 60 ft, see [Rounding in imperial units](../reference/detailing-rules.md#imperial-rounding).
+
 Each piece has an **upper bound** on its length: the 12 m stock length for a bar longer than 12 m, and otherwise the length of the strip less the side covers plus the bends of the piece, or 12 m if that is shorter.
 
 The length of a piece is rounded up to a multiple of the **Length step**, 10 cm by default (see [Settings](../reference/settings.md)).

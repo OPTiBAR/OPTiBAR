@@ -2,7 +2,7 @@
 from typing import Dict, List, Optional, Sequence, Tuple
 from optibar.core.optimization.cut import optimality_text, pattern_text
 from optibar.core.codes import DEFAULT_CODE, code_of_output, get_code
-from optibar.core.setting import LENGTH_STEP
+from optibar.core.units import METRIC, UnitSystem, num, units_of_config, units_of_output
 
 # each line is (tag, text), one line of text per item; the tags are styled by LogWindow:
 #   INFO, SUCCESS, WARNING, ERROR   plain messages
@@ -63,13 +63,15 @@ def calc_report(output: Dict) -> Report:
     if 'errors' in output:
         return [('ERROR', f"The minimum feasible total number of length types is {output['errors']['min_feasible_num']}")]
 
+    units = units_of_output(output['data'])
+    mass, section = units.mass, units.section
     report = _heading('Mass summary')
     # masses can come as int 0, show them like the others
-    rebar = {kind: ({level: float(v) for level, v in value.items()} if isinstance(value, dict) else float(value))
+    rebar = {kind: ({level: mass.of(float(v)) for level, v in value.items()} if isinstance(value, dict) else mass.of(float(value)))
              for kind, value in output['data']['summary']['rebar'].items()}
     level_sum = lambda level: sum(rebar[kind][level] for kind in ('typical', 'thermal', 'additional'))
     report += table(
-        ["Type of rebars", "Top (t)", "Bottom (t)", "Total (t)"],
+        ["Type of rebars", f"Top ({mass.name})", f"Bottom ({mass.name})", f"Total ({mass.name})"],
         [
             ["Typical", rebar['typical']['top'], rebar['typical']['bottom'], rebar['typical']['top'] + rebar['typical']['bottom']],
             ["Thermal", rebar['thermal']['top'], rebar['thermal']['bottom'], rebar['thermal']['top'] + rebar['thermal']['bottom']],
@@ -78,15 +80,15 @@ def calc_report(output: Dict) -> Report:
         ],
         total=["Total", level_sum('top'), level_sum('bottom'), level_sum('top') + level_sum('bottom') + rebar['shear']],
     )
-    report += cutting_report(output['data'].get('cut', []))
+    report += cutting_report(output['data'].get('cut', []), units=units)
 
     # warnings, a section with a table for each kind
     warnings = []
     warning_data = output.get('warnings', {})
     if 'min_gap' in warning_data:
-        rows = [[i + 1, w['strip_name'], w['level'], w['detail']['gap'] * 100, w['detail']['min_gap'] * 100]
+        rows = [[i + 1, w['strip_name'], w['level'], section.of(w['detail']['gap']), section.of(w['detail']['min_gap'])]
                 for i, w in enumerate(warning_data['min_gap'])]
-        warnings += _warning_table("Min gap warning", ['#', 'Strip', 'Level', 'Gap (cm)', 'Min gap (cm)'], rows)
+        warnings += _warning_table("Min gap warning", ['#', 'Strip', 'Level', f'Gap ({section.name})', f'Min gap ({section.name})'], rows)
     if 'min_ratio' in warning_data:
         rows = [[i + 1, w['strip_name'], w['level'], w['detail']['num'], w['detail']['min_num']]
                 for i, w in enumerate(warning_data['min_ratio'])]
@@ -94,16 +96,16 @@ def calc_report(output: Dict) -> Report:
         min_ratio = code_of_output(spec).min_ratio_label(spec['material']['fc'], spec['material']['fy'])
         warnings += _warning_table(f"Ratio warning ({min_ratio})", ['#', 'Strip', 'Level', 'Bars', 'Min bars'], rows)
     if 'max_gap' in warning_data:
-        rows = [[i + 1, w['strip_name'], w['level'], w['detail']['gap'] * 100, w['detail']['max_gap'] * 100]
+        rows = [[i + 1, w['strip_name'], w['level'], section.of(w['detail']['gap']), section.of(w['detail']['max_gap'])]
                 for i, w in enumerate(warning_data['max_gap'])]
-        warnings += _warning_table("Max gap warning", ['#', 'Strip', 'Level', 'Gap (cm)', 'Max gap (cm)'], rows)
+        warnings += _warning_table("Max gap warning", ['#', 'Strip', 'Level', f'Gap ({section.name})', f'Max gap ({section.name})'], rows)
     if 'ld_spacing' in warning_data:
-        rows = [[i + 1, w['strip_name'], w['level'], w['detail']['gap'] * 100, w['detail']['min_gap'] * 100,
-                 w['detail']['cover'] * 100,
-                 ', '.join(f"Ø{d}: {ld * 100:.0f}" for d, ld in zip(w['detail']['diameters'], w['detail']['ld']))]
+        rows = [[i + 1, w['strip_name'], w['level'], section.of(w['detail']['gap']), section.of(w['detail']['min_gap']),
+                 section.of(w['detail']['cover']),
+                 ', '.join(f"{units.bar_label(d)}: {section.of(ld):.0f}" for d, ld in zip(w['detail']['diameters'], w['detail']['ld']))]
                 for i, w in enumerate(warning_data['ld_spacing'])]
         warnings += _warning_table("Longer Ld (clear spacing < 2 db or cover < db)",
-                                   ['#', 'Strip', 'Level', 'Gap (cm)', '2 db (cm)', 'Cover (cm)', 'Ld (cm)'], rows)
+                                   ['#', 'Strip', 'Level', f'Gap ({section.name})', f'2 db ({section.name})', f'Cover ({section.name})', f'Ld ({section.name})'], rows)
     if 'excess_stack' in warning_data:
         rows = [[i + 1, w['strip_name'], w['level'], ', '.join(map(str, w['excess_list']))]
                 for i, w in enumerate(warning_data['excess_stack'])]
@@ -111,6 +113,11 @@ def calc_report(output: Dict) -> Report:
     if warnings:
         report += _heading('Warnings') + warnings
     return report
+
+
+def _bar_head(units: UnitSystem) -> str:
+    name, unit = units.bar_column
+    return f'{name} ({unit})' if unit else name
 
 
 def _optimal_cell(plan: Dict) -> str:
@@ -121,7 +128,7 @@ def _optimal_cell(plan: Dict) -> str:
     return 'yes' if plan['optimal'] else f"no, ≥ {plan['lower_bound']}"
 
 
-def cutting_report(plans: List[Dict], overview: bool = True, detailed: bool = False) -> Report:
+def cutting_report(plans: List[Dict], overview: bool = True, detailed: bool = False, units: UnitSystem = METRIC) -> Report:
     """bars and waste of the cutting plan per diameter, and whether it is optimal; with detailed, every
     pattern too"""
     if not plans:
@@ -131,18 +138,19 @@ def cutting_report(plans: List[Dict], overview: bool = True, detailed: bool = Fa
         stock = plans[0]['stock_length']
         report += _heading('Cutting plans')
         report += table(
-            ["Diameter (mm)", f"Bars ({stock:g} m)", "Optimal", "Waste (m)", "Waste (%)", "Patterns"],
-            [[plan['diameter'], plan['bars'], _optimal_cell(plan), float(plan['waste']), 100 * plan['waste_ratio'], len(plan['patterns'])]
+            [_bar_head(units), f"Bars ({units.length_text(stock, unit=True)})", "Optimal", f"Waste ({units.length.name})", "Waste (%)", "Patterns"],
+            [[units.bar_value(plan['diameter']), plan['bars'], _optimal_cell(plan), units.length.of(float(plan['waste'])), 100 * plan['waste_ratio'], len(plan['patterns'])]
              for plan in plans],
             decimals=1,
         )
     if detailed:
+        unit = ' (m)' if units is METRIC else '' # feet and inches show theirs
         for plan in plans:
             optimality = optimality_text(plan)
-            report += _heading(f"Cutting plan, diameter {plan['diameter']}" + (f" ({optimality})" if optimality else ''))
+            report += _heading(f"Cutting plan, {units.bar_column[0].lower()} {units.bar(plan['diameter'])}" + (f" ({optimality})" if optimality else ''))
             report += table(
-                ['#', 'Bars', 'Pieces (m), position in the piece lists', 'Waste (m)'],
-                [[i, pattern['number'], pattern_text(pattern), f"{pattern['waste']:g}"]
+                ['#', 'Bars', f'Pieces{unit}, position in the piece lists', f'Waste{unit}'],
+                [[i, pattern['number'], pattern_text(pattern, units), units.length_text(pattern['waste'])]
                  for i, pattern in enumerate(plan['patterns'], start=1)],
             )
     return report
@@ -150,6 +158,7 @@ def cutting_report(plans: List[Dict], overview: bool = True, detailed: bool = Fa
 
 def analysis_report(results: List[Dict]) -> Report:
     data = diagram_data(results)
+    unit = units_of_results(results).mass.name
     rows = []
     for stack_num in sorted(data.keys()):
         for total_num in sorted(data[stack_num].keys()):
@@ -160,11 +169,18 @@ def analysis_report(results: List[Dict]) -> Report:
                 masses['thermal'] + masses['typical'] + masses['additional'],
             ])
     return _heading("Mass report") + table(
-        ["#", 'Stack', 'Total', 'Thermal (t)', 'Typical (t)', 'Additional (t)', 'Total (t)'], rows)
+        ["#", 'Stack', 'Total', f'Thermal ({unit})', f'Typical ({unit})', f'Additional ({unit})', f'Total ({unit})'], rows)
+
+
+def units_of_results(results: List[Dict]) -> UnitSystem:
+    """the units of an analysis, the same for all its runs"""
+    return units_of_output(next((r for r in results if r), {}))
 
 
 def diagram_data(results: List[Dict]) -> Dict:
-    """returns the rebar masses of each analysis run, keyed by stack and total number of types"""
+    """returns the rebar masses of each analysis run, keyed by stack and total number of types, in the
+    mass unit of the results"""
+    mass = units_of_results(results).mass
     output = {}
     for r in results:
         if r != {}:
@@ -174,9 +190,9 @@ def diagram_data(results: List[Dict]) -> Dict:
             if stack_num not in output:
                 output[stack_num] = {}
             output[stack_num][total_num] = {
-                'additional': rebar['additional']['top'] + rebar['additional']['bottom'],
-                'typical': rebar['typical']['top'] + rebar['typical']['bottom'],
-                'thermal': rebar['thermal']['top'] + rebar['thermal']['bottom'],
+                'additional': mass.of(rebar['additional']['top'] + rebar['additional']['bottom']),
+                'typical': mass.of(rebar['typical']['top'] + rebar['typical']['bottom']),
+                'thermal': mass.of(rebar['thermal']['top'] + rebar['thermal']['bottom']),
             }
     return output
 
@@ -186,25 +202,34 @@ def settings_report(config: Dict) -> Report:
     type_number = config['type_number']
     def type_value(value):
         return f"{value['from']} to {value['to']}" if isinstance(value, dict) else str(value)
-    def centimeters(value):
-        return f'{100 * value:.6g}'
+    units = units_of_config(config)
+    section, length = units.section, units.length
+    def short(value):
+        return f'{section.of(value):.6g}'
+    bar = _bar_head(units)
     diameter, min_length = config['diameter'], config['elimination']
     # the names, order and units of the window
     rows = [
         ['Design code', get_code(config.get('code', DEFAULT_CODE)).title],
-        ['Side cover (cm)', centimeters(config['side_cover'])],
-        ['Length step (cm)', centimeters(config.get('length_step', LENGTH_STEP))],
-        ['Typical, Diameter (mm)', str(diameter['typical'])],
-        ['Typical, Interval (cm)', centimeters(config['typical_arrangement']['value'])],
-        ['Additional, Diameter (mm)', str(diameter['additional'])],
-        ['Additional, Min. length (m)', f"{min_length['additional']:.6g}"],
-        ['Shear, Diameter (mm)', str(diameter['shear'])],
-        ['Shear, Min. length (m)', f"{min_length['shear']:.6g}"],
+        [f'Side cover ({section.name})', short(config['side_cover'])],
+        [f'Length step ({section.name})', short(config.get('length_step', units.default_length_step))],
+        [f'Typical, {bar}', units.bar(diameter['typical'])],
+        [f'Typical, Interval ({section.name})', short(config['typical_arrangement']['value'])],
+        [f'Additional, {bar}', units.bar(diameter['additional'])],
+        [f'Additional, Min. length ({length.name})', f"{length.of(min_length['additional']):.6g}"],
+        [f'Shear, {bar}', units.bar(diameter['shear'])],
+        [f'Shear, Min. length ({length.name})', f"{length.of(min_length['shear']):.6g}"],
         ['Shear, Max. types', type_value(type_number['shear'])],
-        ['Thermal, Diameter (mm)', str(diameter['thermal'])],
+        [f'Thermal, {bar}', units.bar(diameter['thermal'])],
         ['Length types of the additional rebars, Total', type_value(type_number['total'])],
         ['Length types of the additional rebars, Stack', type_value(type_number['stack'])],
     ]
+    # results saved before there was a choice don't have them
+    if 'units' in config:
+        rows.insert(1, ['Units', units.title])
+    if 'stock_length' in config:
+        rows.insert(1 + next(i for i, row in enumerate(rows) if row[0].startswith('Length step')),
+                    [f'Stock length ({length.name})', num(length.of(config['stock_length']))])
     return _heading('Settings') + table(['Setting', 'Value'], rows)
 
 
@@ -216,36 +241,39 @@ def calc_summary(output: Dict) -> List[Tuple[str, str, str, str]]:
     """the main numbers of a calculation, for the cards above the report: (caption, value, unit, note)"""
     if 'errors' in output:
         return []
+    units = units_of_output(output['data'])
+    unit = units.mass.name
     rebar = output['data']['summary']['rebar']
-    level_total = lambda kind: float(rebar[kind]['top']) + float(rebar[kind]['bottom'])
+    level_total = lambda kind: units.mass.of(float(rebar[kind]['top']) + float(rebar[kind]['bottom']))
     longitudinal = sum(level_total(kind) for kind in ('typical', 'thermal', 'additional'))
-    shear = float(rebar['shear'])
-    stats = [('Total steel', _tons(longitudinal + shear), 't', f'incl. {shear:.2f} t shear')]
-    stats.append(('Typical', _tons(level_total('typical')), 't', f"{100 * level_total('typical') / (longitudinal + shear or 1):.0f}% of the total"))
+    shear = units.mass.of(float(rebar['shear']))
+    stats = [('Total steel', _tons(longitudinal + shear), unit, f'incl. {shear:.2f} {unit} shear')]
+    stats.append(('Typical', _tons(level_total('typical')), unit, f"{100 * level_total('typical') / (longitudinal + shear or 1):.0f}% of the total"))
     if level_total('thermal'):
-        stats.append(('Thermal', _tons(level_total('thermal')), 't', ''))
-    stats.append(('Additional', _tons(level_total('additional')), 't', f"{100 * level_total('additional') / (longitudinal + shear or 1):.0f}% of the total"))
+        stats.append(('Thermal', _tons(level_total('thermal')), unit, ''))
+    stats.append(('Additional', _tons(level_total('additional')), unit, f"{100 * level_total('additional') / (longitudinal + shear or 1):.0f}% of the total"))
     plans = output['data'].get('cut', [])
     if plans:
         bars = sum(plan['bars'] for plan in plans)
         stock = sum(plan['bars'] * plan['stock_length'] for plan in plans)
         waste = sum(float(plan['waste']) for plan in plans)
         stats.append(('Cutting waste', f'{100 * waste / stock:.1f}' if stock else DASH, '%',
-                      f"{bars} bars of {plans[0]['stock_length']:g} m"))
+                      f"{bars} bars of {units.length_text(plans[0]['stock_length'], unit=True)}"))
     return stats
 
 
 def analysis_summary(results: List[Dict]) -> List[Tuple[str, str, str, str]]:
     """the main numbers of an analysis: the runs, and the lightest of them"""
     data = diagram_data(results)
+    unit = units_of_results(results).mass.name
     runs = [(sum(float(m) for m in masses.values()), float(masses['additional']), stack, total)
             for stack, by_total in data.items() for total, masses in by_total.items()]
     stats = [('Feasible runs', str(len(runs)), f'of {len(results)}', 'combinations solved')]
     if runs:
         mass, _, stack, total = min(runs)
-        stats.append(('Lightest total', _tons(mass), 't', f'{total} types · stack {stack}'))
+        stats.append(('Lightest total', _tons(mass), unit, f'{total} types · stack {stack}'))
         additional, stack, total = min((r[1], r[2], r[3]) for r in runs)
-        stats.append(('Lightest additional', _tons(additional), 't', f'{total} types · stack {stack}'))
+        stats.append(('Lightest additional', _tons(additional), unit, f'{total} types · stack {stack}'))
         heaviest = max(r[0] for r in runs)
-        stats.append(('Saving', _tons(heaviest - mass), 't', 'heaviest − lightest'))
+        stats.append(('Saving', _tons(heaviest - mass), unit, 'heaviest − lightest'))
     return stats

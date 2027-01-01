@@ -16,6 +16,7 @@ class Calc():
         self.special_lengths = calc_note.setting.advanced.special_length
         self.code_frame = calc_note.setting.basic.code
         self.code = self.code_frame.get_value() # the code the special lengths are of
+        self.units = self.code_frame.get_units()
         self.job = None
 
         # bind to events
@@ -24,6 +25,7 @@ class Calc():
         self.special_lengths.bind('<<check-changed>>', self.check_changed)
         self.special_lengths.bind('<<reset-pressed>>', self.reset_pressed)
         self.code_frame.bind('<<code-changed>>', self.code_changed)
+        self.code_frame.bind('<<units-changed>>', self.units_changed)
 
         # variables
         self.result_data = result_data
@@ -58,11 +60,12 @@ class Calc():
         if self.project_data['is_available'].get():
             materials = self.project_data['data']['materials']
             try:
-                code_values = Rebar.get_values(fc=materials['fc'], fy=materials['fy'], code=self.code)
+                code_values = Rebar.get_values(fc=materials['fc'], fy=materials['fy'], code=self.code, units=self.units)
             except ValueError:
                 return config
             special = config['special_lengths']
-            as_shown = {item: {subitem: [round(code_values[item][subitem][d] * 100) / 100 for d in special['diameters']]
+            section = self.units.section
+            as_shown = {item: {subitem: [section.si(round(section.of(code_values[item][subitem][d]))) for d in special['diameters']]
                                for subitem in code_values[item]} for item in code_values}
             if all(special[item] == as_shown[item] for item in as_shown):
                 del config['special_lengths']
@@ -83,7 +86,7 @@ class Calc():
         if self.special_lengths.get_checked():
             self.special_lengths.set_columns_state('disabled')
             if self.project_data['is_available'].get():
-                values = Rebar.calc_automatic(self.special_lengths.get_values()['ld']['bottom'], self.code)
+                values = Rebar.calc_automatic(self.special_lengths.get_values()['ld']['bottom'], self.code, self.units)
                 self.special_lengths.set_values(values)
         else:
             self.special_lengths.set_columns_state('!disabled')
@@ -92,7 +95,7 @@ class Calc():
         if self.project_data['is_available'].get():
             materials = self.project_data['data']['materials']
             try:
-                values = Rebar.get_values(fc=materials['fc'], fy=materials['fy'], code=self.code)
+                values = Rebar.get_values(fc=materials['fc'], fy=materials['fy'], code=self.code, units=self.units)
             except ValueError as e: # e.g. a concrete grade the code doesn't allow
                 showerror('Design code', f'{get_code(self.code).title} can not be used for this model:\n\n{e}')
                 return False
@@ -103,10 +106,24 @@ class Calc():
     def _apply_code(self, code: str) -> None:
         self.code = code
         self.code_frame.set_value(code)
-        bar_sizes = get_code(code).bar_sizes
-        self.setting.basic.set_bar_sizes(bar_sizes)
-        self.special_lengths.set_bar_sizes(bar_sizes)
-        self.setting.advanced.typical.table.set_bar_sizes(bar_sizes)
+        self._set_bar_sizes()
+
+    def _set_bar_sizes(self) -> None:
+        """offers the bar sizes of the units, or else of the code"""
+        bar_sizes = self.units.bar_sizes or get_code(self.code).bar_sizes
+        self.setting.basic.set_bar_sizes(bar_sizes, self.units)
+        self.special_lengths.set_bar_sizes(bar_sizes, self.units)
+        self.setting.advanced.typical.table.set_bar_sizes(bar_sizes, self.units)
+
+    def units_changed(self, *args):
+        """other units: the settings are converted, and the special lengths are those of the code again"""
+        units = self.code_frame.get_units()
+        if units is self.units:
+            return
+        self.units = units
+        self.setting.basic.set_units(units)
+        self._set_bar_sizes()
+        self.reset_pressed()
 
     def code_changed(self, *args):
         """another design code: its bar sizes and its special lengths"""

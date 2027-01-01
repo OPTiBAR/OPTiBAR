@@ -116,6 +116,26 @@ All of them can be changed on the **Special lengths** page, for example when she
 As long as the page holds the calculated values, OPTiBAR applies the design code itself; once a value is changed, the whole table is used as it is.
 The drawing lists the overlap lengths used in its tables.
 
+(imperial-rounding)=
+Rounding in imperial units
+--------------------------
+
+With **Units** set to **Imperial (US)**, see [Settings](settings.md#imperial-units), the lengths are rounded to inches instead of centimeters:
+
+| Length | Metric | Imperial |
+|--------|--------|----------|
+| Additional rebars, smallest length step | 10 cm | 3 in |
+| $L_d$, rounded up | 1 cm | 1 in |
+| Overlap and bend lengths, rounded up | 5 cm | 1 in |
+| Shear rebars, length rounded up and spacing rounded down | 1 cm | 1/2 in |
+| Smallest spacing of the shear rebars | 15 cm | 6 in |
+| Clear spacing below which there is a warning | 2.5 cm | 1 in |
+| Stock length | 12 m | 40 or 60 ft |
+
+The bars are the US sizes #3 to #11, with the nominal diameters of ASTM A615.
+ACI 318 has its limits in round inches: at least 12 in instead of 30 cm for $L_d$ and laps.
+IS 456 and Eurocode 2 have no imperial edition, so their limits are the metric ones.
+
 (design-codes)=
 Design codes
 ------------
@@ -153,7 +173,10 @@ $$
 | Clear spacing at least $2\,d_b$ and clear cover at least $d_b$ | 2.1 | 1.7 |
 | Other cases | 1.4 | 1.1 |
 
-with $f_y$ and $f'_c$ in MPa and the factors of table 25.4.2.5:
+with $f_y$ and $f'_c$ in MPa and the factors of table 25.4.2.5 below.
+
+In imperial units, $C$ is that of the inch-pound edition, for $f_y$ and $f'_c$ in psi: 25 and 20, and in other cases 50/3 and 40/3, for bars up to #6 and larger ones.
+These are not rounded like the values above, so $L_d$ is about 2% longer.
 
 * $\psi_t = 1.3$ for top bars, which have more than 300 mm of fresh concrete below them, and $1.0$ for bottom bars;
 * $\psi_g = 1.0$ up to Grade 420, $1.15$ for Grade 550 and $1.3$ for Grade 690. A yield strength between two grades takes the higher grade, so $f_y = 500$ MPa gets $1.15$.

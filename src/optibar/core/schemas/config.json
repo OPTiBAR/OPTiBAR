@@ -9,20 +9,20 @@
             "type": "object",
             "properties": {
                 "typical": {
-                    "type": "integer",
-                    "enum": [ 8, 10, 12, 14, 16, 18, 20, 22, 25, 28, 32, 36, 40 ]
+                    "type": "number",
+                    "enum": [ 8, 10, 12, 14, 16, 18, 20, 22, 25, 28, 32, 36, 40, 9.525, 12.7, 15.875, 19.05, 22.225, 25.4, 28.6512, 32.258, 35.814 ]
                 },
                 "additional": {
-                    "type": "integer",
-                    "enum": [ 8, 10, 12, 14, 16, 18, 20, 22, 25, 28, 32, 36, 40 ]
+                    "type": "number",
+                    "enum": [ 8, 10, 12, 14, 16, 18, 20, 22, 25, 28, 32, 36, 40, 9.525, 12.7, 15.875, 19.05, 22.225, 25.4, 28.6512, 32.258, 35.814 ]
                 },
                 "shear": {
-                    "type": "integer",
-                    "enum": [ 8, 10, 12, 14, 16, 18, 20, 22, 25, 28, 32, 36, 40 ]
+                    "type": "number",
+                    "enum": [ 8, 10, 12, 14, 16, 18, 20, 22, 25, 28, 32, 36, 40, 9.525, 12.7, 15.875, 19.05, 22.225, 25.4, 28.6512, 32.258, 35.814 ]
                 },
                 "thermal": {
-                    "type": "integer",
-                    "enum": [ 8, 10, 12, 14, 16, 18, 20, 22, 25, 28, 32, 36, 40 ]
+                    "type": "number",
+                    "enum": [ 8, 10, 12, 14, 16, 18, 20, 22, 25, 28, 32, 36, 40, 9.525, 12.7, 15.875, 19.05, 22.225, 25.4, 28.6512, 32.258, 35.814 ]
                 }
             },
             "required": ["typical", "additional", "shear", "thermal"]
@@ -91,8 +91,8 @@
                                 "minimum": 0
                             },
                             "diameter": {
-                                "type": "integer",
-                                "enum": [ 8, 10, 12, 14, 16, 18, 20, 22, 25, 28, 32, 36, 40 ]
+                                "type": "number",
+                                "enum": [ 8, 10, 12, 14, 16, 18, 20, 22, 25, 28, 32, 36, 40, 9.525, 12.7, 15.875, 19.05, 22.225, 25.4, 28.6512, 32.258, 35.814 ]
                             }
                         },
                         "required": ["strip_name", "level", "method", "value", "diameter"]
@@ -107,10 +107,20 @@
             "minimum": 0
         },
         "length_step": {
-            "description": "the lengths of the longitudinal rebars are rounded up to multiples of this, in m. 0.1 when missing.",
+            "description": "the lengths of the longitudinal rebars are rounded up to multiples of this, in m. From 0.1 to 1 in metric units, 0.1 when missing; from 0.0762 (3 in) to 0.3048 (1 ft) in imperial units, 0.0762 when missing.",
             "type": "number",
-            "minimum": 0.1,
+            "minimum": 0.0762,
             "maximum": 1
+        },
+        "units": {
+            "description": "what the detailing is rounded to, the bar sizes, and the units of the drawings and tables. The values of this file are in m and mm either way. metric when missing.",
+            "type": "string",
+            "enum": ["metric", "imperial"]
+        },
+        "stock_length": {
+            "description": "the length of the bars the pieces are cut from, in m: 12 in metric units; 12.192 (40 ft, when missing) or 18.288 (60 ft) in imperial units.",
+            "type": "number",
+            "enum": [12, 12.192, 18.288]
         },
         "code": {
             "description": "the design code whose detailing rules (Ld, laps, minimum steel, spacing) are applied. ACI318 when missing.",

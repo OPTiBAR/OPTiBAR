@@ -8,6 +8,7 @@ import cairo
 from . import setting
 from optibar.core.optimization.cut import optimality_text, pattern_text
 from optibar.core.codes import code_of_output
+from optibar.core.units import FOOT, METRIC, units_of_output
 
 WIDTH = setting.WIDTH # mm
 HEIGHT = setting.HEIGHT # mm
@@ -34,6 +35,8 @@ class Sketch():
     """
     def __init__(self, output: Dict) -> None:
         self.__output = output
+        self.__units = units_of_output(output)
+        self.__is_metric = self.__units is METRIC
 
     def save(self, file_path: Union[str, Path]) -> None:
         surface = cairo.PDFSurface(str(file_path), WIDTH * MM, HEIGHT * MM)
@@ -46,7 +49,7 @@ class Sketch():
             context.show_page()
 
         tables = [
-            ("Rebar Mass Summary", self.__get_summary_table()),
+            ("Rebar Mass Summary" + ("" if self.__is_metric else f" ({self.__units.mass.name})"), self.__get_summary_table()),
             ("Technical Specifications", self.__get_technical_spec_table()),
             ("Rebar Specifications", self.__get_rebar_spec_table()),
             ("Additional Piece List", self.__get_piece_table("additional")),
@@ -57,33 +60,43 @@ class Sketch():
         ]
         for plan in self.__output.get("cut", []):
             optimality = optimality_text(plan)
-            title = (f"Cutting Plan, diameter {plan['diameter']}: {plan['bars']} bars of {plan['stock_length']:g} m"
+            title = (f"Cutting Plan, {self.__units.bar_column[0].lower()} {self.__units.bar(plan['diameter'])}: {plan['bars']} bars of {self.__units.length_text(plan['stock_length'], unit=True)}"
                 + (f" ({optimality})" if optimality else '')
-                + f", waste {plan['waste']:g} m (positions as in the DXF piece lists)")
+                + f", waste {self.__units.length_text(plan['waste'], unit=True)} (positions as in the DXF piece lists)")
             tables.append((title, self.__get_cutting_table(plan)))
         for name, table in tables:
             if len(table) > 1: # skip tables that only have a header
                 self.__draw_table(table, context, name)
         surface.finish()
 
+    def __head(self, name: str) -> str:
+        """the header of a column of bar lengths; in feet and inches they show their units"""
+        return f'{name} (m)' if self.__is_metric else name
+
+    def __bar_length(self, length: float) -> Union[str, float]:
+        return length if self.__is_metric else self.__units.length_text(length)
+
+    def __section_length(self, length: float) -> Union[str, float]:
+        """a development length, bend or spacing"""
+        return length if self.__is_metric else self.__units.spacing_text(length)
+
     def __get_cutting_table(self, plan: Dict) -> Table:
-        table = [['#', 'bars', 'pieces (m)', 'waste (m)']]
+        table = [['#', 'bars', self.__head('pieces'), self.__head('waste')]]
         for i, pattern in enumerate(plan['patterns'], start=1):
-            table.append([i, pattern['number'], pattern_text(pattern), f"{pattern['waste']:g}"])
+            table.append([i, pattern['number'], pattern_text(pattern, self.__units), self.__units.length_text(pattern['waste'])])
         return table
 
     def __get_summary_table(self) -> Table:
         rebar = self.__output["summary"]["rebar"]
         table = []
+        mass = self.__units.mass.of
         table.append([' ', 'additional', 'typical', 'thermal', 'shear'])
         for level in ('top', 'bottom'):
-            table.append([level, rebar["additional"][level], rebar["typical"][level], rebar["thermal"][level], '-'])
+            table.append([level, *map(mass, (rebar["additional"][level], rebar["typical"][level], rebar["thermal"][level])), '-'])
         table.append([
             'total',
-            round(rebar["additional"]["top"] + rebar["additional"]["bottom"],3),
-            round(rebar["typical"]["top"] + rebar["typical"]["bottom"],3),
-            round(rebar["thermal"]["top"] + rebar["thermal"]["bottom"],3),
-            rebar["shear"]
+            *(mass(round(rebar[kind]["top"] + rebar[kind]["bottom"],3)) for kind in ("additional", "typical", "thermal")),
+            mass(rebar["shear"])
         ])
         return table
 
@@ -95,14 +108,15 @@ class Sketch():
         table.append(['design code', code.title, "-"])
         # material
         table.extend([
-            [code.concrete_strength_symbol, round(spec["material"]["fc"]), "ton/m^2"],
-            ['fy', round(spec["material"]["fy"]),  "ton/m^2"],
+            [name, *([round(value), "ton/m^2"] if self.__is_metric else [self.__units.stress.of(value), self.__units.stress.name])]
+            for name, value in ((code.concrete_strength_symbol, spec["material"]["fc"]), ('fy', spec["material"]["fy"]))
         ])
         # covers
+        section = self.__units.section
         table.extend([
-            ['top cover', round(100*spec["covers"]["top"], 1), "cm"],
-            ['bottom cover', round(100*spec["covers"]["bottom"], 1), "cm"],
-            ['side cover', round(100*spec["covers"]["side"], 1), "cm"],
+            ['top cover', round(section.of(spec["covers"]["top"]), 1), section.name],
+            ['bottom cover', round(section.of(spec["covers"]["bottom"]), 1), section.name],
+            ['side cover', round(section.of(spec["covers"]["side"]), 1), section.name],
         ])
         # Type number
         table.extend([
@@ -113,38 +127,40 @@ class Sketch():
 
     def __get_rebar_spec_table(self) -> Table:
         table = []
-        table.append(['diameter', 'Ld top', 'Ld bottom', 'overlap top', 'overlap bottom', 'Bend 135', 'Bend 90'])
+        table.append([self.__units.bar_column[0].lower(), 'Ld top', 'Ld bottom', 'overlap top', 'overlap bottom', 'Bend 135', 'Bend 90'])
         for rebar in self.__output["technical_spec"]["rebars"]:
             table.append([
-                rebar["diameter"],
-                rebar["Ld"]["top"],
-                rebar["Ld"]["bottom"],
-                rebar["overlap"]["top"],
-                rebar["overlap"]["bottom"],
-                rebar["bend"]["B135"],
-                rebar["bend"]["B90"],
+                self.__units.bar_value(rebar["diameter"]),
+                *map(self.__section_length, (
+                    rebar["Ld"]["top"],
+                    rebar["Ld"]["bottom"],
+                    rebar["overlap"]["top"],
+                    rebar["overlap"]["bottom"],
+                    rebar["bend"]["B135"],
+                    rebar["bend"]["B90"],
+                )),
             ])
         return table
 
     def __get_shear_type_table(self) -> Table:
         table = []
-        table.append(['Type ID', 'diameter', 'interval', 'number'])
+        table.append(['Type ID', self.__units.bar_column[0].lower(), 'interval', 'number'])
         for shear_type in self.__output["shear_types"]:
-            table.append([shear_type["id"], shear_type["diameter"], shear_type["interval"], shear_type["number"]])
+            table.append([shear_type["id"], self.__units.bar_value(shear_type["diameter"]), self.__section_length(shear_type["interval"]), shear_type["number"]])
         return table
 
     def __get_piece_table(self, rebar_type: str) -> Table:
         table = []
-        table.append([' ', 'diameter', 'length', 'number', 'no_bend', 'one_bend', 'two_bend'])
+        table.append([' ', self.__units.bar_column[0].lower(), 'length', 'number', 'no_bend', 'one_bend', 'two_bend'])
         for i,piece in enumerate(self.__output["pieces"][rebar_type]):
-            table.append([i+1, piece["diameter"], piece["length"], piece["number"], piece["bend"]["no_side"], piece["bend"]["one_side"], piece["bend"]["two_side"]])
+            table.append([i+1, self.__units.bar_value(piece["diameter"]), self.__bar_length(piece["length"]), piece["number"], piece["bend"]["no_side"], piece["bend"]["one_side"], piece["bend"]["two_side"]])
         return table
 
     def __get_shear_piece_table(self) -> Table:
         table = []
-        table.append([' ', 'diameter', 'length', 'number'])
+        table.append([' ', self.__units.bar_column[0].lower(), 'length', 'number'])
         for i,piece in enumerate(self.__output["pieces"]["shear"]):
-            table.append([i+1, piece["diameter"], piece["length"], piece["number"]])
+            table.append([i+1, self.__units.bar_value(piece["diameter"]), self.__bar_length(piece["length"]), piece["number"]])
         return table
 
     def __draw_strip(self, strip: Dict, context: cairo.Context) -> None:
@@ -165,9 +181,10 @@ class Sketch():
 
     def __draw_mesh(self, mesh: List, context: cairo.Context, base_point: Point, start: float, length: float) -> None:
         h_step = (8/10) * WIDTH / length # step of one meter in strip
+        tick, number = (1, 1) if self.__is_metric else (5 * FOOT, 5) # a tick every meter, or every 5 feet
         v_step = (1/25) * HEIGHT
         x = lambda station: base_point.x + (1/10) * WIDTH + (station - start) * h_step
-        # meter line
+        # ruler, in meters or feet
         context.set_source_rgba(*setting.DIM_LINE_COLOR)
         context.set_line_width(setting.DIM_LINE_WIDTH)
         context.move_to(base_point.x + (1/10) * WIDTH, base_point.y + (4/10) * HEIGHT)
@@ -175,17 +192,17 @@ class Sketch():
         context.stroke()
 
         context.set_font_size(setting.TITLE_FONT_SIZE)
-        for i in range(math.ceil(length) + 1):
-            # meter ticks
+        for i in range(math.ceil(round(length / tick, 6)) + 1):
+            # ticks
             context.set_source_rgba(*setting.DIM_LINE_COLOR)
-            context.move_to(base_point.x + (1/10) * WIDTH + i * h_step, base_point.y + (4/10) * HEIGHT - (1/10) * v_step)
-            context.line_to(base_point.x + (1/10) * WIDTH + i * h_step, base_point.y + (4/10) * HEIGHT + (1/10) * v_step)
+            context.move_to(base_point.x + (1/10) * WIDTH + i * tick * h_step, base_point.y + (4/10) * HEIGHT - (1/10) * v_step)
+            context.line_to(base_point.x + (1/10) * WIDTH + i * tick * h_step, base_point.y + (4/10) * HEIGHT + (1/10) * v_step)
             context.stroke()
-            # meter text
+            # numbers
             context.set_source_rgba(*setting.TITLE_COLOR)
-            xbearing, ybearing, width, height, dx, dy = context.text_extents(str(i))
-            context.move_to(base_point.x + (1/10) * WIDTH + i * h_step - width/2, base_point.y + (4/10) * HEIGHT + height + (2/10) * v_step)
-            context.show_text(str(i))
+            xbearing, ybearing, width, height, dx, dy = context.text_extents(str(i * number))
+            context.move_to(base_point.x + (1/10) * WIDTH + i * tick * h_step - width/2, base_point.y + (4/10) * HEIGHT + height + (2/10) * v_step)
+            context.show_text(str(i * number))
 
         # draw pieces
         context.set_line_width(setting.PIECE_LINE_WIDTH)
@@ -232,7 +249,12 @@ class Sketch():
                     context.set_source_rgba(*setting.DIM_FONT_COLOR)
                     context.set_font_size(setting.DIM_FONT_SIZE)
                     context.move_to(x(stations[0] + bends[0]), y - v_step/4)
-                    context.show_text(str(round(stations[1] - stations[0],2)) + 'X' + str(bunch["number"]) + ' T' + str(bunch["diameter"]))
+                    length = stations[1] - stations[0]
+                    if self.__is_metric:
+                        label = str(round(length, 2)) + 'X' + str(bunch["number"]) + ' T' + str(bunch["diameter"])
+                    else:
+                        label = self.__units.bars_text(bunch["number"], bunch["diameter"], length)
+                    context.show_text(label)
                     last_bunch = bunch
 
     def __draw_table(self, table: Table, context: cairo.Context, name: str) -> None:

@@ -2,9 +2,11 @@ import pathlib
 from importlib.metadata import version, PackageNotFoundError
 
 from optibar.core.codes import CODES
+from optibar.core.units import UNITS
 
-# every bar size of any design code; the widgets show those of the chosen code
-REBAR_LIST = tuple(sorted({size for code in CODES.values() for size in code.bar_sizes}))
+# every bar size of any design code and unit system; the widgets show those of the chosen ones
+REBAR_LIST = tuple(sorted({size for code in CODES.values() for size in code.bar_sizes}
+    | {size for units in UNITS.values() for size in units.bar_sizes or ()}))
 
 IMAGES_PATH = pathlib.Path(__file__).parent.joinpath('data', 'images')
 

@@ -12,6 +12,7 @@ from optibar.core.optimization.practical.errors import NotEnoughTypes
 from optibar.core.optimization.shear import ShearOptimization, ShearType
 from optibar.core.io.input import InputInterpreter
 from .utilities import round_up
+from optibar.core.units import current, set_current
 import math
 
 class Foundation():
@@ -127,7 +128,7 @@ class Foundation():
     def get_length_type_num(self) -> int:
         """the number of different lengths of the additional bars, as they are cut"""
         return len({
-            round(subpiece.practical.get_length(), 2)
+            current().round_length(subpiece.practical.get_length())
             for strip in self._strips for piece in strip.get_additional_pieces() for subpiece in piece.get_subpieces()
         })
 
@@ -282,7 +283,7 @@ class Foundation():
             for shear_zone in shear_zones:
                 bend_length_135 = shear_zone.shear_type.rebar.get_bend_length(degree=135)
                 bend_length_90 = shear_zone.shear_type.rebar.get_bend_length(degree=90)
-                length = round_up(shear_zone.thickness + bend_length_135 + bend_length_90, 0.01)
+                length = round_up(shear_zone.thickness + bend_length_135 + bend_length_90, current().stirrup_step)
                 number = shear_zone.shear_type.number * math.ceil(shear_zone.period.get_length()/ shear_zone.shear_type.interval)
                 piece_list.append({
                     "rebar": shear_zone.shear_type.rebar,
@@ -306,6 +307,7 @@ class Foundation():
 
     def run(self, config: Config) -> None:
         self.config = config
+        set_current(config.units, config.stock_length)
         Rebar.special_lengths = config.special_lengths
         Rebar.code = config.code
         for strip in self._strips:

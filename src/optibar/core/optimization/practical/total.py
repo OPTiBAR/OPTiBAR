@@ -2,7 +2,7 @@ from __future__ import annotations
 from typing import Dict, List, NoReturn
 from .errors import NotEnoughTypes
 from optibar.core.components.piece import Piece
-STANDARD_LENGTH = 12
+from optibar.core.units import stock_length
 
 class TotalAlgorithm():
     def __init__(self, pieces: List[Piece], fixed_lengths: List[float] = ()):
@@ -49,10 +49,10 @@ class TotalAlgorithm():
         lengths = list(map(lambda bunch: bunch.get_length(),sorted_bunches))
         upper_bounds = list(map(lambda bunch: bunch.get_upper_bound(),sorted_bunches))
         counts = list(map(lambda bunch: bunch.get_count(),sorted_bunches))
-        # STANDARD_LENGTH should be added to the candidate lengths
-        if STANDARD_LENGTH not in lengths:
-            lengths.append(STANDARD_LENGTH)
-            upper_bounds.append(STANDARD_LENGTH)
+        # the stock length should be added to the candidate lengths
+        if stock_length() not in lengths:
+            lengths.append(stock_length())
+            upper_bounds.append(stock_length())
             counts.append(0)
         return {
             "lengths": lengths,

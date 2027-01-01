@@ -4,8 +4,8 @@ fc is taken as fck, the characteristic cylinder strength, as SAFE stores it for 
 """
 import math
 
+from optibar.core import units
 from optibar.core.components.utilities import round_up
-from optibar.core.setting import REBAR_LD_ROUND_UNIT
 from .base import DesignCode, LEVELS, to_mpa
 
 GAMMA_C = 1.5 # partial factor of concrete (2.4.2.4)
@@ -58,7 +58,7 @@ class EC2(DesignCode):
         if level == "top":
             lb_rqd *= self.top_bar_factor
         lb_min = max(0.3 * lb_rqd, 10 * diameter/1000, 0.100)
-        return round_up(max(lb_rqd, lb_min), REBAR_LD_ROUND_UNIT)
+        return round_up(max(lb_rqd, lb_min), units.current().ld_step)
 
     def basic_overlap(self, ld: float, diameter: int) -> float:
         # 8.7.3: l0 = alpha_6 * lbd >= l0,min

@@ -113,7 +113,7 @@ def calc_report(output: Dict) -> Report:
                                    ['#', 'Strip', 'Level', 'Bar ends', f'Shortest ({section.name})', f'Needed ({section.name})'], rows)
     if 'side_strength' in warning_data:
         rows = [[i + 1, w['strip_name'], w['level'], w['detail']['ends']] for i, w in enumerate(warning_data['side_strength'])]
-        warnings += _warning_table("Bars needed at full strength at the end of the strip (check the strip and the loads there in SAFE)",
+        warnings += _warning_table("Bars needed at full strength at the end of the strip (check it in SAFE)",
                                    ['#', 'Strip', 'Level', 'Bar ends'], rows)
     if 'excess_stack' in warning_data:
         rows = [[i + 1, w['strip_name'], w['level'], ', '.join(map(str, w['excess_list']))]

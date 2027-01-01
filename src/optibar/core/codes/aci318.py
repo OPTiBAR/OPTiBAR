@@ -94,7 +94,8 @@ class ACI318(DesignCode):
         return "0.0018"
 
     def max_gap(self, thickness: float, effective_depth: float) -> float:
-        return 0.35 # practice value; 8.7.2.2 allows min(2h, 450 mm) at critical sections
+        # 8.7.2.2: 2h and 450 mm (18 in) at critical sections; 3h elsewhere, which is not used
+        return min(2 * thickness, 18 * units.INCH if units.current() is units.IMPERIAL else 0.45)
 
     def max_shear_interval(self, thickness: float, effective_depth: float) -> float:
         return effective_depth / 2 # table 8.7.6.3

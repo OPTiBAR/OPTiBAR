@@ -98,7 +98,7 @@ def calc_report(output: Dict) -> Report:
     if 'max_gap' in warning_data:
         rows = [[i + 1, w['strip_name'], w['level'], section.of(w['detail']['gap']), section.of(w['detail']['max_gap'])]
                 for i, w in enumerate(warning_data['max_gap'])]
-        warnings += _warning_table("Max gap warning", ['#', 'Strip', 'Level', f'Gap ({section.name})', f'Max gap ({section.name})'], rows)
+        warnings += _warning_table("Max spacing warning (centre to centre)", ['#', 'Strip', 'Level', f'Spacing ({section.name})', f'Max spacing ({section.name})'], rows)
     if 'ld_spacing' in warning_data:
         rows = [[i + 1, w['strip_name'], w['level'], section.of(w['detail']['gap']), section.of(w['detail']['min_gap']),
                  section.of(w['detail']['cover']),

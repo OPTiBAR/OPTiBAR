@@ -26,13 +26,11 @@ To use thermal rebars in a strip that carries a large moment, leave the strip ou
 ### Thermal rebars
 
 The thermal rebars have the minimum steel ratio $\rho_{min}$ of the gross section, half in the top and half in the bottom: each level gets at least $\rho_{min}\,b\,h/2$, rounded up to whole bars.
-Bars are added until the clear spacing is less than the maximum spacing of the design code.
+Bars are added until their spacing is not more than the maximum spacing of the design code.
 
-```{warning}
-The 35 cm spacing limit of ACI 318 is a fixed value in OPTiBAR, not derived from the code.
+The spacing is measured from centre to centre.
 ACI 318-19 designs mat foundations as two-way slabs (13.3.4.1), whose bars may be spaced up to $\min(2h,\ 45\ \text{cm})$ at critical sections and $\min(3h,\ 45\ \text{cm})$ elsewhere (8.7.2.2).
-For any mat thicker than 17.5 cm, 35 cm is the stricter limit.
-```
+OPTiBAR uses the first limit everywhere.
 
 (typical-rebars)=
 ### Typical rebars
@@ -47,12 +45,11 @@ The number is not raised to the minimum: you may place less than the minimum ste
 In that case, and when the spacing is out of range, OPTiBAR places the bars and adds a warning to the report:
 
 * the typical rebars are less than the minimum steel ratio, $A_s < \rho_{min}\,b\,h$;
-* the clear spacing of the bars, typical and additional together, is more than the maximum spacing where the required steel is smallest;
+* the spacing of the bars, typical and additional together and from centre to centre, is more than the maximum spacing where the required steel is smallest;
 * the clear spacing is less than 2.5 cm, or less than the bar diameter, where the required steel is largest;
 * for ACI 318, the clear spacing is less than $2\,d_b$ or the clear cover less than $d_b$, so the level uses a longer $L_d$, see [ACI 318](#aci-318).
 
 The values and clauses of the minimum ratio and the spacing limits of each code are given in [Design codes](#design-codes).
-The 35 cm maximum spacing of ACI 318 has no clause, see [Thermal rebars](#thermal-rebars).
 
 ```{warning}
 Known bug: the strip width that sets the number of typical rebars is the median of the widths SAFE gives at the stations of the strip. Where a strip runs outside the foundation, SAFE gives a width of zero there, so a strip that lies outside the foundation for more than half of its stations gets no typical rebars, without a warning, and its piece lists have rows of zero pieces.
@@ -133,7 +130,7 @@ With **Units** set to **Imperial (US)**, see [Settings](settings.md#imperial-uni
 | Stock length | 12 m | 40 or 60 ft |
 
 The bars are the US sizes #3 to #11, with the nominal diameters of ASTM A615.
-ACI 318 has its limits in round inches: at least 12 in instead of 30 cm for $L_d$ and laps.
+ACI 318 has its limits in round inches: at least 12 in instead of 30 cm for $L_d$ and laps, and at most 18 in instead of 45 cm between the bars.
 IS 456 and Eurocode 2 have no imperial edition, so their limits are the metric ones.
 
 (design-codes)=
@@ -150,7 +147,7 @@ Choose the same code as in SAFE.
 | Top bars | $L_d$ times $\psi_t = 1.3$ | same $L_d$ as bottom bars | $L_d$ divided by $\eta_1 = 0.7$ |
 | Overlap length | $\max(1.3\,L_d,\ 30\ \text{cm})$, Class B splice (25.5.2.1) | $\max(L_d,\ 30\,d_b)$ (26.2.5.1) | $\max(1.5\,L_d,\ 15\,d_b,\ 20\ \text{cm})$ (8.7.3) |
 | Minimum steel ratio $\rho_{min}$ | 0.0018 of $b\,h$ (13.3.4.4, 8.6.1.1) | 0.0012, or 0.0015 for mild steel (26.5.2.1) | $\max(0.26\,f_{ctm}/f_{yk},\ 0.0013)$ of $b\,d$ (9.2.1.1) |
-| Maximum clear spacing of the bars | 35 cm, no clause, see [Thermal rebars](#thermal-rebars) | $\min(3d,\ 30\ \text{cm})$ (26.3.3) | $\min(3h,\ 40\ \text{cm})$ (9.3.1.1) |
+| Maximum spacing of the bars, centre to centre | $\min(2h,\ 45\ \text{cm})$ (8.7.2.2) | $\min(3d,\ 30\ \text{cm})$ (26.3.3) | $\min(3h,\ 40\ \text{cm})$ (9.3.1.1) |
 | Maximum spacing of the shear rebars | $d/2$ (table 8.7.6.3) | $\min(0.75\,d,\ 30\ \text{cm})$ (26.5.1.5) | $0.75\,d$ (9.3.2) |
 | Bar sizes (mm) | 8, 10, 12, 14, 16, 18, 20, 22, 25, 28, 32 | 8, 10, 12, 16, 20, 25, 28, 32, 36, 40 | 8, 10, 12, 14, 16, 20, 25, 28, 32, 40 |
 

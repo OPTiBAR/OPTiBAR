@@ -334,7 +334,7 @@ def _rebar_specifications(rebars: List[Dict], units: UnitSystem) -> Table:
 # warning key: (name, value and limit keys of its detail, unit; None for a length)
 WARNINGS = {
     'min_gap': ('Min gap', 'gap', 'min_gap', None),
-    'max_gap': ('Max gap', 'gap', 'max_gap', None),
+    'max_gap': ('Max spacing, centre to centre', 'gap', 'max_gap', None),
     'min_ratio': ('Ratio ({})', 'num', 'min_num', 'bars'), # {}: the minimum steel of the design code
     'ld_spacing': ('Longer Ld, close spacing or small cover', 'gap', 'min_gap', None),
 }

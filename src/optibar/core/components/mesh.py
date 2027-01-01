@@ -96,8 +96,9 @@ class Mesh():
             min_ratio_area = self.section.width * self.section.thickness * self.code.thermal_min_ratio(self.typical_rebar.fc, self.typical_rebar.fy, self.section.thickness, self.section.effective_thickness)
             rebar_num = math.ceil(min_ratio_area/self.typical_rebar.get_area())
             while True:
-                gap = (self.section.width - 2 * self.side_cover - rebar_num * (thermal_rebar.get_diameter_mm()/1000)) / (rebar_num - 1)
-                if gap < self.code.max_gap(self.section.thickness, self.section.effective_thickness):
+                # centre to centre, from the first bar to the last
+                spacing = (self.section.width - 2 * self.side_cover - thermal_rebar.get_diameter_mm()/1000) / (rebar_num - 1)
+                if spacing <= self.code.max_gap(self.section.thickness, self.section.effective_thickness) + 1e-9:
                     break
                 else:
                     rebar_num += 1
@@ -696,6 +697,8 @@ class Mesh():
             return float('inf')
 
     def _get_max_gap(self):
+        """the spacing of the bars, centre to centre, where the required steel is smallest. Next to bars of
+        two sizes it is taken with the larger one, which gives the larger spacing."""
         # get min station of original diagram
         min_station = self.diagram.get_min_point(self._get_bounds()).station
         # calculate number of additional rebars in max station
@@ -703,19 +706,20 @@ class Mesh():
         for piece in self.container.get_pieces():
             if piece.practical.start <= min_station <= piece.practical.end:
                 additional_rebar_num += 1
-        # calculate min gap between rebars
+        # calculate the spacing of the rebars
         width = self.section.width - 2 * self.side_cover
         gap_length = width - (additional_rebar_num * (self.additional_rebar.get_diameter_mm() / 1000)) - (self.typical_rebar_num * (self.typical_rebar.get_diameter_mm() / 1000))
         gap_num = self.typical_rebar_num + additional_rebar_num - 1
         if gap_num > 0:
-            return gap_length / gap_num
+            rebars = [self.typical_rebar] * (self.typical_rebar_num > 0) + [self.additional_rebar] * (additional_rebar_num > 0)
+            return gap_length / gap_num + max(rebar.get_diameter_mm() for rebar in rebars) / 1000
         else:
             return float('-inf')
 
     def get_max_gap_warning(self):
         max_gap = current().clean(self._get_max_gap())
         limit = self.code.max_gap(self.section.thickness, self.section.effective_thickness)
-        if max_gap > limit:
+        if max_gap > limit + 1e-9:
             return {
                 'gap': max_gap,
                 'max_gap': limit,

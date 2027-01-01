@@ -105,7 +105,7 @@ class DesignCode(ABC):
 
     @abstractmethod
     def max_gap(self, thickness: float, effective_depth: float) -> float:
-        """maximum distance in m between the bars of a layer"""
+        """maximum spacing in m of the bars of a layer, centre to centre"""
 
     @abstractmethod
     def max_shear_interval(self, thickness: float, effective_depth: float) -> float:

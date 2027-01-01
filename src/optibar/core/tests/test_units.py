@@ -114,6 +114,7 @@ def test_code_lengths_are_whole_inches():
         factor = code.ld_spacing_factor(25.4, clear_spacing=INCH, clear_cover=3 * INCH)
         assert factor == pytest.approx(1.5)
         assert code.ld(fc, fy, 25.4, 'bottom', factor) == pytest.approx(72 * INCH)
+        assert code.max_gap(1.0, 0.9) == pytest.approx(18 * INCH)
         assert code.derived_lengths(9.525, 0.1)['ld_top'] == pytest.approx(12 * INCH)
     assert units_module.current() is METRIC # as before
 

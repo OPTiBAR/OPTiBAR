@@ -76,8 +76,10 @@ $$
 Extending a bar can let the next bar of the stack be shorter, so OPTiBAR chooses the extensions of a whole stack together, with the least total length; see [Required Length](../explanation/required.md).
 
 ```{warning}
-For two-way slabs, which include mat foundations (13.3.4.1), ACI 318 gives minimum bar extensions as fractions of the clear span (8.7.4.1.3, figure 8.7.4.1.3).
-OPTiBAR does not check them; it uses the extension of one-way slabs (7.7.3.3).
+For ACI 318, the extension $e$ is an assumption of OPTiBAR: it is the rule of **one-way** slabs (7.7.3.3), while mat foundations are designed as **two-way** slabs (13.3.4.1).
+It is used as the safe choice, as it is never shorter than $d$.
+For two-way slabs, ACI 318 gives minimum bar extensions as fractions of the clear span instead (8.7.4.1.3, figure 8.7.4.1.3).
+OPTiBAR does not check them, and they can be longer: check them yourself if they apply to your project.
 ```
 
 At last, the required lengths are rounded, unified and reduced to the numbers of length types you allow, which gives the **practical** lengths, see [Practical Length](../explanation/practical.md).
@@ -157,6 +159,7 @@ Here $h$ is the thinnest foundation thickness and $d$ the effective depth: of th
 
 The clause numbers are those of ACI 318-19; they are the same in ACI 318-25.
 A mat foundation is designed and detailed as a two-way slab (13.3.4.1), with the development and splices of chapter 25 (13.2.8.1).
+An exception is how far the additional rebars extend past their theoretical end: OPTiBAR uses the rule of one-way slabs (7.7.3.3), see the warning in [Additional rebars](#additional-rebars).
 
 The development length of deformed bars in tension (25.4.2.1, 25.4.2.3), with $\psi_e = \lambda = 1$:
 

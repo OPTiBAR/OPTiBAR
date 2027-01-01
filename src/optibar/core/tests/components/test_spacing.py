@@ -21,7 +21,7 @@ def thermal_mesh(code: str, width: float, thickness: float) -> Mesh:
 
 
 @pytest.mark.parametrize('code, thickness, limit', [
-    ('ACI318', 0.3, 0.45), ('ACI318', 0.2, 0.40), ('IS456', 0.3, 0.30), ('EC2', 0.3, 0.40),
+    ('ACI318', 0.3, 0.45), ('ACI318', 0.2, 0.40), ('IS456', 0.3, 0.30), ('EC2', 0.3, 0.25),
 ])
 def test_thermal_rebars(code, thickness, limit):
     """the fewest bars within the limit, or more where the minimum steel needs them"""

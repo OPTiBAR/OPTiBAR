@@ -73,6 +73,13 @@ class EC2(DesignCode):
     def extension(self, diameter: int, effective_depth: float) -> float:
         return effective_depth # the shift of the moment diagram, a_l = d without shear reinforcement (6.2.2 (5), 9.3.1.1 (4))
 
+    partial_force = True # 9.2.1.3 (3), figure 9.2: the force grows linearly over the anchorage length
+
+    def moment_shift(self, effective_depth: float) -> float:
+        # 9.2.1.3 (2), 9.3.1.1 (4): a_l = d. The anchorage starts where the bar is needed at full strength
+        # in the shifted diagram (figure 9.2)
+        return effective_depth
+
     def min_ratio(self, fc: float, fy: float, thickness: float, effective_depth: float) -> float:
         # 9.3.1.1 (1) and 9.2.1.1 (1): As,min = 0.26 fctm/fyk bt d >= 0.0013 bt d
         ratio_of_bd = max(0.26 * fctm(to_mpa(fc)) / to_mpa(fy), 0.0013)
@@ -83,7 +90,9 @@ class EC2(DesignCode):
         return f"{ratio_of_bd:.5f} of b·d"
 
     def max_gap(self, thickness: float, effective_depth: float) -> float:
-        return min(3 * thickness, 0.40) # 9.3.1.1 (3), principal reinforcement of slabs
+        # 9.3.1.1 (3), principal reinforcement of slabs in areas of maximum moment or with concentrated
+        # loads; min(3h, 400 mm) elsewhere is not used
+        return min(2 * thickness, 0.25)
 
     def max_shear_interval(self, thickness: float, effective_depth: float) -> float:
         return 0.75 * effective_depth # 9.3.2 (4), vertical links of slabs

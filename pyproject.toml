@@ -47,6 +47,12 @@ docs = [
     "sphinxcontrib-mermaid>=2.1.1",
 ]
 
+[tool.pytest.ini_options]
+# By default, pytest replaces the output handles of the process around each test. Tcl 8.6 remembers the old ones, and
+# can't open a file that gets the number of one of them: "couldn't read file", so a window of the GUI tests can't open.
+# The core tests have their own pytest.ini
+addopts = "--capture=sys"
+
 [tool.uv]
 # the docs group too, so the environment always has what the docs need (and the Sphinx language
 # server of the editor finds it); the docs workflow installs only the docs group

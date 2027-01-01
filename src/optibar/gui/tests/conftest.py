@@ -54,8 +54,8 @@ class App():
 
     @staticmethod
     def _create_root() -> Root:
-        # on Windows, Tcl sometimes can't read its own library files (init.tcl, tk.tcl) for a
-        # moment, likely while a virus scanner holds them; creating a window per test hits this
+        # on Windows, Tcl sometimes can't read its own library files (init.tcl, tk.tcl) when pytest replaces the
+        # output handles of the process; pyproject.toml turns that off, this is for runs with another --capture
         errors = []
         for attempt in range(5):
             root = Root.__new__(Root) # kept apart from __init__, to have the window when that fails

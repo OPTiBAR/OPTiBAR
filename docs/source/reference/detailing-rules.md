@@ -66,20 +66,18 @@ Additional rebars with a theoretical length shorter than **Additional, Min. leng
 
 Then every bar is extended to its **required** length, so that both conditions below hold at each end:
 
-1. The bar runs past the end of its theoretical length by at least the effective depth $d$.
+1. The bar runs past the end of its theoretical length by at least the extension $e$ of the design code: the larger of the effective depth $d$ and $12\,d_b$, or $d$ for Eurocode 2.
 2. The bar runs at least $L_d$ past the point where it is needed at full strength: the peak of the diagram for the shortest bar of a stack, and the theoretical end of the next shorter bar for the others.
 
 $$
-  \text{required end} \geq \max\{\, \text{theoretical end} + d,\ \text{theoretical end of the next shorter bar} + L_d \,\}
+  \text{required end} \geq \max\{\, \text{theoretical end} + e,\ \text{theoretical end of the next shorter bar} + L_d \,\}
 $$
 
 Extending a bar can let the next bar of the stack be shorter, so OPTiBAR chooses the extensions of a whole stack together, with the least total length; see [Required Length](../explanation/required.md).
 
 ```{warning}
-OPTiBAR extends bars past the end of their theoretical length by $d$ only.
-ACI 318 (7.7.3.3, for one-way slabs) and IS 456 (26.2.3.1) ask for at least the larger of $d$ and $12 d_b$, which is longer for bars thicker than $d/12$.
-Check this for thin foundations with large bars.
-For two-way slabs, which include mat foundations (13.3.4.1), ACI 318 also gives minimum bar extensions as fractions of the clear span (8.7.4.1.3, figure 8.7.4.1.3); OPTiBAR does not check them.
+For two-way slabs, which include mat foundations (13.3.4.1), ACI 318 gives minimum bar extensions as fractions of the clear span (8.7.4.1.3, figure 8.7.4.1.3).
+OPTiBAR does not check them; it uses the extension of one-way slabs (7.7.3.3).
 ```
 
 At last, the required lengths are rounded, unified and reduced to the numbers of length types you allow, which gives the **practical** lengths, see [Practical Length](../explanation/practical.md).
@@ -146,12 +144,13 @@ Choose the same code as in SAFE.
 | Development length $L_d$ | see [ACI 318](#aci-318) | see [IS 456](#is-456) | see [Eurocode 2](#eurocode-2) |
 | Top bars | $L_d$ times $\psi_t = 1.3$ | same $L_d$ as bottom bars | $L_d$ divided by $\eta_1 = 0.7$ |
 | Overlap length | $\max(1.3\,L_d,\ 30\ \text{cm})$, Class B splice (25.5.2.1) | $\max(L_d,\ 30\,d_b)$ (26.2.5.1) | $\max(1.5\,L_d,\ 15\,d_b,\ 20\ \text{cm})$ (8.7.3) |
+| Extension past the theoretical end | $\max(d,\ 12\,d_b)$ (7.7.3.3, for one-way slabs) | $\max(d,\ 12\,d_b)$ (26.2.3.1) | $d$ (9.3.1.1, 6.2.2) |
 | Minimum steel ratio $\rho_{min}$ | 0.0018 of $b\,h$ (13.3.4.4, 8.6.1.1) | 0.0012, or 0.0015 for mild steel (26.5.2.1) | $\max(0.26\,f_{ctm}/f_{yk},\ 0.0013)$ of $b\,d$ (9.2.1.1) |
 | Maximum spacing of the bars, centre to centre | $\min(2h,\ 45\ \text{cm})$ (8.7.2.2) | $\min(3d,\ 30\ \text{cm})$ (26.3.3) | $\min(3h,\ 40\ \text{cm})$ (9.3.1.1) |
 | Maximum spacing of the shear rebars | $d/2$ (table 8.7.6.3) | $\min(0.75\,d,\ 30\ \text{cm})$ (26.5.1.5) | $0.75\,d$ (9.3.2) |
 | Bar sizes (mm) | 8, 10, 12, 14, 16, 18, 20, 22, 25, 28, 32 | 8, 10, 12, 16, 20, 25, 28, 32, 36, 40 | 8, 10, 12, 14, 16, 20, 25, 28, 32, 40 |
 
-Here $h$ is the thinnest foundation thickness and $d$ the effective depth: of the level for the bar spacing, the smallest of the foundation for the shear rebars.
+Here $h$ is the thinnest foundation thickness and $d$ the effective depth: of the level for the bar extension and spacing, the smallest of the foundation for the shear rebars.
 
 (aci-318)=
 ### ACI 318

@@ -2,7 +2,9 @@ import pytest
 from optibar.core.components.mesh import Mesh, Section
 from optibar.core.components.diagram import Diagram
 from optibar.core.components.period import Period
+from optibar.core.codes import get_code
 from optibar.core.components.piece import Piece, Bend
+from optibar.core.components.rebar import Rebar, RebarType
 from optibar.core.optimization.required import DominationType, PieceDomination
 
 import warnings
@@ -147,6 +149,21 @@ class TestSetRequired():
         mesh.additional_rebar = rebar
         mesh._insert_additional(0.1)
         mesh._set_required()
+
+    @pytest.mark.parametrize('code, extension', [('ACI318', 0.384), ('IS456', 0.384), ('EC2', 0.25)])
+    def test_extension_of_large_bars(self, code, extension):
+        """in a thin mat, 12 db is longer than d; on the long plateau it governs over Ld"""
+        mesh = Mesh(Diagram([0, 5, 6, 14, 15, 20], [0, 0, .004, .004, 0, 0]), Section(1, .3, .25))
+        mesh.set_code(get_code(code))
+        mesh.set_side_cover(0.05)
+        rebar = Rebar(RebarType(32), 3000, 40000, 'bottom')
+        mesh.set_typical_rebar(rebar, rebar, {'method': 'COUNT', 'value': 1, 'min_ratio': 0})
+        mesh.additional_rebar = rebar
+        mesh._insert_additional(0.1)
+        mesh._set_required()
+        longest = max(mesh.container.get_pieces(), key=lambda piece: piece.theoretical.get_length())
+        ends = [longest.theoretical.start - longest.required.start, longest.required.end - longest.theoretical.end]
+        assert min(ends) == pytest.approx(extension)
 
 class TestUnify():
     def test_unify(self, mesh, rebar):

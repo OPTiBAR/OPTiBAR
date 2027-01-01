@@ -491,8 +491,8 @@ msgid "The rule that gives the longer bar **governs** the end of the bar. At the
 msgstr "قاعده‌ای که میلگرد بلندتری به دست می‌دهد بر انتهای میلگرد **حاکم** است. در لبهٔ فونداسیون، فقط قاعدهٔ دوم تعیین می‌کند که میلگرد خم شود یا نه؛ [میلگردها در لبه‌های نوار](#bars-at-the-sides) را ببینید."
 
 #: ../../source/explanation/required.md:51
-msgid "In ACI 318, the second rule is clause 7.7.3.4, and for foundations also 13.2.8.2: the force of the bars at every section is developed on both sides of it. The clauses of IS 456 and Eurocode 2 for the second rule are not documented yet. For the first rule, see also the warning in [Detailing Rules](../reference/detailing-rules.md#additional-rebars)."
-msgstr "در ACI 318، قاعدهٔ دوم بند 7.7.3.4 است، و برای فونداسیون‌ها بند 13.2.8.2 نیز: نیروی میلگردها در هر مقطع باید در هر دو سمت آن مهار شود. بندهای IS 456 و Eurocode 2 برای قاعدهٔ دوم هنوز مستند نشده‌اند. برای قاعدهٔ اول، هشدار [قواعد جزئیات‌سازی](../reference/detailing-rules.md#additional-rebars) را نیز ببینید."
+msgid "In ACI 318, the second rule is clause 7.7.3.4, and for foundations also 13.2.8.2: the force of the bars at every section is developed on both sides of it. In Eurocode 2, it is 9.2.1.3 with 9.3.1.1 (4), see below. The clause of IS 456 for the second rule is not documented yet. For the first rule, see also the warning in [Detailing Rules](../reference/detailing-rules.md#additional-rebars)."
+msgstr "در ACI 318، قاعدهٔ دوم بند 7.7.3.4 است، و برای فونداسیون‌ها بند 13.2.8.2 نیز: نیروی میلگردها در هر مقطع باید در هر دو سمت آن مهار شود. در Eurocode 2، بند 9.2.1.3 همراه با 9.3.1.1 (4) است؛ ادامه را ببینید. بند IS 456 برای قاعدهٔ دوم هنوز مستند نشده است. برای قاعدهٔ اول، هشدار [قواعد جزئیات‌سازی](../reference/detailing-rules.md#additional-rebars) را نیز ببینید."
 
 #: ../../source/explanation/required.md:55
 msgid "The second rule is based on the theoretical end of the shorter bar. Suppose a stack has three bars of different lengths: bar 3 is extended from the end of bar 2, and bar 2 from the end of bar 1. If bar 2 is given the length of bar 3, then both bars 2 and 3 are extended from the end of bar 1. So giving some bars of a stack the same length can make the total length of the stack shorter."
@@ -721,3 +721,47 @@ msgstr "یک قطعه در نخستینِ دو ایستگاه صفر متوال�
 #: ../../source/explanation/required.md:190
 msgid "If only the extension of the first rule passes the side, the bar is cut there: the force of the bar is already developed. A bend doesn't always make up for the missing $L_d$; OPTiBAR reports the bars that stay too short, see [Additional rebars](../reference/detailing-rules.md#bars-at-the-side)."
 msgstr "اگر فقط امتداد قاعدهٔ اول از لبه بگذرد، میلگرد همان‌جا بریده می‌شود: نیروی میلگرد پیش از آن مهار شده است. خم همیشه کمبود $L_d$ را جبران نمی‌کند؛ OPTiBAR میلگردهایی را که کوتاه می‌مانند گزارش می‌کند؛ [میلگردهای تقویتی](../reference/detailing-rules.md#bars-at-the-side) را ببینید."
+
+#: ../../source/explanation/required.md
+msgid "For Eurocode 2, the second rule is stricter, see [Eurocode 2](#required-ec2) below."
+msgstr "برای Eurocode 2، قاعدهٔ دوم سخت‌گیرانه‌تر است؛ [Eurocode 2](#required-ec2) را در ادامه ببینید."
+
+#: ../../source/explanation/required.md
+msgid "In Eurocode 2, the force of the bars has to cover the moment diagram at every section, after the diagram is shifted outwards by $a_l = d$ (9.2.1.3, 9.3.1.1 (4), figure 9.2). The force of a bar grows linearly over $L_d$: it is zero at the end of the bar, and full from $L_d$ before the end on. This changes the second rule in two ways."
+msgstr "در Eurocode 2، نیروی میلگردها باید در هر مقطع نمودار لنگر را بپوشاند، پس از آنکه نمودار به اندازهٔ $a_l = d$ به سمت بیرون جابه‌جا شد (9.2.1.3، 9.3.1.1 (4)، شکل 9.2). نیروی میلگرد در طول $L_d$ به‌صورت خطی افزایش می‌یابد: در انتهای میلگرد صفر است، و از فاصلهٔ $L_d$ تا انتها به بعد کامل است. این موضوع قاعدهٔ دوم را از دو جهت تغییر می‌دهد."
+
+#: ../../source/explanation/required.md
+msgid "**The shift.** $L_d$ is measured from the shifted diagram, so $L_d$ becomes $a_l + L_d$ in the second rule and in the expressions above."
+msgstr "**جابه‌جایی.** $L_d$ از نمودار جابه‌جاشده اندازه گرفته می‌شود، پس در قاعدهٔ دوم و در روابط بالا، $L_d$ به $a_l + L_d$ تبدیل می‌شود."
+
+#: ../../source/explanation/required.md
+msgid "**The sections in between.** The two rules look at two sections only: the one where the bar is needed at full strength, and the one where it is no longer needed. Between them, the force of the bar falls in a straight line. A moment diagram that falls in a straight line too is then covered, but a curved one can stay high and fall late, and need more force than the bar has there."
+msgstr "**مقاطع میانی.** دو قاعده فقط دو مقطع را در نظر می‌گیرند: مقطعی که میلگرد در آن با مقاومت کامل لازم است، و مقطعی که دیگر به آن نیازی نیست. بین این دو، نیروی میلگرد به‌صورت خط راست کم می‌شود. اگر نمودار لنگر هم به‌صورت خط راست کم شود، پوشیده می‌شود؛ اما نمودار خمیده می‌تواند بالا بماند و دیرتر پایین بیاید، و در آنجا نیرویی بیش از نیروی میلگرد لازم داشته باشد."
+
+#: ../../source/explanation/required.md
+msgid "Suppose the bars $i+1, \\ldots, q$ end together, and the diagram needs the share $s(x)$ of their force at the distance $x$ from the base. They develop this share over $s(x)\\,L_d$, so their end must be at least at"
+msgstr "فرض کنید میلگردهای $i+1, \\ldots, q$ با هم تمام شوند و نمودار در فاصلهٔ $x$ از پایه، سهم $s(x)$ از نیروی آن‌ها را لازم داشته باشد. این سهم در طول $s(x)\\,L_d$ ایجاد می‌شود، پس انتهای آن‌ها باید دست‌کم در این فاصله باشد:"
+
+#: ../../source/explanation/required.md
+msgid "At $x = L_i$ they are needed at full strength, $s = 1$, which gives the second rule; at $x = L_q$ they are no longer needed, $s = 0$, which gives the first one. The diagram of SAFE is linear between its stations, so the maximum is at one of these stations or at the theoretical end of a bar, and OPTiBAR only checks these."
+msgstr "در $x = L_i$ میلگردها با مقاومت کامل لازم‌اند، $s = 1$، که قاعدهٔ دوم را می‌دهد؛ در $x = L_q$ دیگر به آن‌ها نیازی نیست، $s = 0$، که قاعدهٔ اول را می‌دهد. نمودار SAFE بین ایستگاه‌هایش خطی است، پس بیشینه در یکی از این ایستگاه‌ها یا در انتهای تئوری یک میلگرد رخ می‌دهد، و OPTiBAR فقط همین‌ها را بررسی می‌کند."
+
+#: ../../source/explanation/required.md
+msgid "For example, take a single bar with $L_d = 1.34$ m that is no longer needed 1 m past the section of full strength, both in the shifted diagram. The two rules ask for an end 1.34 m past the section of full strength. If the diagram is a parabola, $s(x) = 1 - x^2$, 75% of the bar is still needed at $x = 0.5$ m, but it has only $(1.34 - 0.5)/1.34 = 63\\%$ of its force there. The expression above gives 1.53 m, at $x = 0.37$ m: the bar gets 19 cm longer."
+msgstr "برای مثال، یک میلگرد با $L_d = 1.34$ متر را در نظر بگیرید که 1 متر پس از مقطع مقاومت کامل دیگر به آن نیازی نیست، هر دو در نمودار جابه‌جاشده. دو قاعده انتهای آن را 1.34 متر پس از مقطع مقاومت کامل می‌خواهند. اگر نمودار سهمی باشد، $s(x) = 1 - x^2$، در $x = 0.5$ متر هنوز 75% میلگرد لازم است، اما میلگرد در آنجا فقط $(1.34 - 0.5)/1.34 = 63\\%$ نیروی خود را دارد. رابطهٔ بالا 1.53 متر را در $x = 0.37$ متر می‌دهد: میلگرد 19 سانتی‌متر بلندتر می‌شود."
+
+#: ../../source/explanation/required.md
+msgid "The code also allows to ignore the force within $L_d$ of the end (9.2.1.3 (3)). Every bar would then run $L_d$ past the section where it is no longer needed, 2.34 m in the example. OPTiBAR doesn't use this simplification, as it makes the bars much longer."
+msgstr "آیین‌نامه همچنین اجازه می‌دهد نیروی میلگرد در فاصلهٔ $L_d$ از انتهای آن نادیده گرفته شود (9.2.1.3 (3)). در این صورت هر میلگرد $L_d$ از مقطعی که دیگر به آن نیازی نیست فراتر می‌رود، یعنی 2.34 متر در این مثال. OPTiBAR از این ساده‌سازی استفاده نمی‌کند، زیرا میلگردها را بسیار بلندتر می‌کند."
+
+#: ../../source/explanation/required.md
+msgid "ACI 318 and IS 456 give rules for the ends of the bars only, so OPTiBAR applies the two rules to them without this check."
+msgstr "ACI 318 و IS 456 فقط برای انتهای میلگردها قاعده دارند، پس OPTiBAR دو قاعده را بدون این بررسی برای آن‌ها به کار می‌برد."
+
+#: ../../source/explanation/required.md
+msgid "\\max_x \\left\\{ x + a_l + s(x)\\,L_d \\right\\}"
+msgstr "\\max_x \\left\\{ x + a_l + s(x)\\,L_d \\right\\}"
+
+#: ../../source/explanation/required.md
+msgid "Eurocode 2"
+msgstr "Eurocode 2"

@@ -150,7 +150,7 @@ class TestSetRequired():
         mesh._insert_additional(0.1)
         mesh._set_required()
 
-    @pytest.mark.parametrize('code, extension', [('ACI318', 0.384), ('IS456', 0.384), ('EC2', 0.25)])
+    @pytest.mark.parametrize('code, extension', [('ACI318', 0.384), ('IS456', 0.384)])
     def test_extension_of_large_bars(self, code, extension):
         """in a thin mat, 12 db is longer than d; on the long plateau it governs over Ld"""
         mesh = Mesh(Diagram([0, 5, 6, 14, 15, 20], [0, 0, .004, .004, 0, 0]), Section(1, .3, .25))
@@ -164,6 +164,32 @@ class TestSetRequired():
         longest = max(mesh.container.get_pieces(), key=lambda piece: piece.theoretical.get_length())
         ends = [longest.theoretical.start - longest.required.start, longest.required.end - longest.theoretical.end]
         assert min(ends) == pytest.approx(extension)
+
+    @pytest.mark.parametrize('power', [2, 8])
+    def test_resisting_force_of_ec2(self, power):
+        """EN 1992-1-1, figure 9.2: the steel, with the force of every bar growing linearly over Ld from its
+        ends, covers the moment diagram shifted by d everywhere"""
+        stations = [0.05 * i for i in range(401)]
+        areas = [.006 * (1 - ((station - 10) / 6) ** power) for station in stations] # a parabola, or flat with steep ends
+        diagram = [(station, max(area, 0)) for station, area in zip(stations, areas)]
+        mesh = Mesh(Diagram(*zip(*diagram)), Section(3, .8, .7))
+        mesh.set_code(get_code('EC2'))
+        mesh.set_side_cover(0.05)
+        rebar = Rebar(RebarType(25), 3000, 40000, 'bottom')
+        mesh.set_typical_rebar(rebar, rebar, {'method': 'COUNT', 'value': 2, 'min_ratio': 0})
+        mesh.additional_rebar = rebar
+        mesh._insert_additional(0)
+        mesh._set_required()
+        pieces = list(mesh.container.get_pieces())
+        assert len(pieces) > 5
+
+        def needed(station):
+            return max(.006 * (1 - ((min(max(10, station - .7), station + .7) - 10) / 6) ** power), 0)
+        def missing(station):
+            force = lambda piece: min(max(min(station - piece.required.start, piece.required.end - station) / ld, 0), 1)
+            return needed(station) / rebar.get_area() - 2 - sum(force(piece) for piece in pieces)
+        ld = rebar.get_ld()
+        assert max(missing(0.01 * i) for i in range(300, 1701)) < 0.01 # the diagram is a polyline
 
 class TestUnify():
     def test_unify(self, mesh, rebar):
@@ -240,6 +266,17 @@ class TestBend():
         mesh._bend_piece(piece, above=Bend(0.3, 0))
         assert piece.bend == Bend(0.3, 0)
 
+    def test_moment_shift(self, mesh, rebar):
+        """Ld has to fit from the section in the shifted diagram"""
+        mesh.set_code(get_code('EC2'))
+        shift = mesh.section.effective_thickness
+        for room, bend in ((-0.01, 0.3), (0.01, 0)):
+            piece = Piece(rebar, Period(2, 8))
+            piece.required = Period(-1, 8)
+            piece.full_strength = Period(0.05 + shift + rebar.get_ld() + room, 5)
+            mesh._bend_piece(piece)
+            assert piece.bend == Bend(bend, 0)
+
 
 class TestSideWarnings():
     @staticmethod
@@ -260,6 +297,15 @@ class TestSideWarnings():
         bend, side = self.warnings(mesh, rebar, [needed + 0.01, needed - 0.01, 0.1, 0.02, 0])
         assert bend == {'ends': 2, 'length': pytest.approx(0.1), 'min_length': pytest.approx(needed, abs=1e-3)}
         assert side == {'ends': 2}
+
+    def test_moment_shift(self, mesh, rebar):
+        """the room is measured in the shifted diagram, but only bars that the diagram of SAFE needs at the
+        side itself count as such"""
+        mesh.set_code(get_code('EC2'))
+        shift = mesh.section.effective_thickness
+        bend, side = self.warnings(mesh, rebar, [shift + rebar.get_ld(), shift + 0.1, 0.1, 0.02])
+        assert bend['ends'] == 2 and bend['length'] == 0
+        assert side == {'ends': 1}
 
     def test_no_warnings(self, mesh, rebar):
         assert self.warnings(mesh, rebar, [rebar.get_ld(), 3]) == (None, None)

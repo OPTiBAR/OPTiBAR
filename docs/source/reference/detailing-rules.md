@@ -67,10 +67,10 @@ Additional rebars with a theoretical length shorter than **Additional, Min. leng
 Then every bar is extended to its **required** length, so that both conditions below hold at each end:
 
 1. The bar runs past the end of its theoretical length by at least the extension $e$ of the design code: the larger of the effective depth $d$ and $12\,d_b$, or $d$ for Eurocode 2.
-2. The bar runs at least $L_d$ past the point where it is needed at full strength: the peak of the diagram for the shortest bar of a stack, and the theoretical end of the next shorter bar for the others.
+2. The bar runs at least $L_d$ past the point where it is needed at full strength: the peak of the diagram for the shortest bar of a stack, and the theoretical end of the next shorter bar for the others. For Eurocode 2, this point is moved outwards by $a_l = d$ first.
 
 $$
-  \text{required end} \geq \max\{\, \text{theoretical end} + e,\ \text{theoretical end of the next shorter bar} + L_d \,\}
+  \text{required end} \geq \max\{\, \text{theoretical end} + e,\ \text{theoretical end of the next shorter bar} + a_l + L_d \,\}
 $$
 
 Extending a bar can let the next bar of the stack be shorter, so OPTiBAR chooses the extensions of a whole stack together, with the least total length; see [Required Length](../explanation/required.md).
@@ -83,6 +83,8 @@ The $5\,d$ is meant for thick slabs such as mats, where the bars have to cross p
 OPTiBAR does not check these minimums, and they can be longer than its bars: check them yourself.
 ```
 
+where $a_l = 0$ for ACI 318 and IS 456. For Eurocode 2, the bars run further where the diagram is curved, see [Eurocode 2](#eurocode-2).
+
 At last, the required lengths are rounded, unified and reduced to the numbers of length types you allow, which gives the **practical** lengths, see [Practical Length](../explanation/practical.md).
 All the steps run without user input; the settings only set the limits.
 
@@ -92,7 +94,7 @@ All the steps run without user input; the settings only set the limits.
 Bars that reach the side of the foundation, less the side cover, are bent if $L_d$ doesn't fit before the side.
 If only their extension $e$ passes the side, they are cut there without a bend.
 
-A bend shortens the length a bar needs before the side, but doesn't replace it. Measured from the point where the bar is needed at full strength to the outside of the bend, this length is:
+A bend shortens the length a bar needs before the side, but doesn't replace it. Measured from the point where the bar is needed at full strength (for Eurocode 2, in the shifted diagram) to the outside of the bend, this length is:
 
 | | ACI 318 | IS 456:2000 | Eurocode 2 |
 |---|---------|-------------|------------|
@@ -167,8 +169,9 @@ Choose the same code as in SAFE.
 | Top bars | $L_d$ times $\psi_t = 1.3$ | same $L_d$ as bottom bars | $L_d$ divided by $\eta_1 = 0.7$ |
 | Overlap length | $\max(1.3\,L_d,\ 30\ \text{cm})$, Class B splice (25.5.2.1) | $\max(L_d,\ 30\,d_b)$ (26.2.5.1) | $\max(1.5\,L_d,\ 15\,d_b,\ 20\ \text{cm})$ (8.7.3) |
 | Extension past the theoretical end | $\max(d,\ 12\,d_b)$ (7.7.3.3, for one-way slabs) | $\max(d,\ 12\,d_b)$ (26.2.3.1) | $d$ (9.3.1.1, 6.2.2) |
+| Shift $a_l$ of the moment diagram before $L_d$ is measured | – | – | $d$ (9.2.1.3, 9.3.1.1) |
 | Minimum steel ratio $\rho_{min}$ | 0.0018 of $b\,h$ (13.3.4.4, 8.6.1.1) | 0.0012, or 0.0015 for mild steel (26.5.2.1) | $\max(0.26\,f_{ctm}/f_{yk},\ 0.0013)$ of $b\,d$ (9.2.1.1) |
-| Maximum spacing of the bars, centre to centre | $\min(2h,\ 45\ \text{cm})$ (8.7.2.2) | $\min(3d,\ 30\ \text{cm})$ (26.3.3) | $\min(3h,\ 40\ \text{cm})$ (9.3.1.1) |
+| Maximum spacing of the bars, centre to centre | $\min(2h,\ 45\ \text{cm})$ (8.7.2.2) | $\min(3d,\ 30\ \text{cm})$ (26.3.3) | $\min(2h,\ 25\ \text{cm})$ (9.3.1.1) |
 | Maximum spacing of the shear rebars | $d/2$ (table 8.7.6.3) | $\min(0.75\,d,\ 30\ \text{cm})$ (26.5.1.5) | $0.75\,d$ (9.3.2) |
 | Bar sizes (mm) | 8, 10, 12, 14, 16, 18, 20, 22, 25, 28, 32 | 8, 10, 12, 16, 20, 25, 28, 32, 36, 40 | 8, 10, 12, 14, 16, 20, 25, 28, 32, 40 |
 
@@ -259,7 +262,13 @@ $\eta_1 = 1$ for the bottom bars and $0.7$ for the top bars: the top bars of a f
 For C30/37 and $f_{yk} = 500$ MPa, $L_d = 35.7\,d_b$ for bottom bars and $51.1\,d_b$ for top bars.
 
 The overlap length takes $\alpha_6 = 1.5$, all bars lapped in one section (table 8.3).
-The spacing limits are those of slabs: $\min(3h,\ 40\ \text{cm})$ for the bars, and $0.75\,d$ between successive series of shear rebars.
+The spacing limits are those of slabs: $\min(2h,\ 25\ \text{cm})$ for the bars, and $0.75\,d$ between successive series of shear rebars.
+The limit for the bars is that of areas of maximum moment or with concentrated loads; OPTiBAR uses it everywhere, although $\min(3h,\ 40\ \text{cm})$ is allowed elsewhere (9.3.1.1 (3)).
+
+The force of the bars has to cover the moment diagram, shifted outwards by $a_l = d$, at every section (9.2.1.3, 9.3.1.1 (4), figure 9.2).
+Within $L_d$ of its end, a bar has only a part of its force, which grows linearly from zero at the end; the code allows to count this part (9.2.1.3 (3)).
+OPTiBAR counts it, and makes the additional bars longer where the diagram needs more, which happens where the diagram is curved.
+At the sides of the foundation this may not be possible, see [Bars at the side of the foundation](#bars-at-the-side).
 
 ```{warning}
 OPTiBAR uses $\alpha_1 \ldots \alpha_5 = 1$, $\eta_1 = 0.7$ for all top bars and $\alpha_6 = 1.5$, which is on the safe side.

@@ -250,6 +250,11 @@ class TestEC2:
     def test_extension(self):
         assert self.code.extension(40, 0.30) == 0.30 # d, whatever the diameter
 
+    def test_moment_shift(self):
+        # 9.3.1.1 (4): a_l = d; the other codes measure Ld from the diagram itself
+        assert self.code.moment_shift(0.30) == 0.30
+        assert get_code("ACI318").moment_shift(0.30) == get_code("IS456").moment_shift(0.30) == 0
+
     def test_min_ratio(self):
         # 9.2.1.1: 0.26 fctm/fyk b d >= 0.0013 b d, as a ratio of b h
         assert self.code.min_ratio(30 * MPA, 500 * MPA, 1.0, 0.9) == pytest.approx(0.26 * 2.8965 / 500 * 0.9, rel=1e-4)
@@ -258,8 +263,8 @@ class TestEC2:
         assert self.code.min_ratio_label(30 * MPA, 500 * MPA) == "0.00151 of b·d"
 
     def test_spacing(self):
-        assert self.code.max_gap(1.0, 0.9) == 0.40 # 3h <= 400 mm
-        assert self.code.max_gap(0.1, 0.06) == pytest.approx(0.30)
+        assert self.code.max_gap(1.0, 0.9) == 0.25 # 2h <= 250 mm
+        assert self.code.max_gap(0.1, 0.06) == pytest.approx(0.20)
         assert self.code.max_shear_interval(thickness=1.0, effective_depth=0.9) == pytest.approx(0.675) # 0.75 d
 
     def test_derived_lengths(self):

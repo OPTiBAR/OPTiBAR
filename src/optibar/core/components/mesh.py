@@ -176,6 +176,9 @@ class Mesh():
         if period length is less than the ELIMINATION_LENGTH it should be eliminated.
         the resulting pieces are stored in container.
         """
+        bar_area = self.additional_rebar.get_area()
+        self._additional_demand = [(station, area / bar_area) for station, area
+                                   in zip(self.diagram.get_stations(), self.diagram.get_values())]
         while self.diagram.is_positive():
             periods = self.diagram.insert_additional(self.additional_rebar.get_area())
             row = [] # row of pieces
@@ -191,7 +194,12 @@ class Mesh():
         """
         extension = self.code.extension(self.additional_rebar.get_diameter_mm(), self.section.effective_thickness)
         for stack in self.container.get_stacks("theoretical"):
-            RequiredOptimization(stack, d_length=extension, ld_length=self.additional_rebar.get_ld())
+            RequiredOptimization(stack, d_length=extension, ld_length=self.additional_rebar.get_ld(),
+                                 shift=self._get_moment_shift(),
+                                 demand=self._additional_demand if self.code.partial_force else None)
+
+    def _get_moment_shift(self) -> float:
+        return self.code.moment_shift(self.section.effective_thickness)
 
     def _bend_piece(self, piece: Piece, above: Bend = None) -> None:
         """bends or cuts the ends of a piece that pass the sides, less the side cover. An end is bent if
@@ -227,8 +235,13 @@ class Mesh():
                 piece.required.end = bounds.end
 
     def _room_at_side(self, piece: Piece, side: str) -> float:
-        """the length in m between the section where the bar is needed at full strength and the side, less
-        the side cover"""
+        """the length in m for the anchorage of the bar before the side, less the side cover: from the section
+        where it is needed at full strength, in the moment diagram shifted by the code"""
+        return max(self._full_strength_to_side(piece, side) - self._get_moment_shift(), 0)
+
+    def _full_strength_to_side(self, piece: Piece, side: str) -> float:
+        """the distance in m between the section where the bar is needed at full strength in the moment
+        diagram of SAFE and the side, less the side cover"""
         bounds = self._get_bounds()
         if side == "start":
             return max(piece.full_strength.start - bounds.start, 0)
@@ -241,19 +254,19 @@ class Mesh():
                 self._bend_piece(piece, above)
                 above = piece.bend
 
-    def _get_short_bends(self) -> tuple[list[float], float]:
-        """the ends of the additional bars that are too short even with a bend: the room of each one, and the
-        length they need, in m"""
-        rooms = [self._room_at_side(piece, side) for piece in self.container.get_pieces() for side in ("start", "end")]
+    def _get_short_bends(self) -> tuple[list[tuple[Piece, str]], float]:
+        """the ends of the additional bars that are too short even with a bend: the piece and side of each one,
+        and the length they need, in m"""
+        ends = [(piece, side) for piece in self.container.get_pieces() for side in ("start", "end")]
         rebar = self.additional_rebar
         ld = rebar.get_ld()
         needed = self.code.bent_anchorage(ld, rebar.fc, rebar.fy, rebar.get_diameter_mm(), max(self.clear_spacing, 0))
-        return [room for room in rooms if room < min(ld, needed) - LENGTH_TOLERANCE], needed
+        return [end for end in ends if self._room_at_side(*end) < min(ld, needed) - LENGTH_TOLERANCE], needed
 
     def get_bend_anchorage_warning(self) -> dict | None:
         """the bent bars without enough length before the bend, with the worst one"""
-        rooms, needed = self._get_short_bends()
-        rooms = [room for room in rooms if room >= FULL_STRENGTH_AT_SIDE]
+        ends, needed = self._get_short_bends()
+        rooms = [self._room_at_side(*end) for end in ends if self._full_strength_to_side(*end) >= FULL_STRENGTH_AT_SIDE]
         if not rooms:
             return None
         return {
@@ -264,7 +277,7 @@ class Mesh():
 
     def get_side_strength_warning(self) -> dict | None:
         """the bars needed at full strength at the side itself, which no bend can anchor"""
-        ends = sum(room < FULL_STRENGTH_AT_SIDE for room in self._get_short_bends()[0])
+        ends = sum(self._full_strength_to_side(*end) < FULL_STRENGTH_AT_SIDE for end in self._get_short_bends()[0])
         return {'ends': ends} if ends > 0 else None
 
     def _set_upper_bound(self) -> None:

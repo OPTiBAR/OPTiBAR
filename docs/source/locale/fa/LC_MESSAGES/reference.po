@@ -119,8 +119,8 @@ msgid "The bar runs past the end of its theoretical length by at least the exten
 msgstr "میلگرد دست‌کم به اندازهٔ امتداد $e$ آیین‌نامه از انتهای طول تئوری خود فراتر می‌رود: بزرگ‌ترِ عمق مؤثر $d$ و $12\\,d_b$، یا $d$ برای Eurocode 2."
 
 #: ../../source/reference/detailing-rules.md:73
-msgid "The bar runs at least $L_d$ past the point where it is needed at full strength: the peak of the diagram for the shortest bar of a stack, and the theoretical end of the next shorter bar for the others."
-msgstr "میلگرد دست‌کم $L_d$ از نقطه‌ای که در آن به مقاومت کامل نیاز است فراتر می‌رود: برای کوتاه‌ترین میلگرد یک دسته، قلهٔ نمودار، و برای بقیه، انتهای تئوری میلگرد کوتاه‌تر بعدی."
+msgid "The bar runs at least $L_d$ past the point where it is needed at full strength: the peak of the diagram for the shortest bar of a stack, and the theoretical end of the next shorter bar for the others. For Eurocode 2, this point is moved outwards by $a_l = d$ first."
+msgstr "میلگرد دست‌کم به اندازهٔ $L_d$ از نقطه‌ای که در آن با تمام مقاومت خود لازم است فراتر می‌رود: برای کوتاه‌ترین میلگرد هر دسته، اوج نمودار، و برای بقیه، انتهای تئوری میلگرد کوتاه‌تر بعدی. برای Eurocode 2، این نقطه ابتدا به اندازهٔ $a_l = d$ به سمت بیرون جابه‌جا می‌شود."
 
 #: ../../source/reference/detailing-rules.md:79
 msgid "Extending a bar can let the next bar of the stack be shorter, so OPTiBAR chooses the extensions of a whole stack together, with the least total length; see [Required Length](../explanation/required.md)."
@@ -430,8 +430,8 @@ msgstr "که در آن $f_{ctm}$ از جدول 3.1 به دست می‌آید و 
 
 #: ../../source/reference/detailing-rules.md:219
 #, python-brace-format
-msgid "The overlap length takes $\\alpha_6 = 1.5$, all bars lapped in one section (table 8.3). The spacing limits are those of slabs: $\\min(3h,\\ 40\\ \\text{cm})$ for the bars, and $0.75\\,d$ between successive series of shear rebars."
-msgstr "طول وصله با $\\alpha_6 = 1.5$ محاسبه می‌شود، با فرض وصلهٔ همهٔ میلگردها در یک مقطع (جدول 8.3). محدودیت‌های فاصله همان محدودیت‌های دال‌ها هستند: $\\min(3h,\\ 40\\ \\text{cm})$ برای میلگردها، و $0.75\\,d$ بین ردیف‌های متوالی میلگردهای برشی."
+msgid "The overlap length takes $\\alpha_6 = 1.5$, all bars lapped in one section (table 8.3). The spacing limits are those of slabs: $\\min(2h,\\ 25\\ \\text{cm})$ for the bars, and $0.75\\,d$ between successive series of shear rebars. The limit for the bars is that of areas of maximum moment or with concentrated loads; OPTiBAR uses it everywhere, although $\\min(3h,\\ 40\\ \\text{cm})$ is allowed elsewhere (9.3.1.1 (3))."
+msgstr "طول وصله با $\\alpha_6 = 1.5$ محاسبه می‌شود، با فرض وصلهٔ همهٔ میلگردها در یک مقطع (جدول 8.3). محدودیت‌های فاصله همان محدودیت‌های دال‌ها هستند: $\\min(2h,\\ 25\\ \\text{cm})$ برای میلگردها، و $0.75\\,d$ بین ردیف‌های متوالی میلگردهای برشی. محدودیت میلگردها مربوط به نواحی لنگر حداکثر یا بار متمرکز است؛ OPTiBAR آن را همه‌جا به کار می‌برد، هرچند در جاهای دیگر $\\min(3h,\\ 40\\ \\text{cm})$ مجاز است (9.3.1.1 (3))."
 
 #: ../../source/reference/detailing-rules.md:223
 msgid "OPTiBAR uses $\\alpha_1 \\ldots \\alpha_5 = 1$, $\\eta_1 = 0.7$ for all top bars and $\\alpha_6 = 1.5$, which is on the safe side. For a thin foundation, staggered laps or a National Annex with other values, change the lengths on the **Special lengths** page."
@@ -1413,8 +1413,8 @@ msgid "Bars at the side of the foundation"
 msgstr "میلگردها در لبهٔ فونداسیون"
 
 #: ../../source/reference/detailing-rules.md:91
-msgid "A bend shortens the length a bar needs before the side, but doesn't replace it. Measured from the point where the bar is needed at full strength to the outside of the bend, this length is:"
-msgstr "خم طولی را که میلگرد پیش از لبه لازم دارد کوتاه‌تر می‌کند، اما جای آن را نمی‌گیرد. این طول، از نقطه‌ای که میلگرد در آن با مقاومت کامل لازم است تا بیرون خم، چنین است:"
+msgid "A bend shortens the length a bar needs before the side, but doesn't replace it. Measured from the point where the bar is needed at full strength (for Eurocode 2, in the shifted diagram) to the outside of the bend, this length is:"
+msgstr "خم طولی را که میلگرد پیش از لبه لازم دارد کوتاه‌تر می‌کند، اما جای آن را نمی‌گیرد. این طول، از نقطه‌ای که میلگرد در آن با مقاومت کامل لازم است (برای Eurocode 2، در نمودار جابه‌جاشده) تا بیرون خم، چنین است:"
 
 #: ../../source/reference/detailing-rules.md:91
 msgid "Length needed with a 90° bend"
@@ -1451,3 +1451,23 @@ msgstr "**Bars needed at full strength at the end of the strip**، در 5 سان
 #: ../../source/reference/detailing-rules.md:91
 msgid "The typical rebars are bent at both sides, and their anchorage there is not checked."
 msgstr "میلگردهای سراسری در هر دو لبه خم می‌شوند و مهار آن‌ها در آنجا بررسی نمی‌شود."
+
+#: ../../source/reference/detailing-rules.md
+msgid "where $a_l = 0$ for ACI 318 and IS 456. For Eurocode 2, the bars run further where the diagram is curved, see [Eurocode 2](#eurocode-2)."
+msgstr "که در آن $a_l = 0$ برای ACI 318 و IS 456 است. برای Eurocode 2، میلگردها در جاهایی که نمودار خمیده است بلندتر می‌شوند؛ [Eurocode 2](#eurocode-2) را ببینید."
+
+#: ../../source/reference/detailing-rules.md
+msgid "$\\min(2h,\\ 25\\ \\text{cm})$ (9.3.1.1)"
+msgstr "$\\min(2h,\\ 25\\ \\text{cm})$ (9.3.1.1)"
+
+#: ../../source/reference/detailing-rules.md
+msgid "Shift $a_l$ of the moment diagram before $L_d$ is measured"
+msgstr "جابه‌جایی $a_l$ نمودار لنگر پیش از اندازه‌گیری $L_d$"
+
+#: ../../source/reference/detailing-rules.md
+msgid "$d$ (9.2.1.3, 9.3.1.1)"
+msgstr "$d$ (9.2.1.3، 9.3.1.1)"
+
+#: ../../source/reference/detailing-rules.md
+msgid "The force of the bars has to cover the moment diagram, shifted outwards by $a_l = d$, at every section (9.2.1.3, 9.3.1.1 (4), figure 9.2). Within $L_d$ of its end, a bar has only a part of its force, which grows linearly from zero at the end; the code allows to count this part (9.2.1.3 (3)). OPTiBAR counts it, and makes the additional bars longer where the diagram needs more, which happens where the diagram is curved. At the sides of the foundation this may not be possible, see [Bars at the side of the foundation](#bars-at-the-side)."
+msgstr "نیروی میلگردها باید در هر مقطع، نمودار لنگرِ جابه‌جاشده به اندازهٔ $a_l = d$ به سمت بیرون را بپوشاند (9.2.1.3، 9.3.1.1 (4)، شکل 9.2). میلگرد در فاصلهٔ $L_d$ از انتهای خود فقط بخشی از نیرویش را دارد که از صفر در انتها به‌صورت خطی افزایش می‌یابد؛ آیین‌نامه اجازه می‌دهد این بخش به حساب آید (9.2.1.3 (3)). OPTiBAR آن را به حساب می‌آورد و میلگردهای تقویتی را جایی که نمودار نیروی بیشتری لازم دارد بلندتر می‌کند؛ این حالت در جاهای خمیدهٔ نمودار رخ می‌دهد. در لبه‌های فونداسیون ممکن است این کار شدنی نباشد؛ [میلگردها در لبهٔ فونداسیون](#bars-at-the-side) را ببینید."

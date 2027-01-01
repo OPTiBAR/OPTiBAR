@@ -49,9 +49,11 @@ The rule that gives the longer bar **governs** the end of the bar. At the side o
 
 ```{warning}
 In ACI 318, the second rule is clause 7.7.3.4, and for foundations also 13.2.8.2: the force of the bars at every section is developed on both sides of it.
-The clauses of IS 456 and Eurocode 2 for the second rule are not documented yet.
+In Eurocode 2, it is 9.2.1.3 with 9.3.1.1 (4), see below. The clause of IS 456 for the second rule is not documented yet.
 For the first rule, see also the warning in [Detailing Rules](../reference/detailing-rules.md#additional-rebars).
 ```
+
+For Eurocode 2, the second rule is stricter, see [Eurocode 2](#required-ec2) below.
 
 The second rule is based on the theoretical end of the shorter bar.
 Suppose a stack has three bars of different lengths: bar 3 is extended from the end of bar 2, and bar 2 from the end of bar 1.
@@ -169,6 +171,41 @@ Applying the two rules to these lengths gives a total length of 6.2, less than t
 
 The extensions are found for the start and the end side of each stack separately.
 A piece that belongs to two stacks gets the longer of the two required ends.
+
+(required-ec2)=
+Eurocode 2
+----------
+
+In Eurocode 2, the force of the bars has to cover the moment diagram at every section, after the diagram is shifted outwards by $a_l = d$ (9.2.1.3, 9.3.1.1 (4), figure 9.2).
+The force of a bar grows linearly over $L_d$: it is zero at the end of the bar, and full from $L_d$ before the end on.
+This changes the second rule in two ways.
+
+**The shift.** $L_d$ is measured from the shifted diagram, so $L_d$ becomes $a_l + L_d$ in the second rule and in the expressions above.
+
+**The sections in between.** The two rules look at two sections only: the one where the bar is needed at full strength, and the one where it is no longer needed.
+Between them, the force of the bar falls in a straight line.
+A moment diagram that falls in a straight line too is then covered, but a curved one can stay high and fall late, and need more force than the bar has there.
+
+Suppose the bars $i+1, \ldots, q$ end together, and the diagram needs the share $s(x)$ of their force at the distance $x$ from the base.
+They develop this share over $s(x)\,L_d$, so their end must be at least at
+
+$$
+  \max_x \left\{ x + a_l + s(x)\,L_d \right\}
+$$
+
+At $x = L_i$ they are needed at full strength, $s = 1$, which gives the second rule; at $x = L_q$ they are no longer needed, $s = 0$, which gives the first one.
+The diagram of SAFE is linear between its stations, so the maximum is at one of these stations or at the theoretical end of a bar, and OPTiBAR only checks these.
+
+For example, take a single bar with $L_d = 1.34$ m that is no longer needed 1 m past the section of full strength, both in the shifted diagram.
+The two rules ask for an end 1.34 m past the section of full strength.
+If the diagram is a parabola, $s(x) = 1 - x^2$, 75% of the bar is still needed at $x = 0.5$ m, but it has only $(1.34 - 0.5)/1.34 = 63\%$ of its force there.
+The expression above gives 1.53 m, at $x = 0.37$ m: the bar gets 19 cm longer.
+
+The code also allows to ignore the force within $L_d$ of the end (9.2.1.3 (3)).
+Every bar would then run $L_d$ past the section where it is no longer needed, 2.34 m in the example.
+OPTiBAR doesn't use this simplification, as it makes the bars much longer.
+
+ACI 318 and IS 456 give rules for the ends of the bars only, so OPTiBAR applies the two rules to them without this check.
 
 (bars-at-the-sides)=
 Bars at the sides of the strip

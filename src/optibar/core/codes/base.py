@@ -99,6 +99,14 @@ class DesignCode(ABC):
     def extension(self, diameter: int, effective_depth: float) -> float:
         """the least length in m that a bar runs past the point where it is no longer needed"""
 
+    # whether the force of the bars has to cover the moment diagram at every section, also within their Ld
+    partial_force = False
+
+    def moment_shift(self, effective_depth: float) -> float:
+        """the distance in m by which the moment diagram is moved outwards before Ld is measured from it;
+        0 if the code measures Ld from the diagram itself"""
+        return 0.0
+
     # minimum steel
 
     @abstractmethod

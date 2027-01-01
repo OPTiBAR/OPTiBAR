@@ -27,6 +27,7 @@ To use thermal rebars in a strip that carries a large moment, leave the strip ou
 
 The thermal rebars have the minimum steel ratio $\rho_{min}$ of the gross section, half in the top and half in the bottom: each level gets at least $\rho_{min}\,b\,h/2$, rounded up to whole bars.
 Bars are added until their spacing is not more than the maximum spacing of the design code.
+There are at least two bars, one at each side, unless the strip is too narrow for two.
 
 The spacing is measured from centre to centre.
 ACI 318-19 designs mat foundations as two-way slabs (13.3.4.1), whose bars may be spaced up to $\min(2h,\ 45\ \text{cm})$ at critical sections and $\min(3h,\ 45\ \text{cm})$ elsewhere (8.7.2.2).

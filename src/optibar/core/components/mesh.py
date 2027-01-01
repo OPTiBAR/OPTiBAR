@@ -98,12 +98,11 @@ class Mesh():
             self.typical_rebar = thermal_rebar
             min_ratio_area = self.section.width * self.section.thickness * self.code.thermal_min_ratio(self.typical_rebar.fc, self.typical_rebar.fy, self.section.thickness, self.section.effective_thickness)
             rebar_num = math.ceil(min_ratio_area/self.typical_rebar.get_area())
-            while True:
-                # centre to centre, from the first bar to the last
-                spacing = (self.section.width - 2 * self.side_cover - thermal_rebar.get_diameter_mm()/1000) / (rebar_num - 1)
-                if spacing <= self.code.max_gap(self.section.thickness, self.section.effective_thickness) + 1e-9:
-                    break
-                else:
+            # centre to centre, from the first bar to the last
+            width = self.section.width - 2 * self.side_cover - thermal_rebar.get_diameter_mm()/1000
+            if width >= thermal_rebar.get_diameter_mm()/1000 + current().min_rebar_gap:
+                rebar_num = max(rebar_num, 2) # one at each side; a narrower strip has room for one bar only
+                while width / (rebar_num - 1) > self.code.max_gap(self.section.thickness, self.section.effective_thickness) + 1e-9:
                     rebar_num += 1
             self.typical_rebar_num = rebar_num
             amount = self.typical_rebar_num * self.typical_rebar.get_area()

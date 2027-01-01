@@ -48,7 +48,8 @@ Each piece is extended according to two rules:
 The rule that gives the longer bar **governs** the end of the bar; OPTiBAR records which one it is ($d$ or $L_d$), as it decides how a bar is treated at the side of the foundation, see [Bars at the sides of the strip](#bars-at-the-sides).
 
 ```{warning}
-The code clauses for the second rule are not documented yet.
+In ACI 318, the second rule is clause 7.7.3.4, and for foundations also 13.2.8.2: the force of the bars at every section is developed on both sides of it.
+The clauses of IS 456 and Eurocode 2 for the second rule are not documented yet.
 For the first rule, see also the warning in [Detailing Rules](../reference/detailing-rules.md#additional-rebars).
 ```
 

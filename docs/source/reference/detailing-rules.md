@@ -78,8 +78,9 @@ Extending a bar can let the next bar of the stack be shorter, so OPTiBAR chooses
 ```{warning}
 For ACI 318, the extension $e$ is an assumption of OPTiBAR: it is the rule of **one-way** slabs (7.7.3.3), while mat foundations are designed as **two-way** slabs (13.3.4.1).
 It is used as the safe choice, as it is never shorter than $d$.
-For two-way slabs, ACI 318 gives minimum bar extensions as fractions of the clear span instead (8.7.4.1.3, figure 8.7.4.1.3).
-OPTiBAR does not check them, and they can be longer: check them yourself if they apply to your project.
+For two-way slabs, ACI 318 gives minimum bar extensions from the face of the support instead (8.7.4.1.3, figure 8.7.4.1.3): fractions of the clear span and, for at least half of the top bars of a column strip, not less than $5\,d$.
+The $5\,d$ is meant for thick slabs such as mats, where the bars have to cross possible punching shear cracks (R8.7.4.1.3).
+OPTiBAR does not check these minimums, and they can be longer than its bars: check them yourself.
 ```
 
 At last, the required lengths are rounded, unified and reduced to the numbers of length types you allow, which gives the **practical** lengths, see [Practical Length](../explanation/practical.md).

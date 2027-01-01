@@ -86,6 +86,12 @@ class DesignCode(ABC):
             "overlap_top": self.overlap(ld_top, diameter),
         }
 
+    # extension
+
+    @abstractmethod
+    def extension(self, diameter: int, effective_depth: float) -> float:
+        """the least length in m that a bar runs past the point where it is no longer needed"""
+
     # minimum steel
 
     @abstractmethod

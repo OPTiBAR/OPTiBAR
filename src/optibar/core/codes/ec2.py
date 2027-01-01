@@ -64,6 +64,9 @@ class EC2(DesignCode):
         # 8.7.3: l0 = alpha_6 * lbd >= l0,min
         return max(LAP_FACTOR * ld, 15 * diameter/1000, 0.200)
 
+    def extension(self, diameter: int, effective_depth: float) -> float:
+        return effective_depth # the shift of the moment diagram, a_l = d without shear reinforcement (6.2.2 (5), 9.3.1.1 (4))
+
     def min_ratio(self, fc: float, fy: float, thickness: float, effective_depth: float) -> float:
         # 9.3.1.1 (1) and 9.2.1.1 (1): As,min = 0.26 fctm/fyk bt d >= 0.0013 bt d
         ratio_of_bd = max(0.26 * fctm(to_mpa(fc)) / to_mpa(fy), 0.0013)

@@ -479,8 +479,8 @@ msgid "On one side of the base of a stack (start or end), let $L_1, \\ldots, L_n
 msgstr "در یک سمت پایهٔ یک دسته (ابتدا یا انتها)، فرض کنید $L_1, \\ldots, L_n$ فاصله‌های پایه تا انتهاهای تئوری قطعه‌ها، از بالا به پایین، باشند، پس $L_1 < \\ldots < L_n$. هر قطعه طبق دو قاعده امتداد داده می‌شود:"
 
 #: ../../source/explanation/required.md:45
-msgid "The bar runs past its theoretical end by at least the effective depth $d$."
-msgstr "میلگرد دست‌کم به اندازهٔ عمق مؤثر $d$ از انتهای تئوری خود فراتر می‌رود."
+msgid "The bar runs past its theoretical end by at least $d$: the effective depth, or $12\\,d_b$ if the design code asks for it and it is longer, see [Design codes](../reference/detailing-rules.md#design-codes)."
+msgstr "میلگرد دست‌کم به اندازهٔ $d$ از انتهای تئوری خود فراتر می‌رود: عمق مؤثر، یا $12\\,d_b$ اگر آیین‌نامه آن را بخواهد و بلندتر باشد؛ [آیین‌نامه‌های طراحی](../reference/detailing-rules.md#design-codes) را ببینید."
 
 #: ../../source/explanation/required.md:46
 msgid "The required end of every bar is at least $L_d$ past the theoretical end of the next shorter bar; for the shortest bar, at least $L_d$ past the base."
@@ -491,8 +491,8 @@ msgid "The rule that gives the longer bar **governs** the end of the bar; OPTiBA
 msgstr "قاعده‌ای که میلگرد بلندتری به دست می‌دهد بر انتهای میلگرد **حاکم** است؛ OPTiBAR ثبت می‌کند که کدام است ($d$ یا $L_d$)، چون این تعیین می‌کند با میلگرد در لبهٔ فونداسیون چگونه رفتار شود؛ [میلگردها در لبه‌های نوار](#bars-at-the-sides) را ببینید."
 
 #: ../../source/explanation/required.md:51
-msgid "The code clauses for these rules are not documented yet. For the first rule, see the warning in [Detailing Rules](../reference/detailing-rules.md#additional-rebars)."
-msgstr "بندهای آیین‌نامه‌ای این قواعد هنوز مستند نشده‌اند. برای قاعدهٔ اول، هشدار [قواعد جزئیات‌سازی](../reference/detailing-rules.md#additional-rebars) را ببینید."
+msgid "In ACI 318, the second rule is clause 7.7.3.4, and for foundations also 13.2.8.2: the force of the bars at every section is developed on both sides of it. The clauses of IS 456 and Eurocode 2 for the second rule are not documented yet. For the first rule, see also the warning in [Detailing Rules](../reference/detailing-rules.md#additional-rebars)."
+msgstr "در ACI 318، قاعدهٔ دوم بند 7.7.3.4 است، و برای فونداسیون‌ها بند 13.2.8.2 نیز: نیروی میلگردها در هر مقطع باید در هر دو سمت آن مهار شود. بندهای IS 456 و Eurocode 2 برای قاعدهٔ دوم هنوز مستند نشده‌اند. برای قاعدهٔ اول، هشدار [قواعد جزئیات‌سازی](../reference/detailing-rules.md#additional-rebars) را نیز ببینید."
 
 #: ../../source/explanation/required.md:55
 msgid "The second rule is based on the theoretical end of the shorter bar. Suppose a stack has three bars of different lengths: bar 3 is extended from the end of bar 2, and bar 2 from the end of bar 1. If bar 2 is given the length of bar 3, then both bars 2 and 3 are extended from the end of bar 1. So giving some bars of a stack the same length can make the total length of the stack shorter."

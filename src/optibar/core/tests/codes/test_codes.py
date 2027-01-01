@@ -122,6 +122,10 @@ class TestACI318:
         assert self.code.max_gap(0.2, 0.15) == pytest.approx(0.40) # 2h
         assert self.code.max_shear_interval(thickness=1.0, effective_depth=0.9) == 0.45 # d/2, table 8.7.6.3
 
+    def test_extension(self):
+        assert self.code.extension(32, 0.30) == pytest.approx(0.384) # 12 db, 7.7.3.3
+        assert self.code.extension(32, 0.40) == 0.40
+
     def test_rebar_uses_code(self):
         # the default code of Rebar gives the lengths it gave before the codes existed
         assert Rebar.calc_ld(30 * MPA, 400 * MPA, RebarType.T16, "bottom") == 0.56
@@ -158,6 +162,10 @@ class TestIS456:
 
     def test_derived_lengths(self):
         assert self.code.derived_lengths(16, 0.65) == {"ld_top": 0.65, "overlap_bottom": 0.65, "overlap_top": 0.65}
+
+    def test_extension(self):
+        assert self.code.extension(40, 0.30) == pytest.approx(0.48) # 12 db, 26.2.3.1
+        assert self.code.extension(20, 0.30) == 0.30
 
     def test_min_ratio(self):
         assert self.code.min_ratio(25 * MPA, 415 * MPA, 1.0, 0.9) == 0.0012
@@ -220,6 +228,9 @@ class TestEC2:
         assert self.code.overlap(0.58, 16) == 0.90 # alpha_6 = 1.5: 0.87
         assert self.code.overlap(0.82, 16) == 1.25 # 1.23
         assert self.code.overlap(0.10, 8) == 0.20 # l0,min = max(15 phi, 200 mm)
+
+    def test_extension(self):
+        assert self.code.extension(40, 0.30) == 0.30 # d, whatever the diameter
 
     def test_min_ratio(self):
         # 9.2.1.1: 0.26 fctm/fyk b d >= 0.0013 b d, as a ratio of b h

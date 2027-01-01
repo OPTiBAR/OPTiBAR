@@ -42,6 +42,9 @@ class IS456(DesignCode):
     def basic_overlap(self, ld: float, diameter: int) -> float:
         return max(ld, MIN_LAP_DIAMETERS * diameter/1000)
 
+    def extension(self, diameter: int, effective_depth: float) -> float:
+        return max(effective_depth, 12 * diameter/1000) # 26.2.3.1
+
     def min_ratio(self, fc: float, fy: float, thickness: float, effective_depth: float) -> float:
         # 26.5.2.1, also for footings (34.5.1)
         return 0.0012 if is_deformed(fy) else 0.0015

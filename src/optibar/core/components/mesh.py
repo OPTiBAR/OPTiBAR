@@ -186,8 +186,9 @@ class Mesh():
     def _set_required(self) -> None:
         """gets stacks from container and adds optimized required lengths to them.
         """
+        extension = self.code.extension(self.additional_rebar.get_diameter_mm(), self.section.effective_thickness)
         for stack in self.container.get_stacks("theoretical"):
-            RequiredOptimization(stack, d_length=self.section.effective_thickness, ld_length=self.additional_rebar.get_ld())
+            RequiredOptimization(stack, d_length=extension, ld_length=self.additional_rebar.get_ld())
 
     def _bend(self) -> None:
         """if theoretical length has exceeded the bounds it should be bended

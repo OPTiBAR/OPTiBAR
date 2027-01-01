@@ -115,8 +115,8 @@ msgid "Then every bar is extended to its **required** length, so that both condi
 msgstr "سپس هر میلگرد تا **طول لازم** خود امتداد داده می‌شود، طوری که هر دو شرط زیر در هر انتها برقرار باشند:"
 
 #: ../../source/reference/detailing-rules.md:72
-msgid "The bar runs past the end of its theoretical length by at least the effective depth $d$."
-msgstr "میلگرد دست‌کم به اندازهٔ عمق مؤثر $d$ از انتهای طول تئوری خود فراتر می‌رود."
+msgid "The bar runs past the end of its theoretical length by at least the extension $e$ of the design code: the larger of the effective depth $d$ and $12\\,d_b$, or $d$ for Eurocode 2."
+msgstr "میلگرد دست‌کم به اندازهٔ امتداد $e$ آیین‌نامه از انتهای طول تئوری خود فراتر می‌رود: بزرگ‌ترِ عمق مؤثر $d$ و $12\\,d_b$، یا $d$ برای Eurocode 2."
 
 #: ../../source/reference/detailing-rules.md:73
 msgid "The bar runs at least $L_d$ past the point where it is needed at full strength: the peak of the diagram for the shortest bar of a stack, and the theoretical end of the next shorter bar for the others."
@@ -127,8 +127,8 @@ msgid "Extending a bar can let the next bar of the stack be shorter, so OPTiBAR 
 msgstr "امتداد دادن یک میلگرد می‌تواند اجازه دهد میلگرد بعدی دسته کوتاه‌تر باشد، پس OPTiBAR امتدادهای کل یک دسته را با هم و با کمترین طول کل انتخاب می‌کند؛ [طول لازم](../explanation/required.md) را ببینید."
 
 #: ../../source/reference/detailing-rules.md:82
-msgid "OPTiBAR extends bars past the end of their theoretical length by $d$ only. ACI 318 (7.7.3.3, for one-way slabs) and IS 456 (26.2.3.1) ask for at least the larger of $d$ and $12 d_b$, which is longer for bars thicker than $d/12$. Check this for thin foundations with large bars. For two-way slabs, which include mat foundations (13.3.4.1), ACI 318 also gives minimum bar extensions as fractions of the clear span (8.7.4.1.3, figure 8.7.4.1.3); OPTiBAR does not check them."
-msgstr "OPTiBAR میلگردها را فقط به اندازهٔ $d$ از انتهای طول تئوری آن‌ها فراتر می‌برد. ACI 318 (7.7.3.3، برای دال‌های یک‌طرفه) و IS 456 (26.2.3.1) دست‌کم بزرگ‌ترِ $d$ و $12 d_b$ را می‌خواهند، که برای میلگردهای ضخیم‌تر از $d/12$ بلندتر است. این را برای فونداسیون‌های کم‌ضخامت با میلگردهای درشت بررسی کنید. برای دال‌های دوطرفه، که فونداسیون‌های گسترده را هم شامل می‌شوند (13.3.4.1)، ACI 318 حداقل امتداد میلگردها را نیز به‌صورت کسری از دهانهٔ آزاد تعیین می‌کند (8.7.4.1.3، شکل 8.7.4.1.3)؛ OPTiBAR آن‌ها را بررسی نمی‌کند."
+msgid "For ACI 318, the extension $e$ is an assumption of OPTiBAR: it is the rule of **one-way** slabs (7.7.3.3), while mat foundations are designed as **two-way** slabs (13.3.4.1). It is used as the safe choice, as it is never shorter than $d$. For two-way slabs, ACI 318 gives minimum bar extensions from the face of the support instead (8.7.4.1.3, figure 8.7.4.1.3): fractions of the clear span and, for at least half of the top bars of a column strip, not less than $5\\,d$. The $5\\,d$ is meant for thick slabs such as mats, where the bars have to cross possible punching shear cracks (R8.7.4.1.3). OPTiBAR does not check these minimums, and they can be longer than its bars: check them yourself."
+msgstr "برای ACI 318، امتداد $e$ فرض OPTiBAR است: این قاعدهٔ دال‌های **یک‌طرفه** است (7.7.3.3)، در حالی که فونداسیون‌های گسترده به‌صورت دال **دوطرفه** طراحی می‌شوند (13.3.4.1). این قاعده به‌عنوان انتخاب ایمن به کار می‌رود، چون هرگز کوتاه‌تر از $d$ نیست. برای دال‌های دوطرفه، ACI 318 به‌جای آن حداقل امتداد میلگردها را از بر تکیه‌گاه تعیین می‌کند (8.7.4.1.3، شکل 8.7.4.1.3): کسری از دهانهٔ آزاد و، برای دست‌کم نیمی از میلگردهای بالای نوار ستونی، نه کمتر از $5\\,d$. مقدار $5\\,d$ برای دال‌های ضخیم مانند فونداسیون‌های گسترده است، که در آن‌ها میلگردها باید ترک‌های احتمالی برش پانچ را قطع کنند (R8.7.4.1.3). OPTiBAR این حداقل‌ها را بررسی نمی‌کند و ممکن است از میلگردهای آن بلندتر باشند: خودتان آن‌ها را بررسی کنید."
 
 #: ../../source/reference/detailing-rules.md:88
 msgid "At last, the required lengths are rounded, unified and reduced to the numbers of length types you allow, which gives the **practical** lengths, see [Practical Length](../explanation/practical.md). All the steps run without user input; the settings only set the limits."
@@ -253,6 +253,22 @@ msgstr "طول وصله"
 msgid "$\\max(1.3\\,L_d,\\ 30\\ \\text{cm})$, Class B splice (25.5.2.1)"
 msgstr "$\\max(1.3\\,L_d,\\ 30\\ \\text{cm})$، وصلهٔ رده B (25.5.2.1)"
 
+#: ../../source/reference/detailing-rules.md:147
+msgid "Extension past the theoretical end"
+msgstr "امتداد پس از انتهای تئوری"
+
+#: ../../source/reference/detailing-rules.md:147
+msgid "$\\max(d,\\ 12\\,d_b)$ (7.7.3.3, for one-way slabs)"
+msgstr "$\\max(d,\\ 12\\,d_b)$ (7.7.3.3، برای دال‌های یک‌طرفه)"
+
+#: ../../source/reference/detailing-rules.md:147
+msgid "$\\max(d,\\ 12\\,d_b)$ (26.2.3.1)"
+msgstr "$\\max(d,\\ 12\\,d_b)$ (26.2.3.1)"
+
+#: ../../source/reference/detailing-rules.md:147
+msgid "$d$ (9.3.1.1, 6.2.2)"
+msgstr "$d$ (9.3.1.1، 6.2.2)"
+
 #: ../../source/reference/detailing-rules.md:131
 #, python-brace-format
 msgid "Minimum steel ratio $\\rho_{min}$"
@@ -292,12 +308,12 @@ msgid "Bar sizes (mm)"
 msgstr "قطر میلگردها (mm)"
 
 #: ../../source/reference/detailing-rules.md:137
-msgid "Here $h$ is the thinnest foundation thickness and $d$ the effective depth: of the level for the bar spacing, the smallest of the foundation for the shear rebars."
-msgstr "در اینجا $h$ کمترین ضخامت فونداسیون و $d$ عمق مؤثر است: برای فاصلهٔ میلگردها، عمق مؤثر همان تراز، و برای میلگردهای برشی، کمترین عمق مؤثر فونداسیون."
+msgid "Here $h$ is the thinnest foundation thickness and $d$ the effective depth: of the level for the bar extension and spacing, the smallest of the foundation for the shear rebars."
+msgstr "در اینجا $h$ کمترین ضخامت فونداسیون و $d$ عمق مؤثر است: برای امتداد و فاصلهٔ میلگردها، عمق مؤثر همان تراز، و برای میلگردهای برشی، کمترین عمق مؤثر فونداسیون."
 
 #: ../../source/reference/detailing-rules.md:142
-msgid "The clause numbers are those of ACI 318-19; they are the same in ACI 318-25. A mat foundation is designed and detailed as a two-way slab (13.3.4.1), with the development and splices of chapter 25 (13.2.8.1)."
-msgstr "شماره‌های بند مربوط به ACI 318-19 است و در ACI 318-25 نیز همین‌ها هستند. فونداسیون گسترده به‌صورت دال دوطرفه طراحی و آرماتوربندی می‌شود (13.3.4.1)، با مهار و وصله‌های فصل 25 (13.2.8.1)."
+msgid "The clause numbers are those of ACI 318-19; they are the same in ACI 318-25. A mat foundation is designed and detailed as a two-way slab (13.3.4.1), with the development and splices of chapter 25 (13.2.8.1). An exception is how far the additional rebars extend past their theoretical end: OPTiBAR uses the rule of one-way slabs (7.7.3.3), see the warning in [Additional rebars](#additional-rebars)."
+msgstr "شماره‌های بند مربوط به ACI 318-19 است و در ACI 318-25 نیز همین‌ها هستند. فونداسیون گسترده به‌صورت دال دوطرفه طراحی و آرماتوربندی می‌شود (13.3.4.1)، با مهار و وصله‌های فصل 25 (13.2.8.1). یک استثنا مقدار امتداد میلگردهای تقویتی پس از انتهای تئوری آن‌هاست: OPTiBAR از قاعدهٔ دال‌های یک‌طرفه (7.7.3.3) استفاده می‌کند؛ هشدار [میلگردهای تقویتی](#additional-rebars) را ببینید."
 
 #: ../../source/reference/detailing-rules.md:145
 msgid "The development length of deformed bars in tension (25.4.2.1, 25.4.2.3), with $\\psi_e = \\lambda = 1$:"

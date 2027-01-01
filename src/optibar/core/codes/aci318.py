@@ -84,6 +84,11 @@ class ACI318(DesignCode):
         # the code leaves out of laps, so the lap is slightly conservative where that minimum governs
         return max(1.3 * ld, min_length())
 
+    def extension(self, diameter: int, effective_depth: float) -> float:
+        # 7.7.3.3, for one-way slabs. The bars of two-way slabs (13.3.4.1) have minimum extensions as
+        # fractions of the clear span instead (8.7.4.1.3), which are not checked
+        return max(effective_depth, 12 * diameter/1000)
+
     def min_ratio(self, fc: float, fy: float, thickness: float, effective_depth: float) -> float:
         return 0.0018 # mat foundations 13.3.4.4 -> 8.6.1.1
 

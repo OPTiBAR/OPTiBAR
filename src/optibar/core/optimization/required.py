@@ -13,7 +13,8 @@ class RequiredLengthDP():
 
         Args:
             lengths (List[float]): list of lengths in ascending order
-            d_length (float): efficient depth of foundation
+            d_length (float): the least extension past the theoretical end: the effective depth d, or
+                12 db if the design code asks for it and it is longer
             ld_length (float): Ld length
         """
         self.d_length = d_length

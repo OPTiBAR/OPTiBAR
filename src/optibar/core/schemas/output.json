@@ -1046,6 +1046,56 @@
                         },
                         "required": ["strip_name", "level", "detail"]
                     }
+                },
+                "bend_anchorage": {
+                    "description": "levels with additional bars that are bent at a side of the foundation but have less length before the bend than the design code needs: the number of bar ends, the shortest length and the needed one, in m",
+                    "type": "array",
+                    "items": {
+                        "type": "object",
+                        "properties": {
+                            "strip_name": {
+                                "type": "string"
+                            },
+                            "level": {
+                                "type": "string",
+                                "enum": ["top", "bottom"]
+                            },
+                            "detail": {
+                                "type": "object",
+                                "properties": {
+                                    "ends": {"type": "integer", "minimum": 1},
+                                    "length": {"type": "number", "minimum": 0},
+                                    "min_length": {"type": "number", "minimum": 0}
+                                },
+                                "required": ["ends", "length", "min_length"]
+                            }
+                        },
+                        "required": ["strip_name", "level", "detail"]
+                    }
+                },
+                "side_strength": {
+                    "description": "levels with additional bars that are needed at full strength at the end of the strip itself, where no bend can anchor them: the number of bar ends",
+                    "type": "array",
+                    "items": {
+                        "type": "object",
+                        "properties": {
+                            "strip_name": {
+                                "type": "string"
+                            },
+                            "level": {
+                                "type": "string",
+                                "enum": ["top", "bottom"]
+                            },
+                            "detail": {
+                                "type": "object",
+                                "properties": {
+                                    "ends": {"type": "integer", "minimum": 1}
+                                },
+                                "required": ["ends"]
+                            }
+                        },
+                        "required": ["strip_name", "level", "detail"]
+                    }
                 }
             },
             "required": []

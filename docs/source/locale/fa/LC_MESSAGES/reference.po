@@ -135,8 +135,8 @@ msgid "At last, the required lengths are rounded, unified and reduced to the num
 msgstr "در پایان، طول‌های لازم گرد، یکسان‌سازی و به تعداد انواع طولی که اجازه می‌دهید کاهش داده می‌شوند، که **طول‌های اجرایی** را به دست می‌دهد؛ [طول اجرایی](../explanation/practical.md) را ببینید. همهٔ گام‌ها بدون ورودی کاربر اجرا می‌شوند؛ تنظیمات فقط حدود را تعیین می‌کنند."
 
 #: ../../source/reference/detailing-rules.md:91
-msgid "Bars that reach the side of the foundation, less the side cover, are bent."
-msgstr "میلگردهایی که به لبهٔ فونداسیون، منهای پوشش جانبی، می‌رسند خم می‌شوند."
+msgid "Bars that reach the side of the foundation, less the side cover, are bent if $L_d$ doesn't fit before the side. If only their extension $e$ passes the side, they are cut there without a bend."
+msgstr "میلگردهایی که به لبهٔ فونداسیون، منهای پوشش جانبی، می‌رسند اگر $L_d$ پیش از لبه جا نشود خم می‌شوند. اگر فقط امتداد $e$ آن‌ها از لبه بگذرد، همان‌جا بدون خم بریده می‌شوند."
 
 #: ../../source/reference/detailing-rules.md:94
 msgid "Columns"
@@ -1408,3 +1408,46 @@ msgstr "Documentation, Questions and feedback…, Star OPTiBAR on GitHub, Check 
 msgid "**Alt** and the first letter of a menu, for example **Alt+F**, open it. In an open menu or dropdown list, the arrow keys move, **Enter** chooses and **Esc** closes."
 msgstr "کلید **Alt** همراه با حرف اول یک منو، مثلاً **Alt+F**، آن را باز می‌کند. در منو یا فهرست بازشده، کلیدهای جهت‌دار جابه‌جا می‌شوند، **Enter** انتخاب می‌کند و **Esc** می‌بندد."
 
+#: ../../source/reference/detailing-rules.md:91
+msgid "Bars at the side of the foundation"
+msgstr "میلگردها در لبهٔ فونداسیون"
+
+#: ../../source/reference/detailing-rules.md:91
+msgid "A bend shortens the length a bar needs before the side, but doesn't replace it. Measured from the point where the bar is needed at full strength to the outside of the bend, this length is:"
+msgstr "خم طولی را که میلگرد پیش از لبه لازم دارد کوتاه‌تر می‌کند، اما جای آن را نمی‌گیرد. این طول، از نقطه‌ای که میلگرد در آن با مقاومت کامل لازم است تا بیرون خم، چنین است:"
+
+#: ../../source/reference/detailing-rules.md:91
+msgid "Length needed with a 90° bend"
+msgstr "طول لازم با خم 90 درجه"
+
+#: ../../source/reference/detailing-rules.md:91
+msgid "$L_{dh}$ of a standard hook (25.4.3.1)"
+msgstr "$L_{dh}$ قلاب استاندارد (25.4.3.1)"
+
+#: ../../source/reference/detailing-rules.md:91
+msgid "$L_d - 8\\,d_b$ (26.2.2.1)"
+msgstr "$L_d - 8\\,d_b$ (26.2.2.1)"
+
+#: ../../source/reference/detailing-rules.md:91
+msgid "$0.7\\,L_d$ if the clear spacing is more than $6\\,d_b$, otherwise $L_d$ (8.4.4, table 8.2)"
+msgstr "$0.7\\,L_d$ اگر فاصلهٔ آزاد بیشتر از $6\\,d_b$ باشد، وگرنه $L_d$ (8.4.4، جدول 8.2)"
+
+#: ../../source/reference/detailing-rules.md:91
+msgid "For ACI 318, $L_{dh}$ is 1.6 times longer for bars closer than $6\\,d_b$, as OPTiBAR assumes no ties around the hooks."
+msgstr "برای ACI 318، $L_{dh}$ برای میلگردهای نزدیک‌تر از $6\\,d_b$ به هم 1.6 برابر بلندتر است، چون OPTiBAR فرض می‌کند خاموتی دور قلاب‌ها نیست."
+
+#: ../../source/reference/detailing-rules.md:91
+msgid "OPTiBAR bends the bars and adds two warnings to the report, for each strip and level:"
+msgstr "OPTiBAR میلگردها را خم می‌کند و برای هر نوار و تراز دو هشدار به گزارش می‌افزاید:"
+
+#: ../../source/reference/detailing-rules.md:91
+msgid "**Bars too short at the side, even with a bend**: the number of bar ends, the shortest length before the bend and the needed one. Smaller bars need less length and, for ACI 318 and Eurocode 2, so do bars further apart."
+msgstr "**Bars too short at the side, even with a bend**: تعداد انتهاهای میلگرد، کوتاه‌ترین طول پیش از خم و طول لازم. میلگردهای نازک‌تر طول کمتری لازم دارند و، برای ACI 318 و Eurocode 2، میلگردهای دورتر از هم نیز."
+
+#: ../../source/reference/detailing-rules.md:91
+msgid "**Bars needed at full strength at the end of the strip**, within 5 cm of the side: no bend can anchor them. Check in SAFE whether the strip ends inside the foundation, where the bars could run on, or whether a wall or a load brings a moment to the edge."
+msgstr "**Bars needed at full strength at the end of the strip**، در 5 سانتی‌متری لبه: هیچ خمی نمی‌تواند آن‌ها را مهار کند. در SAFE بررسی کنید که آیا نوار درون فونداسیون تمام می‌شود، جایی که میلگردها می‌توانند ادامه یابند، یا دیوار یا باری لنگر به لبه می‌آورد."
+
+#: ../../source/reference/detailing-rules.md:91
+msgid "The typical rebars are bent at both sides, and their anchorage there is not checked."
+msgstr "میلگردهای سراسری در هر دو لبه خم می‌شوند و مهار آن‌ها در آنجا بررسی نمی‌شود."

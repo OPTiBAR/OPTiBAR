@@ -219,6 +219,18 @@ class Strip():
             'bottom': self._bottom_mesh.get_ld_spacing_warning(),
         }
 
+    def get_bend_anchorage_warning(self):
+        return {
+            'top': self._top_mesh.get_bend_anchorage_warning(),
+            'bottom': self._bottom_mesh.get_bend_anchorage_warning(),
+        }
+
+    def get_side_strength_warning(self):
+        return {
+            'top': self._top_mesh.get_side_strength_warning(),
+            'bottom': self._bottom_mesh.get_side_strength_warning(),
+        }
+
     def get_min_ratio_warning(self):
         return {
             'top': self._top_mesh.get_min_ratio_warning(),

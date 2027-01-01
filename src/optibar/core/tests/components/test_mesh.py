@@ -212,24 +212,58 @@ class TestBend():
         mesh._bend_piece(piece)
         assert piece.bend == Bend(0.3,0.3)
     
-    def test_bend_required(self, mesh, rebar):
-        piece = Piece(rebar,Period(1,8))
-        piece.required = Period(-1,8)
-        piece.domination = PieceDomination(DominationType.D,DominationType.D)
+    @pytest.mark.parametrize('room, bend', [(-0.01, 0.3), (0.01, 0)])
+    def test_bend_required(self, mesh, rebar, room, bend):
+        """an end that passes the side is bent if Ld doesn't fit before it, or else cut; the extension past
+        the theoretical end doesn't matter"""
+        ld = rebar.get_ld()
+        piece = Piece(rebar, Period(1, 8))
+        piece.required = Period(-1, 8)
+        piece.full_strength = Period(0.05 + ld + room, 5)
+        piece.domination = PieceDomination(DominationType.D, DominationType.D)
         mesh._bend_piece(piece)
-        assert piece.bend == Bend(0,0)
+        assert piece.bend == Bend(bend, 0)
+        assert piece.required.start == pytest.approx(0.05 - bend)
 
-        piece = Piece(rebar,Period(1,8))
-        piece.required = Period(-1,8)
-        piece.domination = PieceDomination(DominationType.LD,DominationType.LD)
+        piece = Piece(rebar, Period(1, 8))
+        piece.required = Period(1, 9.5)
+        piece.full_strength = Period(4, 8.95 - ld - room)
+        piece.domination = PieceDomination(DominationType.D, DominationType.D)
         mesh._bend_piece(piece)
-        assert piece.bend == Bend(0.3,0)
+        assert piece.bend == Bend(0, bend)
+        assert piece.required.end == pytest.approx(8.95 + bend)
 
-        piece = Piece(rebar,Period(1,8))
-        piece.required = Period(1,9)
-        piece.domination = PieceDomination(DominationType.LD,DominationType.LD)
-        mesh._bend_piece(piece)
-        assert piece.bend == Bend(0,0.3)
+    def test_below_a_bent_bar(self, mesh, rebar):
+        piece = Piece(rebar, Period(1, 8))
+        piece.required = Period(-1, 8)
+        piece.full_strength = Period(4, 5)
+        mesh._bend_piece(piece, above=Bend(0.3, 0))
+        assert piece.bend == Bend(0.3, 0)
+
+
+class TestSideWarnings():
+    @staticmethod
+    def warnings(mesh, rebar, starts):
+        """of bars that are needed at full strength from these distances to the side"""
+        mesh.additional_rebar, mesh.clear_spacing = rebar, 0.1
+        pieces = []
+        for start in starts:
+            piece = Piece(rebar, Period(1, 5))
+            piece.full_strength = Period(0.05 + start, 5)
+            pieces.append(piece)
+        mesh.container.add_row(pieces)
+        return mesh.get_bend_anchorage_warning(), mesh.get_side_strength_warning()
+
+    def test_warnings(self, mesh, rebar):
+        needed = mesh.code.bent_anchorage(rebar.get_ld(), rebar.fc, rebar.fy, rebar.get_diameter_mm(), 0.1)
+        assert 0.1 < needed < rebar.get_ld()
+        bend, side = self.warnings(mesh, rebar, [needed + 0.01, needed - 0.01, 0.1, 0.02, 0])
+        assert bend == {'ends': 2, 'length': pytest.approx(0.1), 'min_length': pytest.approx(needed, abs=1e-3)}
+        assert side == {'ends': 2}
+
+    def test_no_warnings(self, mesh, rebar):
+        assert self.warnings(mesh, rebar, [rebar.get_ld(), 3]) == (None, None)
+
 
 class TestUpperBound():
     def test_set_upper_bound(self, mesh, rebar):

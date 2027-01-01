@@ -122,6 +122,13 @@ class TestACI318:
         assert self.code.max_gap(0.2, 0.15) == pytest.approx(0.40) # 2h
         assert self.code.max_shear_interval(thickness=1.0, effective_depth=0.9) == 0.45 # d/2, table 8.7.6.3
 
+    def test_bent_anchorage(self):
+        # 25.4.3.1: 420 * 0.867 / (23 * sqrt(28)) * 25^1.5 = 374 mm, and 1.6 times that for bars closer than 6 db
+        args = (1.2, 28 * MPA, 420 * MPA, 25)
+        assert self.code.bent_anchorage(*args, clear_spacing=0.125) == pytest.approx(0.374, abs=1e-3)
+        assert self.code.bent_anchorage(*args, clear_spacing=0.120) == pytest.approx(0.598, abs=1e-3)
+        assert self.code.bent_anchorage(0.3, 40 * MPA, 300 * MPA, 8, clear_spacing=0.2) == 0.150 # the minimum
+
     def test_extension(self):
         assert self.code.extension(32, 0.30) == pytest.approx(0.384) # 12 db, 7.7.3.3
         assert self.code.extension(32, 0.40) == 0.40
@@ -162,6 +169,10 @@ class TestIS456:
 
     def test_derived_lengths(self):
         assert self.code.derived_lengths(16, 0.65) == {"ld_top": 0.65, "overlap_bottom": 0.65, "overlap_top": 0.65}
+
+    def test_bent_anchorage(self):
+        # 26.2.2.1: a 90 degree bend counts as 8 phi
+        assert self.code.bent_anchorage(1.0, 25 * MPA, 415 * MPA, 25, clear_spacing=0.1) == pytest.approx(0.8)
 
     def test_extension(self):
         assert self.code.extension(40, 0.30) == pytest.approx(0.48) # 12 db, 26.2.3.1
@@ -228,6 +239,13 @@ class TestEC2:
         assert self.code.overlap(0.58, 16) == 0.90 # alpha_6 = 1.5: 0.87
         assert self.code.overlap(0.82, 16) == 1.25 # 1.23
         assert self.code.overlap(0.10, 8) == 0.20 # l0,min = max(15 phi, 200 mm)
+
+    def test_bent_anchorage(self):
+        # table 8.2: alpha_1 = 0.7 if half of the clear spacing is more than 3 phi
+        args = (1.0, 30 * MPA, 500 * MPA, 20)
+        assert self.code.bent_anchorage(*args, clear_spacing=0.13) == pytest.approx(0.7)
+        assert self.code.bent_anchorage(*args, clear_spacing=0.12) == 1.0
+        assert self.code.bent_anchorage(0.12, 30 * MPA, 500 * MPA, 8, clear_spacing=0.2) == 0.1 # the minimum
 
     def test_extension(self):
         assert self.code.extension(40, 0.30) == 0.30 # d, whatever the diameter

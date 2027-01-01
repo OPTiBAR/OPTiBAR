@@ -115,6 +115,8 @@ def test_code_lengths_are_whole_inches():
         assert factor == pytest.approx(1.5)
         assert code.ld(fc, fy, 25.4, 'bottom', factor) == pytest.approx(72 * INCH)
         assert code.max_gap(1.0, 0.9) == pytest.approx(18 * INCH)
+        # Ldh of #8: 60000 * 0.867 / (55 sqrt(4000)) = 14.9 in (25.4.3.1, in-lb)
+        assert code.bent_anchorage(1.2, fc, fy, 25.4, clear_spacing=5 * INCH) == pytest.approx(14.95 * INCH, rel=1e-3)
         assert code.derived_lengths(9.525, 0.1)['ld_top'] == pytest.approx(12 * INCH)
     assert units_module.current() is METRIC # as before
 

@@ -121,6 +121,8 @@ class RequiredLengthDP():
         i = 0
         for j,selected_length in enumerate(selected_lengths):
             base_length = None
+            # the bar is needed at full strength up to here: the base, or the end of the next shorter group
+            full_strength = 0 if j == 0 else self.lengths[selected_lengths[j-1].index]
             if selected_length.domination == DominationType.LD:
                 if j == 0:
                     base_length = self.ld_length
@@ -129,15 +131,16 @@ class RequiredLengthDP():
             else:
                 base_length = self.d_length + self.lengths[selected_length.index]
             for k in range(i,selected_length.index+1):
-                increased_length = IncreasedLength(addition = base_length - self.lengths[k], domination=selected_length.domination)
+                increased_length = IncreasedLength(addition = base_length - self.lengths[k], domination=selected_length.domination, full_strength=full_strength)
                 increased_lengths.append(increased_length)
             i = selected_length.index+1
         return increased_lengths
 
 class IncreasedLength():
-    def __init__(self, addition: float, domination: DominationType):
+    def __init__(self, addition: float, domination: DominationType, full_strength: float = None):
         self.addition = addition
         self.domination = domination
+        self.full_strength = full_strength # distance from the base
     def __eq__(self, other: IncreasedLength):
         return all((
             round(self.addition,3) == round(other.addition,3),
@@ -191,6 +194,7 @@ class RequiredOptimization():
             if piece.required is None:
                 piece.required = Period()
                 piece.domination = PieceDomination()
+                piece.full_strength = Period()
 
     def _set_required(self, side:str, increased_lengths: List[IncreasedLength])->None:
         """sets the required period value for each side according to the given
@@ -203,16 +207,21 @@ class RequiredOptimization():
         for i in range(len(self.stack)):
             station = None
             piece = self.stack.get_pieces()[i]
+            distance = increased_lengths[i].full_strength
+            full_strength = self.stack.peak_station + (-distance if side == "start" else distance)
             if side == "start":
                 station = getattr(piece.theoretical, side) - increased_lengths[i].addition
                 if piece.required.start is not None:
                     station = min(station, piece.required.start)
+                    full_strength = min(full_strength, piece.full_strength.start)
             else:
                 station = getattr(piece.theoretical, side) + increased_lengths[i].addition
                 if piece.required.end is not None:
                     station = max(station, piece.required.end)
+                    full_strength = max(full_strength, piece.full_strength.end)
 
             setattr(piece.required, side, station)
+            setattr(piece.full_strength, side, full_strength)
             setattr(piece.domination, side, increased_lengths[i].domination)
 
     def _set_side(self, side) -> None:

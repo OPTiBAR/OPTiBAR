@@ -17,6 +17,7 @@ class Piece():
     def refresh(self) -> 0:
         self.required: Period = None
         self.domination = None
+        self.full_strength: Period = None # the stations between which the bar is needed at full strength
 
         self.practical: Period = None
 

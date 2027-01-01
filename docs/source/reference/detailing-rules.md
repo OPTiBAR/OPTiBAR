@@ -86,7 +86,26 @@ OPTiBAR does not check these minimums, and they can be longer than its bars: che
 At last, the required lengths are rounded, unified and reduced to the numbers of length types you allow, which gives the **practical** lengths, see [Practical Length](../explanation/practical.md).
 All the steps run without user input; the settings only set the limits.
 
-Bars that reach the side of the foundation, less the side cover, are bent.
+(bars-at-the-side)=
+### Bars at the side of the foundation
+
+Bars that reach the side of the foundation, less the side cover, are bent if $L_d$ doesn't fit before the side.
+If only their extension $e$ passes the side, they are cut there without a bend.
+
+A bend shortens the length a bar needs before the side, but doesn't replace it. Measured from the point where the bar is needed at full strength to the outside of the bend, this length is:
+
+| | ACI 318 | IS 456:2000 | Eurocode 2 |
+|---|---------|-------------|------------|
+| Length needed with a 90° bend | $L_{dh}$ of a standard hook (25.4.3.1) | $L_d - 8\,d_b$ (26.2.2.1) | $0.7\,L_d$ if the clear spacing is more than $6\,d_b$, otherwise $L_d$ (8.4.4, table 8.2) |
+
+For ACI 318, $L_{dh}$ is 1.6 times longer for bars closer than $6\,d_b$, as OPTiBAR assumes no ties around the hooks.
+
+OPTiBAR bends the bars and adds two warnings to the report, for each strip and level:
+
+* **Bars too short at the side, even with a bend**: the number of bar ends, the shortest length before the bend and the needed one. Smaller bars need less length and, for ACI 318 and Eurocode 2, so do bars further apart.
+* **Bars needed at full strength at the end of the strip**, within 5 cm of the side: no bend can anchor them. Check in SAFE whether the strip ends inside the foundation, where the bars could run on, or whether a wall or a load brings a moment to the edge.
+
+The typical rebars are bent at both sides, and their anchorage there is not checked.
 
 (columns)=
 Columns

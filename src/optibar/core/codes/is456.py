@@ -2,7 +2,7 @@
 
 fc is taken as fck, the characteristic cube strength, as SAFE stores it for IS 456 models.
 """
-from .base import DesignCode, to_mpa
+from .base import DesignCode, STEEL_MODULUS, to_mpa
 
 # design bond stress of plain bars in tension, tau_bd in MPa (26.2.1.1); (grade, tau_bd)
 DESIGN_BOND_STRESS = ((40, 1.9), (35, 1.7), (30, 1.5), (25, 1.4), (20, 1.2))
@@ -32,6 +32,7 @@ class IS456(DesignCode):
     top_bar_factor = 1.0 # IS 456 has no casting position factor
     bar_sizes = (8, 10, 12, 16, 20, 25, 28, 32, 36, 40) # IS 1786 deformed bars
     concrete_strength_symbol = "fck"
+    resisting_moment_symbol = "MuR" # IS 456 calls both moments Mu
 
     def basic_ld(self, fc: float, fy: float, diameter: int) -> float:
         # 26.2.1: Ld = phi * sigma_s / (4 * tau_bd), sigma_s = 0.87 fy
@@ -61,3 +62,12 @@ class IS456(DesignCode):
 
     def max_shear_interval(self, thickness: float, effective_depth: float) -> float:
         return min(0.75 * effective_depth, 0.30) # 26.5.1.5, vertical stirrups
+
+    def resisting_moment(self, fc: float, fy: float, area: float, width: float, effective_depth: float) -> float:
+        # 38.1 and annex G-1.1: the force of the concrete is 0.36 fck b xu, at 0.42 xu from the compressed face.
+        # The depth of the neutral axis is limited to xu,max, so steel above that of a balanced section adds nothing
+        if area <= 0:
+            return 0.0
+        max_depth = 0.0035 / (0.0055 + 0.87 * to_mpa(fy) / STEEL_MODULUS) * effective_depth
+        xu = min(0.87 * fy * area / (0.36 * fc * width), max_depth)
+        return 0.36 * fc * width * xu * (effective_depth - 0.42 * xu)

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2027-01-02 00:19+0100\n"
+"POT-Creation-Date: 2027-01-02 00:34+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: fa\n"
@@ -202,76 +202,163 @@ msgid "Resistant Moment"
 msgstr "لنگر مقاوم"
 
 #: ../../source/explanation/moment.md:4
-msgid "The design of a strip for flexure is checked by SAFE, but the detailing changes the steel along the strip: the theoretical lengths are extended to required lengths, and these are rounded and unified to practical lengths. To show that the detailed strip still carries its loads, OPTiBAR draws the resisting moment $\\phi M_n$ of every strip, top and bottom, next to the factored moment $M_u$ from SAFE. $\\phi M_n$ should be above $M_u$ everywhere."
-msgstr "طراحی خمشی یک نوار را SAFE بررسی می‌کند، اما آرماتوربندی فولاد را در امتداد نوار تغییر می‌دهد: طول‌های تئوری تا طول‌های لازم امتداد داده می‌شوند و این‌ها گرد و یکسان‌سازی می‌شوند تا طول‌های اجرایی به دست آیند. برای نشان دادن اینکه نوارِ آرماتوربندی‌شده همچنان بارهای خود را تحمل می‌کند، OPTiBAR لنگر مقاوم $\\phi M_n$ هر نوار را، بالا و پایین، کنار لنگر ضریب‌دار $M_u$ از SAFE رسم می‌کند. $\\phi M_n$ باید همه‌جا بالاتر از $M_u$ باشد."
+msgid "The design of a strip for flexure is checked by SAFE, but the detailing changes the steel along the strip: the theoretical lengths are extended to required lengths, and these are rounded and unified to practical lengths. To show that the detailed strip still carries its loads, OPTiBAR draws the resisting moment of every strip, top and bottom, next to the factored moment from SAFE. The resisting moment should be above the factored moment everywhere, except in the cases [below](#where-the-resisting-moment-is-lower)."
+msgstr "طراحی خمشی یک نوار را SAFE بررسی می‌کند، اما آرماتوربندی فولاد را در امتداد نوار تغییر می‌دهد: طول‌های تئوری تا طول‌های لازم امتداد داده می‌شوند و این‌ها گرد و یکسان‌سازی می‌شوند تا طول‌های اجرایی به دست آیند. برای نشان دادن اینکه نوارِ آرماتوربندی‌شده همچنان بارهای خود را تحمل می‌کند، OPTiBAR لنگر مقاوم هر نوار را، بالا و پایین، کنار لنگر ضریب‌دار از SAFE رسم می‌کند. لنگر مقاوم باید همه‌جا بالاتر از لنگر ضریب‌دار باشد، جز در حالت‌های [زیر](#where-the-resisting-moment-is-lower)."
+
+#: ../../source/explanation/moment.md:8 ../../source/explanation/moment.md:53
+msgid "ACI 318"
+msgstr "ACI 318"
 
 #: ../../source/explanation/moment.md:8
+msgid "IS 456:2000"
+msgstr "IS 456:2000"
+
+#: ../../source/explanation/moment.md:8 ../../source/explanation/moment.md:113
+#: ../../source/explanation/required.md:184
+msgid "Eurocode 2"
+msgstr "Eurocode 2"
+
+#: ../../source/explanation/moment.md:8
+msgid "Resisting moment"
+msgstr "لنگر مقاوم"
+
+#: ../../source/explanation/moment.md:10
+msgid "Factored moment"
+msgstr "لنگر ضریب‌دار"
+
+#: ../../source/explanation/moment.md:13
 msgid "![The resisting moment of a cantilever follows its bars; within $L_d$ of a cut bar end it rises linearly](../_static/images/resisting_moment.svg)"
 msgstr "![لنگر مقاوم یک طره از میلگردهایش پیروی می‌کند؛ در فاصلهٔ $L_d$ از انتهای بریدهٔ یک میلگرد به‌طور خطی افزایش می‌یابد](../_static/images/resisting_moment.svg)"
 
-#: ../../source/explanation/moment.md:8
+#: ../../source/explanation/moment.md:13
 msgid "The resisting moment of a cantilever follows its bars; within  of a cut bar end it rises linearly"
 msgstr "لنگر مقاوم یک طره از میلگردهایش پیروی می‌کند؛ در فاصلهٔ  از انتهای بریدهٔ یک میلگرد به‌طور خطی افزایش می‌یابد"
 
-#: ../../source/explanation/moment.md:10
+#: ../../source/explanation/moment.md:15
 msgid "Effective steel area"
 msgstr "سطح مقطع فولاد مؤثر"
 
-#: ../../source/explanation/moment.md:13
+#: ../../source/explanation/moment.md:18
 #, python-brace-format
 msgid "A bar only counts fully in a section where it is developed, that is, where it runs at least $L_d$ into the concrete on that side. If a section is at a distance $x < L_d$ from the end of a bar, only the part $\\dfrac{x}{L_d} A_b$ of its area is counted."
 msgstr "یک میلگرد فقط در مقطعی که در آن مهار شده باشد به‌طور کامل حساب می‌شود، یعنی جایی که دست‌کم $L_d$ در آن سمت درون بتن ادامه دارد. اگر مقطعی در فاصلهٔ $x < L_d$ از انتهای یک میلگرد باشد، فقط بخش $\\dfrac{x}{L_d} A_b$ از سطح آن حساب می‌شود."
 
-#: ../../source/explanation/moment.md:16
+#: ../../source/explanation/moment.md:21
 msgid "So the effective steel area along a level of a strip is:"
 msgstr "بنابراین سطح مقطع فولاد مؤثر در امتداد یک تراز از نوار برابر است با:"
 
-#: ../../source/explanation/moment.md:18
+#: ../../source/explanation/moment.md:23
 msgid "the typical rebars, fully along the strip,"
 msgstr "میلگردهای سراسری، به‌طور کامل در طول نوار،"
 
-#: ../../source/explanation/moment.md:19
+#: ../../source/explanation/moment.md:24
 msgid "plus every additional rebar, rising linearly from zero at each straight end to its full area at $L_d$ from that end."
 msgstr "به‌علاوهٔ هر میلگرد تقویتی، که از صفر در هر انتهای راست تا سطح کامل خود در فاصلهٔ $L_d$ از آن انتها به‌طور خطی افزایش می‌یابد."
 
-#: ../../source/explanation/moment.md:21
+#: ../../source/explanation/moment.md:26
 msgid "Bent (hooked) ends count fully, as the hook anchors the bar. Since the area changes linearly near the bar ends, and the moment depends almost linearly on the area, the resisting moment changes almost linearly there too."
 msgstr "انتهاهای خم‌شده (قلاب‌دار) به‌طور کامل حساب می‌شوند، چون قلاب میلگرد را مهار می‌کند. چون سطح در نزدیکی انتهای میلگردها به‌طور خطی تغییر می‌کند و لنگر تقریباً به‌طور خطی به سطح وابسته است، لنگر مقاوم نیز در آنجا تقریباً خطی تغییر می‌کند."
 
-#: ../../source/explanation/moment.md:25
-msgid "Only the tension steel is counted, so $\\phi M_n$ is a little less than the real resisting moment of the section."
-msgstr "فقط فولاد کششی حساب می‌شود، پس $\\phi M_n$ کمی کمتر از لنگر مقاوم واقعی مقطع است."
+#: ../../source/explanation/moment.md:30
+msgid "Only the tension steel is counted, so the drawn moment is a little less than the real resisting moment of the section."
+msgstr "فقط فولاد کششی حساب می‌شود، پس لنگر رسم‌شده کمی کمتر از لنگر مقاوم واقعی مقطع است."
 
-#: ../../source/explanation/moment.md:28
+#: ../../source/explanation/moment.md:33
 msgid "Between the faces of a column, the factored moment is taken as a straight line between its values at the faces, as the required steel is, see [Columns](../reference/detailing-rules.md#columns)."
 msgstr "بین دو بر یک ستون، لنگر ضریب‌دار مانند فولاد لازم به‌صورت خطی راست بین مقادیر آن در دو بر در نظر گرفته می‌شود؛ [ستون‌ها](../reference/detailing-rules.md#columns) را ببینید."
 
-#: ../../source/explanation/moment.md:30
+#: ../../source/explanation/moment.md:35
+msgid "Where the resisting moment is lower"
+msgstr "جاهایی که لنگر مقاوم کمتر است"
+
+#: ../../source/explanation/moment.md:38
+msgid "The resisting moment can be below the factored moment:"
+msgstr "لنگر مقاوم ممکن است در این حالت‌ها کمتر از لنگر ضریب‌دار باشد:"
+
+#: ../../source/explanation/moment.md:40
+msgid "Inside a column. SAFE can ask for much less steel there than the depth of the strip alone would need, and OPTiBAR places the bars for the steel at the faces."
+msgstr "درون یک ستون. SAFE ممکن است آنجا فولادی بسیار کمتر از آنچه عمق نوار به‌تنهایی لازم دارد بخواهد، و OPTiBAR میلگردها را برای فولاد لازم در برهای ستون قرار می‌دهد."
+
+#: ../../source/explanation/moment.md:41
+msgid "At a narrow peak of the required steel, if the additional rebars for it are shorter than **Additional, Min. length** and are left out."
+msgstr "در یک قلهٔ باریک فولاد لازم، اگر میلگردهای تقویتی آن کوتاه‌تر از **Additional, Min. length** باشند و حذف شوند."
+
+#: ../../source/explanation/moment.md:42
+msgid "Along the whole strip, if the design code in SAFE isn't the one chosen in OPTiBAR, since the required steel comes from SAFE."
+msgstr "در تمام طول نوار، اگر آیین‌نامهٔ طراحی در SAFE همان آیین‌نامهٔ انتخاب‌شده در OPTiBAR نباشد، چون فولاد لازم از SAFE می‌آید."
+
+#: ../../source/explanation/moment.md:44
+msgid "Anywhere else, check the strip."
+msgstr "در هر جای دیگر، نوار را بررسی کنید."
+
+#: ../../source/explanation/moment.md:46
 msgid "Resisting moment of a section"
 msgstr "لنگر مقاوم یک مقطع"
 
-#: ../../source/explanation/moment.md:33
-msgid "Each section is a rectangle of width $b$, the width of the strip there, and effective depth $d$, with a steel area $A_s$. Its resisting moment follows ACI 318, whichever design code is chosen."
-msgstr "هر مقطع مستطیلی به عرض $b$، یعنی عرض نوار در آنجا، و عمق مؤثر $d$، با سطح مقطع فولاد $A_s$ است. لنگر مقاوم آن، هر آیین‌نامهٔ طراحی که انتخاب شده باشد، بر اساس ACI 318 محاسبه می‌شود."
+#: ../../source/explanation/moment.md:49
+msgid "Each section is a rectangle of width $b$, the width of the strip there, and effective depth $d$, with a steel area $A_s$. Its resisting moment follows the chosen design code, with the same assumptions in all of them: plane sections remain plane, the concrete carries no tension, and the steel is elastic up to its yield stress, with $E_s = 200$ GPa. The safety of the codes is in different places: ACI 318 reduces the moment by $\\phi$, IS 456 and Eurocode 2 reduce the strengths of the materials."
+msgstr "هر مقطع یک مستطیل است با عرض $b$، یعنی عرض نوار در آنجا، و عمق مؤثر $d$، با سطح مقطع فولاد $A_s$. لنگر مقاوم آن از آیین‌نامهٔ طراحی انتخاب‌شده پیروی می‌کند، با فرض‌های یکسان در همهٔ آن‌ها: مقطع‌های مسطح مسطح می‌مانند، بتن کششی تحمل نمی‌کند و فولاد تا تنش تسلیم خود کشسان است، با $E_s = 200$ GPa. ایمنی در آیین‌نامه‌ها در جاهای متفاوتی اعمال می‌شود: ACI 318 لنگر را با $\\phi$ کاهش می‌دهد، IS 456 و Eurocode 2 مقاومت مصالح را کاهش می‌دهند."
 
-#: ../../source/explanation/moment.md:36
-msgid "ACI-318 table 22.2.2.4.3"
-msgstr "جدول 22.2.2.4.3 در ACI-318"
+#: ../../source/explanation/moment.md:58
+msgid "The concrete carries $0.85 f'_c$ over the depth $a = \\beta_1 c$, where $c$ is the depth of the neutral axis, and crushes at a strain of 0.003 (22.2.2). From table 22.2.2.4.3:"
+msgstr "بتن در عمق $a = \\beta_1 c$ تنش $0.85 f'_c$ را تحمل می‌کند، که $c$ عمق تار خنثی است، و در کرنش 0.003 خرد می‌شود (22.2.2). از جدول 22.2.2.4.3:"
 
-#: ../../source/explanation/moment.md:48
+#: ../../source/explanation/moment.md:70 ../../source/explanation/moment.md:134
+msgid "When the steel yields:"
+msgstr "وقتی فولاد تسلیم می‌شود:"
+
+#: ../../source/explanation/moment.md:79
 #, python-brace-format
-msgid "When the steel ratio $\\rho = \\dfrac{A_s}{b d}$ is less than the balanced ratio $\\rho_b = 0.85 \\beta_1 \\dfrac{f'_c}{f_y} \\dfrac{600}{600 + f_y}$, the steel yields:"
-msgstr "وقتی نسبت فولاد $\\rho = \\dfrac{A_s}{b d}$ کمتر از نسبت متعادل $\\rho_b = 0.85 \\beta_1 \\dfrac{f'_c}{f_y} \\dfrac{600}{600 + f_y}$ باشد، فولاد تسلیم می‌شود:"
+msgid "If the strain of the steel, $\\epsilon_t = 0.003 \\dfrac{d-c}{c}$, is less than $f_y / E_s$, the steel doesn't yield. Then $c$ is found from the equilibrium of the section with the steel stress $E_s \\epsilon_t$, which also replaces $f_y$ in $M_n$."
+msgstr "اگر کرنش فولاد، $\\epsilon_t = 0.003 \\dfrac{d-c}{c}$، کمتر از $f_y / E_s$ باشد، فولاد تسلیم نمی‌شود. در این صورت $c$ از تعادل مقطع با تنش فولاد $E_s \\epsilon_t$ به دست می‌آید، که در $M_n$ نیز جای $f_y$ را می‌گیرد."
 
-#: ../../source/explanation/moment.md:57
+#: ../../source/explanation/moment.md:81
 #, python-brace-format
-msgid "Otherwise $a$ is found from the strain compatibility of the section with $E_s = 200$ GPa, and $M_n = 0.85 f'_c a b \\left(d - \\frac{a}{2}\\right)$. Then"
-msgstr "در غیر این صورت $a$ از سازگاری کرنش مقطع با $E_s = 200$ GPa به دست می‌آید و $M_n = 0.85 f'_c a b \\left(d - \\frac{a}{2}\\right)$. سپس"
+msgid "The strength reduction factor follows table 21.2.2. The yield strain $\\epsilon_{ty}$ is $f_y / E_s$, or 0.002 for Grade 420 (21.2.2.1):"
+msgstr "ضریب کاهش مقاومت از جدول 21.2.2 پیروی می‌کند. کرنش تسلیم $\\epsilon_{ty}$ برابر $f_y / E_s$ است، یا 0.002 برای Grade 420 (21.2.2.1):"
 
-#: ../../source/explanation/moment.md:67
+#: ../../source/explanation/moment.md:93
+msgid "For imperial input, the limits and coefficients are those of the inch-pound edition."
+msgstr "برای ورودی در واحدهای امپریال، حدها و ضریب‌ها همان‌های ویرایش اینچ-پوند هستند."
+
+#: ../../source/explanation/moment.md:95
+msgid "IS 456"
+msgstr "IS 456"
+
+#: ../../source/explanation/moment.md:100
 #, python-brace-format
-msgid "and the strength reduction factor follows ACI-318 table 21.2.2, with $\\epsilon_{ty} = 0.002$:"
-msgstr "و ضریب کاهش مقاومت از جدول 21.2.2 در ACI-318، با $\\epsilon_{ty} = 0.002$، پیروی می‌کند:"
+msgid "The stress block of clause 38.1 has a force of $0.36 f_{ck} b x_u$, at $0.42 x_u$ from the compressed face, where $x_u$ is the depth of the neutral axis. The steel stress is $0.87 f_y$:"
+msgstr "بلوک تنش بند 38.1 نیرویی برابر $0.36 f_{ck} b x_u$ در فاصلهٔ $0.42 x_u$ از وجه فشاری دارد، که $x_u$ عمق تار خنثی است. تنش فولاد $0.87 f_y$ است:"
+
+#: ../../source/explanation/moment.md:109
+#, python-brace-format
+msgid "The limit $x_{u,max}$ is $0.53 d$, $0.48 d$ and $0.46 d$ for Fe 250, Fe 415 and Fe 500. Steel above that of a balanced section adds no moment."
+msgstr "حد $x_{u,max}$ برای Fe 250، Fe 415 و Fe 500 به‌ترتیب $0.53 d$، $0.48 d$ و $0.46 d$ است. فولادِ بیشتر از فولاد مقطع متوازن لنگری اضافه نمی‌کند."
+
+#: ../../source/explanation/moment.md:111
+#, python-brace-format
+msgid "IS 456 calls both moments $M_u$; OPTiBAR writes the resisting one as $M_{uR}$."
+msgstr "IS 456 هر دو لنگر را $M_u$ می‌نامد؛ OPTiBAR لنگر مقاوم را $M_{uR}$ می‌نویسد."
+
+#: ../../source/explanation/moment.md:118
+#, python-brace-format
+msgid "The concrete carries $\\eta f_{cd}$ over the depth $\\lambda x$, where $x$ is the depth of the neutral axis, and crushes at the strain $\\epsilon_{cu3}$ (3.1.7 (3) and table 3.1). The steel has a horizontal top branch, without a strain limit (3.2.7 (2) b). With the recommended values,"
+msgstr "بتن در عمق $\\lambda x$ تنش $\\eta f_{cd}$ را تحمل می‌کند، که $x$ عمق تار خنثی است، و در کرنش $\\epsilon_{cu3}$ خرد می‌شود (3.1.7 (3) و جدول 3.1). فولاد شاخهٔ بالایی افقی بدون حد کرنش دارد (3.2.7 (2) b). با مقدارهای توصیه‌شده،"
+
+#: ../../source/explanation/moment.md:124
+#, python-brace-format
+msgid "and for $f_{ck} \\leq 50$ MPa, $\\lambda = 0.8$, $\\eta = 1$ and $\\epsilon_{cu3} = 0.0035$. For stronger concrete:"
+msgstr "و برای $f_{ck} \\leq 50$ MPa، $\\lambda = 0.8$، $\\eta = 1$ و $\\epsilon_{cu3} = 0.0035$. برای بتن قوی‌تر:"
+
+#: ../../source/explanation/moment.md:143
+#, python-brace-format
+msgid "If the strain of the steel, $\\epsilon_{cu3} \\dfrac{d-x}{x}$, is less than $f_{yd} / E_s$, the steel doesn't yield, and $x$ and the steel stress are found from equilibrium."
+msgstr "اگر کرنش فولاد، $\\epsilon_{cu3} \\dfrac{d-x}{x}$، کمتر از $f_{yd} / E_s$ باشد، فولاد تسلیم نمی‌شود و $x$ و تنش فولاد از تعادل به دست می‌آیند."
+
+#: ../../source/explanation/moment.md:146
+#, python-brace-format
+msgid "The value of $\\alpha_{cc}$ is 1.0, as recommended. Some National Annexes use 0.85, which gives a slightly smaller moment."
+msgstr "مقدار $\\alpha_{cc}$، همان‌گونه که توصیه شده، 1.0 است. برخی پیوست‌های ملی از 0.85 استفاده می‌کنند، که لنگر کمی کوچک‌تری می‌دهد."
 
 #: ../../source/explanation/practical.md:1
 msgid "Practical Length"
@@ -554,10 +641,6 @@ msgstr "کمترین مقدار در ستون آخر $len(2,3) = 6.2$ است، �
 #: ../../source/explanation/required.md:180
 msgid "The extensions are found for the start and the end side of each stack separately. A piece that belongs to two stacks gets the longer of the two required ends."
 msgstr "امتدادها برای سمت ابتدا و سمت انتهای هر دسته جداگانه به دست می‌آیند. قطعه‌ای که به دو دسته تعلق دارد بلندترِ دو انتهای لازم را می‌گیرد."
-
-#: ../../source/explanation/required.md:184
-msgid "Eurocode 2"
-msgstr "Eurocode 2"
 
 #: ../../source/explanation/required.md:190
 msgid "In Eurocode 2, the force of the bars has to cover the moment diagram at every section, after the diagram is shifted outwards by $a_l = d$ (9.2.1.3, 9.3.1.1 (4), figure 9.2). The force of a bar grows linearly over $L_d$: it is zero at the end of the bar, and full from $L_d$ before the end on. This changes the second rule in two ways."

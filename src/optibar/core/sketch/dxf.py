@@ -866,8 +866,10 @@ class DxfDrawing():
             self.text(level.upper(), (x0 + max_length / 3, by + 4 * scale), scale, layer='Moment Text')
         # legend
         lx = bx + 2 * shift
-        self.text("%%CMn", (lx - 2 * scale, by - 2 * scale), 0.8 * scale, layer='Moment Resistance')
-        self.text("Mu", (lx - 2 * scale, by - 3.5 * scale), 0.8 * scale, layer='Moment Ultimate')
+        code = code_of_output(self.output['technical_spec'])
+        # the sign of the diameters, %%C, looks like a phi
+        self.text(code.resisting_moment_symbol.replace("phi", "%%C"), (lx - 2 * scale, by - 2 * scale), 0.8 * scale, layer='Moment Resistance')
+        self.text(code.factored_moment_symbol, (lx - 2 * scale, by - 3.5 * scale), 0.8 * scale, layer='Moment Ultimate')
         self.polyline([(lx, by - 2 * scale), (lx + 2 * scale, by - 2 * scale)], layer='Moment Resistance', width=0.1 * scale)
         self.polyline([(lx, by - 3.5 * scale), (lx + 2 * scale, by - 3.5 * scale)], layer='Moment Ultimate', width=0.1 * scale)
 

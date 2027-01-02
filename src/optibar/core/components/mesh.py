@@ -16,6 +16,7 @@ import warnings
 import numpy as np
 
 LENGTH_TOLERANCE = 1e-3 # m
+MIN_WIDTH = 0.01 # m; the width used for the resisting moment where a strip has none
 FULL_STRENGTH_AT_SIDE = 0.05 # m; a bar needed at full strength closer to the side is counted as needed at the side
 
 class Section():
@@ -600,11 +601,13 @@ class Mesh():
             fy: float,
             fc: float
         ) -> Diagram:
-        """returns the
+        """the resisting moment along the strip, by the design code of the run
 
         Args:
-            fy (float): yield resistance of the steel
-            fc (float): yield resistance of the concrete
+            widths: the widths of the strip at the stations
+            stations: the stations of the widths
+            fy (float): yield strength of the steel
+            fc (float): strength of the concrete
 
         Returns:
             Diagram: diagram of the resistance moment
@@ -616,38 +619,11 @@ class Mesh():
         interpolated_areas = np.interp(extended_stations, area_diagram_stations, areas_diagram_values)
         interpolated_widths = np.interp(extended_stations, stations, widths)
 
-        def get_moment(As, b, d):
-            if b <= 0:
-                b = 1e-2 #
-            if fc <= 2800:
-                B1 = 0.85
-            else:
-                B1 = 0.85 - (5e-4 / 7)*(fc-2800)
-            Pb = 0.85 * B1 * (fc/fy) * (6e4/(6e4+fy))
-            P = As/(b*d)
-            def get_Phi():
-                if c <= 0: # no steel: no compression zone, the section is tension controlled
-                    return 0.9
-                Es = 0.003 * (d-c)/c
-                if Es<0.002:
-                    Phi = 0.65
-                elif Es < 0.005:
-                    Phi = 0.483 + 83.3 * Es
-                else:
-                    Phi = 0.9
-                return Phi
-            if P < Pb:
-                a = (As*fy)/(0.85*fc*b)
-                Mn =  As*fy*(d-((As*fy)/(1.7*fc*b)))
-            else:
-                alpha = (6e4 * P *d) / (0.85 * fc)
-                a = .5 * (math.sqrt(alpha**2 + 4*B1*d) - alpha)
-                Mn = 0.85 * fc * a * b * (d-a/2)
-            c = a/B1
-            Phi = get_Phi()
-            return Mn * Phi
-
-        moments = [get_moment(interpolated_areas[i], interpolated_widths[i], self.section.effective_thickness)  for i in range(len(interpolated_areas))]
+        depth = self.section.effective_thickness
+        moments = [
+            self.code.resisting_moment(fc, fy, area, width if width > 0 else MIN_WIDTH, depth)
+            for area, width in zip(interpolated_areas, interpolated_widths)
+        ]
         return Diagram(stations=extended_stations, areas=moments)
 
     def get_drawing_data(self):

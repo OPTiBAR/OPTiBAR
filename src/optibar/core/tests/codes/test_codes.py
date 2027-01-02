@@ -4,11 +4,12 @@ import pathlib
 import pytest
 
 from optibar.core.codes import CODES, DEFAULT_CODE, get_code, ACI318, IS456, EC2
-from optibar.core.codes.aci318 import grade_factor
-from optibar.core.codes.ec2 import fctm, bond_strength
+from optibar.core.codes.aci318 import beta_1, grade_factor, strength_reduction
+from optibar.core.codes.ec2 import fctm, bond_strength, stress_block
 from optibar.core.codes.is456 import design_bond_stress
 from optibar.core.components.config import Config
 from optibar.core.components.rebar import Rebar, RebarType
+from optibar.core import units
 from optibar.core.run import run_calculation
 
 MPA = 1000 / 9.81 # tonf/m^2 per MPa, the engine's unit of stress
@@ -271,6 +272,61 @@ class TestEC2:
         assert self.code.derived_lengths(16, 0.58) == {"ld_top": 0.83, "overlap_bottom": 0.90, "overlap_top": 1.25}
 
 
+class TestResistingMoment:
+    """a section of 1 m by d = 0.9 m, in kN.m; fc = 30 MPa unless given"""
+
+    def moment(self, name, fy, area_mm2, fc=30):
+        moment = get_code(name).resisting_moment(fc * MPA, fy * MPA, area_mm2 * 1e-6, 1.0, 0.9)
+        return moment * 9.81
+
+    @pytest.mark.parametrize("name, fy, area, expected", [
+        # a = 2000*400/(0.85*30*1000) = 31.37 mm, 0.9*800*(0.9 - 0.01569)
+        ("ACI318", 400, 2000, 636.7),
+        # x = 2000*347.83/(0.8*20*1000) = 43.48 mm, 695.65*(0.9 - 0.4*0.04348)
+        ("EC2", 400, 2000, 614.0),
+        # xu = 0.87*400*2000/(0.36*30*1000) = 64.44 mm, 696*(0.9 - 0.42*0.06444)
+        ("IS456", 400, 2000, 607.6),
+        # the steel doesn't yield: c = 571.4 mm, stress 345.1 MPa, phi = 0.65 (a = 477.5 mm with beta_1 = 0.8357)
+        ("ACI318", 500, 35294, 5232),
+        # x = 620.0 mm, stress 316.1 MPa: 9920 kN*(0.9 - 0.4*0.620)
+        ("EC2", 500, 31381, 6468),
+        # xu,max = 0.456 d = 410.4 mm: 0.36*30*410.4*(0.9 - 0.42*0.4104), whatever the steel
+        ("IS456", 500, 20000, 3225),
+        ("IS456", 500, 40000, 3225),
+    ])
+    def test_moment(self, name, fy, area, expected):
+        assert self.moment(name, fy, area) == pytest.approx(expected, rel=1e-3)
+
+    @pytest.mark.parametrize("name", ["ACI318", "IS456", "EC2"])
+    @pytest.mark.parametrize("fc, fy", [(25, 250), (30, 420), (50, 500), (80, 550)])
+    def test_grows_steadily_with_the_steel(self, name, fc, fy):
+        """without jumps, also where the steel stops yielding. phi*Mn of ACI 318 may fall where phi does"""
+        moments = [self.moment(name, fy, area, fc) for area in range(0, 60000, 50)]
+        assert moments[0] == 0
+        steps = [b - a for a, b in zip(moments, moments[1:])]
+        assert max(abs(step) for step in steps) <= steps[0] * 1.5
+        if name != "ACI318":
+            assert min(steps) >= -1e-9
+
+    @pytest.mark.parametrize("fy, ratio", [(250, 0.531), (415, 0.479), (500, 0.456)])
+    def test_is456_limit_of_the_neutral_axis(self, fy, ratio):
+        # xu,max/d = 0.53, 0.48 and 0.46 in 38.1
+        xu = ratio * 0.9
+        assert self.moment("IS456", fy, 80000) == pytest.approx(0.36 * 30e3 * xu * (0.9 - 0.42 * xu), rel=2e-3)
+
+    def test_beta_1(self):
+        assert [beta_1(fc) for fc in (20, 28, 35, 55, 56, 80)] == pytest.approx([0.85, 0.85, 0.80, 0.85 - 0.05 * 27 / 7, 0.65, 0.65])
+
+    def test_strength_reduction(self):
+        # table 21.2.2: 0.65 up to the yield strain, 0.9 from 0.003 above it
+        assert [strength_reduction(e, 420) for e in (0.001, 0.002, 0.0035, 0.005, 0.02)] == pytest.approx([0.65, 0.65, 0.775, 0.9, 0.9])
+        assert [strength_reduction(e, 500) for e in (0.0025, 0.005, 0.0055)] == pytest.approx([0.65, 0.65 + 0.25 * 2.5 / 3, 0.9])
+
+    def test_stress_block(self):
+        assert stress_block(50) == pytest.approx((0.8, 1.0, 0.0035))
+        assert stress_block(90) == pytest.approx((0.7, 0.8, 0.0026)) # table 3.1
+
+
 class TestEngine:
     def test_runs(self, code_runs):
         for output in code_runs:
@@ -349,6 +405,16 @@ class TestEngine:
 
 
 class TestDrawings:
+    @pytest.mark.parametrize("name, symbols", [("ACI318", {"%%CMn", "Mu"}), ("IS456", {"MuR", "Mu"}), ("EC2", {"MRd", "MEd"})])
+    def test_moment_legend(self, code_runs, ec2_run, tmp_path, name, symbols):
+        import ezdxf
+        from optibar.core.sketch.dxf import DxfDrawing
+        aci, indian, _ = code_runs
+        run = {"ACI318": aci, "IS456": indian, "EC2": ec2_run}[name]
+        DxfDrawing(run["data"]).save(tmp_path / "map.dxf")
+        texts = {t.dxf.text for t in ezdxf.readfile(tmp_path / "map.dxf").modelspace().query("TEXT")}
+        assert texts & {"%%CMn", "Mu", "MuR", "MRd", "MEd"} == symbols
+
     """the PDF, the DXF and the exported tables name the code of the run"""
 
     def test_tables(self, code_runs):

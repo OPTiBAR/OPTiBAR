@@ -153,3 +153,19 @@ body[data-theme="dark"] .mermaid {
     text-decoration: underline;
     cursor: pointer;
 }
+
+/* the rebars drawn by the mouse beside the text of the home page (see rebar-effect.js) */
+.rebar-effect {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 31; /* over the background of the left menu, which has 30 */
+    pointer-events: none;
+}
+
+@media print {
+    .rebar-effect {
+        display: none;
+    }
+}

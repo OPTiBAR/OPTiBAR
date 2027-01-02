@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2027-01-02 00:34+0100\n"
+"POT-Creation-Date: 2027-01-02 01:36+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: fa\n"
@@ -147,7 +147,7 @@ msgstr "IS 456:2000"
 #: ../../source/reference/detailing-rules.md:90
 #: ../../source/reference/detailing-rules.md:122
 #: ../../source/reference/detailing-rules.md:206
-#: ../../source/reference/detailing-rules.md:290
+#: ../../source/reference/detailing-rules.md:313
 msgid "Eurocode 2"
 msgstr "Eurocode 2"
 
@@ -436,6 +436,10 @@ msgid "$\\max(1.3\\,L_d,\\ 30\\ \\text{cm})$, Class B splice (25.5.2.1)"
 msgstr "$\\max(1.3\\,L_d,\\ 30\\ \\text{cm})$، وصلهٔ رده B (25.5.2.1)"
 
 #: ../../source/reference/detailing-rules.md:211
+msgid "$\\max(L_d,\\ 30\\,d_b)$, times 1.4 or 2.0 in some cases (26.2.5.1), see [IS 456](#is-456)"
+msgstr "$\\max(L_d,\\ 30\\,d_b)$، در برخی حالت‌ها ضرب در 1.4 یا 2.0 (26.2.5.1)؛ [IS 456](#is-456) را ببینید"
+
+#: ../../source/reference/detailing-rules.md:211
 msgid "Extension past the theoretical end"
 msgstr "امتداد پس از انتهای تئوری"
 
@@ -589,34 +593,74 @@ msgstr "$\\tau_{bd}$ (MPa)"
 msgid "A grade between two columns takes the lower one. For Fe 415 and M25, $L_d = 40.3\\,d_b$."
 msgstr "رده‌ای که بین دو ستون باشد، ستون پایین‌تر را می‌گیرد. برای Fe 415 و M25، $L_d = 40.3\\,d_b$."
 
-#: ../../source/reference/detailing-rules.md:284
+#: ../../source/reference/detailing-rules.md:283
+msgid "The overlap length is $\\max(L_d,\\ 30\\,d_b)$, multiplied by a factor in these cases (26.2.5.1 (c)):"
+msgstr "طول وصله $\\max(L_d,\\ 30\\,d_b)$ است که در این حالت‌ها در یک ضریب ضرب می‌شود (26.2.5.1 (c)):"
+
+#: ../../source/reference/detailing-rules.md:285
+msgid "Case"
+msgstr "حالت"
+
+#: ../../source/reference/detailing-rules.md:285
+msgid "Factor"
+msgstr "ضریب"
+
+#: ../../source/reference/detailing-rules.md:285
+msgid "Top bars with a clear cover of less than $2\\,d_b$"
+msgstr "میلگردهای بالا با پوشش آزاد کمتر از $2\\,d_b$"
+
+#: ../../source/reference/detailing-rules.md:287
+msgid "Clear distance between the laps of less than 75 mm or $6\\,d_b$, whichever is greater"
+msgstr "فاصلهٔ آزاد بین وصله‌ها کمتر از 75 mm یا $6\\,d_b$، هرکدام بزرگ‌تر است"
+
+#: ../../source/reference/detailing-rules.md:288
+msgid "Both"
+msgstr "هر دو"
+
+#: ../../source/reference/detailing-rules.md:291
+msgid "OPTiBAR takes all bars as lapped side by side in one section, so the clear distance between the laps is one bar diameter less than the clear spacing of the bars. It takes this spacing for each strip and level where the required steel is largest, and the clear cover from the cover of SAFE, which is to the centre of the bars. The longer laps apply to all the rebars of that level, and the report lists the levels with such laps under **Longer laps**. The overlap table of the drawing gives the lengths without the factor."
+msgstr "OPTiBAR فرض می‌کند همهٔ میلگردها در یک مقطع و کنار هم وصله می‌شوند، پس فاصلهٔ آزاد بین وصله‌ها به اندازهٔ یک قطر میلگرد کمتر از فاصلهٔ آزاد میلگردها است. این فاصله را در هر نوار و تراز در جایی می‌گیرد که فولاد لازم بیشترین مقدار را دارد، و پوشش آزاد را از پوشش SAFE به دست می‌آورد که تا مرکز میلگردها اندازه‌گیری می‌شود. وصله‌های بلندتر برای همهٔ میلگردهای آن تراز اعمال می‌شوند و گزارش، ترازهایی را که چنین وصله‌هایی دارند زیر **Longer laps** فهرست می‌کند. جدول طول وصله در نقشه، طول‌ها را بدون این ضریب نشان می‌دهد."
+
+#: ../../source/reference/detailing-rules.md:297
+msgid "OPTiBAR doesn't check the corner bars of a section, for which the code asks for the factor 1.4 when their cover is less than $2\\,d_b$."
+msgstr "OPTiBAR میلگردهای گوشهٔ مقطع را بررسی نمی‌کند، که آیین‌نامه برای آن‌ها وقتی پوشش کمتر از $2\\,d_b$ باشد ضریب 1.4 می‌خواهد."
+
+#: ../../source/reference/detailing-rules.md:300
+msgid "IS 456 doesn't allow laps of bars larger than 36 mm, except with extra spirals around them where welding isn't practicable (26.2.5.1 (a)). OPTiBAR is stricter: it laps the bars, but lists the levels where bars larger than 32 mm are lapped under **Bars too large to be lapped**. Weld or couple these bars, or choose a smaller size."
+msgstr "IS 456 وصلهٔ میلگردهای بزرگ‌تر از 36 mm را مجاز نمی‌داند، مگر با دورپیچ‌های اضافی دور آن‌ها در جایی که جوشکاری عملی نباشد (26.2.5.1 (a)). OPTiBAR سخت‌گیرتر است: میلگردها را وصله می‌کند، اما ترازهایی را که در آن‌ها میلگردهای بزرگ‌تر از 32 mm وصله شده‌اند زیر **Bars too large to be lapped** فهرست می‌کند. این میلگردها را جوش دهید یا با کوپلر وصل کنید، یا اندازهٔ کوچک‌تری انتخاب کنید."
+
+#: ../../source/reference/detailing-rules.md:304
+msgid "Once a value on the **Special lengths** page is changed, OPTiBAR uses the lengths of the page as they are, whatever the spacing and the cover."
+msgstr "وقتی مقداری در صفحهٔ **Special lengths** تغییر کند، OPTiBAR طول‌های آن صفحه را همان‌طور که هستند به کار می‌برد، فارغ از فاصله و پوشش میلگردها."
+
+#: ../../source/reference/detailing-rules.md:307
 msgid "IS 456 gives the length of standard bends as anchorage values, not as the length of the bent leg, so OPTiBAR uses the same bend lengths for every code. The thermal rebars get half of the minimum steel in each level, as for ACI 318. Change the lengths on the **Special lengths** page if your project needs other values."
 msgstr "IS 456 طول خم‌های استاندارد را به‌صورت مقدار مهاری می‌دهد، نه به‌صورت طول ساق خم‌شده؛ از این رو OPTiBAR برای همهٔ آیین‌نامه‌ها از طول‌های خم یکسان استفاده می‌کند. میلگردهای حرارتی، مانند ACI 318، نصف حداقل فولاد را در هر تراز می‌گیرند. اگر پروژهٔ شما به مقادیر دیگری نیاز دارد، طول‌ها را در صفحهٔ **Special lengths** تغییر دهید."
 
-#: ../../source/reference/detailing-rules.md:295
+#: ../../source/reference/detailing-rules.md:318
 #, python-brace-format
 msgid "EN 1992-1-1:2004 with the recommended values, without a National Annex: $\\gamma_c = 1.5$, $\\gamma_s = 1.15$, $\\alpha_{ct} = 1.0$. The design anchorage length of a straight bar in tension, with $\\alpha_1 \\ldots \\alpha_5 = 1$ (8.4.3, 8.4.4):"
 msgstr "EN 1992-1-1:2004 با مقادیر توصیه‌شده و بدون پیوست ملی: $\\gamma_c = 1.5$، $\\gamma_s = 1.15$، $\\alpha_{ct} = 1.0$. طول مهاری طراحی یک میلگرد مستقیم در کشش، با $\\alpha_1 \\ldots \\alpha_5 = 1$ (8.4.3، 8.4.4):"
 
-#: ../../source/reference/detailing-rules.md:303
+#: ../../source/reference/detailing-rules.md:326
 msgid "with the bond strength of ribbed bars (8.4.2)"
 msgstr "با مقاومت پیوستگی میلگردهای آجدار (8.4.2)"
 
-#: ../../source/reference/detailing-rules.md:310
+#: ../../source/reference/detailing-rules.md:333
 #, python-brace-format
 msgid "where $f_{ctm}$ follows table 3.1, limited to that of C60/75, and $\\eta_2 = 1$ for bars up to 32 mm, $(132 - d_b)/100$ above. $\\eta_1 = 1$ for the bottom bars and $0.7$ for the top bars: the top bars of a foundation thicker than 250 mm are in poor bond conditions (figure 8.2). For C30/37 and $f_{yk} = 500$ MPa, $L_d = 35.7\\,d_b$ for bottom bars and $51.1\\,d_b$ for top bars."
 msgstr "که در آن $f_{ctm}$ از جدول 3.1 به دست می‌آید و به مقدار آن برای C60/75 محدود می‌شود، و $\\eta_2 = 1$ برای میلگردهای تا 32 میلی‌متر و $(132 - d_b)/100$ برای میلگردهای بزرگ‌تر است. $\\eta_1 = 1$ برای میلگردهای پایین و $0.7$ برای میلگردهای بالا است: میلگردهای بالای فونداسیونی که ضخامت آن بیش از 250 میلی‌متر باشد در شرایط پیوستگی نامناسب قرار دارند (شکل 8.2). برای C30/37 و $f_{yk} = 500$ MPa، برای میلگردهای پایین $L_d = 35.7\\,d_b$ و برای میلگردهای بالا $51.1\\,d_b$ است."
 
-#: ../../source/reference/detailing-rules.md:314
+#: ../../source/reference/detailing-rules.md:337
 #, python-brace-format
 msgid "The overlap length takes $\\alpha_6 = 1.5$, all bars lapped in one section (table 8.3). The spacing limits are those of slabs: $\\min(2h,\\ 25\\ \\text{cm})$ for the bars, and $0.75\\,d$ between successive series of shear rebars. The limit for the bars is that of areas of maximum moment or with concentrated loads; OPTiBAR uses it everywhere, although $\\min(3h,\\ 40\\ \\text{cm})$ is allowed elsewhere (9.3.1.1 (3))."
 msgstr "طول وصله با $\\alpha_6 = 1.5$ محاسبه می‌شود، با فرض وصلهٔ همهٔ میلگردها در یک مقطع (جدول 8.3). محدودیت‌های فاصله همان محدودیت‌های دال‌ها هستند: $\\min(2h,\\ 25\\ \\text{cm})$ برای میلگردها، و $0.75\\,d$ بین ردیف‌های متوالی میلگردهای برشی. محدودیت میلگردها مربوط به نواحی لنگر حداکثر یا بار متمرکز است؛ OPTiBAR آن را همه‌جا به کار می‌برد، هرچند در جاهای دیگر $\\min(3h,\\ 40\\ \\text{cm})$ مجاز است (9.3.1.1 (3))."
 
-#: ../../source/reference/detailing-rules.md:318
+#: ../../source/reference/detailing-rules.md:341
 msgid "The force of the bars has to cover the moment diagram, shifted outwards by $a_l = d$, at every section (9.2.1.3, 9.3.1.1 (4), figure 9.2). Within $L_d$ of its end, a bar has only a part of its force, which grows linearly from zero at the end; the code allows to count this part (9.2.1.3 (3)). OPTiBAR counts it, and makes the additional bars longer where the diagram needs more, which happens where the diagram is curved. At the sides of the foundation this may not be possible, see [Bars at the side of the foundation](#bars-at-the-side)."
 msgstr "نیروی میلگردها باید در هر مقطع، نمودار لنگرِ جابه‌جاشده به اندازهٔ $a_l = d$ به سمت بیرون را بپوشاند (9.2.1.3، 9.3.1.1 (4)، شکل 9.2). میلگرد در فاصلهٔ $L_d$ از انتهای خود فقط بخشی از نیرویش را دارد که از صفر در انتها به‌صورت خطی افزایش می‌یابد؛ آیین‌نامه اجازه می‌دهد این بخش به حساب آید (9.2.1.3 (3)). OPTiBAR آن را به حساب می‌آورد و میلگردهای تقویتی را جایی که نمودار نیروی بیشتری لازم دارد بلندتر می‌کند؛ این حالت در جاهای خمیدهٔ نمودار رخ می‌دهد. در لبه‌های فونداسیون ممکن است این کار شدنی نباشد؛ [میلگردها در لبهٔ فونداسیون](#bars-at-the-side) را ببینید."
 
-#: ../../source/reference/detailing-rules.md:324
+#: ../../source/reference/detailing-rules.md:347
 msgid "OPTiBAR uses $\\alpha_1 \\ldots \\alpha_5 = 1$, $\\eta_1 = 0.7$ for all top bars and $\\alpha_6 = 1.5$, which is on the safe side. For a thin foundation, staggered laps or a National Annex with other values, change the lengths on the **Special lengths** page."
 msgstr "OPTiBAR از $\\alpha_1 \\ldots \\alpha_5 = 1$، $\\eta_1 = 0.7$ برای همهٔ میلگردهای بالا و $\\alpha_6 = 1.5$ استفاده می‌کند که در جهت اطمینان است. برای فونداسیون کم‌ضخامت، وصله‌های غیرهم‌محل (یک‌درمیان) یا پیوست ملی با مقادیر دیگر، طول‌ها را در صفحهٔ **Special lengths** تغییر دهید."
 

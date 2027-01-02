@@ -87,9 +87,20 @@ class DesignCode(ABC):
     def basic_overlap(self, ld: float, diameter: int) -> float:
         """the unrounded tension lap length in m of a bar with the development length ld"""
 
-    def overlap(self, ld: float, diameter: int) -> float:
-        """tension lap length in m, rounded up"""
-        return round_up(self.basic_overlap(ld, diameter), units.current().overlap_step)
+    def overlap(self, ld: float, diameter: int, lap_factor: float = 1.0) -> float:
+        """tension lap length in m, rounded up; lap_factor from lap_factor"""
+        return round_up(self.basic_overlap(ld, diameter) * lap_factor, units.current().overlap_step)
+
+    def lap_factor(self, diameter: int, level: str, clear_spacing: float, clear_cover: float) -> float:
+        """multiplies the laps of bars with the given clear spacing and clear cover in m; 1 unless the code
+        asks for longer laps for closely spaced bars or small covers"""
+        return 1.0
+
+    def lap_spacing(self, diameter: int) -> float:
+        """the clear spacing of the bars in m below which lap_factor is more than 1; 0 if there is none"""
+        return 0.0
+
+    max_lap_diameter = math.inf # mm, the largest bar that may be lapped
 
     # bend
 

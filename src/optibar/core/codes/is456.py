@@ -10,6 +10,8 @@ DEFORMED_BAR_FACTOR = 1.6 # tau_bd increases by 60% for deformed bars (IS 1786)
 PLAIN_BAR_MAX_FY = 300 # MPa; bars with a lower fy are taken as mild steel (Fe 250, IS 432)
 BEND_ANCHORAGE_DIAMETERS = 8 # 26.2.2.1 (b): 4 phi for each 45 degrees of a bend
 MIN_LAP_DIAMETERS = 30 # 26.2.5.1 (c): lap in flexural tension >= max(Ld, 30 phi)
+LAP_SPACING, LAP_SPACING_DIAMETERS = 0.075, 6 # 26.2.5.1 (c) 2): clear distance between laps, the greater of both
+LAP_COVER_DIAMETERS = 2 # 26.2.5.1 (c) 1)
 
 
 def design_bond_stress(fck: float) -> float:
@@ -43,6 +45,21 @@ class IS456(DesignCode):
 
     def basic_overlap(self, ld: float, diameter: int) -> float:
         return max(ld, MIN_LAP_DIAMETERS * diameter/1000)
+
+    def lap_factor(self, diameter: int, level: str, clear_spacing: float, clear_cover: float) -> float:
+        # 26.2.5.1 (c): 1.4 for top bars with a small cover, 1.4 for laps close to each other, 2.0 for both.
+        # All bars are taken to be lapped side by side in one section, see lap_spacing. The corner bars of a section, which also get 1.4 for a small cover, are not considered
+        is_top = level == "top" and clear_cover < LAP_COVER_DIAMETERS * diameter/1000 - 1e-9
+        is_close = clear_spacing < self.lap_spacing(diameter) - 1e-9
+        return 2.0 if is_top and is_close else 1.4 if is_top or is_close else 1.0
+
+    def lap_spacing(self, diameter: int) -> float:
+        # the two bars of a lap lie side by side, so laps are one diameter closer to each other than the bars
+        return max(LAP_SPACING, LAP_SPACING_DIAMETERS * diameter/1000) + diameter/1000
+
+    # 26.2.5.1 (a) has 36 mm; a later amendment is reported to lower it to 32 mm, which is on the safe side.
+    # The half millimetre is for the #10 bar, 32.3 mm
+    max_lap_diameter = 32.5
 
     def bent_anchorage(self, ld: float, fc: float, fy: float, diameter: int, clear_spacing: float) -> float:
         return max(ld - BEND_ANCHORAGE_DIAMETERS * diameter/1000, 0)

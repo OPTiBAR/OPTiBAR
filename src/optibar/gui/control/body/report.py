@@ -85,6 +85,8 @@ def calc_report(output: Dict) -> Report:
     # warnings, a section with a table for each kind
     warnings = []
     warning_data = output.get('warnings', {})
+    def gap_of(w): # a single bar has no gap
+        return DASH if w['detail']['gap'] is None else section.of(w['detail']['gap'])
     if 'min_gap' in warning_data:
         rows = [[i + 1, w['strip_name'], w['level'], section.of(w['detail']['gap']), section.of(w['detail']['min_gap'])]
                 for i, w in enumerate(warning_data['min_gap'])]
@@ -100,12 +102,24 @@ def calc_report(output: Dict) -> Report:
                 for i, w in enumerate(warning_data['max_gap'])]
         warnings += _warning_table("Max spacing warning (centre to centre)", ['#', 'Strip', 'Level', f'Spacing ({section.name})', f'Max spacing ({section.name})'], rows)
     if 'ld_spacing' in warning_data:
-        rows = [[i + 1, w['strip_name'], w['level'], section.of(w['detail']['gap']), section.of(w['detail']['min_gap']),
+        rows = [[i + 1, w['strip_name'], w['level'], gap_of(w), section.of(w['detail']['min_gap']),
                  section.of(w['detail']['cover']),
                  ', '.join(f"{units.bar_label(d)}: {section.of(ld):.0f}" for d, ld in zip(w['detail']['diameters'], w['detail']['ld']))]
                 for i, w in enumerate(warning_data['ld_spacing'])]
         warnings += _warning_table("Longer Ld (clear spacing < 2 db or cover < db)",
                                    ['#', 'Strip', 'Level', f'Gap ({section.name})', f'2 db ({section.name})', f'Cover ({section.name})', f'Ld ({section.name})'], rows)
+    if 'lap_spacing' in warning_data:
+        rows = [[i + 1, w['strip_name'], w['level'], gap_of(w), section.of(w['detail']['min_gap']),
+                 section.of(w['detail']['cover']),
+                 ', '.join(f"{units.bar_label(d)}: {section.of(lap):.0f} (× {factor:g})"
+                           for d, lap, factor in zip(w['detail']['diameters'], w['detail']['overlaps'], w['detail']['factors']))]
+                for i, w in enumerate(warning_data['lap_spacing'])]
+        warnings += _warning_table("Longer laps (small clear spacing, or top bars with a cover < 2 db)",
+                                   ['#', 'Strip', 'Level', f'Gap ({section.name})', f'Min gap ({section.name})', f'Cover ({section.name})', f'Overlap ({section.name})'], rows)
+    if 'lap_diameter' in warning_data:
+        rows = [[i + 1, w['strip_name'], w['level'], ', '.join(units.bar_label(d) for d in w['detail']['diameters']), w['detail']['laps']]
+                for i, w in enumerate(warning_data['lap_diameter'])]
+        warnings += _warning_table("Bars too large to be lapped (weld or couple them)", ['#', 'Strip', 'Level', 'Bar', 'Laps'], rows)
     if 'bend_anchorage' in warning_data:
         rows = [[i + 1, w['strip_name'], w['level'], w['detail']['ends'], section.of(w['detail']['length']), section.of(w['detail']['min_length'])]
                 for i, w in enumerate(warning_data['bend_anchorage'])]

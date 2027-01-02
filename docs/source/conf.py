@@ -157,6 +157,11 @@ def _add_page_metadata(app, pagename, templatename, context, doctree):
     context['metatags'] = context.get('metatags', '') + '\n' + '\n'.join(tags) + '\n'
 
 
+def _add_home_effect(app, pagename, templatename, context, doctree):
+    if pagename == app.config.root_doc: # only this page: on the others it would distract from the text
+        app.add_js_file('rebar-effect.js')
+
+
 def _write_sitemap(app, exception):
     if exception or app.builder.name != 'html' or (app.config.language or 'en') != 'en':
         return
@@ -194,4 +199,5 @@ def setup(app):
             app.add_css_file('rtl.css')
     app.connect('builder-inited', configure_language)
     app.connect('html-page-context', _add_page_metadata)
+    app.connect('html-page-context', _add_home_effect)
     app.connect('build-finished', _write_sitemap)

@@ -2,12 +2,14 @@
 
 The required steel areas come from SAFE, which designs them with its own code setting;
 OPTiBAR only needs the detailing rules: anchorage (Ld), laps, bends, minimum steel and
-the limits of the bar and stirrup spacing.
+the limits of the bar and stirrup spacing, and the resisting moment that is drawn next to the
+moment of the loads.
 
 Units follow the engine: fc and fy in tonf/m^2, bar diameters in mm, lengths in m. The lengths are
 rounded up to the steps of the units of the run, see optibar.core.units.
 """
 from __future__ import annotations
+import math
 from abc import ABC, abstractmethod
 from typing import Dict, Tuple
 
@@ -19,11 +21,34 @@ from optibar.core.setting import (
 )
 
 LEVELS = ("top", "bottom")
+STEEL_MODULUS = 200_000 # MPa
 
 
 def to_mpa(stress: float) -> float:
     """tonf/m^2 to MPa"""
     return stress * 9.81 / 1000
+
+
+def to_tonf(stress: float) -> float:
+    """MPa to tonf/m^2"""
+    return stress * 1000 / 9.81
+
+
+def neutral_axis(area: float, width: float, effective_depth: float, concrete: float, yield_stress: float,
+                 ultimate_strain: float, steel_modulus: float) -> Tuple[float, float]:
+    """the depth of the neutral axis and the stress of the tension steel of a rectangular section at its
+    ultimate moment. Plane sections remain plane, and the steel is elastic up to yield_stress.
+
+    concrete is the compression force per unit of width and of neutral axis depth, ultimate_strain the strain
+    of the concrete at the compressed face. Stresses are in the same unit."""
+    depth = area * yield_stress / (concrete * width)
+    if depth <= effective_depth * ultimate_strain / (ultimate_strain + yield_stress / steel_modulus):
+        return depth, yield_stress
+    # the concrete crushes before the steel yields:
+    # concrete*width*x = area*steel_modulus*ultimate_strain*(d-x)/x
+    k = area * steel_modulus * ultimate_strain / (concrete * width)
+    depth = (math.sqrt(k**2 + 4 * k * effective_depth) - k) / 2
+    return depth, steel_modulus * ultimate_strain * (effective_depth - depth) / depth
 
 
 class DesignCode(ABC):
@@ -32,6 +57,8 @@ class DesignCode(ABC):
     top_bar_factor: float = 1.0 # multiplies Ld of the top bars
     bar_sizes: Tuple[int, ...] # the bar diameters in mm that can be chosen
     concrete_strength_symbol: str # how the code names fc, e.g. "f'c" or "fck"
+    resisting_moment_symbol: str # how the code names the resisting moment, in ASCII; "phi" stands for the Greek letter
+    factored_moment_symbol: str = "Mu" # and the moment of the factored loads
 
     # Ld
 
@@ -131,6 +158,13 @@ class DesignCode(ABC):
     @abstractmethod
     def max_shear_interval(self, thickness: float, effective_depth: float) -> float:
         """maximum longitudinal spacing in m of the stirrups"""
+
+    # resisting moment
+
+    @abstractmethod
+    def resisting_moment(self, fc: float, fy: float, area: float, width: float, effective_depth: float) -> float:
+        """the design resisting moment in tonf.m of a rectangular section with the tension steel area in m^2;
+        compression steel is not counted"""
 
     def __repr__(self) -> str:
         return f"<DesignCode {self.name}>"

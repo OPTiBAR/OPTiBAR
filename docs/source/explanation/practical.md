@@ -240,13 +240,13 @@ With the pieces $i$ of the stack, their shortest-piece lengths $LS_i$ and number
 * $z_{mj} \in \{0,1\}$: some piece made of $m$ pieces gets length $LO_j$;
 
 $$
-  \begin{align*}
+  \begin{aligned}
   \min \quad & \sum_{i,j} (LO_j - LS_i)\, x_{ij} \\
   \text{s.t.} \quad & \sum_j x_{ij} = 1 && \text{for every piece } i \\
   & x_{ij} = 0 && \text{if } LS_i > LO_j \\
   & z_{m_i j} \geq x_{ij} && \text{for every } i, j \\
   & \sum_{m,j} z_{mj} \leq PSUB
-  \end{align*}
+  \end{aligned}
 $$
 
 The solver stops within 10% of the optimum.

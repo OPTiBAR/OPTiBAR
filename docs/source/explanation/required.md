@@ -147,7 +147,7 @@ Example
 Let $L = [1, 1.5, 2]$, $d = 0.3$ and $L_d = 1.4$. Each cell of the table below holds the value of $len$ and the value of $ref$.
 
 $$
-  \begin{align}
+  \begin{aligned}
   \text{len}(1,1) &= \max\{L_d, L_1 + d\} = \max\{1.4, 1 + 0.3\} = 1.4 \\
   \text{len}(1,2) &= 2 \times \max\{L_d, L_2 + d\} = 2 \times \max\{1.4, 1.5 + 0.3\} = 2 \times 1.8 = 3.6 \\
   \text{len}(1,3) &= 3 \times \max\{L_d, L_3 + d\} = 3 \times \max\{1.4, 2 + 0.3\} = 3 \times 2.3 = 6.9 \\
@@ -158,7 +158,7 @@ $$
   &= \min\left\{1.4 + 2 \times 2.4 ,2 \times 1.8 + 2.9\right\} = 6.2 \\
   \text{len}(3,3) &= \text{len}(2,2)+\max\{L_2+L_d,L_3+d\} \\
   &= 1.4 + 2.4 + \max\{1.5+1.4, 2+0.3\} = 1.4 + 2.4 + 2.9 = 6.7
-  \end{align}
+  \end{aligned}
 $$
 
 ```{list-table} The table of the example

@@ -38,7 +38,7 @@ followed by the tables: overlap lengths, number of length types, the piece list 
 A piece list has one row per cut length, so it can have more rows than the number of length types you allowed: a bar longer than 12 m is cut into several pieces, and its last piece has a length of its own.
 The table of a rebar type is left out when the foundation has none of them, for example the thermal rebars.
 
-The moment diagrams only count the tension steel, so φMn is a little lower than the real resisting moment; see [Resistant Moment](../explanation/moment.md).
+The moment diagrams only count the tension steel, so the drawn resisting moment is a little lower than the real one. It follows the chosen design code; see [Resistant Moment](../explanation/moment.md).
 
 Each kind of object is on its own layer, for example `Typical Rebar Top`, `Additional Rebar Bottom`, `Rebar Text`, `Dimension`, `Table` or `Moment Resistance`, so parts of the drawing can be hidden or restyled. Every object takes its color and lineweight from its layer, so the drawing prints with its line weights either way: with the lineweights of the layers, or with a color dependent plot style (CTB) that gives each color a pen weight.
 

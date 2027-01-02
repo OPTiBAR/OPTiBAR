@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2027-01-02 00:20+0100\n"
+"POT-Creation-Date: 2027-01-02 00:34+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: fa\n"
@@ -729,8 +729,8 @@ msgid "A piece list has one row per cut length, so it can have more rows than th
 msgstr "فهرست قطعات برای هر طول برش یک ردیف دارد، پس می‌تواند بیش از تعداد انواع طولی که اجازه داده‌اید ردیف داشته باشد: میلگردی بلندتر از 12 متر به چند قطعه بریده می‌شود و قطعهٔ آخر آن طول خاص خود را دارد. جدول یک نوع میلگرد وقتی فونداسیون هیچ میلگردی از آن نوع ندارد حذف می‌شود، مثلاً میلگردهای حرارتی."
 
 #: ../../source/reference/outputs.md:41
-msgid "The moment diagrams only count the tension steel, so φMn is a little lower than the real resisting moment; see [Resistant Moment](../explanation/moment.md)."
-msgstr "نمودارهای لنگر فقط فولاد کششی را حساب می‌کنند، پس φMn کمی کمتر از لنگر مقاوم واقعی است؛ [لنگر مقاوم](../explanation/moment.md) را ببینید."
+msgid "The moment diagrams only count the tension steel, so the drawn resisting moment is a little lower than the real one. It follows the chosen design code; see [Resistant Moment](../explanation/moment.md)."
+msgstr "نمودارهای لنگر فقط فولاد کششی را حساب می‌کنند، پس لنگر مقاوم رسم‌شده کمی کمتر از لنگر مقاوم واقعی است. این لنگر از آیین‌نامهٔ طراحی انتخاب‌شده پیروی می‌کند؛ [لنگر مقاوم](../explanation/moment.md) را ببینید."
 
 #: ../../source/reference/outputs.md:43
 msgid "Each kind of object is on its own layer, for example `Typical Rebar Top`, `Additional Rebar Bottom`, `Rebar Text`, `Dimension`, `Table` or `Moment Resistance`, so parts of the drawing can be hidden or restyled. Every object takes its color and lineweight from its layer, so the drawing prints with its line weights either way: with the lineweights of the layers, or with a color dependent plot style (CTB) that gives each color a pen weight."

@@ -11,7 +11,7 @@ The **Basic** page has the **General** settings, and those of each type of **Reb
 
 | Setting | Meaning | Unit | Default | Values |
 | --- | --- | --- | --- | --- |
-| Design code | The code whose detailing rules are applied: development and overlap lengths, minimum steel, spacing limits and bar sizes; see [Design codes](detailing-rules.md#design-codes). Changing it recalculates the **Special lengths**. | | ACI 318 | ACI 318, IS 456:2000, Eurocode 2 |
+| Design code | The code whose detailing rules are applied: development and overlap lengths, minimum steel, spacing limits and bar sizes; see [Design codes](detailing-rules.md#design-codes). Changing it recalculates the **Special lengths**. | | ACI 318-19 | ACI 318-19, ACI 318-25, IS 456:2000, Eurocode 2 |
 | Units | The units of the settings and the results: Metric, or Imperial (US); see [Imperial units](#imperial-units). | | Metric | Metric, Imperial (US) |
 | Side cover | Distance from the side of the foundation to the ends of the longitudinal rebars. | cm | 5 | up to 20 |
 | Length step | The lengths of the longitudinal rebars are rounded up to multiples of this, see [Rounding](../explanation/practical.md#rounding). | cm | 10 | 10, 20, 100 |

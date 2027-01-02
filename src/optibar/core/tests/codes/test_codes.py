@@ -3,7 +3,7 @@ import json
 import pathlib
 import pytest
 
-from optibar.core.codes import CODES, DEFAULT_CODE, get_code, ACI318, IS456, EC2
+from optibar.core.codes import CODES, DEFAULT_CODE, get_code, ACI318, ACI318_25, IS456, EC2
 from optibar.core.codes.aci318 import beta_1, grade_factor, strength_reduction
 from optibar.core.codes.ec2 import fctm, bond_strength, stress_block
 from optibar.core.codes.is456 import design_bond_stress
@@ -26,7 +26,7 @@ CONFIG = { # diameters that are bar sizes of both codes
 
 def test_registry():
     assert DEFAULT_CODE == "ACI318"
-    assert set(CODES) == {"ACI318", "IS456", "EC2"}
+    assert set(CODES) == {"ACI318", "ACI318-25", "IS456", "EC2"}
     assert isinstance(get_code(), ACI318)
     assert isinstance(get_code("IS456"), IS456)
     with pytest.raises(ValueError):
@@ -51,7 +51,7 @@ def test_bar_sizes():
 def test_config_checks_bar_sizes():
     with pytest.raises(ValueError, match="typical diameter 18 mm is not a bar size of IS 456"):
         Config({**CONFIG, "code": "IS456", "diameter": {**CONFIG["diameter"], "typical": 18}})
-    with pytest.raises(ValueError, match="additional diameter 40 mm is not a bar size of ACI 318"):
+    with pytest.raises(ValueError, match="additional diameter 40 mm is not a bar size of ACI 318-19"):
         Config({**CONFIG, "diameter": {**CONFIG["diameter"], "additional": 40}})
     exception = {"strip_name": "CSA1", "level": "top", "method": "COUNT", "value": 5, "diameter": 22}
     arrangement = {**CONFIG["typical_arrangement"], "exceptions": [exception]}
@@ -138,6 +138,31 @@ class TestACI318:
         # the default code of Rebar gives the lengths it gave before the codes existed
         assert Rebar.calc_ld(30 * MPA, 400 * MPA, RebarType.T16, "bottom") == 0.56
         assert Rebar(RebarType.T16, 30 * MPA, 400 * MPA, "bottom").get_overlap_length() == 0.75
+
+
+class TestACI318_25:
+    code = get_code("ACI318-25")
+
+    @pytest.mark.parametrize("diameter, length", [
+        # 25.4.3.1: 420 * d / (4.152 * sqrt(28)), 4.152 = 50 in psi, and 1.15 times that above No. 29. The SI
+        # edition prints 21, which seems wrong (to be checked with the errata)
+        (25, 0.478), (28, 0.535), (32, 0.704),
+    ])
+    def test_bent_anchorage(self, diameter, length):
+        for clear_spacing in (0.03, 0.2): # the spacing doesn't count
+            value = self.code.bent_anchorage(2.0, 28 * MPA, 420 * MPA, diameter, clear_spacing)
+            assert value == pytest.approx(length, abs=1e-3)
+
+    def test_limits_of_bent_anchorage(self):
+        assert self.code.bent_anchorage(0.3, 80 * MPA, 300 * MPA, 8, 0.2) == 0.150 # the minimum
+        assert self.code.bent_anchorage(0.4, 28 * MPA, 420 * MPA, 25, 0.2) == 0.4 # not more than Ld
+
+    def test_rules_of_the_2019_edition(self):
+        """only Ldh of the hooks differs"""
+        old = get_code("ACI318")
+        changed = {name for name in vars(ACI318_25) if not name.startswith("_")}
+        assert changed == {"name", "title", "bent_anchorage"}
+        assert self.code.ld(30 * MPA, 420 * MPA, 25, "top") == old.ld(30 * MPA, 420 * MPA, 25, "top")
 
 
 class TestIS456:
@@ -318,7 +343,7 @@ class TestResistingMoment:
     def test_moment(self, name, fy, area, expected):
         assert self.moment(name, fy, area) == pytest.approx(expected, rel=1e-3)
 
-    @pytest.mark.parametrize("name", ["ACI318", "IS456", "EC2"])
+    @pytest.mark.parametrize("name", ["ACI318", "ACI318-25", "IS456", "EC2"])
     @pytest.mark.parametrize("fc, fy", [(25, 250), (30, 420), (50, 500), (80, 550)])
     def test_grows_steadily_with_the_steel(self, name, fc, fy):
         """without jumps, also where the steel stops yielding. phi*Mn of ACI 318 may fall where phi does"""
@@ -326,7 +351,7 @@ class TestResistingMoment:
         assert moments[0] == 0
         steps = [b - a for a, b in zip(moments, moments[1:])]
         assert max(abs(step) for step in steps) <= steps[0] * 1.5
-        if name != "ACI318":
+        if not name.startswith("ACI318"):
             assert min(steps) >= -1e-9
 
     @pytest.mark.parametrize("fy, ratio", [(250, 0.531), (415, 0.479), (500, 0.456)])
@@ -440,7 +465,7 @@ class TestEngine:
 
     def test_technical_spec(self, code_runs):
         aci, indian, _ = code_runs
-        assert aci['data']['technical_spec']['code'] == {'name': 'ACI318', 'title': 'ACI 318'}
+        assert aci['data']['technical_spec']['code'] == {'name': 'ACI318', 'title': 'ACI 318-19'}
         assert indian['data']['technical_spec']['code'] == {'name': 'IS456', 'title': 'IS 456:2000'}
         assert [r['diameter'] for r in indian['data']['technical_spec']['rebars']] == list(get_code("IS456").bar_sizes)
 
@@ -490,7 +515,7 @@ class TestDrawings:
         del old['data']['technical_spec']['code']
         tables = prepare({'calc_type': 'calculation', 'config': CONFIG, 'result': old})
         spec = tables['Specifications']
-        assert ['Design code', 'ACI 318', None] in spec.rows
+        assert ['Design code', 'ACI 318-19', None] in spec.rows
 
     def test_dxf(self, code_runs, tmp_path):
         import ezdxf

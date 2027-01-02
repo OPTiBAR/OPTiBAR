@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2027-01-02 00:34+0100\n"
+"POT-Creation-Date: 2027-01-02 01:55+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: fa\n"
@@ -786,8 +786,8 @@ msgid "In regions where a concrete column is present, it is sufficient to satisf
 msgstr "در ناحیه‌هایی که ستون بتنی وجود دارد، کافی است فولاد لازم در هر یک از دو بر ستون برآورده شود: نمودار فولاد لازم با یک خط راست بین دو بر جایگزین می‌شود؛ [ستون‌ها](../reference/detailing-rules.md#columns) را ببینید."
 
 #: ../../source/explanation/theoretical.md:10
-msgid "ACI 318-19 permits this for shallow foundations (13.2.7.1)."
-msgstr "ACI 318-19 این کار را برای فونداسیون‌های سطحی مجاز می‌داند (13.2.7.1)."
+msgid "ACI 318 permits this for shallow foundations (13.2.7.1)."
+msgstr "ACI 318 این کار را برای فونداسیون‌های سطحی مجاز می‌داند (13.2.7.1)."
 
 #: ../../source/explanation/theoretical.md:13
 msgid "The required steel diagram is corrected at the columns with the following algorithm (`Diagram.linearize_period`). The column sides come from the column sizes, see [Columns](../reference/detailing-rules.md#columns)."

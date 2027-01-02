@@ -43,7 +43,7 @@ class Config():
         if not min(steps) - 1e-6 <= self.length_step <= max(steps) + 1e-6:
             raise ValueError(f"the length step has to be from {min(steps)} to {max(steps)} m, not {self.length_step}")
         self.stock_length = self._get_stock_length(data_dict.get("stock_length"))
-        # the detailing rules: "ACI318" (the default) or "IS456"
+        # the detailing rules: "ACI318" (the 2019 edition, the default), "ACI318-25", "IS456" or "EC2"
         self.code = get_code(data_dict.get("code", DEFAULT_CODE))
         self.bar_sizes = self.units.bar_sizes or self.code.bar_sizes
         if 'special_lengths' in data_dict:

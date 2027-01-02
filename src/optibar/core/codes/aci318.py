@@ -1,7 +1,8 @@
-"""ACI 318-19; the clause numbers are the same in ACI 318-25.
+"""ACI 318-19 and ACI 318-25. The clause numbers are the same, and so are the rules used here, except for Ldh
+of the standard hooks (25.4.3).
 
-In metric units, the expressions are those of the SI edition (ACI 318M-19), in imperial units those of the
-inch-pound edition, whose coefficients are not rounded to MPa: Ld is about 2% longer.
+In metric units, the expressions are those of the SI editions (ACI 318M), in imperial units those of the
+inch-pound editions, whose coefficients are not rounded to MPa: Ld is about 2% longer.
 """
 import math
 from typing import Dict, Tuple
@@ -66,7 +67,7 @@ def strength_reduction(steel_strain: float, fy_mpa: float) -> float:
 
 class ACI318(DesignCode):
     name = "ACI318"
-    title = "ACI 318"
+    title = "ACI 318-19"
     top_bar_factor = 1.3 # psi_t, more than 300 mm of fresh concrete below the bar (table 25.4.2.5)
     bar_sizes = (8, 10, 12, 14, 16, 18, 20, 22, 25, 28, 32)
     concrete_strength_symbol = "f'c"
@@ -153,3 +154,22 @@ class ACI318(DesignCode):
         c, stress = neutral_axis(area, width, effective_depth, 0.85 * fc_mpa * block, fy_mpa, CONCRETE_STRAIN, steel_modulus())
         phi = strength_reduction(CONCRETE_STRAIN * (effective_depth - c) / c, fy_mpa)
         return phi * area * to_tonf(stress) * (effective_depth - block * c / 2)
+
+
+class ACI318_25(ACI318):
+    name = "ACI318-25"
+    title = "ACI 318-25"
+
+    def bent_anchorage(self, ld: float, fc: float, fy: float, diameter: int, clear_spacing: float) -> float:
+        # Ldh of a standard hook, 25.4.3.1: fy*psi_s*db/(50*sqrt(fc')) in psi. The 50 is converted to MPa (4.15)
+        # and used for both units. The SI edition prints 21, which seems wrong: Ldh would be five times shorter, and the
+        # same edition converts the 65 of 18.8.5.1 to 5.4. TODO: check with ACI's errata for the SI edition.
+        # psi_s is that of table 25.4.3.2: 1.0 up to No. 29 (#9), 1.15 up to No. 36 (#11). psi_cc = psi_r = 1.0, which
+        # is always allowed (25.4.3.2): 0.7 for a large cover isn't used, and a mat has no ties around the hooks.
+        # 25.4.3.3 needs ties where both the side cover and the top or bottom cover are small; the side cover of the
+        # bars is large
+        db = diameter / 1000
+        psi_s = 1.0 if diameter < 30 else 1.15
+        is_imperial = units.current() is units.IMPERIAL
+        length = to_mpa(fy) * psi_s / (50 / PSI_ROOT * math.sqrt(to_mpa(fc))) * db
+        return min(max(length, 8 * db, 6 * units.INCH if is_imperial else 0.150), ld)

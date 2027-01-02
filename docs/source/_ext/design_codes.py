@@ -1,7 +1,7 @@
 """content for some of the design codes only, which the Design code menu of the sidebar shows and hides.
 
     ```{design-code} aci318
-    Only shown for ACI 318, or when all codes are shown.
+    Only shown for ACI 318 (both editions), or when all codes are shown.
     ```
 
 takes one or more codes. Without content, right after a heading, it is for the whole section. As the only
@@ -17,10 +17,14 @@ from sphinx.util.docutils import SphinxDirective
 
 # the codes in the order of the menu: the name for the markup, the title in the menu, and the headers of their columns
 CODES = {
-    'aci318': ('ACI 318', {'ACI 318'}),
+    'aci318-19': ('ACI 318-19', {'ACI 318', 'ACI 318-19'}),
+    'aci318-25': ('ACI 318-25', {'ACI 318', 'ACI 318-25'}),
     'is456': ('IS 456', {'IS 456', 'IS 456:2000'}),
     'ec2': ('Eurocode 2', {'Eurocode 2'}),
 }
+
+# names for the markup that stand for several codes: what the editions of ACI 318 have in common
+GROUPS = {'aci318': ('aci318-19', 'aci318-25')}
 
 # the texts of the menu, by language; English for a language without them
 TEXTS = {
@@ -40,7 +44,7 @@ TEXTS = {
 
 
 def _classes(codes) -> list[str]:
-    return ['code-only'] + [f'code-{code}' for code in codes]
+    return ['code-only'] + [f'code-{name}' for code in codes for name in GROUPS.get(code, (code,))]
 
 
 class section_codes(nodes.Element):
@@ -54,8 +58,8 @@ class DesignCode(SphinxDirective):
 
     def run(self):
         for code in self.arguments:
-            if code not in CODES:
-                raise self.error(f'unknown design code {code!r}, use one of: {", ".join(CODES)}')
+            if code not in CODES and code not in GROUPS:
+                raise self.error(f'unknown design code {code!r}, use one of: {", ".join([*CODES, *GROUPS])}')
         if not self.content:
             return [section_codes(codes=self.arguments)]
         container = nodes.container(classes=_classes(self.arguments))
@@ -67,12 +71,13 @@ class DesignCode(SphinxDirective):
 def _mark_columns(table: nodes.table) -> None:
     for head in table.findall(nodes.thead):
         columns = {
-            column: code for column, entry in enumerate(head[0]) for code, (_, headers) in CODES.items()
-            if entry.astext().strip() in headers
+            column: [code for code, (_, headers) in CODES.items() if entry.astext().strip() in headers]
+            for column, entry in enumerate(head[0])
         }
         for row in table.findall(nodes.row):
-            for column, code in columns.items():
-                row[column]['classes'] += _classes([code])
+            for column, codes in columns.items():
+                if codes:
+                    row[column]['classes'] += _classes(codes)
 
 
 def _mark(app, doctree) -> None:

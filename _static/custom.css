@@ -1,0 +1,171 @@
+/* The Mermaid diagrams are drawn on white. In dark mode, show them as white tiles with rounded
+   corners instead of bright squares on the dark page. (The logo has a dark variant, see conf.py.) */
+
+body[data-theme="dark"] .mermaid {
+    background: #ffffff;
+    border-radius: 0.5rem;
+    padding: 0.75rem;
+}
+
+@media (prefers-color-scheme: dark) {
+    body:not([data-theme="light"]) .mermaid {
+        background: #ffffff;
+        border-radius: 0.5rem;
+        padding: 0.75rem;
+    }
+}
+
+/* the language menu under the search box: the current language, opening the list of all of them.
+   Logical properties (inline-start, ...) keep it right for right-to-left languages too. */
+.sidebar-languages {
+    font-size: var(--sidebar-item-font-size);
+    border-bottom: 1px solid var(--color-sidebar-search-border);
+}
+
+.sidebar-languages summary {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem var(--sidebar-item-spacing-horizontal);
+    cursor: pointer;
+    list-style: none; /* no disclosure triangle: the caret below shows the state */
+    color: var(--color-sidebar-link-text--top-level);
+}
+
+.sidebar-languages summary::-webkit-details-marker {
+    display: none;
+}
+
+.sidebar-languages summary::after { /* a caret, turned when open */
+    content: "";
+    margin-inline-start: auto;
+    width: 0.4rem;
+    height: 0.4rem;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: rotate(45deg);
+    transition: transform 0.15s;
+}
+
+.sidebar-languages[open] summary::after {
+    transform: rotate(-135deg);
+}
+
+.sidebar-languages summary:hover {
+    background: var(--color-sidebar-item-background--hover);
+}
+
+.sidebar-languages-icon {
+    width: 1rem;
+    height: 1rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+}
+
+.sidebar-languages ul {
+    list-style: none;
+    margin: 0;
+    padding: 0 0 0.5rem;
+    max-height: 15rem; /* many languages scroll */
+    overflow-y: auto;
+}
+
+.sidebar-languages li a,
+.sidebar-languages li .current {
+    display: block;
+    padding: 0.25rem var(--sidebar-item-spacing-horizontal);
+    padding-inline-start: calc(var(--sidebar-item-spacing-horizontal) + 1.5rem); /* under the name, past the icon */
+    text-decoration: none;
+    color: var(--color-sidebar-link-text);
+}
+
+.sidebar-languages li a:hover {
+    background: var(--color-sidebar-item-background--hover);
+}
+
+.sidebar-languages li .current {
+    font-weight: 600;
+    color: var(--color-brand-primary);
+}
+
+/* the link to GitHub at the top of the page, the size and color of the light/dark button next to it */
+.github-link a {
+    display: flex;
+    color: var(--color-foreground-primary);
+}
+
+.github-link a:hover {
+    color: var(--color-brand-primary);
+}
+
+.github-link svg {
+    width: 1.25rem;
+    height: 1.25rem;
+}
+
+/* the design code menu under the language menu, and the note on the pages with rules of one code only
+   (see _ext/design_codes.py) */
+.sidebar-design-codes {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem var(--sidebar-item-spacing-horizontal);
+    font-size: var(--sidebar-item-font-size);
+    border-bottom: 1px solid var(--color-sidebar-search-border);
+    color: var(--color-sidebar-link-text--top-level);
+}
+
+.sidebar-design-codes[hidden],
+.design-code-notice[hidden] {
+    display: none;
+}
+
+.sidebar-design-codes select {
+    flex: 1;
+    min-width: 0;
+    padding: 0.25rem;
+    font: inherit;
+    color: var(--color-foreground-primary);
+    background: var(--color-background-primary);
+    border: 1px solid var(--color-sidebar-search-border);
+    border-radius: 0.25rem;
+    cursor: pointer;
+}
+
+.design-code-notice {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+    margin-bottom: 1rem;
+    padding: 0.5rem 0.75rem;
+    font-size: 0.875rem;
+    background: var(--color-background-secondary);
+    border-inline-start: 0.2rem solid var(--color-brand-primary);
+}
+
+.design-code-notice button {
+    padding: 0;
+    font: inherit;
+    color: var(--color-brand-content);
+    background: none;
+    border: none;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+/* the rebars drawn by the mouse beside the text of the home page (see rebar-effect.js) */
+.rebar-effect {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 31; /* over the background of the left menu, which has 30 */
+    pointer-events: none;
+}
+
+@media print {
+    .rebar-effect {
+        display: none;
+    }
+}

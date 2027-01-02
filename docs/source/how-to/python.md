@@ -24,7 +24,7 @@ config = {
     "length_step": 0.1,                                                          # m; 0.1 when left out
     "elimination": {"additional": 0.2, "shear": 2.0},                           # m
     "type_number": {"total": 20, "stack": 2, "shear": 4},
-    "code": "ACI318",  # or "IS456", "EC2"; ACI318 when left out
+    "code": "ACI318",  # 318-19; or "ACI318-25", "IS456", "EC2"; ACI318 when left out
 }
 output = run_calculation(foundation, config)
 

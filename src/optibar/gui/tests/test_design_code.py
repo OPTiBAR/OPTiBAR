@@ -18,7 +18,7 @@ def combo_values(combo):
 
 def test_default_is_aci(app):
     basic = app.settings.setting.basic
-    assert basic.code.var.get() == 'ACI 318'
+    assert basic.code.var.get() == 'ACI 318-19'
     assert basic.get_values()['code'] == 'ACI318'
     assert combo_values(basic.typical.diameter_combo) == ACI_SIZES
     assert app.settings.setting.advanced.special_length.bar_sizes == ACI_SIZES
@@ -47,7 +47,7 @@ def test_special_lengths_follow_code(loaded_app):
     app = loaded_app
     special_length = app.settings.setting.advanced.special_length
     aci = special_length.get_values()
-    assert 'ACI 318' in special_length.material_var.get()
+    assert 'ACI 318-19' in special_length.material_var.get()
 
     choose_code(app, 'IS 456:2000')
     indian = special_length.get_values()
@@ -58,7 +58,7 @@ def test_special_lengths_follow_code(loaded_app):
     assert indian['ld']['top'] == indian['ld']['bottom']
     assert indian['ld']['top'] != aci['ld']['top'][:len(IS_SIZES)]
 
-    choose_code(app, 'ACI 318')
+    choose_code(app, 'ACI 318-19')
     assert special_length.get_values() == aci
     assert app.errors() == []
 
@@ -89,7 +89,19 @@ def test_calculation_with_is456(loaded_app):
 
 
 def test_codes_offered(app):
-    assert list(app.settings.setting.basic.code.combo['values']) == ['ACI 318', 'IS 456:2000', 'Eurocode 2']
+    assert list(app.settings.setting.basic.code.combo['values']) == ['ACI 318-19', 'ACI 318-25', 'IS 456:2000', 'Eurocode 2']
+
+
+def test_choose_aci318_25(loaded_app):
+    app = loaded_app
+    special_length = app.settings.setting.advanced.special_length
+    before = special_length.get_values()
+    choose_code(app, 'ACI 318-25')
+    assert app.settings.setting.basic.get_values()['code'] == 'ACI318-25'
+    assert special_length.get_values() == before # only the hooks differ
+    app.calculate()
+    assert app.request.status_var.get() == 'Finished'
+    assert app.errors() == []
 
 
 def test_choose_eurocode(app):

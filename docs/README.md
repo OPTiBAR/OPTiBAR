@@ -39,7 +39,7 @@ The other diagrams are drawn by hand in SVG.
 The **Design code** menu under the language menu shows the rules of one design code only. The choice is kept in the
 browser for every page; `?code=ec2` at the end of an address sets it too. Without JavaScript, all codes are shown.
 
-Mark the text that is only for some of the codes (`aci318`, `is456`, `ec2`):
+Mark the text that is only for some of the codes (`aci318-19`, `aci318-25`, `is456`, `ec2`, or `aci318` for both editions of ACI 318):
 
 ````md
 ```{design-code} aci318

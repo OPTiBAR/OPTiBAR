@@ -33,7 +33,7 @@ There are at least two bars, one at each side, unless the strip is too narrow fo
 The spacing is measured from centre to centre.
 
 ```{design-code} aci318
-ACI 318-19 designs mat foundations as two-way slabs (13.3.4.1), whose bars may be spaced up to $\min(2h,\ 45\ \text{cm})$ at critical sections and $\min(3h,\ 45\ \text{cm})$ elsewhere (8.7.2.2).
+ACI 318 designs mat foundations as two-way slabs (13.3.4.1), whose bars may be spaced up to $\min(2h,\ 45\ \text{cm})$ at critical sections and $\min(3h,\ 45\ \text{cm})$ elsewhere (8.7.2.2).
 OPTiBAR uses the first limit everywhere.
 ```
 
@@ -123,8 +123,16 @@ A bend shortens the length a bar needs before the side, but doesn't replace it. 
 |---|---------|-------------|------------|
 | Length needed with a 90° bend | $L_{dh}$ of a standard hook (25.4.3.1) | $L_d - 8\,d_b$ (26.2.2.1) | $0.7\,L_d$ if the clear spacing is more than $6\,d_b$, otherwise $L_d$ (8.4.4, table 8.2) |
 
+```{design-code} aci318-19
+For ACI 318-19, $L_{dh}$ is 1.6 times longer for bars closer than $6\,d_b$, as OPTiBAR assumes no ties around the hooks.
+```
+
+```{design-code} aci318-25
+For ACI 318-25, $L_{dh}$ doesn't depend on the spacing of the bars.
+```
+
 ```{design-code} aci318
-For ACI 318, $L_{dh}$ is 1.6 times longer for bars closer than $6\,d_b$, as OPTiBAR assumes no ties around the hooks.
+For the expressions of $L_{dh}$, see [ACI 318](#aci-318).
 ```
 
 ```{design-code} ec2
@@ -135,8 +143,8 @@ OPTiBAR bends the bars and adds two warnings to the report, for each strip and l
 
 * **Bars too short at the side, even with a bend**: the number of bar ends, the shortest length before the bend and the needed one. Smaller bars need less length.
 
-  ```{design-code} aci318 ec2
-  For ACI 318 and Eurocode 2, so do bars further apart.
+  ```{design-code} aci318-19 ec2
+  For ACI 318-19 and Eurocode 2, so do bars further apart.
   ```
 * **Bars needed at full strength at the end of the strip**, within 5 cm of the side: no bend can anchor them. Check in SAFE whether the strip ends inside the foundation, where the bars could run on, or whether a wall or a load brings a moment to the edge.
 
@@ -224,7 +232,8 @@ Here $h$ is the thinnest foundation thickness and $d$ the effective depth: of th
 ```{design-code} aci318
 ```
 
-The clause numbers are those of ACI 318-19; they are the same in ACI 318-25.
+OPTiBAR has two editions, **ACI 318-19** and **ACI 318-25**.
+The clause numbers here are the same in both, and so are the rules, except for the development length $L_{dh}$ of hooked bars, see [below](#aci-318-hooks).
 A mat foundation is designed and detailed as a two-way slab (13.3.4.1), with the development and splices of chapter 25 (13.2.8.1).
 An exception is how far the additional rebars extend past their theoretical end: OPTiBAR uses the rule of one-way slabs (7.7.3.3), see the warning in [Additional rebars](#additional-rebars).
 
@@ -254,6 +263,37 @@ The drawing table of special lengths gives the $L_d$ of the first case.
 
 The overlap length is $\max(1.3\,L_d,\ 300\ \text{mm})$, a Class B splice (table 25.5.2.1).
 ACI 318 computes it from $L_d$ without its 300 mm minimum; OPTiBAR uses $L_d$ with the minimum, which makes the overlap a few centimetres longer for small bars in strong concrete.
+
+(aci-318-hooks)=
+The development length $L_{dh}$ of bars with a standard 90° hook (25.4.3.1) is used for the bars at the sides of the foundation, see [Bars at the side of the foundation](#bars-at-the-side).
+It is at least $8\,d_b$ and 150 mm, and OPTiBAR doesn't use more than $L_d$. With $f_y$ and $f'_c$ in MPa and $d_b$ in mm:
+
+```{design-code} aci318-19
+For ACI 318-19,
+
+$$
+  L_{dh} = \frac{f_y\,\psi_r\,\psi_c}{23\,\sqrt{f'_c}}\, d_b^{1.5}
+$$
+
+where $\psi_r = 1.6$ for bars closer than $6\,d_b$, otherwise $1.0$, and $\psi_c = f'_c/105 + 0.6$, at most $1.0$.
+```
+
+````{design-code} aci318-25
+For ACI 318-25,
+
+$$
+  L_{dh} = \frac{f_y\,\psi_s}{4.15\,\sqrt{f'_c}}\, d_b
+$$
+
+where $\psi_s = 1.0$ for bars up to 29 mm, and $1.15$ for larger ones.
+The factors $\psi_{cc}$ for the cover and $\psi_r$ for ties are taken as $1.0$, which is always allowed (25.4.3.2). With a large cover, $\psi_{cc}$ may be 0.7, which OPTiBAR doesn't use.
+
+```{warning}
+The number 4.15 isn't printed in the code: it is converted from the inch-pound edition, which has 50 for $f_y$ and $f'_c$ in psi.
+The SI edition (ACI 318M-25) prints 21, which seems wrong: it would make $L_{dh}$ five times shorter than in the inch-pound edition, and the SI edition itself converts the similar 65 of clause 18.8.5.1 to 5.4.
+This has not been checked against ACI's errata for the SI edition yet. Check clause 25.4.3.1 there before you rely on these lengths.
+```
+````
 
 Once a value on the **Special lengths** page is changed, OPTiBAR uses the lengths of the page as they are, whatever the spacing.
 

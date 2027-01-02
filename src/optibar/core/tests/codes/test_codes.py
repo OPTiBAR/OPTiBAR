@@ -185,6 +185,27 @@ class TestIS456:
         assert self.code.thermal_min_ratio(25 * MPA, 415 * MPA, 1.0, 0.9) == 0.0006
         assert self.code.min_ratio_label(25 * MPA, 415 * MPA) == "0.0012"
 
+    @pytest.mark.parametrize("diameter, level, spacing, cover, factor", [
+        (25, "bottom", 0.150, 0.03, 1.0), # 6 phi = 150 mm; the cover only counts for top bars
+        (25, "bottom", 0.149, 0.10, 1.4),
+        (12, "bottom", 0.075, 0.10, 1.0), # 6 phi = 72 mm < 75 mm
+        (12, "bottom", 0.074, 0.10, 1.4),
+        (25, "top", 0.200, 0.050, 1.0),
+        (25, "top", 0.200, 0.049, 1.4),
+        (25, "top", 0.149, 0.049, 2.0),
+    ])
+    def test_lap_factor(self, diameter, level, spacing, cover, factor):
+        assert self.code.lap_factor(diameter, level, spacing, cover) == factor # 26.2.5.1 (c)
+
+    def test_longer_overlap(self):
+        # the factor applies to the larger of Ld and 30 phi, before rounding up to 5 cm
+        assert self.code.overlap(1.01, 25, 1.4) == 1.45 # 1.414
+        assert self.code.overlap(0.30, 16, 2.0) == pytest.approx(1.0) # 2 * 0.48
+
+    def test_other_codes_have_no_lap_factor(self):
+        for name in ("ACI318", "EC2"):
+            assert get_code(name).lap_factor(32, "top", 0.01, 0.01) == 1.0
+
     def test_spacing(self):
         assert self.code.max_gap(1.0, 0.9) == 0.30
         assert self.code.max_gap(0.15, 0.08) == pytest.approx(0.24)
@@ -348,6 +369,42 @@ class TestEngine:
             assert detail['ld'][-1] > standard['Ld'][w['level']]
         # IS 456 has no such rule
         assert 'ld_spacing' not in indian.get('warnings', {})
+
+    def test_lap_spacing(self, code_runs):
+        """the bars of the crowded levels lap by the longer length of IS 456"""
+        aci, indian, _ = code_runs
+        assert 'lap_spacing' not in aci['warnings']
+        warnings = indian['warnings']['lap_spacing']
+        assert warnings
+        lengths = {r['diameter']: r['overlap'] for r in indian['data']['technical_spec']['rebars']}
+        strips = {s['name']: s for s in indian['data']['strips']}
+        for w in warnings:
+            detail = w['detail']
+            assert detail['gap'] < detail['min_gap'] or detail['cover'] < 2 * max(detail['diameters']) / 1000
+            for diameter, overlap in zip(detail['diameters'], detail['overlaps']):
+                assert overlap > lengths[diameter][w['level']]
+                if diameter == 16: # the typical bars
+                    bars = sorted(strips[w['strip_name']]['mesh']['typical'][w['level']], key=lambda bar: bar['stations'][0])
+                    laps = [bar['stations'][1] - following['stations'][0] for bar, following in zip(bars, bars[1:])]
+                    assert laps and min(laps) >= overlap - 1e-6
+
+    def test_gap_of_a_single_bar(self):
+        from optibar.core.components.diagram import Diagram
+        from optibar.core.components.mesh import Mesh, Section
+        mesh = Mesh(Diagram([0, 20], [0, 0]), Section(0.3, 0.5, 0.45))
+        mesh.clear_spacing = float('inf')
+        assert mesh._get_clear_spacing() is None # infinity isn't valid in JSON
+        mesh.clear_spacing = -0.01
+        assert mesh._get_clear_spacing() == 0
+
+    def test_lap_diameter(self):
+        with open(DATA_PATH) as f:
+            data = json.load(f)
+        def warning(diameter):
+            config = {**CONFIG, "code": "IS456", "diameter": {**CONFIG["diameter"], "typical": diameter}}
+            return run_calculation(data, config, cutting=False).get('warnings', {}).get('lap_diameter')
+        assert warning(32) is None
+        assert all(w['detail']['diameters'] == [36] and w['detail']['laps'] > 0 for w in warning(36))
 
     def test_ld_spacing_keeps_special_lengths(self):
         with open(DATA_PATH) as f:

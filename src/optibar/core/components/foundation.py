@@ -267,6 +267,8 @@ class Foundation():
         self._set_min_gap_warning()
         self._set_min_ratio_warning()
         self._set_level_warning('ld_spacing', Strip.get_ld_spacing_warning)
+        self._set_level_warning('lap_spacing', Strip.get_lap_spacing_warning)
+        self._set_level_warning('lap_diameter', Strip.get_lap_diameter_warning)
         self._set_level_warning('bend_anchorage', Strip.get_bend_anchorage_warning)
         self._set_level_warning('side_strength', Strip.get_side_strength_warning)
 

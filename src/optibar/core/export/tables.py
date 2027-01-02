@@ -337,6 +337,8 @@ WARNINGS = {
     'max_gap': ('Max spacing, centre to centre', 'gap', 'max_gap', None),
     'min_ratio': ('Ratio ({})', 'num', 'min_num', 'bars'), # {}: the minimum steel of the design code
     'ld_spacing': ('Longer Ld, close spacing or small cover', 'gap', 'min_gap', None),
+    'lap_spacing': ('Longer laps, close spacing or small cover', 'gap', 'min_gap', None),
+    'lap_diameter': ('Bars too large to be lapped', 'laps', None, 'laps'),
     'bend_anchorage': ('Length before the bend at the side', 'length', 'min_length', None),
     'side_strength': ('Full strength needed at the end of the strip', 'ends', None, 'bar ends'),
 }
@@ -350,7 +352,7 @@ def _warnings(warnings: Dict, spec: Dict, units: UnitSystem = METRIC) -> Table:
         name = name.format(min_ratio)
         convert = units.table_section.of if unit is None else (lambda v: v)
         for w in warnings.get(key, []):
-            table.rows.append([name, w['strip_name'], w['level'], convert(w['detail'][value]), convert(w['detail'][limit]) if limit else None, unit or units.table_section.name])
+            table.rows.append([name, w['strip_name'], w['level'], None if w['detail'][value] is None else convert(w['detail'][value]), convert(w['detail'][limit]) if limit else None, unit or units.table_section.name])
     for w in warnings.get('excess_stack', []):
         table.rows.append(['Excess stack number', w['strip_name'], w['level'], ', '.join(map(str, w['excess_list'])), None, 'length types'])
     return table

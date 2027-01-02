@@ -219,6 +219,18 @@ class Strip():
             'bottom': self._bottom_mesh.get_ld_spacing_warning(),
         }
 
+    def get_lap_spacing_warning(self):
+        return {
+            'top': self._top_mesh.get_lap_spacing_warning(),
+            'bottom': self._bottom_mesh.get_lap_spacing_warning(),
+        }
+
+    def get_lap_diameter_warning(self):
+        return {
+            'top': self._top_mesh.get_lap_diameter_warning(),
+            'bottom': self._bottom_mesh.get_lap_diameter_warning(),
+        }
+
     def get_bend_anchorage_warning(self):
         return {
             'top': self._top_mesh.get_bend_anchorage_warning(),

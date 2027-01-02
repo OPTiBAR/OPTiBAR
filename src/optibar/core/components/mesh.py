@@ -123,7 +123,7 @@ class Mesh():
         self._theoretical_to_practical()
 
     def _set_spacing(self) -> None:
-        """gives the clear spacing and cover of the bars to their rebars, which may lengthen Ld.
+        """gives the clear spacing and cover of the bars to their rebars, which may lengthen Ld or the laps.
         The spacing is taken where the required steel is largest, with the typical rebars and one
         additional rebar of every row there; it doesn't change when the bars get their lengths."""
         max_station = self.diagram.get_max_point(self._get_bounds()).station
@@ -139,17 +139,53 @@ class Mesh():
         for rebar in self._spaced_rebars:
             rebar.set_spacing(max(self.clear_spacing, 0), cover - rebar.get_diameter_mm()/2000)
 
+    def _get_clear_spacing(self) -> float | None:
+        """the clear spacing for the warnings; None if there is a single bar"""
+        return None if math.isinf(self.clear_spacing) else current().clean(max(self.clear_spacing, 0))
+
     def get_ld_spacing_warning(self):
         """the rebars of this level whose Ld is longer because of their clear spacing or cover"""
         lengthened = [rebar for rebar in self._spaced_rebars if rebar.spacing_factor > 1]
         if not lengthened:
             return None
         return {
-            'gap': current().clean(max(self.clear_spacing, 0)),
+            'gap': self._get_clear_spacing(),
             'min_gap': 2 * max(rebar.get_diameter_mm() for rebar in lengthened) / 1000, # 2 db
             'cover': current().clean(self.clear_cover),
             'diameters': [rebar.get_diameter_mm() for rebar in lengthened],
             'ld': [rebar.get_ld() for rebar in lengthened],
+        }
+
+    def _get_lapped_rebars(self) -> list[tuple[Rebar, int]]:
+        """the rebars of this level with bars that are lapped, and the number of their laps"""
+        typical = self.get_typical_piece().get_num_of_pieces("practical") - 1
+        additional = sum(piece.get_num_of_pieces("practical") - 1 for piece in self.container.get_pieces())
+        laps = [(self.typical_rebar, typical * self.typical_rebar_num), (self.additional_rebar, additional)]
+        return [(rebar, number) for rebar, number in laps if number > 0]
+
+    def get_lap_spacing_warning(self) -> dict | None:
+        """the lapped rebars of this level whose laps are longer because of their clear spacing or cover"""
+        lengthened = [rebar for rebar, _ in self._get_lapped_rebars() if rebar.lap_factor > 1]
+        if not lengthened:
+            return None
+        return {
+            'gap': self._get_clear_spacing(),
+            'min_gap': max(self.code.lap_spacing(rebar.get_diameter_mm()) for rebar in lengthened),
+            'cover': current().clean(self.clear_cover),
+            'diameters': [rebar.get_diameter_mm() for rebar in lengthened],
+            'factors': [rebar.lap_factor for rebar in lengthened],
+            'overlaps': [rebar.get_overlap_length() for rebar in lengthened],
+        }
+
+    def get_lap_diameter_warning(self) -> dict | None:
+        """the lapped rebars of this level that are too large to be lapped"""
+        large = [(rebar, number) for rebar, number in self._get_lapped_rebars()
+                 if rebar.get_diameter_mm() > self.code.max_lap_diameter]
+        if not large:
+            return None
+        return {
+            'diameters': [rebar.get_diameter_mm() for rebar, _ in large],
+            'laps': sum(number for _, number in large),
         }
 
     def get_typical_piece(self) -> Piece:

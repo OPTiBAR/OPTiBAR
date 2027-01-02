@@ -13,7 +13,8 @@ class Rebar():
         self.fc = fc
         self.fy = fy
         self.level = level
-        self.spacing_factor = 1.0 # from the clear spacing and cover of the bars, see set_spacing
+        self.spacing_factor = 1.0 # of Ld, from the clear spacing and cover of the bars, see set_spacing
+        self.lap_factor = 1.0 # of the overlap, likewise
         if not any((fc is None, fy is None, level is None)):
             self._ld_length = Rebar.calc_ld(fc, fy, rebar_type, level)
         else:
@@ -40,12 +41,13 @@ class Rebar():
         return cls.code.overlap(Rebar.calc_ld(fc, fy, rebar_type, level), rebar_type.value)
 
     def set_spacing(self, clear_spacing: float, clear_cover: float) -> None:
-        """lengthens Ld, and with it the overlap, if the code asks for it at this clear spacing and cover
-        in m. Special lengths set by the user are kept as they are."""
+        """lengthens Ld, and with it the overlap, or the overlap alone, if the code asks for it at this clear
+        spacing and cover in m. Special lengths set by the user are kept as they are."""
         if Rebar.special_lengths is not None or self._ld_length is None:
             return
         self.spacing_factor = Rebar.code.ld_spacing_factor(self.rebar_type.value, clear_spacing, clear_cover)
         self._ld_length = Rebar.code.ld(self.fc, self.fy, self.rebar_type.value, self.level, self.spacing_factor)
+        self.lap_factor = Rebar.code.lap_factor(self.rebar_type.value, self.level, clear_spacing, clear_cover)
 
     def get_area(self) -> float:
         diameter: float = self.rebar_type.value
@@ -57,7 +59,7 @@ class Rebar():
     def get_overlap_length(self) -> float:
         if Rebar.special_lengths is not None and self.level is not None:
             return Rebar.calc_overlap_length(self.fc, self.fy, self.rebar_type, self.level)
-        return Rebar.code.overlap(self._ld_length, self.rebar_type.value)
+        return Rebar.code.overlap(self._ld_length, self.rebar_type.value, self.lap_factor)
 
     def get_bend_length(self, degree: float = 90) -> float:
         return Rebar.calc_bend_legth(self.rebar_type, degree)
@@ -69,7 +71,8 @@ class Rebar():
     def __eq__(self, o: object) -> bool:
         return all((
             self.rebar_type == o.rebar_type,
-            self._ld_length == o._ld_length
+            self._ld_length == o._ld_length,
+            self.lap_factor == o.lap_factor
         ))
 
 class RebarType(Enum):

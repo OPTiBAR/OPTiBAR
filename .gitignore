@@ -177,5 +177,5 @@ cython_debug/
 # Old manuals and design documents, kept locally only
 legacy/
 
-# Design codes and other documents are copyrighted; none belongs in the repository
-*.pdf
+# Copies of the design codes, which are copyrighted
+/design-codes/

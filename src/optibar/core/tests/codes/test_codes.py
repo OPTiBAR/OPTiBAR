@@ -186,13 +186,13 @@ class TestIS456:
         assert self.code.min_ratio_label(25 * MPA, 415 * MPA) == "0.0012"
 
     @pytest.mark.parametrize("diameter, level, spacing, cover, factor", [
-        (25, "bottom", 0.150, 0.03, 1.0), # 6 phi = 150 mm; the cover only counts for top bars
-        (25, "bottom", 0.149, 0.10, 1.4),
-        (12, "bottom", 0.075, 0.10, 1.0), # 6 phi = 72 mm < 75 mm
-        (12, "bottom", 0.074, 0.10, 1.4),
+        (25, "bottom", 0.175, 0.03, 1.0), # 6 phi + phi = 175 mm; the cover only counts for top bars
+        (25, "bottom", 0.174, 0.10, 1.4),
+        (12, "bottom", 0.087, 0.10, 1.0), # 6 phi = 72 mm < 75 mm
+        (12, "bottom", 0.086, 0.10, 1.4),
         (25, "top", 0.200, 0.050, 1.0),
         (25, "top", 0.200, 0.049, 1.4),
-        (25, "top", 0.149, 0.049, 2.0),
+        (25, "top", 0.174, 0.049, 2.0),
     ])
     def test_lap_factor(self, diameter, level, spacing, cover, factor):
         assert self.code.lap_factor(diameter, level, spacing, cover) == factor # 26.2.5.1 (c)

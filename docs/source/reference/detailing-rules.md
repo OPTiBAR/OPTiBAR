@@ -288,15 +288,13 @@ The overlap length is $\max(L_d,\ 30\,d_b)$, multiplied by a factor in these cas
 | Clear distance between the laps of less than 75 mm or $6\,d_b$, whichever is greater | 1.4 |
 | Both | 2.0 |
 
-OPTiBAR doesn't coordinate the places of the laps of neighbouring bars, so it uses the clear spacing of the bars as the distance between the laps.
+OPTiBAR takes all bars as lapped side by side in one section, so the clear distance between the laps is one bar diameter less than the clear spacing of the bars.
 It takes this spacing for each strip and level where the required steel is largest, and the clear cover from the cover of SAFE, which is to the centre of the bars.
 The longer laps apply to all the rebars of that level, and the report lists the levels with such laps under **Longer laps**.
 The overlap table of the drawing gives the lengths without the factor.
 
 ```{warning}
-If all bars are lapped side by side in one section, the clear distance between the laps is one bar diameter less than the clear spacing of the bars.
-Stagger the laps on site where the spacing is close to the limit.
-OPTiBAR also doesn't check the corner bars of a section, for which the code asks for the factor 1.4 when their cover is less than $2\,d_b$.
+OPTiBAR doesn't check the corner bars of a section, for which the code asks for the factor 1.4 when their cover is less than $2\,d_b$.
 ```
 
 IS 456 doesn't allow laps of bars larger than 36 mm, except with extra spirals around them where welding isn't practicable (26.2.5.1 (a)).

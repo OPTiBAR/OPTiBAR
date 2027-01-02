@@ -97,7 +97,7 @@ class DesignCode(ABC):
         return 1.0
 
     def lap_spacing(self, diameter: int) -> float:
-        """the clear distance in m between laps below which lap_factor is more than 1; 0 if there is none"""
+        """the clear spacing of the bars in m below which lap_factor is more than 1; 0 if there is none"""
         return 0.0
 
     max_lap_diameter = math.inf # mm, the largest bar that may be lapped

@@ -48,14 +48,14 @@ class IS456(DesignCode):
 
     def lap_factor(self, diameter: int, level: str, clear_spacing: float, clear_cover: float) -> float:
         # 26.2.5.1 (c): 1.4 for top bars with a small cover, 1.4 for laps close to each other, 2.0 for both.
-        # The clear spacing of the bars stands for the distance between the laps, whose places along the bars are
-        # not coordinated. The corner bars of a section, which also get 1.4 for a small cover, are not considered
+        # All bars are taken to be lapped side by side in one section, see lap_spacing. The corner bars of a section, which also get 1.4 for a small cover, are not considered
         is_top = level == "top" and clear_cover < LAP_COVER_DIAMETERS * diameter/1000 - 1e-9
         is_close = clear_spacing < self.lap_spacing(diameter) - 1e-9
         return 2.0 if is_top and is_close else 1.4 if is_top or is_close else 1.0
 
     def lap_spacing(self, diameter: int) -> float:
-        return max(LAP_SPACING, LAP_SPACING_DIAMETERS * diameter/1000)
+        # the two bars of a lap lie side by side, so laps are one diameter closer to each other than the bars
+        return max(LAP_SPACING, LAP_SPACING_DIAMETERS * diameter/1000) + diameter/1000
 
     # 26.2.5.1 (a) has 36 mm; a later amendment is reported to lower it to 32 mm, which is on the safe side.
     # The half millimetre is for the #10 bar, 32.3 mm

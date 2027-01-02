@@ -4,6 +4,7 @@ Detailing Rules
 This page lists the rules OPTiBAR follows when it places the longitudinal rebars of a strip: which bars go in, how many, and how far they run.
 Every strip has a top and a bottom level, and each level is detailed on its own.
 The values that differ between design codes, such as the minimum steel, the spacing limits and the development length, are given for each code in [Design codes](#design-codes).
+To see the rules of one code only, choose it in the **Design code** menu of the sidebar.
 
 ```{warning}
 The code clauses behind several rules on this page are not documented yet.
@@ -30,8 +31,11 @@ Bars are added until their spacing is not more than the maximum spacing of the d
 There are at least two bars, one at each side, unless the strip is too narrow for two.
 
 The spacing is measured from centre to centre.
+
+```{design-code} aci318
 ACI 318-19 designs mat foundations as two-way slabs (13.3.4.1), whose bars may be spaced up to $\min(2h,\ 45\ \text{cm})$ at critical sections and $\min(3h,\ 45\ \text{cm})$ elsewhere (8.7.2.2).
 OPTiBAR uses the first limit everywhere.
+```
 
 (typical-rebars)=
 ### Typical rebars
@@ -48,7 +52,9 @@ In that case, and when the spacing is out of range, OPTiBAR places the bars and 
 * the typical rebars are less than the minimum steel ratio, $A_s < \rho_{min}\,b\,h$;
 * the spacing of the bars, typical and additional together and from centre to centre, is more than the maximum spacing where the required steel is smallest;
 * the clear spacing is less than 2.5 cm, or less than the bar diameter, where the required steel is largest;
-* for ACI 318, the clear spacing is less than $2\,d_b$ or the clear cover less than $d_b$, so the level uses a longer $L_d$, see [ACI 318](#aci-318).
+* ```{design-code} aci318
+  for ACI 318, the clear spacing is less than $2\,d_b$ or the clear cover less than $d_b$, so the level uses a longer $L_d$, see [ACI 318](#aci-318).
+  ```
 
 The values and clauses of the minimum ratio and the spacing limits of each code are given in [Design codes](#design-codes).
 
@@ -67,15 +73,32 @@ Additional rebars with a theoretical length shorter than **Additional, Min. leng
 
 Then every bar is extended to its **required** length, so that both conditions below hold at each end:
 
-1. The bar runs past the end of its theoretical length by at least the extension $e$ of the design code: the larger of the effective depth $d$ and $12\,d_b$, or $d$ for Eurocode 2.
-2. The bar runs at least $L_d$ past the point where it is needed at full strength: the peak of the diagram for the shortest bar of a stack, and the theoretical end of the next shorter bar for the others. For Eurocode 2, this point is moved outwards by $a_l = d$ first.
+1. The bar runs past the end of its theoretical length by at least the extension $e$ of the design code.
+2. The bar runs at least $L_d$ past the point where it is needed at full strength: the peak of the diagram for the shortest bar of a stack, and the theoretical end of the next shorter bar for the others.
 
 $$
-  \text{required end} \geq \max\{\, \text{theoretical end} + e,\ \text{theoretical end of the next shorter bar} + a_l + L_d \,\}
+  \text{required end} \geq \max \left\{
+  \begin{array}{l}
+  \text{theoretical end} + e \\
+  \text{theoretical end of the next shorter bar} + a_l + L_d
+  \end{array}
+  \right.
 $$
+
+with the extension $e$ and the shift $a_l$ of the design code, where $d$ is the effective depth:
+
+| | ACI 318 | IS 456:2000 | Eurocode 2 |
+|---|---------|-------------|------------|
+| Extension $e$ | $\max(d,\ 12\,d_b)$ | $\max(d,\ 12\,d_b)$ | $d$ |
+| Shift $a_l$ | 0 | 0 | $d$ |
+
+```{design-code} ec2
+Eurocode 2 measures $L_d$ from the moment diagram shifted outwards by $a_l$, and the bars run further where the diagram is curved, see [Eurocode 2](#eurocode-2).
+```
 
 Extending a bar can let the next bar of the stack be shorter, so OPTiBAR chooses the extensions of a whole stack together, with the least total length; see [Required Length](../explanation/required.md).
 
+````{design-code} aci318
 ```{warning}
 For ACI 318, the extension $e$ is an assumption of OPTiBAR: it is the rule of **one-way** slabs (7.7.3.3), while mat foundations are designed as **two-way** slabs (13.3.4.1).
 It is used as the safe choice, as it is never shorter than $d$.
@@ -83,8 +106,7 @@ For two-way slabs, ACI 318 gives minimum bar extensions from the face of the sup
 The $5\,d$ is meant for thick slabs such as mats, where the bars have to cross possible punching shear cracks (R8.7.4.1.3).
 OPTiBAR does not check these minimums, and they can be longer than its bars: check them yourself.
 ```
-
-where $a_l = 0$ for ACI 318 and IS 456. For Eurocode 2, the bars run further where the diagram is curved, see [Eurocode 2](#eurocode-2).
+````
 
 At last, the required lengths are rounded, unified and reduced to the numbers of length types you allow, which gives the **practical** lengths, see [Practical Length](../explanation/practical.md).
 All the steps run without user input; the settings only set the limits.
@@ -95,17 +117,27 @@ All the steps run without user input; the settings only set the limits.
 Bars that reach the side of the foundation, less the side cover, are bent if $L_d$ doesn't fit before the side.
 If only their extension $e$ passes the side, they are cut there without a bend.
 
-A bend shortens the length a bar needs before the side, but doesn't replace it. Measured from the point where the bar is needed at full strength (for Eurocode 2, in the shifted diagram) to the outside of the bend, this length is:
+A bend shortens the length a bar needs before the side, but doesn't replace it. Measured from the point where the bar is needed at full strength to the outside of the bend, this length is:
 
 | | ACI 318 | IS 456:2000 | Eurocode 2 |
 |---|---------|-------------|------------|
 | Length needed with a 90° bend | $L_{dh}$ of a standard hook (25.4.3.1) | $L_d - 8\,d_b$ (26.2.2.1) | $0.7\,L_d$ if the clear spacing is more than $6\,d_b$, otherwise $L_d$ (8.4.4, table 8.2) |
 
+```{design-code} aci318
 For ACI 318, $L_{dh}$ is 1.6 times longer for bars closer than $6\,d_b$, as OPTiBAR assumes no ties around the hooks.
+```
+
+```{design-code} ec2
+For Eurocode 2, the length is measured in the shifted diagram.
+```
 
 OPTiBAR bends the bars and adds two warnings to the report, for each strip and level:
 
-* **Bars too short at the side, even with a bend**: the number of bar ends, the shortest length before the bend and the needed one. Smaller bars need less length and, for ACI 318 and Eurocode 2, so do bars further apart.
+* **Bars too short at the side, even with a bend**: the number of bar ends, the shortest length before the bend and the needed one. Smaller bars need less length.
+
+  ```{design-code} aci318 ec2
+  For ACI 318 and Eurocode 2, so do bars further apart.
+  ```
 * **Bars needed at full strength at the end of the strip**, within 5 cm of the side: no bend can anchor them. Check in SAFE whether the strip ends inside the foundation, where the bars could run on, or whether a wall or a load brings a moment to the edge.
 
 The typical rebars are bent at both sides, and their anchorage there is not checked.
@@ -120,8 +152,10 @@ Between the faces of a column, the required steel diagram is replaced by a strai
 So the steel needed under the column is the steel needed at its faces, and the peak of SAFE's diagram inside the column is not used.
 The same is done for the factored moment diagram, see [Resistant Moment](../explanation/moment.md).
 
+```{design-code} aci318
 ACI 318 permits the factored moment of a shallow foundation to be taken at the face of a column or pedestal (13.2.7.1, table 13.2.7.1); bars are developed from the same sections (13.2.8.3).
 For a column on a steel base plate, the critical section is halfway between the column face and the edge of the plate, which OPTiBAR does not model.
+```
 
 (special-lengths)=
 Special lengths
@@ -153,8 +187,14 @@ With **Units** set to **Imperial (US)**, see [Settings](settings.md#imperial-uni
 | Stock length | 12 m | 40 or 60 ft |
 
 The bars are the US sizes #3 to #11, with the nominal diameters of ASTM A615.
+
+```{design-code} aci318
 ACI 318 has its limits in round inches: at least 12 in instead of 30 cm for $L_d$ and laps, and at most 18 in instead of 45 cm between the bars.
+```
+
+```{design-code} is456 ec2
 IS 456 and Eurocode 2 have no imperial edition, so their limits are the metric ones.
+```
 
 (design-codes)=
 Design codes
@@ -180,6 +220,9 @@ Here $h$ is the thinnest foundation thickness and $d$ the effective depth: of th
 
 (aci-318)=
 ### ACI 318
+
+```{design-code} aci318
+```
 
 The clause numbers are those of ACI 318-19; they are the same in ACI 318-25.
 A mat foundation is designed and detailed as a two-way slab (13.3.4.1), with the development and splices of chapter 25 (13.2.8.1).
@@ -219,6 +262,9 @@ The shear rebars are spaced at most $d/2$ (table 8.7.6.3).
 (is-456)=
 ### IS 456
 
+```{design-code} is456
+```
+
 The development length of bars in tension (26.2.1):
 
 $$
@@ -242,6 +288,9 @@ Change the lengths on the **Special lengths** page if your project needs other v
 
 (eurocode-2)=
 ### Eurocode 2
+
+```{design-code} ec2
+```
 
 EN 1992-1-1:2004 with the recommended values, without a National Annex: $\gamma_c = 1.5$, $\gamma_s = 1.15$, $\alpha_{ct} = 1.0$.
 The design anchorage length of a straight bar in tension, with $\alpha_1 \ldots \alpha_5 = 1$ (8.4.3, 8.4.4):

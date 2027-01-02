@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-30 02:48+0100\n"
+"POT-Creation-Date: 2027-01-02 00:19+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: fa\n"
@@ -251,24 +251,24 @@ msgid "Resisting moment of a section"
 msgstr "لنگر مقاوم یک مقطع"
 
 #: ../../source/explanation/moment.md:33
-msgid "Each section is a rectangle of width $b$, the width of the strip there, and effective depth $d$, with a steel area $A_s$."
-msgstr "هر مقطع مستطیلی به عرض $b$، یعنی عرض نوار در آنجا، و عمق مؤثر $d$، با سطح مقطع فولاد $A_s$ است."
+msgid "Each section is a rectangle of width $b$, the width of the strip there, and effective depth $d$, with a steel area $A_s$. Its resisting moment follows ACI 318, whichever design code is chosen."
+msgstr "هر مقطع مستطیلی به عرض $b$، یعنی عرض نوار در آنجا، و عمق مؤثر $d$، با سطح مقطع فولاد $A_s$ است. لنگر مقاوم آن، هر آیین‌نامهٔ طراحی که انتخاب شده باشد، بر اساس ACI 318 محاسبه می‌شود."
 
-#: ../../source/explanation/moment.md:35
+#: ../../source/explanation/moment.md:36
 msgid "ACI-318 table 22.2.2.4.3"
 msgstr "جدول 22.2.2.4.3 در ACI-318"
 
-#: ../../source/explanation/moment.md:47
+#: ../../source/explanation/moment.md:48
 #, python-brace-format
 msgid "When the steel ratio $\\rho = \\dfrac{A_s}{b d}$ is less than the balanced ratio $\\rho_b = 0.85 \\beta_1 \\dfrac{f'_c}{f_y} \\dfrac{600}{600 + f_y}$, the steel yields:"
 msgstr "وقتی نسبت فولاد $\\rho = \\dfrac{A_s}{b d}$ کمتر از نسبت متعادل $\\rho_b = 0.85 \\beta_1 \\dfrac{f'_c}{f_y} \\dfrac{600}{600 + f_y}$ باشد، فولاد تسلیم می‌شود:"
 
-#: ../../source/explanation/moment.md:56
+#: ../../source/explanation/moment.md:57
 #, python-brace-format
 msgid "Otherwise $a$ is found from the strain compatibility of the section with $E_s = 200$ GPa, and $M_n = 0.85 f'_c a b \\left(d - \\frac{a}{2}\\right)$. Then"
 msgstr "در غیر این صورت $a$ از سازگاری کرنش مقطع با $E_s = 200$ GPa به دست می‌آید و $M_n = 0.85 f'_c a b \\left(d - \\frac{a}{2}\\right)$. سپس"
 
-#: ../../source/explanation/moment.md:66
+#: ../../source/explanation/moment.md:67
 #, python-brace-format
 msgid "and the strength reduction factor follows ACI-318 table 21.2.2, with $\\epsilon_{ty} = 0.002$:"
 msgstr "و ضریب کاهش مقاومت از جدول 21.2.2 در ACI-318، با $\\epsilon_{ty} = 0.002$، پیروی می‌کند:"
@@ -294,162 +294,166 @@ msgid "Upper bound and rounding"
 msgstr "کران بالا و گرد کردن"
 
 #: ../../source/explanation/practical.md:39
+msgid "This page uses the metric values; in imperial units the steps are 3, 6 and 12 in and the stock length is 40 or 60 ft, see [Rounding in imperial units](../reference/detailing-rules.md#imperial-rounding)."
+msgstr "این صفحه مقادیر متریک را به کار می‌برد؛ در واحدهای امپریال گام‌ها 3، 6 و 12 اینچ و طول شاخه 40 یا 60 فوت است؛ [گرد کردن در واحدهای امپریال](../reference/detailing-rules.md#imperial-rounding) را ببینید."
+
+#: ../../source/explanation/practical.md:41
 msgid "Each piece has an **upper bound** on its length: the 12 m stock length for a bar longer than 12 m, and otherwise the length of the strip less the side covers plus the bends of the piece, or 12 m if that is shorter."
 msgstr "هر قطعه یک **کران بالا** برای طولش دارد: طول 12 متری شاخه برای میلگرد بلندتر از 12 متر، و در غیر این صورت طول نوار منهای پوشش جانبی دو طرف به‌علاوهٔ خم‌های قطعه، یا 12 متر اگر کوتاه‌تر باشد."
 
-#: ../../source/explanation/practical.md:41
+#: ../../source/explanation/practical.md:43
 msgid "The length of a piece is rounded up to a multiple of the **Length step**, 10 cm by default (see [Settings](../reference/settings.md)). If the rounded length passes the upper bound, the smaller steps (20 and 10 cm) are tried, from large to small, and the length is rounded up to the first one that fits. Only if none of them fits, the length is rounded down to 10 cm, the smallest step. So the lengths of some pieces that span the whole foundation are not multiples of the length step. The stirrups are not rounded to this step."
 msgstr "طول یک قطعه به بالا تا مضربی از **Length step** گرد می‌شود که پیش‌فرض آن 10 سانتی‌متر است ([تنظیمات](../reference/settings.md) را ببینید). اگر طول گردشده از کران بالا بگذرد، گام‌های کوچک‌تر (20 و 10 سانتی‌متر) به ترتیب از بزرگ به کوچک امتحان می‌شوند و طول به بالا تا نخستین گامی که جا می‌شود گرد می‌شود. تنها اگر هیچ‌کدام جا نشود، طول به پایین تا 10 سانتی‌متر، کوچک‌ترین گام، گرد می‌شود. بنابراین طول برخی از قطعه‌هایی که سراسر فونداسیون را می‌پوشانند مضربی از گام طول نیست. خاموت‌ها با این گام گرد نمی‌شوند."
 
-#: ../../source/explanation/practical.md:48
+#: ../../source/explanation/practical.md:50
 msgid "Bars longer than 12 m"
 msgstr "میلگردهای بلندتر از 12 متر"
 
-#: ../../source/explanation/practical.md:51
+#: ../../source/explanation/practical.md:53
 msgid "Bars come in 12 m stock lengths, so a bar longer than 12 m is made of several pieces, which overlap by the overlap length $o$ of the bar, see [Special lengths](../reference/detailing-rules.md#special-lengths). A bar of length $L > 12$ m needs"
 msgstr "میلگردها در شاخه‌های 12 متری عرضه می‌شوند، پس میلگردی بلندتر از 12 متر از چند قطعه ساخته می‌شود که به اندازهٔ طول وصلهٔ $o$ میلگرد روی هم می‌افتند؛ [طول‌های ویژه](../reference/detailing-rules.md#special-lengths) را ببینید. میلگردی به طول $L > 12$ متر به این تعداد"
 
-#: ../../source/explanation/practical.md:58
+#: ../../source/explanation/practical.md:60
 msgid "pieces, and its **net length**, the length of steel it uses, is $L + (n-1)\\,o$. All the pieces are 12 m long except one, the **shortest piece**, with a length of $L + (n-1)\\,o - (n-1) \\times 12$. The shortest piece is at the bent end of the bar, or at the end side when the bar is not bent (`Piece.get_subpieces`)."
 msgstr "قطعه نیاز دارد، و **طول خالص** آن، یعنی طول فولادی که مصرف می‌کند، $L + (n-1)\\,o$ است. همهٔ قطعه‌ها 12 متر طول دارند جز یکی، **کوتاه‌ترین قطعه**، با طول $L + (n-1)\\,o - (n-1) \\times 12$. کوتاه‌ترین قطعه در انتهای خم‌شدهٔ میلگرد است، یا اگر میلگرد خم نشده باشد در سمت انتهایی آن (`Piece.get_subpieces`)."
 
-#: ../../source/explanation/practical.md:62
+#: ../../source/explanation/practical.md:64
 msgid "Rounding and the reduction of length types change only the length of the shortest piece; the 12 m pieces keep their length. When the shortest piece is made longer, its overlap with the next piece gets longer than $o$."
 msgstr "گرد کردن و کاهش انواع طول فقط طول کوتاه‌ترین قطعه را تغییر می‌دهند؛ طول قطعه‌های 12 متری تغییر نمی‌کند. وقتی کوتاه‌ترین قطعه بلندتر شود، هم‌پوشانی آن با قطعهٔ بعدی بیش از $o$ می‌شود."
 
-#: ../../source/explanation/practical.md:65
+#: ../../source/explanation/practical.md:67
 msgid "The piece next to the shortest one has no bend at that side, so it must end before the bend of the shortest piece; otherwise it would pass the side of the strip. The shortest piece is therefore at least as long as $o$ plus its bend. If the bar has an unbent end with enough room, or is made of three pieces or more, the 12 m piece is moved back and stays 12 m long. Otherwise, as in a bar made of two pieces and bent at both ends, it is cut at the side cover, with its length rounded down to 10 cm. Such a length counts as one of the lengths of the foundation, see [Limit on the cut lengths](#cut-lengths)."
 msgstr "قطعهٔ کنار کوتاه‌ترین قطعه در آن سمت خم ندارد، پس باید پیش از خم کوتاه‌ترین قطعه تمام شود؛ وگرنه از لبهٔ نوار بیرون می‌زند. بنابراین طول کوتاه‌ترین قطعه دست‌کم برابر با $o$ به‌اضافهٔ خم آن است. اگر میلگرد یک سر بدون خم با جای کافی داشته باشد، یا از سه قطعه یا بیشتر ساخته شده باشد، قطعهٔ 12 متری به عقب جابه‌جا می‌شود و 12 متری می‌ماند. در غیر این صورت، مانند میلگردی که از دو قطعه ساخته شده و در هر دو سر خم دارد، این قطعه در محل پوشش جانبی بریده می‌شود و طول آن به پایین تا 10 سانتی‌متر گرد می‌شود. چنین طولی یکی از طول‌های فونداسیون شمرده می‌شود؛ [محدودیت طول‌های بریده‌شده](#cut-lengths) را ببینید."
 
-#: ../../source/explanation/practical.md:71
+#: ../../source/explanation/practical.md:73
 msgid "Reducing the number of length types"
 msgstr "کاهش تعداد انواع طول"
 
-#: ../../source/explanation/practical.md:74
+#: ../../source/explanation/practical.md:76
 #: ../../source/explanation/required.md:39
 msgid "Problem definition"
 msgstr "تعریف مسئله"
 
-#: ../../source/explanation/practical.md:76
+#: ../../source/explanation/practical.md:78
 msgid "Pieces with lengths $L_1, \\ldots, L_n$ are needed, $N_1, \\ldots, N_n$ of each, written as $L = [L_1, \\ldots, L_n]$ and $N = [N_1, \\ldots, N_n]$, with $L_i < L_j$ for $i < j$ and $N_i \\neq 0$. We want fewer lengths, and the only change allowed is to supply a longer piece instead of a needed one. The task is to limit the lengths to $p < n$ with the least total length of the pieces."
 msgstr "قطعه‌هایی با طول‌های $L_1, \\ldots, L_n$ لازم‌اند، از هر کدام $N_1, \\ldots, N_n$ عدد، که به‌صورت $L = [L_1, \\ldots, L_n]$ و $N = [N_1, \\ldots, N_n]$ نوشته می‌شوند، با $L_i < L_j$ برای $i < j$ و $N_i \\neq 0$. طول‌های کمتری می‌خواهیم و تنها تغییر مجاز، دادن قطعه‌ای بلندتر به‌جای قطعهٔ لازم است. هدف محدود کردن طول‌ها به $p < n$ با کمترین طول کل قطعه‌هاست."
 
-#: ../../source/explanation/practical.md:80
+#: ../../source/explanation/practical.md:82
 msgid "Greedy algorithm"
 msgstr "الگوریتم حریصانه"
 
-#: ../../source/explanation/practical.md:82
+#: ../../source/explanation/practical.md:84
 msgid "A simple approach removes one length at each step: the length whose pieces are cheapest to lengthen to the next longer length."
 msgstr "یک روش ساده در هر گام یک طول را حذف می‌کند: طولی که بلند کردن قطعه‌هایش تا طول بلندتر بعدی کمترین هزینه را دارد."
 
-#: ../../source/explanation/practical.md:98
+#: ../../source/explanation/practical.md:100
 msgid "The greedy algorithm doesn't always find the best solution. For $L = [1,2,3,4]$ and $N = [5,4,7,1]$, limited to two lengths, it removes length 2 in the first step and length 1 in the second, which gives $N = [0,0,16,1]$ and a total length of 52. Keeping lengths 2 and 4 instead gives $N = [0,9,0,8]$ and a total length of 50."
 msgstr "الگوریتم حریصانه همیشه بهترین جواب را پیدا نمی‌کند. برای $L = [1,2,3,4]$ و $N = [5,4,7,1]$، با محدودیت دو طول، در گام اول طول 2 و در گام دوم طول 1 را حذف می‌کند که $N = [0,0,16,1]$ و طول کل 52 را به دست می‌دهد. نگه داشتن طول‌های 2 و 4 به‌جای آن $N = [0,9,0,8]$ و طول کل 50 را به دست می‌دهد."
 
-#: ../../source/explanation/practical.md:102
+#: ../../source/explanation/practical.md:104
 msgid "Two subproblems"
 msgstr "دو زیرمسئله"
 
-#: ../../source/explanation/practical.md:104
+#: ../../source/explanation/practical.md:106
 msgid "The problem is split into two subproblems: first, $P$ lengths are chosen for the whole foundation (**Total**), with dynamic programming in $O(n^3)$; then, for every stack, $PSUB$ of these $P$ lengths are chosen (**Stack**), with an integer program."
 msgstr "مسئله به دو زیرمسئله تقسیم می‌شود: ابتدا $P$ طول برای کل فونداسیون (**Total**) با برنامه‌ریزی پویا در $O(n^3)$ انتخاب می‌شود؛ سپس برای هر دسته، $PSUB$ طول از این $P$ طول (**Stack**) با یک برنامهٔ عدد صحیح انتخاب می‌شود."
 
-#: ../../source/explanation/practical.md:106
+#: ../../source/explanation/practical.md:108
 msgid "Choosing the lengths of the foundation"
 msgstr "انتخاب طول‌های فونداسیون"
 
-#: ../../source/explanation/practical.md:108
+#: ../../source/explanation/practical.md:110
 msgid "The best way to choose $p$ lengths out of $1, \\ldots, q$ is built from the best ways to choose $p-1$ lengths out of $1, \\ldots, q-1$, $1, \\ldots, q-2$, …, $1, \\ldots, p-1$. $len(p,q)$ is the least increase of the total length when $p$ lengths are chosen out of $1, \\ldots, q$:"
 msgstr "بهترین روش انتخاب $p$ طول از میان $1, \\ldots, q$ از بهترین روش‌های انتخاب $p-1$ طول از میان $1, \\ldots, q-1$، $1, \\ldots, q-2$، …، $1, \\ldots, p-1$ ساخته می‌شود. $len(p,q)$ کمترین افزایش طول کل است وقتی $p$ طول از میان $1, \\ldots, q$ انتخاب شود:"
 
-#: ../../source/explanation/practical.md:120
+#: ../../source/explanation/practical.md:122
 #, python-brace-format
 msgid "If the minimum is reached at $\\hat{i}$, the best way to choose $p$ lengths out of $1, \\ldots, q$ is to choose $q$, and $p-1$ lengths out of $1, \\ldots, \\hat{i}$; the lengths $\\hat{i}+1, \\ldots, q-1$ are not chosen. $ref(p,q)$ returns $\\hat{i}$:"
 msgstr "اگر کمینه در $\\hat{i}$ به دست آید، بهترین روش انتخاب $p$ طول از میان $1, \\ldots, q$ این است که $q$ انتخاب شود و $p-1$ طول از میان $1, \\ldots, \\hat{i}$؛ طول‌های $\\hat{i}+1, \\ldots, q-1$ انتخاب نمی‌شوند. $ref(p,q)$ مقدار $\\hat{i}$ را برمی‌گرداند:"
 
-#: ../../source/explanation/practical.md:132
+#: ../../source/explanation/practical.md:134
 msgid "As for the required lengths, the values are computed in a table, row by row from the top, and in every row from left to right. To choose $p$ of the $n$ lengths, read the cell in row $p$ of the last column, and follow $ref$ from there."
 msgstr "مانند طول‌های لازم، مقادیر در یک جدول محاسبه می‌شوند، ردیف به ردیف از بالا، و در هر ردیف از چپ به راست. برای انتخاب $p$ طول از $n$ طول، خانهٔ ردیف $p$ از ستون آخر را بخوانید و از آنجا $ref$ را دنبال کنید."
 
-#: ../../source/explanation/practical.md:135
+#: ../../source/explanation/practical.md:137
 msgid "**Example.** Let $L = [2,3,7,11,15]$ and $N = [1,5,3,10,4]$. Each cell holds the value of $len$ and of $ref$:"
 msgstr "**مثال.** فرض کنید $L = [2,3,7,11,15]$ و $N = [1,5,3,10,4]$. هر خانه مقدار $len$ و $ref$ را در خود دارد:"
 
-#: ../../source/explanation/practical.md:137
-#: ../../source/explanation/required.md:153
+#: ../../source/explanation/practical.md:139
+#: ../../source/explanation/required.md:164
 msgid "The table of the example"
 msgstr "جدول مثال"
 
-#: ../../source/explanation/practical.md:165
+#: ../../source/explanation/practical.md:167
 #, python-brace-format
 msgid "To choose 3 of the 5 lengths, read row 3 of the last column: the total length grows by 13, to $\\sum_{i} N_i L_i + 13$. The longest length is always chosen; the cell gives $ref = 4$, so length 4 is chosen next; row 2 of column 4 gives $ref = 2$, so length 2 is chosen. The chosen lengths are $[2,4,5]$, that is $[3, 11, 15]$."
 msgstr "برای انتخاب 3 طول از 5 طول، ردیف 3 از ستون آخر را بخوانید: طول کل 13 واحد افزایش می‌یابد و به $\\sum_{i} N_i L_i + 13$ می‌رسد. بلندترین طول همیشه انتخاب می‌شود؛ خانه $ref = 4$ را می‌دهد، پس طول 4 انتخاب بعدی است؛ ردیف 2 از ستون 4، $ref = 2$ را می‌دهد، پس طول 2 انتخاب می‌شود. طول‌های انتخاب‌شده $[2,4,5]$ هستند، یعنی $[3, 11, 15]$."
 
-#: ../../source/explanation/practical.md:169
+#: ../../source/explanation/practical.md:171
 msgid "Maximum length of a piece"
 msgstr "حداکثر طول یک قطعه"
 
-#: ../../source/explanation/practical.md:171
+#: ../../source/explanation/practical.md:173
 #, python-brace-format
 msgid "Each piece also has an upper bound on its length, $\\overline{L}_i$ (see [Rounding](#rounding)). Some solutions are now not possible; they get the value $\\infty$, and the two formulas become:"
 msgstr "هر قطعه همچنین یک کران بالا برای طولش دارد، $\\overline{L}_i$ ([گرد کردن](#rounding) را ببینید). برخی جواب‌ها اکنون ممکن نیستند؛ مقدار $\\infty$ می‌گیرند و دو رابطه چنین می‌شوند:"
 
-#: ../../source/explanation/practical.md:216
+#: ../../source/explanation/practical.md:218
 msgid "Limit on the cut lengths"
 msgstr "محدودیت طول‌های بریده‌شده"
 
-#: ../../source/explanation/practical.md:218
+#: ../../source/explanation/practical.md:220
 msgid "The length of a 12 m piece that is cut in a bar bent at both ends (see [Bars longer than 12 m](#bars-longer-than-12-m)) is known before the lengths are chosen. It is always one of the $P$ chosen lengths, so other bars can use it too."
 msgstr "طول قطعهٔ 12 متری که در میلگردی با خم در هر دو سر بریده می‌شود ([میلگردهای بلندتر از 12 متر](#bars-longer-than-12-m) را ببینید) پیش از انتخاب طول‌ها معلوم است. این طول همیشه یکی از $P$ طول انتخاب‌شده است، پس میلگردهای دیگر هم می‌توانند از آن استفاده کنند."
 
-#: ../../source/explanation/practical.md:221
+#: ../../source/explanation/practical.md:223
 msgid "Other bars that don't fit in the strip with their chosen length are only cut when they are placed, which can add lengths to the chosen ones. The bars are therefore counted as they are cut, and if they have more different lengths than **Total**, the reduction starts again with $P-1$ lengths, and so on. If that becomes infeasible, larger numbers are tried too, as the bars don't always use all the chosen lengths. If no number keeps the bars within the limit, the calculation stops with the smallest number of lengths found."
 msgstr "میلگردهای دیگری که با طول انتخاب‌شده در نوار جا نمی‌شوند، تنها هنگام قرارگیری بریده می‌شوند و این می‌تواند طول‌هایی به طول‌های انتخاب‌شده اضافه کند. بنابراین میلگردها به همان صورتی که بریده می‌شوند شمرده می‌شوند و اگر تعداد طول‌های متفاوت آن‌ها بیش از **Total** باشد، کاهش از نو با $P-1$ طول انجام می‌شود و به همین ترتیب ادامه می‌یابد. اگر این کار نشدنی شود، تعدادهای بزرگ‌تر هم امتحان می‌شوند، چون میلگردها همیشه از همهٔ طول‌های انتخاب‌شده استفاده نمی‌کنند. اگر با هیچ تعدادی میلگردها در محدوده نمانند، محاسبه با اعلام کمترین تعداد طول یافت‌شده متوقف می‌شود."
 
-#: ../../source/explanation/practical.md:226
+#: ../../source/explanation/practical.md:228
 msgid "The smallest feasible number is shown in the report and saved as `min_feasible_num`, see [Outputs](../reference/outputs.md)."
 msgstr "کوچک‌ترین عدد شدنی در گزارش نشان داده می‌شود و با نام `min_feasible_num` ذخیره می‌شود؛ [خروجی‌ها](../reference/outputs.md) را ببینید."
 
-#: ../../source/explanation/practical.md:229
+#: ../../source/explanation/practical.md:231
 msgid "Choosing the lengths of a stack"
 msgstr "انتخاب طول‌های یک دسته"
 
-#: ../../source/explanation/practical.md:231
+#: ../../source/explanation/practical.md:233
 msgid "This subproblem is solved for each stack on its own: out of the $P$ lengths of the foundation, $PSUB$ (**Stack**) are chosen. It is an integer program (`StackAlgorithm` in `stack.py`), solved with the HiGHS solver through Pyomo. In it, a length type of a stack is a pair of a length and a number of pieces: a 4 m bar and a 16 m bar made of a 12 m piece and a 4 m piece count as different types."
 msgstr "این زیرمسئله برای هر دسته جداگانه حل می‌شود: از میان $P$ طول فونداسیون، $PSUB$ طول (**Stack**) انتخاب می‌شود. این یک برنامهٔ عدد صحیح است (`StackAlgorithm` در `stack.py`) که با حل‌کنندهٔ HiGHS از طریق Pyomo حل می‌شود. در آن، یک نوع طول از یک دسته، جفتی از یک طول و یک تعداد قطعه است: میلگردی 4 متری و میلگردی 16 متری که از یک قطعهٔ 12 متری و یک قطعهٔ 4 متری ساخته شده است، دو نوع متفاوت به شمار می‌آیند."
 
-#: ../../source/explanation/practical.md:235
+#: ../../source/explanation/practical.md:237
 msgid "With the pieces $i$ of the stack, their shortest-piece lengths $LS_i$ and numbers of pieces $m_i$, and the lengths of the foundation $LO_j$:"
 msgstr "با قطعه‌های $i$ از دسته، طول کوتاه‌ترین قطعهٔ آن‌ها $LS_i$ و تعداد قطعه‌هایشان $m_i$، و طول‌های فونداسیون $LO_j$:"
 
-#: ../../source/explanation/practical.md:237
+#: ../../source/explanation/practical.md:239
 #, python-brace-format
 msgid "$x_{ij} \\in \\{0,1\\}$: piece $i$ gets length $LO_j$;"
 msgstr "$x_{ij} \\in \\{0,1\\}$: قطعهٔ $i$ طول $LO_j$ را می‌گیرد؛"
 
-#: ../../source/explanation/practical.md:238
+#: ../../source/explanation/practical.md:240
 #, python-brace-format
 msgid "$z_{mj} \\in \\{0,1\\}$: some piece made of $m$ pieces gets length $LO_j$;"
 msgstr "$z_{mj} \\in \\{0,1\\}$: قطعه‌ای که از $m$ قطعه ساخته شده است طول $LO_j$ را می‌گیرد؛"
 
-#: ../../source/explanation/practical.md:250
+#: ../../source/explanation/practical.md:252
 #, python-format
 msgid "The solver stops within 10% of the optimum. If there is no solution with $PSUB$ types, $PSUB$ is increased by one until there is; the stacks that needed more types than allowed are listed in the report as a warning (`excess_stack`)."
 msgstr "حل‌کننده در فاصلهٔ 10 درصد از مقدار بهینه متوقف می‌شود. اگر جوابی با $PSUB$ نوع وجود نداشته باشد، $PSUB$ یکی‌یکی افزایش می‌یابد تا جوابی پیدا شود؛ دسته‌هایی که به انواع بیشتری از حد مجاز نیاز داشتند در گزارش به‌صورت هشدار فهرست می‌شوند (`excess_stack`)."
 
-#: ../../source/explanation/practical.md:254
+#: ../../source/explanation/practical.md:256
 msgid "The integer program doesn't use the upper bounds of the pieces (see [Rounding](#rounding)), so a piece can get a length longer than its upper bound. Such a piece is cut off at the sides of the strip when it is placed, and its length is then rounded down to 10 cm."
 msgstr "برنامهٔ عدد صحیح کران‌های بالای قطعه‌ها را به کار نمی‌برد ([گرد کردن](#rounding) را ببینید)، پس یک قطعه می‌تواند طولی بلندتر از کران بالای خود بگیرد. چنین قطعه‌ای هنگام قرارگیری در لبه‌های نوار بریده می‌شود و سپس طول آن به پایین تا 10 سانتی‌متر گرد می‌شود."
 
-#: ../../source/explanation/practical.md:258
+#: ../../source/explanation/practical.md:260
 msgid "Setting the practical periods"
 msgstr "تعیین بازه‌های اجرایی"
 
-#: ../../source/explanation/practical.md:261
+#: ../../source/explanation/practical.md:263
 msgid "The rounded or reduced length tells how long a piece must be, but not where it starts and ends. The pieces of each stack are placed from the longest to the shortest; each piece is placed against the piece below it, its **base piece**, so the ends of the stack line up where possible (`Mesh._set_piece_practical`)."
 msgstr "طول گردشده یا کاهش‌یافته می‌گوید یک قطعه چقدر باید بلند باشد، اما نمی‌گوید از کجا شروع و به کجا ختم می‌شود. قطعه‌های هر دسته از بلندترین به کوتاه‌ترین قرار داده می‌شوند؛ هر قطعه در برابر قطعهٔ زیر خود، یعنی **قطعهٔ پایه**، قرار می‌گیرد تا انتهاهای دسته تا جای ممکن هم‌تراز شوند (`Mesh._set_piece_practical`)."
 
-#: ../../source/explanation/practical.md:294
+#: ../../source/explanation/practical.md:296
 msgid "In case 1.2.2.3, a piece is bent only to keep the number of length types down. This is an exception and should be checked on the drawing. In case 3.2, the original design asks for a warning for a bar of one piece, but the code keeps the length silently."
 msgstr "در حالت 1.2.2.3، قطعه فقط برای پایین نگه داشتن تعداد انواع طول خم می‌شود. این یک استثناست و باید روی نقشه بررسی شود. در حالت 3.2، طراحی اولیه برای میلگرد یک‌قطعه‌ای هشداری می‌خواهد، اما کد طول را بی‌صدا نگه می‌دارد."
 
@@ -490,72 +494,125 @@ msgstr "انتهای لازم هر میلگرد دست‌کم $L_d$ فراتر �
 msgid "The rule that gives the longer bar **governs** the end of the bar. At the side of the foundation, only the second rule decides whether a bar is bent, see [Bars at the sides of the strip](#bars-at-the-sides)."
 msgstr "قاعده‌ای که میلگرد بلندتری به دست می‌دهد بر انتهای میلگرد **حاکم** است. در لبهٔ فونداسیون، فقط قاعدهٔ دوم تعیین می‌کند که میلگرد خم شود یا نه؛ [میلگردها در لبه‌های نوار](#bars-at-the-sides) را ببینید."
 
-#: ../../source/explanation/required.md:51
-msgid "In ACI 318, the second rule is clause 7.7.3.4, and for foundations also 13.2.8.2: the force of the bars at every section is developed on both sides of it. In Eurocode 2, it is 9.2.1.3 with 9.3.1.1 (4), see below. The clause of IS 456 for the second rule is not documented yet. For the first rule, see also the warning in [Detailing Rules](../reference/detailing-rules.md#additional-rebars)."
-msgstr "در ACI 318، قاعدهٔ دوم بند 7.7.3.4 است، و برای فونداسیون‌ها بند 13.2.8.2 نیز: نیروی میلگردها در هر مقطع باید در هر دو سمت آن مهار شود. در Eurocode 2، بند 9.2.1.3 همراه با 9.3.1.1 (4) است؛ ادامه را ببینید. بند IS 456 برای قاعدهٔ دوم هنوز مستند نشده است. برای قاعدهٔ اول، هشدار [قواعد جزئیات‌سازی](../reference/detailing-rules.md#additional-rebars) را نیز ببینید."
+#: ../../source/explanation/required.md:52
+msgid "In ACI 318, the second rule is clause 7.7.3.4, and for foundations also 13.2.8.2: the force of the bars at every section is developed on both sides of it."
+msgstr "در ACI 318، قاعدهٔ دوم بند 7.7.3.4 است، و برای فونداسیون‌ها بند 13.2.8.2 نیز: نیروی میلگردها در هر مقطع باید در هر دو سمت آن مهار شود."
 
-#: ../../source/explanation/required.md:55
+#: ../../source/explanation/required.md:56
+msgid "The clause of IS 456 for the second rule is not documented yet."
+msgstr "بند IS 456 برای قاعدهٔ دوم هنوز مستند نشده است."
+
+#: ../../source/explanation/required.md:60
+msgid "In Eurocode 2, the second rule is 9.2.1.3 with 9.3.1.1 (4). It is stricter, see [Eurocode 2](#required-ec2) below."
+msgstr "در Eurocode 2، قاعدهٔ دوم بند 9.2.1.3 همراه با 9.3.1.1 (4) است. این قاعده سخت‌گیرانه‌تر است؛ [Eurocode 2](#required-ec2) را در ادامه ببینید."
+
+#: ../../source/explanation/required.md:63
+msgid "For the first rule, see also the warning in [Detailing Rules](../reference/detailing-rules.md#additional-rebars)."
+msgstr "برای قاعدهٔ اول، هشدار [قواعد جزئیات‌سازی](../reference/detailing-rules.md#additional-rebars) را نیز ببینید."
+
+#: ../../source/explanation/required.md:66
 msgid "The second rule is based on the theoretical end of the shorter bar. Suppose a stack has three bars of different lengths: bar 3 is extended from the end of bar 2, and bar 2 from the end of bar 1. If bar 2 is given the length of bar 3, then both bars 2 and 3 are extended from the end of bar 1. So giving some bars of a stack the same length can make the total length of the stack shorter."
 msgstr "قاعدهٔ دوم بر انتهای تئوری میلگرد کوتاه‌تر استوار است. فرض کنید یک دسته سه میلگرد با طول‌های متفاوت دارد: میلگرد 3 از انتهای میلگرد 2 امتداد داده می‌شود و میلگرد 2 از انتهای میلگرد 1. اگر به میلگرد 2 طول میلگرد 3 داده شود، هر دو میلگرد 2 و 3 از انتهای میلگرد 1 امتداد داده می‌شوند. پس هم‌طول کردن برخی میلگردهای یک دسته می‌تواند طول کل دسته را کوتاه‌تر کند."
 
-#: ../../source/explanation/required.md:60
+#: ../../source/explanation/required.md:71
 msgid "Dynamic programming algorithm"
 msgstr "الگوریتم برنامه‌ریزی پویا"
 
-#: ../../source/explanation/required.md:63
+#: ../../source/explanation/required.md:74
 msgid "We choose the best subset of the lengths $1, \\ldots, q$: every length that is not chosen is increased to the smallest chosen length above it, and the total length after applying the two rules is the least possible. The best way to choose $p$ lengths out of $1, \\ldots, q$ is built from the best ways to choose $p-1$ lengths out of $1, \\ldots, q-1$, $1, \\ldots, q-2$, …, $1, \\ldots, p-1$."
 msgstr "بهترین زیرمجموعه از طول‌های $1, \\ldots, q$ را انتخاب می‌کنیم: هر طولی که انتخاب نشود تا کوچک‌ترین طول انتخاب‌شدهٔ بالاتر از خود افزایش می‌یابد، و طول کل پس از اعمال دو قاعده کمترین مقدار ممکن است. بهترین روش انتخاب $p$ طول از میان $1, \\ldots, q$ از بهترین روش‌های انتخاب $p-1$ طول از میان $1, \\ldots, q-1$، $1, \\ldots, q-2$، …، $1, \\ldots, p-1$ ساخته می‌شود."
 
-#: ../../source/explanation/required.md:66
+#: ../../source/explanation/required.md:77
 msgid "$len(p,q)$ is the least total length of the bars $1, \\ldots, q$ when $p$ lengths are chosen from them:"
 msgstr "$len(p,q)$ کمترین طول کل میلگردهای $1, \\ldots, q$ است وقتی $p$ طول از میان آن‌ها انتخاب شود:"
 
-#: ../../source/explanation/required.md:77
+#: ../../source/explanation/required.md:88
 #, python-brace-format
 msgid "If the minimum is reached at $\\hat{i}$, the best way to choose $p$ lengths out of $1, \\ldots, q$ is to choose $q$, and $p-1$ lengths out of $1, \\ldots, \\hat{i}$; the lengths $\\hat{i}+1, \\ldots, q-1$ are increased to $L_q$. $ref(p,q)$ returns $\\hat{i}$:"
 msgstr "اگر کمینه در $\\hat{i}$ به دست آید، بهترین روش انتخاب $p$ طول از میان $1, \\ldots, q$ این است که $q$ انتخاب شود و $p-1$ طول از میان $1, \\ldots, \\hat{i}$؛ طول‌های $\\hat{i}+1, \\ldots, q-1$ تا $L_q$ افزایش می‌یابند. $ref(p,q)$ مقدار $\\hat{i}$ را برمی‌گرداند:"
 
-#: ../../source/explanation/required.md:89
+#: ../../source/explanation/required.md:100
 msgid "A recursive function would compute the same values many times. Instead, the values are computed in a table, row by row from the top, and in every row from left to right: $len(1,1), len(1,2), \\ldots, len(1,n)$, then $len(2,2), \\ldots, len(2,n)$, and so on. The least value in the last column is the best solution; following $ref$ from there gives the chosen lengths."
 msgstr "یک تابع بازگشتی همان مقادیر را بارها محاسبه می‌کند. به‌جای آن، مقادیر در یک جدول محاسبه می‌شوند، ردیف به ردیف از بالا، و در هر ردیف از چپ به راست: $len(1,1), len(1,2), \\ldots, len(1,n)$، سپس $len(2,2), \\ldots, len(2,n)$، و به همین ترتیب. کمترین مقدار در ستون آخر بهترین جواب است؛ دنبال کردن $ref$ از آنجا طول‌های انتخاب‌شده را به دست می‌دهد."
 
-#: ../../source/explanation/required.md:93
+#: ../../source/explanation/required.md:104
 msgid "Dynamic programming algorithm table"
 msgstr "جدول الگوریتم برنامه‌ریزی پویا"
 
-#: ../../source/explanation/required.md:133
+#: ../../source/explanation/required.md:144
 msgid "Example"
 msgstr "مثال"
 
-#: ../../source/explanation/required.md:136
+#: ../../source/explanation/required.md:147
 msgid "Let $L = [1, 1.5, 2]$, $d = 0.3$ and $L_d = 1.4$. Each cell of the table below holds the value of $len$ and the value of $ref$."
 msgstr "فرض کنید $L = [1, 1.5, 2]$، $d = 0.3$ و $L_d = 1.4$. هر خانهٔ جدول زیر مقدار $len$ و مقدار $ref$ را در خود دارد."
 
-#: ../../source/explanation/required.md:166
+#: ../../source/explanation/required.md:177
 msgid "The least value in the last column is $len(2,3) = 6.2$, with $ref(2,3) = 1$: bar 1 keeps its theoretical length, and bar 2 gets the theoretical length of bar 3. Applying the two rules to these lengths gives a total length of 6.2, less than the 6.7 of extending every bar on its own, $len(3,3)$."
 msgstr "کمترین مقدار در ستون آخر $len(2,3) = 6.2$ است، با $ref(2,3) = 1$: میلگرد 1 طول تئوری خود را نگه می‌دارد و میلگرد 2 طول تئوری میلگرد 3 را می‌گیرد. اعمال دو قاعده بر این طول‌ها طول کل 6.2 را به دست می‌دهد، کمتر از 6.7 که از امتداد دادن جداگانهٔ هر میلگرد به دست می‌آید، یعنی $len(3,3)$."
 
-#: ../../source/explanation/required.md:169
+#: ../../source/explanation/required.md:180
 msgid "The extensions are found for the start and the end side of each stack separately. A piece that belongs to two stacks gets the longer of the two required ends."
 msgstr "امتدادها برای سمت ابتدا و سمت انتهای هر دسته جداگانه به دست می‌آیند. قطعه‌ای که به دو دسته تعلق دارد بلندترِ دو انتهای لازم را می‌گیرد."
 
-#: ../../source/explanation/required.md:173
+#: ../../source/explanation/required.md:184
+msgid "Eurocode 2"
+msgstr "Eurocode 2"
+
+#: ../../source/explanation/required.md:190
+msgid "In Eurocode 2, the force of the bars has to cover the moment diagram at every section, after the diagram is shifted outwards by $a_l = d$ (9.2.1.3, 9.3.1.1 (4), figure 9.2). The force of a bar grows linearly over $L_d$: it is zero at the end of the bar, and full from $L_d$ before the end on. This changes the second rule in two ways."
+msgstr "در Eurocode 2، نیروی میلگردها باید در هر مقطع نمودار لنگر را بپوشاند، پس از آنکه نمودار به اندازهٔ $a_l = d$ به سمت بیرون جابه‌جا شد (9.2.1.3، 9.3.1.1 (4)، شکل 9.2). نیروی میلگرد در طول $L_d$ به‌صورت خطی افزایش می‌یابد: در انتهای میلگرد صفر است، و از فاصلهٔ $L_d$ تا انتها به بعد کامل است. این موضوع قاعدهٔ دوم را از دو جهت تغییر می‌دهد."
+
+#: ../../source/explanation/required.md:194
+msgid "**The shift.** $L_d$ is measured from the shifted diagram, so $L_d$ becomes $a_l + L_d$ in the second rule and in the expressions above."
+msgstr "**جابه‌جایی.** $L_d$ از نمودار جابه‌جاشده اندازه گرفته می‌شود، پس در قاعدهٔ دوم و در روابط بالا، $L_d$ به $a_l + L_d$ تبدیل می‌شود."
+
+#: ../../source/explanation/required.md:196
+msgid "**The sections in between.** The two rules look at two sections only: the one where the bar is needed at full strength, and the one where it is no longer needed. Between them, the force of the bar falls in a straight line. A moment diagram that falls in a straight line too is then covered, but a curved one can stay high and fall late, and need more force than the bar has there."
+msgstr "**مقاطع میانی.** دو قاعده فقط دو مقطع را در نظر می‌گیرند: مقطعی که میلگرد در آن با مقاومت کامل لازم است، و مقطعی که دیگر به آن نیازی نیست. بین این دو، نیروی میلگرد به‌صورت خط راست کم می‌شود. اگر نمودار لنگر هم به‌صورت خط راست کم شود، پوشیده می‌شود؛ اما نمودار خمیده می‌تواند بالا بماند و دیرتر پایین بیاید، و در آنجا نیرویی بیش از نیروی میلگرد لازم داشته باشد."
+
+#: ../../source/explanation/required.md:200
+msgid "Suppose the bars $i+1, \\ldots, q$ end together, and the diagram needs the share $s(x)$ of their force at the distance $x$ from the base. They develop this share over $s(x)\\,L_d$, so their end must be at least at"
+msgstr "فرض کنید میلگردهای $i+1, \\ldots, q$ با هم تمام شوند و نمودار در فاصلهٔ $x$ از پایه، سهم $s(x)$ از نیروی آن‌ها را لازم داشته باشد. این سهم در طول $s(x)\\,L_d$ ایجاد می‌شود، پس انتهای آن‌ها باید دست‌کم در این فاصله باشد:"
+
+#: ../../source/explanation/required.md:207
+msgid "At $x = L_i$ they are needed at full strength, $s = 1$, which gives the second rule; at $x = L_q$ they are no longer needed, $s = 0$, which gives the first one. The diagram of SAFE is linear between its stations, so the maximum is at one of these stations or at the theoretical end of a bar, and OPTiBAR only checks these."
+msgstr "در $x = L_i$ میلگردها با مقاومت کامل لازم‌اند، $s = 1$، که قاعدهٔ دوم را می‌دهد؛ در $x = L_q$ دیگر به آن‌ها نیازی نیست، $s = 0$، که قاعدهٔ اول را می‌دهد. نمودار SAFE بین ایستگاه‌هایش خطی است، پس بیشینه در یکی از این ایستگاه‌ها یا در انتهای تئوری یک میلگرد رخ می‌دهد، و OPTiBAR فقط همین‌ها را بررسی می‌کند."
+
+#: ../../source/explanation/required.md:210
+#, python-format
+msgid "For example, take a single bar with $L_d = 1.34$ m that is no longer needed 1 m past the section of full strength, both in the shifted diagram. The two rules ask for an end 1.34 m past the section of full strength. If the diagram is a parabola, $s(x) = 1 - x^2$, 75% of the bar is still needed at $x = 0.5$ m, but it has only $(1.34 - 0.5)/1.34 = 63\\%$ of its force there. The expression above gives 1.53 m, at $x = 0.37$ m: the bar gets 19 cm longer."
+msgstr "برای مثال، یک میلگرد با $L_d = 1.34$ متر را در نظر بگیرید که 1 متر پس از مقطع مقاومت کامل دیگر به آن نیازی نیست، هر دو در نمودار جابه‌جاشده. دو قاعده انتهای آن را 1.34 متر پس از مقطع مقاومت کامل می‌خواهند. اگر نمودار سهمی باشد، $s(x) = 1 - x^2$، در $x = 0.5$ متر هنوز 75% میلگرد لازم است، اما میلگرد در آنجا فقط $(1.34 - 0.5)/1.34 = 63\\%$ نیروی خود را دارد. رابطهٔ بالا 1.53 متر را در $x = 0.37$ متر می‌دهد: میلگرد 19 سانتی‌متر بلندتر می‌شود."
+
+#: ../../source/explanation/required.md:215
+msgid "The code also allows to ignore the force within $L_d$ of the end (9.2.1.3 (3)). Every bar would then run $L_d$ past the section where it is no longer needed, 2.34 m in the example. OPTiBAR doesn't use this simplification, as it makes the bars much longer."
+msgstr "آیین‌نامه همچنین اجازه می‌دهد نیروی میلگرد در فاصلهٔ $L_d$ از انتهای آن نادیده گرفته شود (9.2.1.3 (3)). در این صورت هر میلگرد $L_d$ از مقطعی که دیگر به آن نیازی نیست فراتر می‌رود، یعنی 2.34 متر در این مثال. OPTiBAR از این ساده‌سازی استفاده نمی‌کند، زیرا میلگردها را بسیار بلندتر می‌کند."
+
+#: ../../source/explanation/required.md:219
+msgid "ACI 318 and IS 456 give rules for the ends of the bars only, so OPTiBAR applies the two rules to them without this check."
+msgstr "ACI 318 و IS 456 فقط برای انتهای میلگردها قاعده دارند، پس OPTiBAR دو قاعده را بدون این بررسی برای آن‌ها به کار می‌برد."
+
+#: ../../source/explanation/required.md:222
 msgid "Bars at the sides of the strip"
 msgstr "میلگردها در لبه‌های نوار"
 
-#: ../../source/explanation/required.md:176
+#: ../../source/explanation/required.md:225
 msgid "The bars must stay within the strip, less the side cover on both ends. Bars that pass the side are bent or cut (`Mesh._bend_stack_base`), with a bend of the length given in [Special lengths](../reference/detailing-rules.md#special-lengths):"
 msgstr "میلگردها باید درون نوار، منهای پوشش جانبی در دو انتها، بمانند. میلگردهایی که از لبه بگذرند خم یا بریده می‌شوند (`Mesh._bend_stack_base`)، با خمی به طول داده‌شده در [طول‌های ویژه](../reference/detailing-rules.md#special-lengths):"
 
-#: ../../source/explanation/required.md:193
+#: ../../source/explanation/required.md:242
+msgid "If only the extension of the first rule passes the side, the bar is cut there: the force of the bar is already developed. A bend doesn't always make up for the missing $L_d$; OPTiBAR reports the bars that stay too short, see [Additional rebars](../reference/detailing-rules.md#bars-at-the-side)."
+msgstr "اگر فقط امتداد قاعدهٔ اول از لبه بگذرد، میلگرد همان‌جا بریده می‌شود: نیروی میلگرد پیش از آن مهار شده است. خم همیشه کمبود $L_d$ را جبران نمی‌کند؛ OPTiBAR میلگردهایی را که کوتاه می‌مانند گزارش می‌کند؛ [میلگردهای تقویتی](../reference/detailing-rules.md#bars-at-the-side) را ببینید."
+
+#: ../../source/explanation/required.md:245
 msgid "Merging bars of a row"
 msgstr "ادغام میلگردهای یک ردیف"
 
-#: ../../source/explanation/required.md:196
+#: ../../source/explanation/required.md:248
 msgid "The required lengths of two neighbouring bars of a row can overlap. Then one bar from the start of the first to the end of the second may be shorter than the two bars together, as an overlap is only needed every 12 m. The bars of a row are merged where this lowers the total length, with the following algorithm (`Mesh._unify`). The **net length** of a bar of length $L$ is $L$ itself up to 12 m, and $L$ plus its overlaps above, see [Practical Length](practical.md#bars-longer-than-12-m)."
 msgstr "طول‌های لازم دو میلگرد مجاور در یک ردیف ممکن است روی هم بیفتند. در این صورت یک میلگرد از ابتدای اولی تا انتهای دومی ممکن است کوتاه‌تر از دو میلگرد با هم باشد، چون وصله فقط هر 12 متر لازم است. میلگردهای یک ردیف در جایی که این کار طول کل را کم کند با الگوریتم زیر ادغام می‌شوند (`Mesh._unify`). **طول خالص** میلگردی به طول $L$ تا 12 متر خود $L$ است، و بیش از آن $L$ به‌علاوهٔ وصله‌هایش؛ [طول اجرایی](practical.md#bars-longer-than-12-m) را ببینید."
 
-#: ../../source/explanation/required.md:220
+#: ../../source/explanation/required.md:272
 msgid "When two pieces are not merged, the stacks they belong to are kept apart in the rows above too. After merging, the required lengths are found again, and this repeats until no bars are merged."
 msgstr "وقتی دو قطعه ادغام نشوند، دسته‌هایی که به آن‌ها تعلق دارند در ردیف‌های بالاتر نیز جدا نگه داشته می‌شوند. پس از ادغام، طول‌های لازم دوباره به دست می‌آیند و این کار تا وقتی هیچ میلگردی ادغام نشود تکرار می‌شود."
 
@@ -645,123 +702,75 @@ msgstr "توجه کنید که این الگوریتم فقط وقتی کارب�
 msgid "In regions where a concrete column is present, it is sufficient to satisfy the required steel on each of the two faces of the column: the required steel diagram is replaced by a straight line between the faces, see [Columns](../reference/detailing-rules.md#columns)."
 msgstr "در ناحیه‌هایی که ستون بتنی وجود دارد، کافی است فولاد لازم در هر یک از دو بر ستون برآورده شود: نمودار فولاد لازم با یک خط راست بین دو بر جایگزین می‌شود؛ [ستون‌ها](../reference/detailing-rules.md#columns) را ببینید."
 
-#: ../../source/explanation/theoretical.md:9
+#: ../../source/explanation/theoretical.md:10
 msgid "ACI 318-19 permits this for shallow foundations (13.2.7.1)."
 msgstr "ACI 318-19 این کار را برای فونداسیون‌های سطحی مجاز می‌داند (13.2.7.1)."
 
-#: ../../source/explanation/theoretical.md:11
+#: ../../source/explanation/theoretical.md:13
 msgid "The required steel diagram is corrected at the columns with the following algorithm (`Diagram.linearize_period`). The column sides come from the column sizes, see [Columns](../reference/detailing-rules.md#columns)."
 msgstr "نمودار فولاد لازم در محل ستون‌ها با الگوریتم زیر اصلاح می‌شود (`Diagram.linearize_period`). برهای ستون از اندازهٔ ستون‌ها به دست می‌آیند؛ [ستون‌ها](../reference/detailing-rules.md#columns) را ببینید."
 
-#: ../../source/explanation/theoretical.md:31
+#: ../../source/explanation/theoretical.md:33
 msgid "Typical rebars"
 msgstr "میلگردهای سراسری"
 
-#: ../../source/explanation/theoretical.md:34
+#: ../../source/explanation/theoretical.md:36
 msgid "There are four methods for placing the typical rebars, which are as follows:"
 msgstr "چهار روش برای قرار دادن میلگردهای سراسری وجود دارد:"
 
-#: ../../source/explanation/theoretical.md:36
+#: ../../source/explanation/theoretical.md:38
 #, python-brace-format
-msgid "**Minimum ratio (`MIN_RATIO`):** the minimum steel is placed in each strip, $A_s = \\rho_{min}\\,b\\,h$ (0.0018 for ACI 318, 0.0012 for IS 456, $\\max(0.26\\,f_{ctm}/f_{yk},\\ 0.0013)\\,d/h$ for Eurocode 2, see [Design codes](../reference/detailing-rules.md#design-codes)), rounded up to whole bars."
-msgstr "**حداقل نسبت (`MIN_RATIO`):** حداقل فولاد در هر نوار قرار داده می‌شود، $A_s = \\rho_{min}\\,b\\,h$ (0.0018 برای ACI 318، 0.0012 برای IS 456، $\\max(0.26\\,f_{ctm}/f_{yk},\\ 0.0013)\\,d/h$ برای Eurocode 2؛ [آیین‌نامه‌های طراحی](../reference/detailing-rules.md#design-codes) را ببینید)، که به تعداد صحیح میلگرد رو به بالا گرد می‌شود."
+msgid "**Minimum ratio (`MIN_RATIO`):** the minimum steel is placed in each strip, $A_s = \\rho_{min}\\,b\\,h$, rounded up to whole bars, with the minimum steel ratio $\\rho_{min}$ of the design code, see [Design codes](../reference/detailing-rules.md#design-codes)."
+msgstr "**حداقل نسبت (`MIN_RATIO`):** حداقل فولاد در هر نوار قرار داده می‌شود، $A_s = \\rho_{min}\\,b\\,h$، که به تعداد صحیح میلگرد رو به بالا گرد می‌شود، با نسبت حداقل فولاد $\\rho_{min}$ آیین‌نامهٔ طراحی؛ [آیین‌نامه‌های طراحی](../reference/detailing-rules.md#design-codes) را ببینید."
 
-#: ../../source/explanation/theoretical.md:37
+#: ../../source/explanation/theoretical.md:39
 msgid "**Count (`COUNT`):** the given number of bars is placed. If it is less than the minimum steel, a warning is reported, see [Detailing Rules](../reference/detailing-rules.md#typical-rebars)."
 msgstr "**تعداد (`COUNT`):** تعداد داده‌شده از میلگردها قرار داده می‌شود. اگر کمتر از حداقل فولاد باشد، هشداری گزارش می‌شود؛ [قواعد جزئیات‌سازی](../reference/detailing-rules.md#typical-rebars) را ببینید."
 
-#: ../../source/explanation/theoretical.md:38
+#: ../../source/explanation/theoretical.md:40
 msgid "**Interval (`INTERVAL`):** the strip width divided by the interval, rounded up."
 msgstr "**فاصله (`INTERVAL`):** عرض نوار تقسیم بر فاصله، گرد شده به بالا."
 
-#: ../../source/explanation/theoretical.md:39
+#: ../../source/explanation/theoretical.md:41
 msgid "**Smart (`SMART`):** The minimum steel is placed. If the distance from the first station with zero steel demand to any of the edges is more than the foundation thickness, or if the distance between two consecutive zero-demand intermediate stations is more than twice the foundation thickness, the placement is completed. Otherwise, another bar is placed."
 msgstr "**هوشمند (`SMART`):** حداقل فولاد قرار داده می‌شود. اگر فاصلهٔ نخستین ایستگاه با نیاز فولاد صفر تا هر یک از لبه‌ها بیش از ضخامت فونداسیون باشد، یا اگر فاصلهٔ دو ایستگاه میانی متوالی با نیاز صفر بیش از دو برابر ضخامت فونداسیون باشد، جاگذاری کامل است. در غیر این صورت، یک میلگرد دیگر قرار داده می‌شود."
 
-#: ../../source/explanation/theoretical.md:41
+#: ../../source/explanation/theoretical.md:43
 msgid "The app uses `INTERVAL`, and `COUNT` for the strips set on the **Strips** page."
 msgstr "برنامه از `INTERVAL` استفاده می‌کند، و از `COUNT` برای نوارهایی که در صفحهٔ **Strips** تعیین شده‌اند."
 
-#: ../../source/explanation/theoretical.md:43
+#: ../../source/explanation/theoretical.md:45
 #, python-brace-format
 msgid "The area of the typical rebars is subtracted from the required steel diagram (`Diagram.insert_typical`), with {prf:ref}`reduce-as`. If the diagram is still positive somewhere, the rest is covered by additional rebars."
 msgstr "سطح میلگردهای سراسری از نمودار فولاد لازم کم می‌شود (`Diagram.insert_typical`)، با {prf:ref}`reduce-as`. اگر نمودار هنوز در جایی مثبت باشد، باقی آن با میلگردهای تقویتی پوشش داده می‌شود."
 
-#: ../../source/explanation/theoretical.md:46
+#: ../../source/explanation/theoretical.md:48
 msgid "Additional rebars"
 msgstr "میلگردهای تقویتی"
 
-#: ../../source/explanation/theoretical.md:49
+#: ../../source/explanation/theoretical.md:51
 msgid "The additional rebars are found row by row (`Mesh._insert_additional`):"
 msgstr "میلگردهای تقویتی ردیف به ردیف به دست می‌آیند (`Mesh._insert_additional`):"
 
-#: ../../source/explanation/theoretical.md:51
+#: ../../source/explanation/theoretical.md:53
 #, python-brace-format
 msgid "Find the parts of the strip where the remaining required steel is more than zero ({prf:ref}`theoretical-piece`). Each part is the **theoretical** length of one bar; together they form a **row**."
 msgstr "بخش‌هایی از نوار را که فولاد لازمِ باقی‌مانده در آن‌ها بیش از صفر است پیدا کنید ({prf:ref}`theoretical-piece`). هر بخش **طول تئوری** یک میلگرد است؛ این بخش‌ها با هم یک **ردیف** را تشکیل می‌دهند."
 
-#: ../../source/explanation/theoretical.md:52
+#: ../../source/explanation/theoretical.md:54
 #, python-brace-format
 msgid "Subtract the area of one additional rebar from the diagram ({prf:ref}`reduce-as`)."
 msgstr "سطح یک میلگرد تقویتی را از نمودار کم کنید ({prf:ref}`reduce-as`)."
 
-#: ../../source/explanation/theoretical.md:53
+#: ../../source/explanation/theoretical.md:55
 msgid "Repeat while the diagram is positive anywhere."
 msgstr "تا وقتی نمودار در جایی مثبت است تکرار کنید."
 
-#: ../../source/explanation/theoretical.md:55
+#: ../../source/explanation/theoretical.md:57
 msgid "The first row holds the longest bars, at the bottom of the stacks; every following row is shorter and lies above. Bars with a theoretical length shorter than **Additional, Min. length** are left out of their row."
 msgstr "ردیف اول بلندترین میلگردها را در پایین دسته‌ها در خود دارد؛ هر ردیف بعدی کوتاه‌تر است و بالاتر قرار می‌گیرد. میلگردهایی با طول تئوری کوتاه‌تر از **Additional, Min. length** از ردیف خود حذف می‌شوند."
 
-#: ../../source/explanation/theoretical.md:81
+#: ../../source/explanation/theoretical.md:83
 #, python-brace-format
 msgid "A piece ends at the first of two consecutive zero stations, so a single zero station between two positive parts does not split the piece; {prf:ref}`reduce-as` keeps a single zero station where the diagram crosses zero and removes the ones in between."
 msgstr "یک قطعه در نخستینِ دو ایستگاه صفر متوالی پایان می‌یابد، پس یک ایستگاه صفر تنها بین دو بخش مثبت قطعه را تقسیم نمی‌کند؛ {prf:ref}`reduce-as` یک ایستگاه صفر را در جایی که نمودار از صفر می‌گذرد نگه می‌دارد و ایستگاه‌های میان آن را حذف می‌کند."
-
-#: ../../source/explanation/required.md:190
-msgid "If only the extension of the first rule passes the side, the bar is cut there: the force of the bar is already developed. A bend doesn't always make up for the missing $L_d$; OPTiBAR reports the bars that stay too short, see [Additional rebars](../reference/detailing-rules.md#bars-at-the-side)."
-msgstr "اگر فقط امتداد قاعدهٔ اول از لبه بگذرد، میلگرد همان‌جا بریده می‌شود: نیروی میلگرد پیش از آن مهار شده است. خم همیشه کمبود $L_d$ را جبران نمی‌کند؛ OPTiBAR میلگردهایی را که کوتاه می‌مانند گزارش می‌کند؛ [میلگردهای تقویتی](../reference/detailing-rules.md#bars-at-the-side) را ببینید."
-
-#: ../../source/explanation/required.md
-msgid "For Eurocode 2, the second rule is stricter, see [Eurocode 2](#required-ec2) below."
-msgstr "برای Eurocode 2، قاعدهٔ دوم سخت‌گیرانه‌تر است؛ [Eurocode 2](#required-ec2) را در ادامه ببینید."
-
-#: ../../source/explanation/required.md
-msgid "In Eurocode 2, the force of the bars has to cover the moment diagram at every section, after the diagram is shifted outwards by $a_l = d$ (9.2.1.3, 9.3.1.1 (4), figure 9.2). The force of a bar grows linearly over $L_d$: it is zero at the end of the bar, and full from $L_d$ before the end on. This changes the second rule in two ways."
-msgstr "در Eurocode 2، نیروی میلگردها باید در هر مقطع نمودار لنگر را بپوشاند، پس از آنکه نمودار به اندازهٔ $a_l = d$ به سمت بیرون جابه‌جا شد (9.2.1.3، 9.3.1.1 (4)، شکل 9.2). نیروی میلگرد در طول $L_d$ به‌صورت خطی افزایش می‌یابد: در انتهای میلگرد صفر است، و از فاصلهٔ $L_d$ تا انتها به بعد کامل است. این موضوع قاعدهٔ دوم را از دو جهت تغییر می‌دهد."
-
-#: ../../source/explanation/required.md
-msgid "**The shift.** $L_d$ is measured from the shifted diagram, so $L_d$ becomes $a_l + L_d$ in the second rule and in the expressions above."
-msgstr "**جابه‌جایی.** $L_d$ از نمودار جابه‌جاشده اندازه گرفته می‌شود، پس در قاعدهٔ دوم و در روابط بالا، $L_d$ به $a_l + L_d$ تبدیل می‌شود."
-
-#: ../../source/explanation/required.md
-msgid "**The sections in between.** The two rules look at two sections only: the one where the bar is needed at full strength, and the one where it is no longer needed. Between them, the force of the bar falls in a straight line. A moment diagram that falls in a straight line too is then covered, but a curved one can stay high and fall late, and need more force than the bar has there."
-msgstr "**مقاطع میانی.** دو قاعده فقط دو مقطع را در نظر می‌گیرند: مقطعی که میلگرد در آن با مقاومت کامل لازم است، و مقطعی که دیگر به آن نیازی نیست. بین این دو، نیروی میلگرد به‌صورت خط راست کم می‌شود. اگر نمودار لنگر هم به‌صورت خط راست کم شود، پوشیده می‌شود؛ اما نمودار خمیده می‌تواند بالا بماند و دیرتر پایین بیاید، و در آنجا نیرویی بیش از نیروی میلگرد لازم داشته باشد."
-
-#: ../../source/explanation/required.md
-msgid "Suppose the bars $i+1, \\ldots, q$ end together, and the diagram needs the share $s(x)$ of their force at the distance $x$ from the base. They develop this share over $s(x)\\,L_d$, so their end must be at least at"
-msgstr "فرض کنید میلگردهای $i+1, \\ldots, q$ با هم تمام شوند و نمودار در فاصلهٔ $x$ از پایه، سهم $s(x)$ از نیروی آن‌ها را لازم داشته باشد. این سهم در طول $s(x)\\,L_d$ ایجاد می‌شود، پس انتهای آن‌ها باید دست‌کم در این فاصله باشد:"
-
-#: ../../source/explanation/required.md
-msgid "At $x = L_i$ they are needed at full strength, $s = 1$, which gives the second rule; at $x = L_q$ they are no longer needed, $s = 0$, which gives the first one. The diagram of SAFE is linear between its stations, so the maximum is at one of these stations or at the theoretical end of a bar, and OPTiBAR only checks these."
-msgstr "در $x = L_i$ میلگردها با مقاومت کامل لازم‌اند، $s = 1$، که قاعدهٔ دوم را می‌دهد؛ در $x = L_q$ دیگر به آن‌ها نیازی نیست، $s = 0$، که قاعدهٔ اول را می‌دهد. نمودار SAFE بین ایستگاه‌هایش خطی است، پس بیشینه در یکی از این ایستگاه‌ها یا در انتهای تئوری یک میلگرد رخ می‌دهد، و OPTiBAR فقط همین‌ها را بررسی می‌کند."
-
-#: ../../source/explanation/required.md
-msgid "For example, take a single bar with $L_d = 1.34$ m that is no longer needed 1 m past the section of full strength, both in the shifted diagram. The two rules ask for an end 1.34 m past the section of full strength. If the diagram is a parabola, $s(x) = 1 - x^2$, 75% of the bar is still needed at $x = 0.5$ m, but it has only $(1.34 - 0.5)/1.34 = 63\\%$ of its force there. The expression above gives 1.53 m, at $x = 0.37$ m: the bar gets 19 cm longer."
-msgstr "برای مثال، یک میلگرد با $L_d = 1.34$ متر را در نظر بگیرید که 1 متر پس از مقطع مقاومت کامل دیگر به آن نیازی نیست، هر دو در نمودار جابه‌جاشده. دو قاعده انتهای آن را 1.34 متر پس از مقطع مقاومت کامل می‌خواهند. اگر نمودار سهمی باشد، $s(x) = 1 - x^2$، در $x = 0.5$ متر هنوز 75% میلگرد لازم است، اما میلگرد در آنجا فقط $(1.34 - 0.5)/1.34 = 63\\%$ نیروی خود را دارد. رابطهٔ بالا 1.53 متر را در $x = 0.37$ متر می‌دهد: میلگرد 19 سانتی‌متر بلندتر می‌شود."
-
-#: ../../source/explanation/required.md
-msgid "The code also allows to ignore the force within $L_d$ of the end (9.2.1.3 (3)). Every bar would then run $L_d$ past the section where it is no longer needed, 2.34 m in the example. OPTiBAR doesn't use this simplification, as it makes the bars much longer."
-msgstr "آیین‌نامه همچنین اجازه می‌دهد نیروی میلگرد در فاصلهٔ $L_d$ از انتهای آن نادیده گرفته شود (9.2.1.3 (3)). در این صورت هر میلگرد $L_d$ از مقطعی که دیگر به آن نیازی نیست فراتر می‌رود، یعنی 2.34 متر در این مثال. OPTiBAR از این ساده‌سازی استفاده نمی‌کند، زیرا میلگردها را بسیار بلندتر می‌کند."
-
-#: ../../source/explanation/required.md
-msgid "ACI 318 and IS 456 give rules for the ends of the bars only, so OPTiBAR applies the two rules to them without this check."
-msgstr "ACI 318 و IS 456 فقط برای انتهای میلگردها قاعده دارند، پس OPTiBAR دو قاعده را بدون این بررسی برای آن‌ها به کار می‌برد."
-
-#: ../../source/explanation/required.md
-msgid "\\max_x \\left\\{ x + a_l + s(x)\\,L_d \\right\\}"
-msgstr "\\max_x \\left\\{ x + a_l + s(x)\\,L_d \\right\\}"
-
-#: ../../source/explanation/required.md
-msgid "Eurocode 2"
-msgstr "Eurocode 2"

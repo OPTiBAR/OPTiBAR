@@ -18,8 +18,12 @@ Change them when the conditions of the foundation call for it, for example close
 
 To go back to the calculated values, press **Reset to code values**.
 
-As long as the table holds the calculated values, OPTiBAR applies the design code itself, including the longer $L_d$ of ACI 318 for closely spaced bars.
+As long as the table holds the calculated values, OPTiBAR applies the design code itself.
 Once you change a value, the whole table is used as it is, see [Special lengths](../reference/detailing-rules.md#special-lengths).
+
+```{design-code} aci318
+For ACI 318, this includes the longer $L_d$ for closely spaced bars, which a changed table doesn't get.
+```
 
 ## Set the typical rebars of a strip
 

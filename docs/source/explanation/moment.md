@@ -31,6 +31,7 @@ Resisting moment of a section
 -----------------------------
 
 Each section is a rectangle of width $b$, the width of the strip there, and effective depth $d$, with a steel area $A_s$.
+Its resisting moment follows ACI 318, whichever design code is chosen.
 
 ACI-318 table 22.2.2.4.3
 

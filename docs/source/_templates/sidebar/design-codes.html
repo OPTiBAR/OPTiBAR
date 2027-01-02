@@ -1,0 +1,11 @@
+{#- the menu that shows the rules of one design code only (see _ext/design_codes.py). design-codes.js reveals it,
+    as it does nothing without JavaScript -#}
+<label class="sidebar-design-codes" hidden>
+  <span>{{ design_code_texts.label }}</span>
+  <select id="design-code" autocomplete="off">
+    <option value="">{{ design_code_texts.all }}</option>
+    {%- for code in design_codes %}
+    <option value="{{ code.name }}">{{ code.title }}</option>
+    {%- endfor %}
+  </select>
+</label>
